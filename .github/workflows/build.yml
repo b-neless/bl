@@ -25,10 +25,10 @@ jobs:
         run: npx tsx --test tests/engine.test.ts
       - name: Stress test (500 lives)
         run: npx tsx scripts/simulate.ts 500
-      - name: Launcher tests
-        run: cd launcher && go vet ./... && go test ./...
       - name: Build Windows executables
         run: TSC="npx tsc" ESBUILD=node_modules/.bin/esbuild bash scripts/build.sh all
+      - name: Launcher tests (need the embedded game from the build step)
+        run: cd launcher && go vet ./... && go test ./...
       - name: Smoke-test BL.exe on Windows
         shell: pwsh
         run: |
