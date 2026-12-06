@@ -1,0 +1,199 @@
+// Countries are simplified, labelled game models — not legal or financial advice.
+// fx = local currency units per US dollar (approximate, fixed for gameplay).
+// wage / price = income and cost-of-living levels relative to the United States.
+
+export interface Country {
+  id: string;
+  name: string;
+  currency: string;
+  fx: number;
+  wage: number;
+  price: number;
+  tax: [number, number][]; // [threshold in USD-equivalent, marginal rate]
+  tuition: number;          // yearly university tuition in USD-equivalent
+  universalHealth: boolean;
+  monarchy: boolean;
+  driveAge: number;
+  drinkAge: number;
+  retireAge: number;
+  pool: string;
+  cities: string[];
+  demonym: string;
+}
+
+const T_LOW: [number, number][] = [[0, 0], [12000, 0.15], [50000, 0.25], [150000, 0.35]];
+const T_MID: [number, number][] = [[0, 0], [12000, 0.2], [45000, 0.32], [120000, 0.42]];
+const T_HIGH: [number, number][] = [[0, 0], [10000, 0.25], [40000, 0.4], [90000, 0.52]];
+const T_US: [number, number][] = [[0, 0], [14000, 0.12], [50000, 0.22], [100000, 0.24], [190000, 0.32], [580000, 0.37]];
+
+function c(id: string, name: string, demonym: string, currency: string, fx: number, wage: number, price: number,
+  tax: [number, number][], tuition: number, universalHealth: boolean, monarchy: boolean, pool: string,
+  cities: string, driveAge = 18, drinkAge = 18, retireAge = 65): Country {
+  return { id, name, demonym, currency, fx, wage, price, tax, tuition, universalHealth, monarchy, driveAge, drinkAge, retireAge, pool, cities: cities.split(',') };
+}
+
+export const COUNTRIES: Country[] = [
+  c('us', 'United States', 'American', 'USD', 1, 1, 1, T_US, 26000, false, false, 'anglo', 'New York,Los Angeles,Chicago,Houston,Phoenix,Philadelphia,San Diego,Dallas,Seattle,Denver,Boston,Atlanta,Miami,Nashville,Portland', 16, 21, 67),
+  c('gb', 'United Kingdom', 'British', 'GBP', 0.79, 0.82, 0.9, T_MID, 11800, true, true, 'anglo', 'London,Manchester,Birmingham,Leeds,Glasgow,Liverpool,Bristol,Edinburgh,Cardiff,Belfast,Newcastle,Sheffield,Nottingham', 17, 18, 67),
+  c('ca', 'Canada', 'Canadian', 'CAD', 1.36, 0.85, 0.88, T_MID, 7000, true, true, 'anglo', 'Toronto,Montreal,Vancouver,Calgary,Edmonton,Ottawa,Winnipeg,Quebec City,Halifax,Victoria', 16, 19, 65),
+  c('au', 'Australia', 'Australian', 'AUD', 1.52, 0.9, 0.92, T_MID, 9000, true, true, 'anglo', 'Sydney,Melbourne,Brisbane,Perth,Adelaide,Canberra,Hobart,Darwin,Gold Coast', 17, 18, 67),
+  c('nz', 'New Zealand', 'New Zealander', 'NZD', 1.65, 0.75, 0.85, T_MID, 6500, true, true, 'anglo', 'Auckland,Wellington,Christchurch,Hamilton,Dunedin,Tauranga', 16, 18, 65),
+  c('ie', 'Ireland', 'Irish', 'EUR', 0.92, 0.88, 0.95, T_MID, 3300, true, false, 'anglo', 'Dublin,Cork,Galway,Limerick,Waterford,Kilkenny', 17, 18, 66),
+  c('fr', 'France', 'French', 'EUR', 0.92, 0.72, 0.82, T_HIGH, 300, true, false, 'french', 'Paris,Marseille,Lyon,Toulouse,Nice,Nantes,Strasbourg,Bordeaux,Lille,Montpellier', 18, 18, 64),
+  c('de', 'Germany', 'German', 'EUR', 0.92, 0.8, 0.8, T_HIGH, 0, true, false, 'german', 'Berlin,Hamburg,Munich,Cologne,Frankfurt,Stuttgart,Dusseldorf,Leipzig,Dresden,Hanover', 18, 16, 67),
+  c('nl', 'Netherlands', 'Dutch', 'EUR', 0.92, 0.84, 0.86, T_HIGH, 2400, true, true, 'dutch', 'Amsterdam,Rotterdam,The Hague,Utrecht,Eindhoven,Groningen,Leiden', 18, 18, 67),
+  c('se', 'Sweden', 'Swedish', 'SEK', 10.5, 0.78, 0.82, T_HIGH, 0, true, true, 'nordic', 'Stockholm,Gothenburg,Malmo,Uppsala,Vasteras,Orebro,Linkoping', 18, 18, 65),
+  c('no', 'Norway', 'Norwegian', 'NOK', 10.7, 0.95, 1.0, T_HIGH, 0, true, true, 'nordic', 'Oslo,Bergen,Trondheim,Stavanger,Tromso,Drammen', 18, 18, 67),
+  c('es', 'Spain', 'Spanish', 'EUR', 0.92, 0.55, 0.66, T_MID, 1500, true, true, 'hispanic', 'Madrid,Barcelona,Valencia,Seville,Zaragoza,Malaga,Bilbao,Granada,Palma', 18, 18, 66),
+  c('it', 'Italy', 'Italian', 'EUR', 0.92, 0.58, 0.7, T_HIGH, 2000, true, false, 'italian', 'Rome,Milan,Naples,Turin,Palermo,Genoa,Bologna,Florence,Venice,Verona', 18, 18, 67),
+  c('pt', 'Portugal', 'Portuguese', 'EUR', 0.92, 0.42, 0.58, T_MID, 800, true, false, 'portuguese', 'Lisbon,Porto,Braga,Coimbra,Faro,Funchal', 18, 18, 66),
+  c('pl', 'Poland', 'Polish', 'PLN', 4.0, 0.42, 0.5, T_MID, 0, true, false, 'slavic', 'Warsaw,Krakow,Lodz,Wroclaw,Poznan,Gdansk,Katowice', 18, 18, 65),
+  c('gr', 'Greece', 'Greek', 'EUR', 0.92, 0.38, 0.55, T_MID, 0, true, false, 'greek', 'Athens,Thessaloniki,Patras,Heraklion,Larissa', 18, 18, 67),
+  c('tr', 'Turkey', 'Turkish', 'TRY', 32, 0.22, 0.3, T_LOW, 300, true, false, 'turkish', 'Istanbul,Ankara,Izmir,Bursa,Antalya,Adana', 18, 18, 60),
+  c('mx', 'Mexico', 'Mexican', 'MXN', 17, 0.2, 0.38, T_LOW, 2000, false, false, 'hispanic', 'Mexico City,Guadalajara,Monterrey,Puebla,Tijuana,Leon,Merida,Cancun', 18, 18, 65),
+  c('br', 'Brazil', 'Brazilian', 'BRL', 5.0, 0.2, 0.36, T_LOW, 2500, true, false, 'portuguese', 'Sao Paulo,Rio de Janeiro,Brasilia,Salvador,Fortaleza,Belo Horizonte,Recife,Curitiba', 18, 18, 65),
+  c('ar', 'Argentina', 'Argentine', 'ARS', 900, 0.2, 0.35, T_LOW, 0, true, false, 'hispanic', 'Buenos Aires,Cordoba,Rosario,Mendoza,La Plata,Mar del Plata', 17, 18, 65),
+  c('co', 'Colombia', 'Colombian', 'COP', 4000, 0.15, 0.3, T_LOW, 2500, true, false, 'hispanic', 'Bogota,Medellin,Cali,Barranquilla,Cartagena', 16, 18, 62),
+  c('jp', 'Japan', 'Japanese', 'JPY', 150, 0.65, 0.75, T_MID, 5000, true, true, 'japanese', 'Tokyo,Osaka,Yokohama,Nagoya,Sapporo,Kobe,Kyoto,Fukuoka,Hiroshima,Sendai', 18, 20, 65),
+  c('kr', 'South Korea', 'South Korean', 'KRW', 1330, 0.6, 0.7, T_MID, 6000, true, false, 'korean', 'Seoul,Busan,Incheon,Daegu,Daejeon,Gwangju,Ulsan', 18, 19, 62),
+  c('cn', 'China', 'Chinese', 'CNY', 7.2, 0.3, 0.45, T_LOW, 1000, true, false, 'chinese', 'Shanghai,Beijing,Shenzhen,Guangzhou,Chengdu,Hangzhou,Wuhan,Xian,Nanjing,Chongqing', 18, 18, 60),
+  c('sg', 'Singapore', 'Singaporean', 'SGD', 1.35, 0.95, 0.95, T_LOW, 9000, false, false, 'chinese', 'Singapore', 18, 18, 63),
+  c('in', 'India', 'Indian', 'INR', 83, 0.1, 0.25, T_LOW, 1200, false, false, 'indian', 'Mumbai,Delhi,Bengaluru,Hyderabad,Chennai,Kolkata,Pune,Ahmedabad,Jaipur,Lucknow', 18, 21, 60),
+  c('ph', 'Philippines', 'Filipino', 'PHP', 56, 0.12, 0.3, T_LOW, 1500, false, false, 'filipino', 'Manila,Quezon City,Cebu City,Davao City,Zamboanga,Baguio', 17, 18, 60),
+  c('id', 'Indonesia', 'Indonesian', 'IDR', 15700, 0.12, 0.3, T_LOW, 1200, true, false, 'indonesian', 'Jakarta,Surabaya,Bandung,Medan,Semarang,Denpasar,Yogyakarta', 17, 21, 58),
+  c('vn', 'Vietnam', 'Vietnamese', 'VND', 24500, 0.1, 0.28, T_LOW, 1000, true, false, 'vietnamese', 'Ho Chi Minh City,Hanoi,Da Nang,Hai Phong,Can Tho,Hue', 18, 18, 62),
+  c('eg', 'Egypt', 'Egyptian', 'EGP', 48, 0.08, 0.22, T_LOW, 600, false, false, 'arabic', 'Cairo,Alexandria,Giza,Luxor,Aswan,Port Said', 18, 21, 60),
+  c('ae', 'United Arab Emirates', 'Emirati', 'AED', 3.67, 0.9, 0.9, [[0, 0]], 12000, false, true, 'arabic', 'Dubai,Abu Dhabi,Sharjah,Al Ain,Ajman', 18, 21, 60),
+  c('ma', 'Morocco', 'Moroccan', 'MAD', 10, 0.1, 0.27, T_LOW, 500, false, true, 'arabic', 'Casablanca,Rabat,Marrakesh,Fes,Tangier,Agadir', 18, 18, 63),
+  c('ng', 'Nigeria', 'Nigerian', 'NGN', 1500, 0.06, 0.2, T_LOW, 800, false, false, 'nigerian', 'Lagos,Abuja,Kano,Ibadan,Port Harcourt,Benin City,Enugu', 18, 18, 60),
+  c('ke', 'Kenya', 'Kenyan', 'KES', 130, 0.07, 0.22, T_LOW, 900, false, false, 'eastafrican', 'Nairobi,Mombasa,Kisumu,Nakuru,Eldoret', 18, 18, 60),
+  c('za', 'South Africa', 'South African', 'ZAR', 18.5, 0.2, 0.35, T_MID, 3000, false, false, 'southafrican', 'Johannesburg,Cape Town,Durban,Pretoria,Port Elizabeth,Bloemfontein', 18, 18, 65),
+];
+
+export const COUNTRY_BY_ID: Record<string, Country> = Object.fromEntries(COUNTRIES.map((x) => [x.id, x]));
+
+export function country(id: string): Country {
+  const k = COUNTRY_BY_ID[id];
+  if (!k) throw new Error('Unknown country ' + id);
+  return k;
+}
+
+// ---------------------------------------------------------------- names
+const s = (x: string) => x.split(' ').map((n) => n.replace(/_/g, ' '));
+export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string[] }> = {
+  anglo: {
+    m: s('James Oliver Jack Harry Noah Liam William Thomas George Henry Leo Ethan Lucas Mason Logan Daniel Samuel Joseph Benjamin Isaac Aiden Ryan Owen Caleb Nathan Dylan Arthur Theo Max Charlie Finn Jacob Michael David Christopher'),
+    f: s('Olivia Amelia Isla Ava Emily Sophia Grace Lily Mia Ella Charlotte Ruby Evie Freya Chloe Harper Abigail Emma Hannah Zoe Poppy Rose Alice Florence Matilda Sienna Madison Avery Layla Scarlett Phoebe Jessica Sarah Lucy Megan'),
+    last: s('Smith Jones Williams Taylor Brown Davies Evans Wilson Thomas Johnson Roberts Walker Wright Robinson Thompson White Hughes Edwards Green Hall Wood Harris Clarke Jackson Turner Hill Moore Cooper Ward King Baker Carter Murphy Kelly Bennett Collins Price Fletcher Lawson Pearce'),
+  },
+  french: {
+    m: s('Gabriel Louis Raphael Jules Adam Lucas Leo Hugo Arthur Nathan Paul Mathis Theo Tom Victor Antoine Baptiste Clement Maxime Julien'),
+    f: s('Jade Louise Emma Alice Chloe Lina Rose Lea Mila Ambre Anna Julia Ines Manon Camille Juliette Margaux Sarah Clara Eloise'),
+    last: s('Martin Bernard Dubois Thomas Robert Richard Petit Durand Leroy Moreau Simon Laurent Lefebvre Michel Garcia David Bertrand Roux Vincent Fournier Morel Girard Andre Mercier Blanc'),
+  },
+  german: {
+    m: s('Noah Ben Matteo Finn Leon Elias Paul Henry Luis Felix Lukas Jonas Maximilian Moritz Jakob Emil Anton Theo Niklas Tim'),
+    f: s('Emilia Mia Sofia Hannah Emma Lina Mila Ella Lea Clara Marie Lena Johanna Anna Leonie Frieda Charlotte Greta Paula Ida'),
+    last: s('Muller Schmidt Schneider Fischer Weber Meyer Wagner Becker Schulz Hoffmann Koch Bauer Richter Klein Wolf Schroder Neumann Schwarz Zimmermann Braun Kruger Hartmann Lange Werner Krause'),
+  },
+  dutch: {
+    m: s('Daan Sem Lucas Levi Finn Milan Noah Bram Jesse Thijs Ruben Luuk Lars Sven Jens Stijn'),
+    f: s('Emma Julia Mila Tess Sophie Zoe Sara Nora Fenna Eva Lotte Lieke Anouk Sanne Femke Isa'),
+    last: s('de_Jong Jansen de_Vries van_den_Berg van_Dijk Bakker Janssen Visser Smit Meijer de_Boer Mulder de_Groot Bos Vos Peters Hendriks Dekker Brouwer'),
+  },
+  nordic: {
+    m: s('William Liam Noah Hugo Lucas Oliver Elias Oscar Axel Emil Erik Lars Magnus Nils Johan Anders Henrik Olav Sindre Mattias'),
+    f: s('Alice Maja Elsa Astrid Wilma Freja Ebba Olivia Saga Alva Ingrid Nora Sofie Linnea Sigrid Thea Hedda Karin Elin Ida'),
+    last: s('Andersson Johansson Karlsson Nilsson Eriksson Larsson Olsson Hansen Johansen Olsen Pedersen Nielsen Berg Lund Lindqvist Dahl Strand Haugen Bakken Holm'),
+  },
+  hispanic: {
+    m: s('Santiago Mateo Sebastian Leonardo Matias Diego Daniel Alejandro Lucas Hugo Pablo Martin Javier Carlos Miguel Andres Juan Jose Luis Gabriel Emiliano Tomas'),
+    f: s('Sofia Valentina Isabella Camila Valeria Lucia Martina Paula Daniela Mariana Ximena Elena Carmen Gabriela Natalia Julia Sara Victoria Renata Alba Regina Lola'),
+    last: s('Garcia Rodriguez Gonzalez Fernandez Lopez Martinez Sanchez Perez Gomez Martin Jimenez Ruiz Hernandez Diaz Moreno Alvarez Romero Torres Ramirez Flores Vargas Castro Ortiz Rojas Herrera Mendoza'),
+  },
+  portuguese: {
+    m: s('Joao Pedro Miguel Rafael Gabriel Lucas Arthur Bernardo Heitor Davi Tiago Rodrigo Andre Bruno Diogo Thiago Gustavo Felipe Caio Vitor'),
+    f: s('Maria Ana Beatriz Mariana Leonor Alice Helena Laura Valentina Julia Larissa Camila Fernanda Leticia Ines Carolina Gabriela Luana Clara Bianca'),
+    last: s('Silva Santos Ferreira Pereira Oliveira Costa Rodrigues Martins Jesus Sousa Fernandes Goncalves Gomes Lopes Marques Alves Almeida Ribeiro Pinto Carvalho Teixeira Moreira Barbosa Rocha'),
+  },
+  italian: {
+    m: s('Leonardo Francesco Alessandro Lorenzo Mattia Tommaso Gabriele Andrea Riccardo Edoardo Matteo Giuseppe Marco Luca Davide Stefano Antonio Pietro Federico Giovanni'),
+    f: s('Sofia Aurora Giulia Ginevra Alice Beatrice Emma Giorgia Vittoria Martina Chiara Francesca Elena Sara Anna Ludovica Bianca Camilla Valentina Alessia'),
+    last: s('Rossi Russo Ferrari Esposito Bianchi Romano Colombo Ricci Marino Greco Bruno Gallo Conti De_Luca Mancini Costa Giordano Rizzo Lombardi Moretti Barbieri Fontana Caruso Ferrara'),
+  },
+  slavic: {
+    m: s('Jakub Antoni Jan Szymon Filip Kacper Aleksander Mikolaj Wojciech Adam Piotr Pawel Tomasz Marek Krzysztof Michal Dmitri Ivan Nikolai Viktor'),
+    f: s('Zuzanna Julia Zofia Hanna Maja Lena Alicja Maria Oliwia Amelia Natalia Anna Katarzyna Magdalena Agnieszka Ewa Olga Irina Tatiana Daria'),
+    last: s('Nowak Kowalski Wisniewski Wojcik Kowalczyk Kaminski Lewandowski Zielinski Szymanski Wozniak Dabrowski Kozlowski Jankowski Mazur Kwiatkowski Krawczyk Piotrowski Grabowski Pawlowski Michalski'),
+  },
+  greek: {
+    m: s('Georgios Ioannis Konstantinos Dimitrios Nikolaos Panagiotis Vasileios Christos Athanasios Michail Evangelos Spyridon Alexandros Stavros Petros'),
+    f: s('Maria Eleni Aikaterini Vasiliki Sofia Angeliki Georgia Dimitra Konstantina Paraskevi Christina Eirini Ioanna Despoina Anastasia'),
+    last: s('Papadopoulos Pappas Oikonomou Georgiou Vlachos Angelopoulos Nikolaidis Karagiannis Dimitriou Konstantinidis Ioannou Christodoulou Makris Antoniou Petridis'),
+  },
+  turkish: {
+    m: s('Yusuf Eymen Omer Mustafa Ahmet Ali Emir Kerem Mehmet Hamza Burak Emre Can Murat Serkan Kaan Baris Deniz Ege Arda'),
+    f: s('Zeynep Elif Defne Asel Eylul Azra Ecrin Nehir Ayse Fatma Emine Merve Ebru Selin Ceren Dilara Irem Gizem Ozge Busra'),
+    last: s('Yilmaz Kaya Demir Sahin Celik Yildiz Yildirim Ozturk Aydin Ozdemir Arslan Dogan Kilic Aslan Cetin Kara Koc Kurt Ozkan Simsek'),
+  },
+  japanese: {
+    m: s('Haruto Minato Riku Sota Yuto Hinata Hayato Ren Kaito Takumi Daiki Kenta Shota Yuki Kazuki Ryo Takeshi Hiroshi Kenji Akira'),
+    f: s('Himari Hina Yui Sakura Mei Aoi Rin Yuna Mio Akari Haruka Nanami Ayaka Misaki Yuka Emi Keiko Naomi Sayuri Kana'),
+    last: s('Sato Suzuki Takahashi Tanaka Watanabe Ito Yamamoto Nakamura Kobayashi Kato Yoshida Yamada Sasaki Yamaguchi Matsumoto Inoue Kimura Hayashi Shimizu Mori'),
+  },
+  korean: {
+    m: s('Min-jun Seo-jun Do-yun Ye-jun Si-woo Ha-jun Ji-ho Joo-won Ji-hoon Hyun-woo Sung-min Jae-won Dong-hyun Tae-yang Woo-jin'),
+    f: s('Seo-yeon Ha-eun Ji-woo Seo-yun Min-seo Ha-yoon Ji-min Soo-ah Ye-eun Chae-won Yu-na Da-eun Su-bin Eun-ji Hye-jin'),
+    last: s('Kim Lee Park Choi Jung Kang Cho Yoon Jang Lim Han Oh Seo Shin Kwon Hwang Ahn Song Yoo Hong'),
+  },
+  chinese: {
+    m: s('Wei Hao Jun Ming Lei Jie Tao Yang Bo Chen Yi Kai Zhen Rui Hui Xiang Long Feng Jian Qiang'),
+    f: s('Mei Li Xin Yan Jing Ying Hui Ling Fang Na Xue Lan Qian Yu Ting Jia Rou Hong Min Zhi'),
+    last: s('Wang Li Zhang Liu Chen Yang Huang Zhao Wu Zhou Xu Sun Ma Zhu Hu Guo He Lin Gao Luo Tan Lim Ng Tan Ong'),
+  },
+  indian: {
+    m: s('Aarav Vihaan Vivaan Aditya Arjun Sai Reyansh Krishna Ishaan Rohan Rahul Amit Vikram Karan Anil Sanjay Ravi Suresh Pranav Dev'),
+    f: s('Aadhya Ananya Diya Saanvi Pari Anika Navya Myra Isha Priya Pooja Neha Kavya Riya Shreya Meera Lakshmi Sunita Anjali Divya'),
+    last: s('Sharma Verma Gupta Singh Kumar Patel Shah Mehta Reddy Rao Nair Iyer Menon Das Bose Banerjee Chatterjee Joshi Kulkarni Desai Pillai Malhotra Kapoor'),
+  },
+  filipino: {
+    m: s('Jose Juan Mark John Paul Christian Angelo Miguel Joshua Carlo Rafael Gabriel Jericho Paolo Emmanuel'),
+    f: s('Maria Angel Mary Joy Kristine Andrea Nicole Camille Patricia Bea Princess Jasmine Aira Rica Grace'),
+    last: s('Santos Reyes Cruz Bautista Ocampo Garcia Mendoza Torres Tomas Andrada Castillo Flores Villanueva Ramos Castro Rivera Aquino Navarro Dela_Cruz Salazar'),
+  },
+  indonesian: {
+    m: s('Budi Agus Ahmad Andi Dimas Rizky Fajar Bayu Eko Hendra Joko Putra Arif Bagus Wahyu'),
+    f: s('Siti Dewi Sri Putri Ayu Rina Fitri Indah Wulan Lestari Nur Ratna Sari Intan Kartika'),
+    last: s('Santoso Wijaya Pratama Saputra Hidayat Gunawan Halim Kusuma Setiawan Nugroho Wibowo Susanto Purnomo Hakim Siregar'),
+  },
+  vietnamese: {
+    m: s('Minh Huy Khang Bao Phuc Anh Duc Tuan Hoang Long Nam Quang Thanh Trung Viet'),
+    f: s('Linh Anh Ngoc Mai Thao Trang Huong Lan Hoa Thu Vy Nhung Hanh Uyen Yen'),
+    last: s('Nguyen Tran Le Pham Hoang Huynh Phan Vu Vo Dang Bui Do Ho Ngo Duong'),
+  },
+  arabic: {
+    m: s('Mohamed Ahmed Omar Ali Youssef Khaled Hassan Ibrahim Mahmoud Mostafa Karim Tarek Hamza Adam Ziad Rami Samir Nabil Faisal Saeed'),
+    f: s('Fatima Mariam Nour Salma Aisha Layla Yasmin Hana Malak Farida Amira Huda Rania Dina Sara Lina Mona Reem Noura Jana'),
+    last: s('Hassan Ali Mohamed Ibrahim Mahmoud Abdullah Saleh Mansour Khalil Haddad Nasser Farouk Rashid Hamdan Aziz Saad Darwish Bakr Kamal Youssef'),
+  },
+  nigerian: {
+    m: s('Chinedu Emeka Oluwaseun Tunde Ifeanyi Chukwuemeka Babatunde Obinna Ayodele Kelechi Musa Ibrahim Femi Segun Uche Nnamdi Kunle Tobi David Samuel'),
+    f: s('Chiamaka Ngozi Adaeze Funmilayo Folake Amaka Chioma Ifeoma Aisha Zainab Yetunde Bukola Temitope Blessing Precious Nkechi Kemi Tolu Esther Grace'),
+    last: s('Okafor Adeyemi Okonkwo Eze Nwosu Bello Abubakar Adebayo Ogunleye Olawale Chukwu Obi Nwachukwu Balogun Afolabi Ibrahim Danjuma Onyeka Akande Ogbu'),
+  },
+  eastafrican: {
+    m: s('Brian Kevin Dennis Collins Victor Felix Joseph Peter John Samuel Otieno Kamau Mwangi Kiprop Omondi'),
+    f: s('Faith Mercy Grace Joy Esther Wanjiru Achieng Akinyi Njeri Wairimu Chebet Atieno Mumbua Nyambura Zawadi'),
+    last: s('Mwangi Otieno Kamau Kariuki Odhiambo Njoroge Wanjiku Kiprono Ochieng Mutua Kimani Onyango Chege Kipchoge Wambui'),
+  },
+  southafrican: {
+    m: s('Sipho Thabo Lwazi Bongani Kagiso Mandla Johan Pieter Ruan Liam Ethan Lethabo Tshepo Musa Neo'),
+    f: s('Thandiwe Lerato Naledi Nomvula Zanele Palesa Busisiwe Anke Lize Emma Olivia Amahle Lindiwe Karabo Refilwe'),
+    last: s('Nkosi Dlamini Ndlovu Khumalo Mokoena Mahlangu Botha van_der_Merwe Pretorius Smith Naidoo Zulu Mthembu Sithole Molefe'),
+  },
+};
+
+export const SCHOOL_PREFIX = s('North South East West Central Riverside Hillcrest Oakwood Maple Lakeside Kingsway Elmwood Brookfield Fairview Westbury Greenfield Highgate Stonebridge Ashford Meadowbank');
+export const UNI_NAMES = 'Northgate|Westmoor|Kingsbridge|Ashcombe|Harrowfield|Silverlake|Eastvale|Brightwater|Old Quarry|Ravenshaw|Redcliff|Saint Aldric|Coldharbour|Fenmoor|Highmoor|Marlow Hill'.split('|');
+export const COMPANY_WORDS_A = s('Apex Blue Bright Cedar Crest Delta Echo Ember Falcon Forge Golden Granite Harbor Horizon Iron Juniper Keystone Lumen Maple Meridian Nimbus North Orbit Pine Prime Quill Silver Summit Terra Union Vista Willow Zenith Copper Atlas Beacon Cobalt');
+export const COMPANY_WORDS_B = s('Partners Group Holdings Labs Works Systems Solutions Dynamics Industries Logistics Health Foods Media Studios Capital Motors Energy Networks Retail Bank Ventures Consulting Analytics Foundry Collective');

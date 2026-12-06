@@ -1,0 +1,73 @@
+# BL — Implementation status
+
+This is an honest checklist of what version 0.2.0 actually contains, measured
+against the original master specification. **Done** means implemented, reachable
+from the interface and covered by automated tests or the UI test pass. **Partial**
+means a working but smaller version than the specification asks for. **Not yet**
+means it does not exist in this build.
+
+## Platform & packaging
+| Item | Status | Notes |
+|---|---|---|
+| Native Windows executable | Done | `BL.exe` — a Go program that embeds the game and opens it in its own Edge/Chrome app window. Not a renamed HTML file. |
+| x64 + ARM64 builds | Done | Both cross-compiled; resources (icon, version, manifest) verified with `scripts/inspect-pe.py`. |
+| Installer | Partial | `BL-Setup.exe` is the same program in self-install mode: per-user install, Start Menu shortcut, optional desktop shortcut, Apps & Features uninstall entry. Not an MSI/NSIS package. The install flow itself has not been exercised on a real Windows desktop. |
+| Portable build | Done | `BL-Portable.exe` keeps saves in a `BL-data` folder next to the exe. |
+| Code signing | Not done | No certificate was used. Windows SmartScreen may warn on first launch. |
+| Electron / React | Not used | Network access for package installs was unavailable while building, so the UI is dependency-free TypeScript and the shell is Go + the system's Edge (WebView-equivalent). Same separation of engine / UI / platform. |
+| GitHub repository & releases | Done | Source at github.com/b-neless/bl. Releases carry the Windows executables and SHA-256 checksums. CI builds, tests and launch-tests BL.exe on a Windows runner. |
+| Offline play, no accounts, no ads, no purchases | Done | The launcher only listens on 127.0.0.1 with a per-session token. |
+
+## Simulation
+| System | Status | Notes |
+|---|---|---|
+| Birth-to-death life, annual ageing | Done | Seeded deterministic RNG stored in the save. |
+| Fine time steps (day/week/month) | Not yet | Annual steps plus "skip ahead 3/5/10 years" that stops at the next event. |
+| World changes independently | Partial | Economy cycles, market, housing, inflation, NPC births/marriages/divorces/deaths/careers, headlines. No technology eras or governments changing. |
+| Character creation | Done | Name, gender, country, city, era (1920–2050), family wealth, traits, start age (0/5/18/30), mode, difficulty, seed. |
+| Statistics | Done | 4 core + fitness, stress, confidence, discipline, karma, fame, skills. Temporary states vs traits separated. |
+| Personality traits | Done | 40 traits that change reactions, decay of grudges, study, career, stress, loyalty. |
+| NPC memory | Done | NPCs remember specific things you did; grudges fade slowly (faster for forgiving people); memories shown on profiles. |
+| NPC-initiated behaviour | Partial | Break-ups, divorces, proposals, asking for money/help, drifting apart, NPC marriages and children. No full utility-AI goal planner. |
+| Relationships | Done | Parents, siblings, grandparents, children, grandchildren, partners, fiancé(e)s, spouses, exes, friends, best friends, rivals, classmates, coworkers, bosses, cellmates, pets. Affection / trust / respect tracked separately. |
+| Romance & family | Done | Dating, proposals, 4 wedding tiers, cohabiting, counselling, divorce with settlements, pregnancy, twins, adoption. Custody and child support: not yet. |
+| Education | Done | Primary, secondary, 38 university majors, 15 vocational/associate programmes, 8 graduate schools, grades, clubs, scholarships, student loans, dropping out, repeating years. Country-specific school systems: not yet (one shared model). |
+| Careers | Done | 162 career tracks / 556 job titles in 15 families (incl. astronaut, model, film director, intelligence officer, quant trader), requirements, interviews, negotiation, raises, promotions, firing, redundancy, bonuses, retirement & pensions, coworkers and bosses, case work for investigators. Unions/shift patterns: not yet. |
+| Occupation-specific decisions | Partial | Workplace scenario events for every career family (surgery, outages, critics, ethics, emergencies, weather diversions…). |
+| Special careers | Done | Acting, music, professional sport (12 sports), politics (elections, approval, policies that move the economy), content creation, and royalty (by birth). Model, astronaut and film director exist as career ladders rather than special modules. |
+| Finances | Done | Integer minor-unit money, ledger, taxes by country, savings interest, credit score, loans, mortgages, car finance, overdraft→debt, insolvency, bankruptcy, inheritance, wills. |
+| Investing & economy | Done | 16 fictional securities (index, bonds, gold, crypto, stocks) driven by a simulated business cycle, dividends, fees, bankruptcies and IPOs. |
+| Business ownership | Done | 34 industries (incl. zoo, museum, casino, clinics, law firms, tech startups). Staff, pay, prices, marketing, upgrades, branches, loans, dividends, general managers, awards, inspections, strikes, buyout offers, IPOs, selling (with negotiation), insolvency. Businesses pass to heirs. |
+| Property | Done | 16 home types, mortgages, renovation, tenants, rent, moving, foreclosure, rentals. |
+| Vehicles & possessions | Done | 269 fictional vehicle models in 19 types, 32 items (instruments, jewellery, art, collectibles), depreciation/appreciation, licences. |
+| Health | Done | 40 conditions, diagnosis, treatment tiers, insurance vs universal healthcare, emergencies, mental health, ageing, mortality. |
+| Activities | Done | 83 activities in 14 searchable categories with favourites and diminishing returns; many are played as mini-games. |
+| Crime & justice | Done (abstract) | 8 abstract crimes, arrests, trials with lawyer choice, sentences, probation, prison life, parole, appeals, escape mini-game, criminal record. |
+| Pets | Done | 10 species / 39 breeds, care actions, ageing and death. Farms/zoos: not yet. |
+| Travel & emigration | Partial | Holidays and emigration with currency conversion across 35 countries. |
+| Politics / royalty | Done | Politics via special career. Royal families in monarchies: titles, approval, engagements, patronages, state visits, succession by birth order, abdication, royal events. |
+| Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
+| Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
+| Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
+| Achievements & challenges | Done | 122 achievements (22 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
+| Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
+| Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |
+
+## Interface
+| Item | Status |
+|---|---|
+| Sidebar navigation, journal, stats panel, notification toasts, global search (Ctrl+K) | Done |
+| Person profiles, family tree, job details, transaction history by category, condition details | Done |
+| Locked actions explain why | Done |
+| Light / dark / OLED / high-contrast themes, 7 accent colours, text scaling, compact layout, reduced motion | Done |
+| Keyboard: Space to age, 1–9 choices, Esc, Ctrl+S, Alt+1…0 screens, `/` search | Done |
+| Layered portraits that age, original icon set | Done |
+| Synthesised sound effects with 5 volume channels, optional ambient music | Done |
+| Save slots, autosave, duplicate, export/import, rolling backups, corruption recovery, versioned migration | Done |
+| Content toggles (gambling, crime) | Done |
+| Localisation / multiple languages | Not yet |
+
+## Content scale vs specification targets
+See `scripts/content-audit.ts` (run `npm run audit`). The specification's targets
+(e.g. 2,000 occupations, 15,000 events) were **not** met; the counts above are the real ones.

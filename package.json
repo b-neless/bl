@@ -1,0 +1,28 @@
+{
+  "name": "bl-life-simulator",
+  "version": "0.2.0",
+  "private": true,
+  "description": "BL - a deep, offline, text-based life simulator for Windows.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:web": "bash scripts/build.sh web",
+    "build": "bash scripts/build.sh all",
+    "test": "tsx --test tests/*.test.ts",
+    "audit": "tsx scripts/content-audit.ts",
+    "simulate": "tsx scripts/simulate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "sharp": "^0.35.4",
+    "tsx": "^4.23.12",
+    "typescript": "6.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/b-neless/bl"
+  }
+}

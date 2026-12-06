@@ -1,0 +1,5 @@
+node_modules/
+dist/
+launcher/app/
+*.log
+.DS_Store

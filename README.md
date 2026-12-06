@@ -1,0 +1,133 @@
+<p align="center"><img src="web/icon-256.png" width="96" alt="BL logo"></p>
+<h1 align="center">BL — The Life Simulator</h1>
+<p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
+<p align="center">
+<a href="https://github.com/b-neless/bl/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/b-neless/bl?label=release"></a>
+<a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
+</p>
+
+## ⬇ Download for Windows
+
+**[Download for Windows — Installer](https://github.com/b-neless/bl/releases/latest/download/BL-Setup.exe)** · per-user install, Start Menu shortcut, uninstall entry, no admin rights needed
+
+**[Download for Windows — Portable](https://github.com/b-neless/bl/releases/latest/download/BL-Portable.exe)** · no installation; saves live in a `BL-data` folder next to the exe
+
+Other builds on the [releases page](https://github.com/b-neless/bl/releases/latest): `BL.exe` (run without installing, saves in `%APPDATA%\BL`), ARM64 versions, and `SHA256SUMS.txt`.
+
+**Requirements:** Windows 10 or 11 (x64 or ARM64) and Microsoft Edge (pre-installed on Windows) or Google Chrome. No internet, account, Node.js or anything else.
+
+> The executables are not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose **More info → Run anyway**.
+
+## What it is
+
+You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
+
+No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## Screenshots (from the actual game)
+
+| | |
+|---|---|
+| ![Life journal](docs/screenshots/journal.png) | ![An event](docs/screenshots/event.png) |
+| ![Running a business](docs/screenshots/business.png) | ![Royal life](docs/screenshots/royal.png) |
+| ![Relationship profile](docs/screenshots/profile.png) | ![Job board](docs/screenshots/jobs.png) |
+| ![Challenges](docs/screenshots/challenges.png) | ![Mini-game](docs/screenshots/minigame.png) |
+| ![Legacy screen](docs/screenshots/legacy.png) | ![Dark theme](docs/screenshots/dark.png) |
+
+## Features
+* **Life simulation:** birth to death, seeded and deterministic; the world keeps moving — NPCs marry, have children, change jobs and die; the economy cycles through booms and recessions.
+* **People who remember:** affection, trust and respect tracked separately; NPCs remember specific things you did, and grudges fade according to their personality.
+* **Education & careers:** schools, university, trades, graduate schools; 162 career tracks with requirements, interviews, negotiation, promotions and workplace dilemmas; six special careers.
+* **Money:** integer-precise finances, taxes by country, credit scores, mortgages, loans, insolvency, investing, property, tenants, vehicles, collectibles.
+* **Businesses:** 34 industries, staff, pricing, marketing, upgrades, branches, IPOs, sales — and inheritance.
+* **Health, crime & justice, pets, travel and emigration.**
+* **Generations:** wills, estate tax, inheritance, family tree, legacy titles and medals.
+* **23 mini-games**, 122 achievements, daily/weekly challenges that never expire, optional supernatural mode, **JSON mods**.
+* **Polish:** light/dark/OLED/high-contrast themes, accent colours, text scaling, reduced motion, full keyboard control, synthesised sound effects and optional music, autosave with backups.
+
+## Verified content counts
+
+Generated from the game's data by `npm run audit`:
+
+| Content | Count | Notes |
+|---|---:|---|
+| Countries | 35 | each with currency, tax bands, healthcare model, ages and cities |
+| Cities | 261 |  |
+| Name pools / given names / surnames | 22 | 836 given names, 466 surnames |
+| Career families | 15 |  |
+| Career tracks | 162 | each with requirements, ladder, hours, stress and risk |
+| Distinct job titles (ladder positions) | 556 |  |
+| Special careers (own gameplay) | 6 | incl. royalty · 12 sports, 8 policies |
+| University majors | 38 |  |
+| Vocational / college programmes | 15 |  |
+| Graduate schools | 8 |  |
+| School clubs | 14 |  |
+| Personality traits | 40 |  |
+| Health conditions | 40 |  |
+| Activities | 83 | 14 categories |
+| Crimes (abstract) | 8 |  |
+| Written events | 126 | 323 choices |
+| Business industries | 34 | including zoo, museum and casino |
+| Challenge goal types | 35 | 8 classic challenges + endless daily/weekly |
+| Homes for sale | 16 |  |
+| Rental types | 6 |  |
+| Vehicle models | 269 | 19 vehicle types |
+| Shop items | 32 |  |
+| Pet species / breeds | 10 | 39 breeds |
+| Tradable securities | 16 | all fictional |
+| Achievements | 122 | 21 hidden |
+| Mini-games | 23 | memory, exam, driving theory, timing, escape maze, interview, blackjack, penalty, rhythm, cooking, typing, negotiation, debate, language, pattern, trivia, whodunnit, photo, gardening, pairs, roulette, treasure, parking |
+
+## Controls
+
+| Key | Action |
+|---|---|
+| Space / Enter | Age up one year |
+| 1–9 | Pick a choice in any dialog |
+| Esc | Close dialog / go back |
+| Ctrl+S | Save |
+| Ctrl+K or / | Search people, activities, jobs and screens |
+| Alt+1…0 | Jump between screens |
+| F1 | Settings & shortcuts |
+
+## Saves
+
+Autosaved after every change to `%APPDATA%\BL\saves` (portable build: `BL-data\saves`). Six rolling backups per life are kept in `backups\`; if a save is ever damaged the newest good backup is loaded automatically. Saves can be duplicated, exported and imported from the title screen. Saves are versioned and migrated forward when the game updates.
+
+## Modding
+
+Drop JSON mods into `%APPDATA%\BL\mods` or install them from Settings → Mods. Mods can add careers, items, activities and events; they are validated and never run code. See [docs/MODDING.md](docs/MODDING.md) and the example [`mods/coffee-culture.json`](mods/coffee-culture.json).
+
+## Building from source
+
+Requires Node.js 22+, Go 1.22+ and the npm packages `typescript tsx esbuild sharp` (plus `playwright` for UI tests).
+
+```
+npm run typecheck
+npm test                       # 17 engine test groups incl. 460 simulated lives
+npm run simulate -- 2000       # large stress run
+cd launcher && go test ./...   # save server tests
+bash scripts/build.sh all      # → dist/win/*.exe (x64 + ARM64)
+node tests/ui/smoke.mjs        # UI tests (also lifecycle.mjs, features.mjs)
+```
+
+## Documentation
+
+* [Implementation status — what is and is not built](docs/IMPLEMENTATION_STATUS.md)
+* [Architecture](docs/ARCHITECTURE.md) · [Test report](docs/TEST_REPORT.md) · [Feature parity notes](docs/FEATURE_PARITY.md) · [Modding](docs/MODDING.md) · [Asset origins](docs/ASSET_LICENSES.md) · [Changelog](CHANGELOG.md)
+
+## Known limitations
+
+Time advances a year at a time (with "skip ahead"), not by day or month. Not yet built: intelligence-agency and religious-organisation management, magic/fantasy modes, localisation. Content counts are below the original design targets (e.g. 23 of 50 planned mini-games). The installer is a self-installing copy of the app rather than an MSI. Medical, legal, tax and financial rules are simplified game models, not advice. See the [implementation status](docs/IMPLEMENTATION_STATUS.md) page for the full list.
+
+## Issues
+
+Please report bugs and ideas on the [issue tracker](https://github.com/b-neless/bl/issues). Include your BL version (title screen → Settings) and, if possible, an exported save.
+
+## Release history
+
+See [CHANGELOG.md](CHANGELOG.md) and the [releases page](https://github.com/b-neless/bl/releases).
+
+## Licence & credits
+
+MIT. Designed and built with Claude. All code, text, icons, portraits and sounds are original. BL is not affiliated with BitLife or Candywriter.

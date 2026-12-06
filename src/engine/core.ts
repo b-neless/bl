@@ -1,0 +1,243 @@
+// Shared helpers used by every system: ids, lookups, stats, journal, money.
+import { Rng, clamp } from './rng.js';
+import type { GameState, Person, Rel, RelKind, StatKey, ExtKey, Tone, Memory } from './types.js';
+import { country } from '../content/world.js';
+import { TRAIT_BY_ID, type ModKey } from '../content/catalog.js';
+
+export function R(s: GameState): Rng {
+  return new Rng(s.rng);
+}
+
+export function newId(s: GameState, prefix = 'p'): string {
+  s.nextId += 1;
+  return prefix + s.nextId.toString(36);
+}
+
+export function player(s: GameState): Person {
+  const p = s.people[s.playerId];
+  if (!p) throw new Error('Player missing');
+  return p;
+}
+
+export function person(s: GameState, id: string | undefined): Person | undefined {
+  return id ? s.people[id] : undefined;
+}
+
+export function ageOf(s: GameState, p: { birthYear: number; alive?: boolean; deathYear?: number }): number {
+  const end = p.alive === false && p.deathYear !== undefined ? p.deathYear : s.year;
+  return Math.max(0, end - p.birthYear);
+}
+
+export function fullName(p: Person): string {
+  return `${p.first} ${p.last}`;
+}
+
+export function heShe(p: Person): string {
+  return p.gender === 'male' ? 'he' : p.gender === 'female' ? 'she' : 'they';
+}
+export function himHer(p: Person): string {
+  return p.gender === 'male' ? 'him' : p.gender === 'female' ? 'her' : 'them';
+}
+export function hisHer(p: Person): string {
+  return p.gender === 'male' ? 'his' : p.gender === 'female' ? 'her' : 'their';
+}
+export function cap(t: string): string {
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+// ------------------------------------------------------------ stats
+export function stat(p: Person, k: StatKey, d: number): void {
+  p.stats[k] = Math.round(clamp(p.stats[k] + d));
+}
+export function ext(p: Person, k: ExtKey, d: number): void {
+  p.ext[k] = Math.round(clamp(p.ext[k] + d));
+}
+export function mod(p: Person, key: ModKey): number {
+  let m = 0;
+  for (const t of p.traits) m += TRAIT_BY_ID[t]?.mods[key] ?? 0;
+  return m;
+}
+export function hasTrait(p: Person, t: string): boolean {
+  return p.traits.includes(t);
+}
+
+// ------------------------------------------------------------ journal
+export function log(s: GameState, t: string, tone: Tone = 'neutral'): void {
+  let y = s.journal[s.journal.length - 1];
+  const p = player(s);
+  const age = ageOf(s, p);
+  if (!y || y.year !== s.year) {
+    y = { year: s.year, age, lines: [] };
+    s.journal.push(y);
+  }
+  y.lines.push({ t, tone });
+}
+
+// ------------------------------------------------------------ money
+/** Convert a US-level price into local minor units for a person's country. */
+export function price(s: GameState, countryId: string, usd: number): number {
+  const c = country(countryId);
+  return Math.round(usd * c.fx * c.price * s.econ.priceLevel * 100);
+}
+/** Convert a US-level wage into local minor units. */
+export function wage(s: GameState, countryId: string, usd: number): number {
+  const c = country(countryId);
+  return Math.round(usd * c.fx * c.wage * s.econ.priceLevel * 100);
+}
+export function toUsd(s: GameState, countryId: string, cents: number): number {
+  const c = country(countryId);
+  return cents / 100 / c.fx / s.econ.priceLevel;
+}
+export function currencyOf(p: Person): string {
+  return country(p.country).currency;
+}
+
+/** Move money in or out of a person's cash. Records a transaction for the player. */
+export function pay(s: GameState, p: Person, amount: number, cat: string, desc: string): void {
+  const amt = Math.round(amount);
+  if (!Number.isFinite(amt)) throw new Error('Non-finite money: ' + desc);
+  p.cash += amt;
+  if (p.id === s.playerId && amt !== 0) {
+    s.ledger.push({ y: s.year, amt, cat, d: desc });
+    if (s.ledger.length > 4000) s.ledger.splice(0, s.ledger.length - 4000);
+    if (amt > 0 && (cat === 'Salary' || cat === 'Business' || cat === 'Royalties' || cat === 'Fame')) {
+      p.flags.lifetimeEarnings = (p.flags.lifetimeEarnings ?? 0) + amt;
+    }
+  }
+}
+
+export function canAfford(p: Person, amount: number): boolean {
+  return p.cash >= amount;
+}
+
+export function netWorth(s: GameState, p: Person): number {
+  let w = p.cash + p.savings;
+  for (const a of p.assets) w += a.value;
+  for (const l of p.loans) w -= l.balance;
+  w += businessWorth(s, p);
+  for (const [id, n] of Object.entries(p.shares)) {
+    const co = s.econ.companies.find((c) => c.id === id);
+    if (co && co.alive) w += Math.round((co.price * n * localFxFactor(s, p)));
+  }
+  return Math.round(w);
+}
+
+/** Value of the family's stakes in businesses owned by this person. */
+export function businessWorth(s: GameState, p: Person): number {
+  let w = 0;
+  for (const b of Object.values(s.businesses ?? {})) if (b.ownerId === p.id && !b.closed) w += Math.round(b.valuation * b.stake / 100);
+  return w;
+}
+
+/** Securities are priced in US cents; convert to the holder's local units. */
+export function localFxFactor(s: GameState, p: Person): number {
+  return country(p.country).fx;
+}
+
+// ------------------------------------------------------------ relationships
+export function relate(s: GameState, a: Person, b: Person, kindAtoB: RelKind, kindBtoA: RelKind, aff = 60, aff2 = aff): void {
+  a.rels[b.id] = mkRel(s, kindAtoB, aff);
+  b.rels[a.id] = mkRel(s, kindBtoA, aff2);
+}
+export function mkRel(s: GameState, kind: RelKind, aff: number): Rel {
+  return { kind, aff: Math.round(clamp(aff)), trust: 55, respect: 55, since: s.year, last: s.year, mem: [] };
+}
+
+/** b's feelings about a: b.rels[a] */
+export function feel(s: GameState, b: Person, a: Person, dAff: number, dTrust = 0, dRespect = 0, memory?: { t: string; w: number }): void {
+  const r = b.rels[a.id];
+  if (!r) return;
+  const warm = 1 + mod(b, 'affGain');
+  r.aff = Math.round(clamp(r.aff + (dAff > 0 ? dAff * warm : dAff)));
+  r.trust = Math.round(clamp(r.trust + dTrust));
+  r.respect = Math.round(clamp(r.respect + dRespect));
+  r.last = s.year;
+  if (memory) remember(s, b, a.id, memory.t, memory.w);
+}
+
+export function remember(s: GameState, who: Person, aboutId: string, t: string, w: number): void {
+  const r = who.rels[aboutId];
+  if (!r) return;
+  r.mem.push({ y: s.year, t, w });
+  if (r.mem.length > 40) {
+    // keep the most significant memories
+    r.mem.sort((x, y) => Math.abs(y.w) - Math.abs(x.w) || y.y - x.y);
+    r.mem.length = 30;
+    r.mem.sort((x, y) => x.y - y.y);
+  }
+}
+
+/** Remaining emotional weight of memories (negative = grudge). Grudges fade slowly. */
+export function memoryWeight(s: GameState, who: Person, aboutId: string): number {
+  const r = who.rels[aboutId];
+  if (!r) return 0;
+  const forgive = 1 + mod(who, 'grudgeDecay');
+  let total = 0;
+  for (const m of r.mem) total += decayed(s, m, forgive);
+  return total;
+}
+export function decayed(s: GameState, m: Memory, forgive: number): number {
+  const years = Math.max(0, s.year - m.y);
+  const half = m.w < 0 ? Math.max(2, 12 / Math.max(0.3, forgive)) : 6;
+  return m.w * Math.pow(0.5, years / half);
+}
+
+export function relLabel(p: Person, other: Person, kind: RelKind): string {
+  const g = other.gender;
+  const pick = (m: string, f: string, n: string) => (g === 'male' ? m : g === 'female' ? f : n);
+  switch (kind) {
+    case 'parent': return pick('Father', 'Mother', 'Parent');
+    case 'child': return pick('Son', 'Daughter', 'Child');
+    case 'sibling': return pick('Brother', 'Sister', 'Sibling');
+    case 'grandparent': return pick('Grandfather', 'Grandmother', 'Grandparent');
+    case 'grandchild': return pick('Grandson', 'Granddaughter', 'Grandchild');
+    case 'spouse': return pick('Husband', 'Wife', 'Spouse');
+    case 'partner': return pick('Boyfriend', 'Girlfriend', 'Partner');
+    case 'fiance': return pick('Fiancé', 'Fiancée', 'Fiancé');
+    case 'ex': return pick('Ex-Boyfriend', 'Ex-Girlfriend', 'Ex-Partner');
+    case 'bestfriend': return 'Best Friend';
+    case 'friend': return 'Friend';
+    case 'rival': return 'Rival';
+    case 'coworker': return 'Coworker';
+    case 'boss': return 'Boss';
+    case 'classmate': return 'Classmate';
+    case 'cellmate': return 'Cellmate';
+  }
+  return kind;
+}
+
+export const FAMILY_KINDS: RelKind[] = ['parent', 'child', 'sibling', 'grandparent', 'grandchild', 'spouse'];
+
+export function useCount(s: GameState, key: string): number {
+  return s.yearUse[key] ?? 0;
+}
+export function use(s: GameState, key: string): number {
+  s.yearUse[key] = (s.yearUse[key] ?? 0) + 1;
+  return s.yearUse[key]!;
+}
+/** Diminishing returns for repeating the same action within a year. */
+export function diminish(n: number): number {
+  return n <= 1 ? 1 : n === 2 ? 0.6 : n === 3 ? 0.3 : 0.1;
+}
+
+export function counter(s: GameState, key: string, d = 1): void {
+  const p = player(s);
+  p.flags[key] = (p.flags[key] ?? 0) + d;
+}
+
+export function fmtMoney(cents: number, currency: string): string {
+  const v = cents / 100;
+  try {
+    const big = Math.abs(v) >= 1e6;
+    return new Intl.NumberFormat('en-GB', {
+      style: 'currency', currency, maximumFractionDigits: big ? 1 : Math.abs(v) >= 1000 ? 0 : 2,
+      notation: big ? 'compact' : 'standard',
+    }).format(v);
+  } catch {
+    return currency + ' ' + v.toFixed(0);
+  }
+}
+
+export function money(s: GameState, cents: number, p?: Person): string {
+  return fmtMoney(cents, currencyOf(p ?? player(s)));
+}

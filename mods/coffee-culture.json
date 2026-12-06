@@ -1,0 +1,87 @@
+{
+  "id": "coffee-culture",
+  "name": "Coffee Culture",
+  "version": "1.0.0",
+  "bl": 1,
+  "author": "BL",
+  "description": "An example mod: a barista career ladder, a coffee activity and a coffee event.",
+  "careers": [
+    {
+      "id": "coffee",
+      "name": "Speciality Coffee",
+      "family": "hospitality",
+      "req": "none",
+      "minAge": 16,
+      "levels": [
+        {
+          "title": "Trainee Barista",
+          "salary": 22000
+        },
+        {
+          "title": "Head Barista",
+          "salary": 30000
+        },
+        {
+          "title": "Coffee Roaster",
+          "salary": 42000
+        },
+        {
+          "title": "Café Group Director",
+          "salary": 75000
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "espresso",
+      "name": "Home Espresso Machine",
+      "cat": "Kitchen",
+      "price": 900,
+      "happy": 4
+    }
+  ],
+  "activities": [
+    {
+      "id": "cupping",
+      "cat": "Food & Hobbies",
+      "label": "Go to a coffee cupping",
+      "desc": "Taste single-origin coffees.",
+      "min": 14,
+      "cost": 15,
+      "effects": {
+        "happiness": 3,
+        "stress": -2
+      },
+      "results": [
+        "I tasted twelve coffees and can now say \"notes of blueberry\" with a straight face.",
+        "I learned to slurp coffee like a professional."
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "free-coffee",
+      "title": "Free Coffee",
+      "min": 16,
+      "text": "A new café is giving away free coffee all morning.",
+      "choices": [
+        {
+          "label": "Grab one",
+          "effects": {
+            "happiness": 3
+          },
+          "result": "I enjoyed a free flat white."
+        },
+        {
+          "label": "Buy a pastry too",
+          "cost": 5,
+          "effects": {
+            "happiness": 5
+          },
+          "result": "Free coffee and a croissant. Perfect morning."
+        }
+      ]
+    }
+  ]
+}

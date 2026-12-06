@@ -1,0 +1,375 @@
+// Core data model. Everything here is plain JSON so the whole world can be
+// saved and restored exactly. Money is always an integer number of minor units
+// (cents/pence) in the character's local currency.
+
+export type Gender = 'male' | 'female' | 'nonbinary';
+export type StatKey = 'happiness' | 'health' | 'smarts' | 'looks';
+export type ExtKey = 'fitness' | 'stress' | 'fame' | 'karma' | 'discipline' | 'confidence';
+export type Tone = 'good' | 'bad' | 'neutral' | 'big';
+
+export interface Stats {
+  happiness: number;
+  health: number;
+  smarts: number;
+  looks: number;
+}
+
+export interface Ext {
+  fitness: number;
+  stress: number;
+  fame: number;
+  karma: number;
+  discipline: number;
+  confidence: number;
+}
+
+export interface Appearance {
+  skin: number;
+  hairStyle: number;
+  hairColor: number;
+  eyes: number;
+  face: number;
+  glasses: boolean;
+  freckles: boolean;
+  height: number;
+  balding: boolean;
+}
+
+export type RelKind =
+  | 'parent' | 'child' | 'sibling' | 'grandparent' | 'grandchild'
+  | 'spouse' | 'partner' | 'fiance' | 'ex'
+  | 'friend' | 'bestfriend' | 'rival'
+  | 'coworker' | 'boss' | 'classmate' | 'cellmate';
+
+export interface Memory {
+  y: number;
+  t: string;
+  w: number; // + kind, - hurtful; magnitude = how memorable
+}
+
+/** a.rels[b] = how a sees b. kind = what b is to a. */
+export interface Rel {
+  kind: RelKind;
+  aff: number;     // affection 0-100
+  trust: number;   // 0-100
+  respect: number; // 0-100
+  since: number;
+  last: number;    // last year of meaningful contact
+  mem: Memory[];
+}
+
+export type SchoolKind = 'primary' | 'secondary' | 'university' | 'community' | 'trade' | 'grad';
+
+export interface Enrollment {
+  kind: SchoolKind;
+  degree?: string;     // degree kind for university/grad/community/trade
+  major?: string;      // major id
+  school: string;
+  done: number;        // years completed
+  length: number;      // total years
+  perf: number;        // 0-100 performance / grades
+  loan: number;        // student loan taken for this enrollment (cents)
+  scholarship: boolean;
+  clubs: string[];
+  partTime: boolean;
+}
+
+export interface Degree {
+  kind: string;        // 'primary','secondary','associate','vocational','bachelor','master','mba','law','medical','dental','vet','pharmacy','phd'
+  major?: string;
+  school: string;
+  year: number;
+  gpa: number;         // 0-4 scale *100 (integer)
+  honors: boolean;
+}
+
+export interface Education {
+  current?: Enrollment;
+  degrees: Degree[];
+  droppedOut: boolean;
+}
+
+export interface Job {
+  trackId: string;
+  level: number;
+  salary: number; // annual, cents
+  perf: number;
+  years: number;      // years at current level
+  totalYears: number; // years in this track
+  employer: string;
+  bossId?: string;
+  started: number;
+  hours: number;      // weekly hours
+}
+
+export interface PastJob {
+  title: string;
+  employer: string;
+  trackId: string;
+  level: number;
+  from: number;
+  to: number;
+  reason: string;
+}
+
+export interface Tx {
+  y: number;
+  amt: number;
+  cat: string;
+  d: string;
+}
+
+export type LoanKind = 'student' | 'mortgage' | 'car' | 'personal' | 'debt';
+
+export interface Loan {
+  id: string;
+  kind: LoanKind;
+  desc: string;
+  balance: number;   // remaining principal (cents)
+  rate: number;      // annual rate, e.g. 0.05
+  payment: number;   // scheduled annual payment (cents)
+  assetId?: string;
+}
+
+export type AssetKind = 'home' | 'vehicle' | 'item';
+
+export interface Asset {
+  id: string;
+  kind: AssetKind;
+  defId: string;
+  name: string;
+  value: number;
+  paid: number;
+  year: number;
+  condition: number;
+  tenant?: { name: string; rent: number; happiness: number };
+  upkeep: number; // annual upkeep cents
+}
+
+export interface Condition {
+  id: string;
+  since: number;
+  severity: number; // 0-100
+  diagnosed: boolean;
+}
+
+export interface Prison {
+  crime: string;
+  sentence: number;
+  served: number;
+  facility: string;
+  behaviour: number;
+  escapeTries: number;
+  appealed: boolean;
+}
+
+export interface Justice {
+  record: { crime: string; year: number; outcome: string }[];
+  prison?: Prison;
+  heat: number;
+  probation: number;
+}
+
+export interface FameCareer {
+  kind: 'actor' | 'musician' | 'athlete' | 'politician' | 'creator' | 'royal';
+  title: string;
+  level: number;     // career rank index
+  skill: number;     // craft 0-100
+  fans: number;      // follower / fan count
+  works: { y: number; name: string; score: number; earned: number }[];
+  extra: Record<string, number | string>;
+  contractUntil?: number;
+}
+
+export interface Person {
+  id: string;
+  first: string;
+  last: string;
+  gender: Gender;
+  birthYear: number;
+  alive: boolean;
+  deathYear?: number;
+  deathCause?: string;
+  country: string;
+  city: string;
+  stats: Stats;
+  ext: Ext;
+  traits: string[];
+  look: Appearance;
+  rels: Record<string, Rel>;
+  parents: string[];
+  children: string[];
+  spouseId?: string;
+  partnerId?: string;
+  edu: Education;
+  job?: Job;
+  jobs: PastJob[];
+  fameCareer?: FameCareer;
+  cash: number;
+  savings: number;
+  loans: Loan[];
+  assets: Asset[];
+  shares: Record<string, number>;
+  conditions: Condition[];
+  justice: Justice;
+  licenses: string[];
+  skills: Record<string, number>;
+  home: { kind: 'parents' | 'rent' | 'owned' | 'none' | 'prison'; rent: number; label: string; assetId?: string };
+  flags: Record<string, number>;
+  wealthClass: number; // 0 poor .. 4 rich (family background)
+  sig: boolean;        // significant: simulated in detail
+  wasPlayer?: boolean;
+  will?: { heirs: string[] };
+  pregnancy?: { due: number; otherParent?: string; adopted?: boolean };
+}
+
+export interface Pet {
+  id: string;
+  name: string;
+  species: string;
+  breed: string;
+  tricks: number;
+  birthYear: number;
+  alive: boolean;
+  deathYear?: number;
+  health: number;
+  aff: number;
+  trait: string;
+  ownerId: string;
+  lifespan: number;
+}
+
+export interface Company {
+  id: string;
+  name: string;
+  sector: string;
+  price: number;     // cents per share
+  hist: number[];    // year-end prices
+  dividend: number;  // yield
+  vol: number;       // volatility
+  alive: boolean;
+}
+
+export interface Economy {
+  phase: 'boom' | 'growth' | 'slowdown' | 'recession';
+  phaseYears: number;
+  inflation: number;
+  rate: number;          // central bank rate
+  priceLevel: number;    // cumulative inflation multiplier since start
+  housing: number;       // housing multiplier
+  index: number[];       // index level history
+  companies: Company[];
+  headlines: { y: number; t: string }[];
+}
+
+export interface JLine { t: string; tone?: Tone }
+export interface JournalYear { year: number; age: number; lines: JLine[] }
+
+export interface PendingChoice { label: string; locked?: string }
+export interface PendingEvent {
+  uid: string;
+  tid: string;
+  title: string;
+  text: string;
+  binds: Record<string, string>;
+  choices: PendingChoice[];
+}
+
+export interface LineageEntry {
+  id: string;
+  name: string;
+  born: number;
+  died: number;
+  age: number;
+  cause: string;
+  netWorth: number;
+  currency: string;
+  job: string;
+  legacy: string;
+}
+
+export interface GameOptions {
+  mode: 'classic' | 'realistic' | 'sandbox';
+  difficulty: 'easy' | 'normal' | 'hard';
+  gambling: boolean;
+  crime: boolean;
+  supernatural?: boolean;
+}
+
+export interface DeathSummary {
+  personId: string;
+  age: number;
+  cause: string;
+  netWorth: number;
+  legacy: string;
+  medals: string[];
+  heirs: string[];
+  inheritance: number;
+}
+
+export interface Business {
+  id: string;
+  name: string;
+  industry: string;
+  founded: number;
+  ownerId: string;
+  stake: number;        // % owned by the family
+  cash: number;         // business bank account (cents)
+  debt: number;
+  debtRate: number;
+  staff: number;
+  wageLevel: number;    // 0.85 | 1 | 1.2
+  priceLevel: number;   // 0.85 | 1 | 1.2
+  marketing: number;    // 0..3
+  quality: number;
+  reputation: number;
+  morale: number;
+  branches: number;
+  upgrades: string[];
+  collection: string[];
+  invested: number;     // book value of fit-out and upgrades (cents)
+  manager: boolean;
+  public: boolean;
+  valuation: number;
+  history: { y: number; revenue: number; profit: number; staff: number; demand: number }[];
+  closed?: number;
+  closedReason?: string;
+}
+
+export interface ActiveChallenge { id: string; title: string; goals: { text: string; key: string; arg?: number }[]; done: string[]; completed?: number; started: number }
+
+export interface GameState {
+  v: number;
+  seed: number;
+  rng: number[];
+  year: number;
+  startYear: number;
+  playerId: string;
+  people: Record<string, Person>;
+  pets: Record<string, Pet>;
+  journal: JournalYear[];
+  pending: PendingEvent[];
+  econ: Economy;
+  lineage: LineageEntry[];
+  achievements: Record<string, number>;
+  nextId: number;
+  opts: GameOptions;
+  yearUse: Record<string, number>;
+  cooldowns: Record<string, number>;
+  ledger: Tx[];
+  death?: DeathSummary;
+  headlinesSeen: number;
+  sandboxUsed: boolean;
+  generation: number;
+  businesses: Record<string, Business>;
+  challenge?: ActiveChallenge;
+  mods: string[];
+}
+
+export interface Outcome {
+  title?: string;
+  text: string;
+  tone: Tone;
+  minigame?: string;
+  sfx?: 'good' | 'bad' | 'money' | 'big' | 'neutral';
+}
