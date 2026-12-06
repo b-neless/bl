@@ -14,6 +14,8 @@
 
 Other builds on the [releases page](https://github.com/b-neless/bl/releases/latest): `BL.exe` (run without installing, saves in `%APPDATA%\BL`), ARM64 versions, and `SHA256SUMS.txt`.
 
+> **Status:** the first release (v0.2.0) has not been published yet, so the two links above will return "Not Found" until it is. Every push to `main` is built and tested on a Windows runner, and the executables can be downloaded from the newest successful [build run](https://github.com/b-neless/bl/actions/workflows/build.yml) under **Artifacts → BL-windows** (GitHub sign-in required). To publish: on GitHub open **Releases → Draft a new release**, type the new tag `v0.2.0`, target `main`, and press **Publish release** — the build workflow then attaches the executables automatically.
+
 **Requirements:** Windows 10 or 11 (x64 or ARM64) and Microsoft Edge (pre-installed on Windows) or Google Chrome. No internet, account, Node.js or anything else.
 
 > The executables are not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose **More info → Run anyway**.

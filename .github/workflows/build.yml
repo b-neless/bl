@@ -5,8 +5,14 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+  # A release drafted and published on github.com (with a new v* tag) also builds and attaches the exes.
+  release:
+    types: [published]
 permissions:
   contents: write
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: windows-latest
@@ -45,6 +51,8 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
+          overwrite_files: true
           files: |
             dist/win/BL-Setup.exe
             dist/win/BL-Portable.exe
