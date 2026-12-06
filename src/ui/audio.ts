@@ -2,13 +2,13 @@
 // No audio files are shipped — every sound is generated with the Web Audio API.
 
 export type Sfx = 'click' | 'hover' | 'confirm' | 'cancel' | 'error' | 'notify' | 'age' | 'money' | 'spend' | 'achievement'
-  | 'promotion' | 'birth' | 'wedding' | 'death' | 'good' | 'bad' | 'big' | 'neutral' | 'tick' | 'win' | 'lose' | 'graduate';
+  | 'promotion' | 'birth' | 'wedding' | 'death' | 'good' | 'bad' | 'big' | 'neutral' | 'tick' | 'win' | 'lose' | 'graduate' | 'birthday';
 
 type Channel = 'ui' | 'events' | 'minigame';
 const CHANNEL: Record<Sfx, Channel> = {
   click: 'ui', hover: 'ui', confirm: 'ui', cancel: 'ui', error: 'ui', notify: 'events', age: 'events', money: 'events', spend: 'events',
   achievement: 'events', promotion: 'events', birth: 'events', wedding: 'events', death: 'events', good: 'events', bad: 'events', big: 'events',
-  neutral: 'events', tick: 'minigame', win: 'minigame', lose: 'minigame', graduate: 'events',
+  neutral: 'events', tick: 'minigame', win: 'minigame', lose: 'minigame', graduate: 'events', birthday: 'events',
 };
 
 export interface Volumes { master: number; ui: number; events: number; minigame: number; music: number }
@@ -89,7 +89,7 @@ class AudioEngine {
       case 'cancel': notes([660, 440], 0.06, 0.12); break;
       case 'error': this.tone(180, t, 0.18, 'square', g * 0.35); this.tone(150, t + 0.08, 0.18, 'square', g * 0.3); break;
       case 'notify': notes([880, 1175], 0.08, 0.25, 'sine'); break;
-      case 'age': this.noise(t, 0.25, g * 0.25, 2500); notes([523, 659, 784], 0.07, 0.35, 'sine', 0.8); break;
+      case 'age': this.noise(t, 0.12, g * 0.2, 3000); this.tone(330, t, 0.12, 'sine', g * 0.5, 520); notes([659, 880, 1175], 0.055, 0.3, 'triangle', 0.7); break;
       case 'money': notes([1319, 1568, 2093], 0.045, 0.12, 'square', 0.35); break;
       case 'spend': notes([784, 587], 0.05, 0.1, 'triangle', 0.6); break;
       case 'good': notes([587, 880], 0.07, 0.22, 'sine'); break;
@@ -102,6 +102,7 @@ class AudioEngine {
       case 'death': notes([220, 262, 330], 0.25, 1.6, 'sine', 0.7); break;
       case 'tick': this.tone(1500, t, 0.03, 'square', g * 0.25); break;
       case 'win': notes([659, 784, 1047], 0.08, 0.3, 'triangle'); break;
+      case 'birthday': notes([784, 784, 880, 784, 1047, 988], 0.11, 0.42, 'triangle', 0.8); this.noise(t + 0.6, 0.35, g * 0.12, 6000); break;
       case 'lose': notes([392, 311], 0.12, 0.4, 'sine'); break;
     }
   }

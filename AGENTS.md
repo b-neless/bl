@@ -7,4 +7,5 @@
 * Before committing: `npm run typecheck`, `npm test`, `npm run simulate -- 500`, `cd launcher && go test ./...`.
 * Build: `bash scripts/build.sh all` → `dist/win/*.exe`. UI tests: `node tests/ui/smoke.mjs` and `node tests/ui/lifecycle.mjs` (need the Linux launcher from the same build).
 * The README's download button serves `download/BL.exe` from `main`. After changing the game, rebuild and copy `dist/win/*` into `download/` (after the tests pass) so the download stays current.
+* UI: presentation lives in `src/ui` (design tokens in `web/styles.css`). Never put game rules in the UI. After visual changes run `node tests/ui/tour.mjs` and look at the screenshots at every size.
 * Keep `docs/IMPLEMENTATION_STATUS.md` honest.

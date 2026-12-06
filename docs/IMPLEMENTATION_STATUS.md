@@ -57,12 +57,19 @@ means it does not exist in this build.
 ## Interface
 | Item | Status |
 |---|---|
-| Sidebar navigation, journal, stats panel, notification toasts, global search (Ctrl+K) | Done |
+| Game shell: icon rail + "More" flyout (desktop), compact HUD (tablet), bottom tab bar with raised Age button and "More" sheet (phones) | Done |
+| Life timeline: age medallions on a life path, colour-coded categories, illustrated milestone cards (birth, wedding, baby, graduation, new job, promotion, retirement, bereavement, serious diagnosis, bankruptcy, jackpot, prison, new home, business, royal), life chapters that fold away for long lives | Done |
+| HUD: animated stat rings with critical warnings, floating stat/money changes, age odometer, money counter | Done |
+| Age Up button with press animation, milestone-birthday banner and confetti; skip 3/5/10 years | Done |
+| Themed event cards and result cards with illustrations and stat-change chips; notification queue; rare-achievement celebrations | Done |
+| Global search (Ctrl+K) | Done |
 | Person profiles, family tree, job details, transaction history by category, condition details | Done |
 | Locked actions explain why | Done |
-| Light / dark / OLED / high-contrast themes, 7 accent colours, text scaling, compact layout, reduced motion | Done |
+| Pine (default), Daylight, OLED and high-contrast themes, 6 signature colours, text scaling, compact layout, reduced motion (also follows the OS setting), optional vibration | Done |
 | Keyboard: Space to age, 1–9 choices, Esc, Ctrl+S, Alt+1…0 screens, `/` search | Done |
-| Layered portraits that age, original icon set | Done |
+| Original layered character art that ages (baby → elder), five face shapes, twelve hairstyles, expressions from mood, beards, glasses, job/situation outfits; original illustration library (homes, vehicles, workplaces, events, cities, 35 flags, items, medals); bundled fonts | Done |
+| Achievement rarity from 2,000 simulated lives (common/rare/epic/legendary) | Done |
+| Visual QA | Partial | Screenshot-checked at 1440×900, 1024×768, 390×844 and 2560×1080 in Chromium on Linux; not yet seen on a real Windows desktop or on physical phones |
 | Synthesised sound effects with 5 volume channels, optional ambient music | Done |
 | Save slots, autosave, duplicate, export/import, rolling backups, corruption recovery, versioned migration | Done |
 | Content toggles (gambling, crime) | Done |

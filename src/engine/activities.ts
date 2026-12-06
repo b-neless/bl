@@ -77,7 +77,7 @@ export const ACTIVITIES: Activity[] = [
   // ---------------------------------------------------------------- appearance
   { id: 'haircut', cat: 'Appearance', label: 'Change hairstyle', desc: 'New cut, new you.', min: 4, lock: all(notPrison, cost(40)),
     options: () => ['Short crop', 'Long & flowing', 'Curly', 'Buzz cut', 'Ponytail', 'Undercut', 'Bob', 'Braids'].map((x, i) => ({ id: String(i), label: x })),
-    run: (s, p, a) => { charge(s, p, 40, 'Personal care', 'Haircut'); p.look.hairStyle = Number(a ?? 0) % 8; stat(p, 'looks', R(s).int(0, 2)); stat(p, 'happiness', 2); return ok('I got a fresh new hairstyle.'); } },
+    run: (s, p, a) => { charge(s, p, 40, 'Personal care', 'Haircut'); p.look.hairStyle = Number(a ?? 0) % 8; p.flags.hairPicked = 1; stat(p, 'looks', R(s).int(0, 2)); stat(p, 'happiness', 2); return ok('I got a fresh new hairstyle.'); } },
   { id: 'haircolour', cat: 'Appearance', label: 'Dye your hair', desc: 'Change your hair colour.', min: 12, lock: all(notPrison, cost(70)),
     options: () => ['Black', 'Dark brown', 'Light brown', 'Red', 'Blonde', 'Grey', 'White', 'Electric blue', 'Pastel pink'].map((x, i) => ({ id: String(i), label: x })),
     run: (s, p, a) => { charge(s, p, 70, 'Personal care', 'Hair dye'); p.look.hairColor = Number(a ?? 0); stat(p, 'happiness', 2); return ok('I dyed my hair. Bold choice.'); } },

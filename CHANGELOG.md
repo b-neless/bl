@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06
+
+### A complete visual overhaul
+- New "Pine & Coral" identity: deep pine game table, coral signature action, sun for rewards, mint for good news, tomato for bad. Bundled Montserrat and DM Sans fonts (OFL), chunky tactile buttons, a new logo and a bold icon set.
+- **Life timeline** rebuilt as a story: age medallions on a life path, colour-coded event categories with icons, illustrated milestone cards for weddings, babies, graduations, new jobs, promotions, retirements, bereavements, serious diagnoses, bankruptcy, jackpots, prison, new homes, businesses and royal moments, plus life chapters that fold away so long lives stay fast.
+- **Character art** redrawn from scratch: layered vector portraits with five face shapes, twelve hairstyles, real eyes, brows and mouths, six expressions driven by mood, beards, glasses, earrings, outfits that follow each job or situation (scrubs, suits, uniforms, hi-vis, lab coats, aprons, royal sashes and crowns, prison overalls), and visible ageing from baby to elder. Pets redrawn too.
+- **Illustration library**: homes from caravans to castles, 19 vehicle types, workplaces, schools and hospitals, every business industry, life events, city skylines by region, 35 country flags, possessions and achievement medals.
+- **Game shell**: icon rail with a "More" flyout, a HUD with animated stat rings, critical-stat warnings, floating stat and money changes, an age odometer and money counter; a compact HUD on tablets; a native-style bottom tab bar with a raised Age button and a "More" sheet on phones.
+- **Age Up button** redesigned as the signature control with press feedback, milestone-birthday banners, confetti, sounds and optional vibration; skip ahead 3/5/10 years without animations getting in the way.
+- **Event cards** themed by category (romance, medical, career, money, police, family…) with illustrations; result cards show stat changes as chips.
+- **Achievements** have medals and rarity (common, rare, epic, legendary) measured from 2,000 simulated lives; rare unlocks get a brief celebration, others a compact notification that never covers the play area.
+- Every screen rebuilt: character sheet, occupation (school, career ladder, job board, special careers, prison), relationships with portrait cards, family tree with connecting lines, activities by illustrated category, health centre, finances with net-worth breakdown and market cards, assets with illustrated property and vehicles, business management, challenges, trophy room, world, settings, title screen, character creation with a live preview of the family you will be born into, and a memorial screen.
+- Themes: Pine (default), Daylight, OLED, High contrast; six signature colours; reduced motion also follows the operating-system setting.
+
+### Fixed
+- Children living at home were charged for the family pet and could fall into debt; parents now pay.
+- Adults living with their parents without any income were charged a household contribution every year, spiralling into debt; it is now waived until they have an income.
+- Result dialogs never showed the stat changes they described; they now do.
+
 ## 0.2.1 — 2026-12-06
 
 ### Fixed

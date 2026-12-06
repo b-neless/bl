@@ -156,7 +156,8 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
   }
   if (divs) pay(s, p, divs, 'Dividends', 'Investment dividends');
   // ---- living costs
-  const living = livingCost(s, p);
+  // parents waive the household contribution while an adult child living at home has no income
+  const living = p.home.kind === 'parents' && salary <= 0 && pension <= 0 && statePension <= 0 && rent <= 0 ? 0 : livingCost(s, p);
   if (living) { pay(s, p, -living, 'Living costs', p.home.kind === 'parents' ? 'Contribution to household' : 'Food, utilities & transport'); sum.living += living; }
   if (p.home.kind === 'rent' && p.home.rent > 0) {
     p.home.rent = Math.round(p.home.rent * (1 + s.econ.inflation));
@@ -172,7 +173,8 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
   for (const pet of Object.values(s.pets)) {
     if (pet.alive && pet.ownerId === p.id) {
       const def = PETS.find((d) => d.species === pet.species);
-      if (def) { const cst = price(s, p.country, def.upkeep); pay(s, p, -cst, 'Pets', `Care for ${pet.name}`); sum.other += cst; }
+      // children living at home don't pay for the family pet — their parents do
+      if (def && (ageOf(s, p) >= 18 || p.home.kind !== 'parents')) { const cst = price(s, p.country, def.upkeep); pay(s, p, -cst, 'Pets', `Care for ${pet.name}`); sum.other += cst; }
     }
   }
   // ---- assets

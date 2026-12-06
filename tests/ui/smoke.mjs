@@ -10,6 +10,15 @@ const srv = spawn('dist/bl-linux', ['--no-browser', '--data', data], { stdio: ['
 const url = await new Promise((res, rej) => { srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error('no url')), 8000); });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+
+const NAVMAP = { Life: 'life', Character: 'character', Occupation: 'work', Relationships: 'people', Activities: 'activities', Health: 'health', Finances: 'money', Assets: 'assets', Business: 'business', 'Family Tree': 'tree', World: 'world', Challenges: 'challenges', Achievements: 'achievements', Settings: 'settings' };
+async function nav(name) {
+  const id = NAVMAP[name];
+  const direct = page.locator(`.rail [data-nav="${id}"]`);
+  if (await direct.count()) { await direct.click(); return; }
+  await page.locator('.rail [data-nav="more"]').click();
+  await page.locator('.flyout .tile-btn', { hasText: ({ tree: 'Family', achievements: 'Awards' })[id] ?? name }).click();
+}
 const errors = [];
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
@@ -19,7 +28,7 @@ await page.screenshot({ path: `${shots}/01-title.png` });
 await page.getByRole('button', { name: /New life/ }).click();
 await page.screenshot({ path: `${shots}/02-newlife.png` });
 await page.getByRole('button', { name: /Be born/ }).click();
-await page.waitForSelector('.journal');
+await page.waitForSelector('.timeline');
 await page.screenshot({ path: `${shots}/03-born.png` });
 
 async function clearModals() {
@@ -46,52 +55,54 @@ await page.screenshot({ path: `${shots}/05-journal.png` });
 const navs = ['Character', 'Occupation', 'Relationships', 'Activities', 'Health', 'Finances', 'Assets', 'Family Tree', 'World', 'Achievements', 'Settings'];
 let n = 6;
 for (const name of navs) {
-  await page.locator('.nav-item', { hasText: name }).click();
+  await nav(name);
   await page.waitForTimeout(250);
   await page.screenshot({ path: `${shots}/${String(n++).padStart(2, '0')}-${name.replace(/\s/g, '')}.png` });
 }
 // do an activity
-await page.locator('.nav-item', { hasText: 'Activities' }).click();
-await page.locator('.tile-main', { hasText: 'Go to the gym' }).click();
+await nav('Activities');
+await page.locator('.cat-card', { hasText: 'Mind & Body' }).click();
+await page.locator('.act', { hasText: 'Go for a run' }).click();
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/${n++}-activity-result.png` });
 await clearModals();
 // job board
-await page.locator('.nav-item', { hasText: 'Occupation' }).click();
+await nav('Occupation');
 await page.locator('.tab', { hasText: 'Job board' }).click();
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/${n++}-jobboard.png` });
 // relationships profile
-await page.locator('.nav-item', { hasText: 'Relationships' }).click();
-await page.locator('.list-item.person').first().click();
+await nav('Relationships');
+await page.locator('.pcard').first().click();
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/${n++}-profile.png` });
-await page.locator('.btn', { hasText: 'Spend time together' }).first().click();
+await page.locator('.act', { hasText: 'Spend time together' }).first().click();
 await page.waitForTimeout(200);
 await clearModals();
 // minigame: memory
-await page.locator('.nav-item', { hasText: 'Activities' }).click();
-await page.locator('.tile-main', { hasText: 'Brain training' }).click();
+await nav('Activities');
+if (await page.locator('.cat-card').count()) await page.locator('.cat-card', { hasText: 'Mind & Body' }).click();
+await page.locator('.act', { hasText: 'Brain training' }).click();
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${shots}/${n++}-minigame.png` });
 await page.locator('.modal .btn', { hasText: 'Skip' }).click();
 await page.waitForTimeout(200);
 await clearModals();
 // dark theme screenshot
-await page.locator('.nav-item', { hasText: 'Settings' }).click();
-await page.locator('.seg button', { hasText: 'Dark' }).click();
-await page.locator('.nav-item', { hasText: 'Life' }).click();
+await nav('Settings');
+await page.locator('.theme-pick button', { hasText: 'Daylight' }).click();
+await nav('Life');
 await page.waitForTimeout(300);
 await page.screenshot({ path: `${shots}/${n++}-dark.png` });
 // save & reload
 await page.keyboard.press('Control+s');
 await page.waitForTimeout(800);
-const ageBefore = await page.locator('.who span').innerText();
+const ageBefore = await page.locator('.age-badge .odo').innerText();
 await page.reload();
 await page.waitForSelector('.title-screen');
 await page.getByRole('button', { name: /Continue/ }).click();
-await page.waitForSelector('.journal');
-const ageAfter = await page.locator('.who span').innerText();
+await page.waitForSelector('.timeline');
+const ageAfter = await page.locator('.age-badge .odo').innerText();
 const saves = fs.readdirSync(data + '/saves');
 console.log(JSON.stringify({ eventsSeen, ageBefore, ageAfter, saves, backups: fs.existsSync(data + '/backups') ? fs.readdirSync(data + '/backups') : [], errors }, null, 1));
 await browser.close();

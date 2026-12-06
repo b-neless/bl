@@ -15,6 +15,7 @@ import (
 	"io"
 	"io/fs"
 	"log"
+	"mime"
 	"net"
 	"net/http"
 	"os"
@@ -30,6 +31,12 @@ import (
 var appFiles embed.FS
 
 var version = "dev"
+
+func init() {
+	// fonts bundled with the game; Windows does not always register these types
+	_ = mime.AddExtensionType(".woff", "font/woff")
+	_ = mime.AddExtensionType(".woff2", "font/woff2")
+}
 
 var (
 	token      string

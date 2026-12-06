@@ -9,6 +9,15 @@ const srv = spawn('dist/bl-linux', ['--no-browser', '--data', data], { stdio: ['
 const url = await new Promise((res) => srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1] + '&test=1'); }));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+
+const NAVMAP = { Life: 'life', Character: 'character', Occupation: 'work', Relationships: 'people', Activities: 'activities', Health: 'health', Finances: 'money', Assets: 'assets', Business: 'business', 'Family Tree': 'tree', World: 'world', Challenges: 'challenges', Achievements: 'achievements', Settings: 'settings' };
+async function nav(name) {
+  const id = NAVMAP[name];
+  const direct = page.locator(`.rail [data-nav="${id}"]`);
+  if (await direct.count()) { await direct.click(); return; }
+  await page.locator('.rail [data-nav="more"]').click();
+  await page.locator('.flyout .tile-btn', { hasText: ({ tree: 'Family', achievements: 'Awards' })[id] ?? name }).click();
+}
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -18,21 +27,21 @@ await page.goto(url);
 await page.getByRole('button', { name: 'Challenges' }).click();
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/01-challenges.png` });
-await page.locator('.modal .chal-card .btn', { hasText: 'Start a new life' }).first().click();
+await page.locator('.modal .chal-card .btn', { hasText: 'Start a life' }).first().click();
 await page.locator('label.check', { hasText: 'royal' }).locator('input').check();
 await page.locator('label.field', { hasText: 'Start at age' }).locator('select').selectOption('30');
 await page.getByRole('button', { name: /Be born/ }).click();
-await page.waitForSelector('.journal');
+await page.waitForSelector('.timeline');
 await clear();
 await page.screenshot({ path: `${shots}/02-royal-journal.png` });
-await page.locator('.nav-item', { hasText: 'Occupation' }).click();
+await nav('Occupation');
 await page.locator('.tab', { hasText: 'Special careers' }).click();
 await page.waitForTimeout(150);
 await page.screenshot({ path: `${shots}/03-royal.png` });
 await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 900_000_000; a.render(); });
 // business
-await page.locator('.nav-item', { hasText: 'Business' }).click();
-await page.locator('details.collapsible .list-item', { hasText: 'Café' }).first().click();
+await nav('Business');
+await page.locator('details.collapsible .gcard', { hasText: 'Café' }).first().click();
 await page.locator('.modal .btn', { hasText: /in cash/ }).click();
 await page.waitForTimeout(150); await clear();
 await page.locator('.biz-card').first().click();
@@ -40,7 +49,7 @@ await page.locator('.btn', { hasText: 'Hire 5 employees' }).click(); await clear
 await page.locator('.btn', { hasText: 'Strong marketing' }).click(); await clear();
 for (let i = 0; i < 4; i++) { await clear(); await page.locator('.age-btn').click(); await page.waitForTimeout(350); }
 await clear();
-await page.locator('.nav-item', { hasText: 'Business' }).click();
+await nav('Business');
 await page.locator('.biz-card').first().click().catch(() => {});
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/04-business.png` });
@@ -58,16 +67,16 @@ for (const g of games) {
 // casino games have their own exit
 for (const g of ['blackjack', 'roulette']) { await page.evaluate((k) => window.__blPlay(k), g); await page.waitForTimeout(200); if (await page.locator('.mg-modal').count()) opened++; await page.locator('.mg-modal .btn', { hasText: 'Leave' }).click().catch(() => {}); await clear(); }
 // mods
-await page.locator('.nav-item', { hasText: 'Settings' }).click();
+await nav('Settings');
 await page.locator('.btn', { hasText: 'Install the example mod' }).click();
 await page.waitForTimeout(300); await clear();
 await page.reload(); await page.waitForSelector('.title-screen');
-await page.getByRole('button', { name: /Continue/ }).click(); await page.waitForSelector('.journal'); await clear();
-await page.locator('.nav-item', { hasText: 'Settings' }).click();
+await page.getByRole('button', { name: /Continue/ }).click(); await page.waitForSelector('.timeline'); await clear();
+await nav('Settings');
 await page.waitForTimeout(200);
 const modText = await page.locator('.asset', { hasText: 'Coffee Culture' }).innerText().catch(() => 'missing');
 await page.screenshot({ path: `${shots}/05-settings-mods.png`, fullPage: true });
-await page.locator('.nav-item', { hasText: 'Challenges' }).click();
+await nav('Challenges');
 await page.screenshot({ path: `${shots}/06-challenge-progress.png` });
 console.log(JSON.stringify({ minigamesOpened: opened, of: games.length + 2, mod: modText.replace(/\s+/g, ' '), modsDir: fs.existsSync(data + '/mods') ? fs.readdirSync(data + '/mods') : [], errors }, null, 1));
 await browser.close(); srv.kill();

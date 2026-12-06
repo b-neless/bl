@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.2.1" src="https://img.shields.io/badge/version-0.2.1-2f81f7">
+<img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -35,11 +35,12 @@ No adverts, no subscriptions, no microtransactions, no premium currency. Everyth
 
 | | |
 |---|---|
-| ![Life journal](docs/screenshots/journal.png) | ![An event](docs/screenshots/event.png) |
-| ![Running a business](docs/screenshots/business.png) | ![Royal life](docs/screenshots/royal.png) |
-| ![Relationship profile](docs/screenshots/profile.png) | ![Job board](docs/screenshots/jobs.png) |
-| ![Challenges](docs/screenshots/challenges.png) | ![Mini-game](docs/screenshots/minigame.png) |
-| ![Legacy screen](docs/screenshots/legacy.png) | ![Dark theme](docs/screenshots/dark.png) |
+| ![Life timeline](docs/screenshots/journal.png) | ![An event card](docs/screenshots/event.png) |
+| ![Character creation with a live family preview](docs/screenshots/newlife.png) | ![Relationships](docs/screenshots/profile.png) |
+| ![Running a business](docs/screenshots/business.png) | ![Activities](docs/screenshots/activities.png) |
+| ![Finances](docs/screenshots/finances.png) | ![Trophy room](docs/screenshots/achievements.png) |
+| ![Legacy screen](docs/screenshots/legacy.png) | ![Daylight theme](docs/screenshots/daylight.png) |
+| ![Phone layout](docs/screenshots/mobile.png) | ![The cast — characters age from baby to elder](docs/screenshots/characters.png) |
 
 ## Features
 * **Life simulation:** birth to death, seeded and deterministic; the world keeps moving — NPCs marry, have children, change jobs and die; the economy cycles through booms and recessions.
@@ -50,7 +51,8 @@ No adverts, no subscriptions, no microtransactions, no premium currency. Everyth
 * **Health, crime & justice, pets, travel and emigration.**
 * **Generations:** wills, estate tax, inheritance, family tree, legacy titles and medals.
 * **23 mini-games**, 122 achievements, daily/weekly challenges that never expire, optional supernatural mode, **JSON mods**.
-* **Polish:** light/dark/OLED/high-contrast themes, accent colours, text scaling, reduced motion, full keyboard control, synthesised sound effects and optional music, autosave with backups.
+* **Looks like a game:** an original illustrated art style — characters that visibly age from baby to elder with outfits that follow their job, a story-style timeline with illustrated milestones, themed event cards, animated stat rings, an iconic Age Up button, medals with real rarity, and layouts designed separately for desktop, tablet and phone.
+* **Polish:** Pine, Daylight, OLED and high-contrast themes, signature colours, text scaling, reduced motion, full keyboard control, synthesised sound effects and optional music, optional vibration, autosave with backups.
 
 ## Verified content counts
 

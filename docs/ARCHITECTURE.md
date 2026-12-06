@@ -34,6 +34,14 @@ BL.exe (Go, launcher/)                      Game (TypeScript, src/)
 * NPC simulation is tiered: only significant people (family, people you know)
   are simulated; everyone else is generated on demand and pruned.
 
+## Interface (src/ui)
+* `shell.ts` — the persistent game shell (navigation rail, HUD, Age Up dock, mobile tab bar). Built once per life and updated in place so stat rings, the age odometer and the money counter animate from their previous values.
+* `screens/*.ts` — one module per screen; `life.ts` is the timeline (with a per-year DOM cache and chapter folding for long lives).
+* `classify.ts` — presentation-only classification of journal lines and events into categories and milestones (the engine is untouched).
+* `avatar.ts` — the character art system; `art.ts` — the illustration library, flags, medals and logo; `icons.ts` — glyphs.
+* `fx.ts` — motion primitives (tweens, floating deltas, confetti, banners, celebrations, haptics) that collapse when motion is reduced.
+* `web/styles.css` — the design system: tokens, themes, components, motion and responsive layouts.
+
 ## Launcher
 * `launcher/main.go` — server, API, atomic writes (temp file + fsync + rename),
   6 rolling backups per slot, recovery from backup when a save is unreadable,

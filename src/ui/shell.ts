@@ -1,0 +1,302 @@
+// The persistent game shell: navigation, HUD, Age Up dock and mobile bars.
+// It is built once per loaded life and then updated in place, so values can
+// animate from their previous state instead of being redrawn from scratch.
+import type { GameState, Person } from '../engine/types.js';
+import { ageOf, fullName, money, netWorth } from '../engine/core.js';
+import { jobTitle } from '../engine/career.js';
+import { country } from '../content/world.js';
+import { h, svg, ti } from './dom.js';
+import { I, STAT_ICON } from './icons.js';
+import { app, S, P, ageUp, skipAhead, go, showPending, saveNow, sfx } from './app.js';
+import { avatarSvg, exprFor, MOOD_BG } from './avatar.js';
+import { flagSvg, logoMark } from './art.js';
+import { countUp, floatDelta } from './fx.js';
+import { stageFor } from './classify.js';
+
+export interface NavItem { id: string; label: string; title: string; icon: string; c: string; group: number; desc: string }
+export const NAV: NavItem[] = [
+  { id: 'life', label: 'Life', title: 'Your Story', icon: I.life, c: 'var(--coral)', group: 0, desc: 'Your life, year by year' },
+  { id: 'character', label: 'Me', title: 'Character', icon: I.user, c: 'var(--sky-d)', group: 0, desc: 'Stats, traits and skills' },
+  { id: 'work', label: 'Work', title: 'Occupation', icon: I.work, c: 'var(--amber-d)', group: 0, desc: 'School, jobs and careers' },
+  { id: 'people', label: 'People', title: 'Relationships', icon: I.heart, c: 'var(--rose-d)', group: 0, desc: 'Family, love and friends' },
+  { id: 'activities', label: 'Activities', title: 'Activities', icon: I.spark, c: 'var(--violet-d)', group: 0, desc: 'Things to do this year' },
+  { id: 'health', label: 'Health', title: 'Health', icon: I.health, c: 'var(--tomato-d)', group: 1, desc: 'Doctors and conditions' },
+  { id: 'money', label: 'Money', title: 'Finances', icon: I.wallet, c: 'var(--sun-d)', group: 1, desc: 'Cash, investments, loans' },
+  { id: 'assets', label: 'Assets', title: 'Assets', icon: I.home, c: 'var(--teal-d)', group: 1, desc: 'Homes, cars and stuff' },
+  { id: 'business', label: 'Business', title: 'Business', icon: I.store, c: '#2E9E62', group: 1, desc: 'Found and run companies' },
+  { id: 'tree', label: 'Family', title: 'Family Tree', icon: I.tree, c: '#D9763A', group: 2, desc: 'Your family line' },
+  { id: 'world', label: 'World', title: 'World', icon: I.globe, c: 'var(--sky-d)', group: 2, desc: 'Country and economy' },
+  { id: 'challenges', label: 'Challenges', title: 'Challenges', icon: I.target, c: '#D94E8F', group: 2, desc: 'Daily and weekly goals' },
+  { id: 'achievements', label: 'Awards', title: 'Achievements', icon: I.trophy, c: 'var(--sun-d)', group: 2, desc: 'Medals you have earned' },
+  { id: 'settings', label: 'Settings', title: 'Settings', icon: I.gear, c: 'var(--slate-d)', group: 2, desc: 'Sound, look and data' },
+];
+export const navOf = (id: string): NavItem => NAV.find((n) => n.id === id) ?? (id === 'death' ? { id, label: 'Legacy', title: 'Legacy', icon: I.tomb, c: 'var(--violet-d)', group: 9, desc: '' } : NAV[0]!);
+
+// ------------------------------------------------------------ gauges
+const STAT_COLOUR: Record<string, string> = { happiness: 'var(--sun)', health: 'var(--tomato)', smarts: 'var(--sky)', looks: 'var(--rose)' };
+const STAT_LABEL: Record<string, string> = { happiness: 'Happy', health: 'Health', smarts: 'Smarts', looks: 'Looks' };
+const STAT_HELP: Record<string, string> = { happiness: 'Happiness — how content you feel', health: 'Health — reaching zero is fatal', smarts: 'Smarts — helps school, work and decisions', looks: 'Looks — matters in dating and some careers' };
+const CIRC = 2 * Math.PI * 24;
+function bandColour(v: number): string { return v < 20 ? 'var(--tomato)' : v < 40 ? 'var(--amber)' : v < 60 ? 'var(--sun)' : v < 80 ? '#9BD35A' : 'var(--mint)'; }
+
+interface Gauge { el: HTMLElement; set: (v: number, delta?: number) => void }
+function gauge(key: string): Gauge {
+  const val = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  val.setAttribute('class', 'val'); val.setAttribute('cx', '29'); val.setAttribute('cy', '29'); val.setAttribute('r', '24');
+  val.setAttribute('stroke-dasharray', CIRC.toFixed(1)); val.setAttribute('stroke-dashoffset', CIRC.toFixed(1));
+  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ring.setAttribute('class', 'r'); ring.setAttribute('viewBox', '0 0 58 58');
+  ring.innerHTML = '<circle class="trk" cx="29" cy="29" r="24"/>';
+  ring.appendChild(val);
+  const num = h('span', { class: 'g-num' }, '0');
+  const el = h('div', { class: 'gauge', role: 'meter', 'aria-label': STAT_HELP[key] ?? key, 'aria-valuemin': '0', 'aria-valuemax': '100', title: STAT_HELP[key] ?? key, style: `--gi:${STAT_COLOUR[key]}` },
+    h('div', { class: 'ring' }, ring, h('span', { class: 'g-ic' }, svg(STAT_ICON[key] ?? I.star))), num, h('span', { class: 'g-lbl' }, STAT_LABEL[key] ?? key));
+  let cur = -1;
+  return {
+    el,
+    set(v: number, delta?: number) {
+      el.setAttribute('aria-valuenow', String(v));
+      val.setAttribute('stroke-dashoffset', (CIRC * (1 - Math.max(0, Math.min(100, v)) / 100)).toFixed(1));
+      el.style.setProperty('--g', bandColour(v));
+      el.classList.toggle('crit', v < 20);
+      countUp(num, cur < 0 ? v : cur, v, String, 600);
+      if (delta && cur >= 0) floatDelta(el, `${delta > 0 ? '+' : ''}${delta}`, delta > 0);
+      cur = v;
+    },
+  };
+}
+
+// ------------------------------------------------------------ shell state
+interface Shell {
+  game: HTMLElement; main: HTMLElement; rail: HTMLElement; hud: HTMLElement; hudM: HTMLElement; dock: HTMLElement; tabbar: HTMLElement;
+  head: { icon: HTMLElement; title: HTMLElement; sub: HTMLElement };
+  portrait: HTMLElement; portraitM: HTMLElement; ageOdo: HTMLElement; ageM: HTMLElement; name: HTMLElement; nameM: HTMLElement; sub: HTMLElement; subM: HTMLElement;
+  gauges: Record<string, Gauge>; gaugesM: Record<string, Gauge>;
+  cash: HTMLElement; cashBox: HTMLElement; worth: HTMLElement; worthBox: HTMLElement; cashM: HTMLElement;
+  meters: HTMLElement; status: HTMLElement;
+  ageBtn: HTMLButtonElement; fab: HTMLButtonElement; ff: HTMLElement;
+  last: { id: string; age: number; cash: number; worth: number; avatar: string; screen: string };
+}
+let shell: Shell | null = null;
+
+export function shellMounted(root: HTMLElement): boolean { return !!shell && root.contains(shell.game); }
+export function mainEl(): HTMLElement | null { return shell?.main ?? null; }
+export function lastScreen(): string { return shell?.last.screen ?? ''; }
+export function setLastScreen(s: string): void { if (shell) shell.last.screen = s; }
+
+function navButton(n: NavItem, i: number): HTMLElement {
+  return h('button', { class: 'nav-item', 'data-nav': n.id, style: `--c:${n.c}`, title: `${n.title} (Alt+${(i + 1) % 10})`, onclick: () => { app.profileId = ''; closeMenus(); go(n.id); } },
+    h('span', { class: 'nav-ic' }, svg(n.icon)), h('span', null, n.label));
+}
+
+function tileButton(label: string, icon: string, c: string, on: () => void, active = false): HTMLElement {
+  return h('button', { class: `tile-btn ${active ? 'active' : ''}`, style: `--c:${c}`, onclick: () => { closeMenus(); on(); } }, ti(icon, c), h('span', null, label));
+}
+
+function moreTiles(all: boolean): HTMLElement[] {
+  const items = NAV.filter((n) => all ? n.id !== 'life' && n.id !== 'work' && n.id !== 'people' : n.group === 2);
+  return [
+    ...items.map((n) => tileButton(n.label === 'Me' ? 'Character' : n.label, n.icon, n.c, () => { app.profileId = ''; go(n.id); }, app.screen === n.id)),
+    tileButton('Search', I.search, 'var(--slate-d)', () => openSearchHook()),
+    tileButton('Save', I.save, 'var(--mint-d)', () => void saveNow()),
+    tileButton('Main menu', I.undo, 'var(--slate-d)', () => { void saveNow(true); app.s = null; app.render(); }),
+  ];
+}
+
+let openSearchHook: () => void = () => {};
+export function setSearchHook(fn: () => void): void { openSearchHook = fn; }
+
+function closeMenus(): void { document.querySelectorAll('.flyout-wrap, .sheet-wrap').forEach((e) => e.remove()); }
+function openFlyout(): void {
+  if (document.querySelector('.flyout-wrap')) { closeMenus(); return; }
+  sfx('click');
+  const wrap = h('div', { class: 'flyout-wrap', onclick: (e: MouseEvent) => { if (e.target === wrap) closeMenus(); } },
+    h('div', { class: 'flyout', role: 'menu' }, h('h4', null, 'More'), h('div', { class: 'tile-grid' }, moreTiles(false))));
+  document.body.appendChild(wrap);
+}
+export function openSheet(): void {
+  closeMenus();
+  sfx('click');
+  const wrap = h('div', { class: 'sheet-wrap', onclick: (e: MouseEvent) => { if (e.target === wrap) closeMenus(); } },
+    h('div', { class: 'sheet', role: 'menu' }, h('div', { class: 'grab' }), h('div', { class: 'tile-grid' }, moreTiles(true))));
+  document.body.appendChild(wrap);
+}
+export function menusOpen(): boolean { return !!document.querySelector('.flyout-wrap, .sheet-wrap'); }
+export { closeMenus };
+
+function ageAction(): void {
+  const s = S();
+  if (!P().alive) { go('death'); return; }
+  if (s.pending.length) showPending(); else ageUp();
+}
+
+export function mountShell(root: HTMLElement): void {
+  root.replaceChildren();
+  const gauges: Record<string, Gauge> = {}, gaugesM: Record<string, Gauge> = {};
+  for (const k of ['happiness', 'health', 'smarts', 'looks']) { gauges[k] = gauge(k); gaugesM[k] = gauge(k); }
+  // rail
+  const rail = h('nav', { class: 'rail', 'aria-label': 'Main navigation' },
+    h('button', { class: 'brand', 'aria-label': 'Main menu', title: 'Main menu', onclick: () => { void saveNow(true); app.s = null; app.render(); }, html: logoMark(46) }),
+    NAV.filter((n) => n.group === 0).map((n) => navButton(n, NAV.indexOf(n))), h('span', { class: 'rail-sep' }),
+    NAV.filter((n) => n.group === 1).map((n) => navButton(n, NAV.indexOf(n))), h('span', { class: 'rail-sep' }),
+    h('button', { class: 'nav-item', 'data-nav': 'more', style: '--c:var(--slate-d)', title: 'More', onclick: openFlyout }, h('span', { class: 'nav-ic' }, svg(I.grid)), h('span', null, 'More')),
+    h('span', { class: 'grow' }));
+  // stage
+  const headIcon = h('span', { class: 'ti' });
+  const headTitle = h('h1', null, '');
+  const headSub = h('div', { class: 'sh-sub' });
+  const main = h('main', { id: 'main', class: 'main', tabindex: '-1' });
+  const ageBtn = h('button', { class: 'age-btn', type: 'button', 'aria-label': 'Age up one year (Space)', onclick: ageAction }) as HTMLButtonElement;
+  const ff = h('div', { class: 'ff' }, h('span', { class: 'ff-label' }, 'Skip'), [3, 5, 10].map((n) => h('button', { class: 'ff-btn', title: `Advance up to ${n} years — stops at anything that needs you`, onclick: () => skipAhead(n) }, svg(I.forward), String(n))));
+  const dock = h('div', { class: 'dock' }, ff, ageBtn,
+    h('div', { class: 'quick' }, [['activities', I.spark, 'var(--violet)', 'Activities'], ['people', I.heart, 'var(--rose)', 'Relationships'], ['work', I.work, 'var(--amber)', 'Occupation']].map(([id, ic, c, t]) => h('button', { class: 'qa', style: `--c:${c}`, title: t!, 'aria-label': t!, onclick: () => { app.profileId = ''; go(id!); } }, svg(ic!)))));
+  const stage = h('section', { class: 'stage' },
+    h('header', { class: 'stage-head' }, headIcon, h('div', { class: 'sh-text' }, headTitle, headSub),
+      h('button', { class: 'search-btn', onclick: () => openSearchHook(), 'aria-label': 'Search (Ctrl+K)' }, svg(I.search), h('span', null, 'Search'), h('kbd', null, 'Ctrl K')),
+      h('button', { class: 'icon-btn', onclick: () => void saveNow(), 'aria-label': 'Save game', title: 'Save (Ctrl+S)' }, svg(I.save))),
+    main, dock);
+  // HUD
+  const portrait = h('div', { class: 'pf' });
+  const ageOdo = h('span', { class: 'odo' }, h('span', null, '0'));
+  const name = h('div', { class: 'hud-name' });
+  const sub = h('div', { class: 'hud-sub' });
+  const cash = h('strong', null, '');
+  const worth = h('strong', null, '');
+  const cashBox = h('div', { class: 'cash', title: 'Cash in your current account' }, h('small', null, svg(I.coin), 'Cash'), cash);
+  const worthBox = h('div', { title: 'Everything you own minus everything you owe' }, h('small', null, svg(I.chart), 'Net worth'), worth);
+  const meters = h('div', { class: 'hud-meters' });
+  const status = h('div', { class: 'status' });
+  const hud = h('aside', { class: 'hud', 'aria-label': 'Character status' },
+    h('div', { class: 'hud-card' }, h('button', { class: 'hud-portrait', 'aria-label': 'Open character sheet', onclick: () => go('character') }, portrait, h('span', { class: 'age-badge', 'aria-hidden': 'true' }, ageOdo, h('small', null, 'YEARS'))), name, sub),
+    h('div', { class: 'gauges' }, Object.values(gauges).map((g) => g.el)),
+    h('div', { class: 'wallet' }, cashBox, worthBox),
+    meters, status);
+  // compact HUD
+  const portraitM = h('span', { class: 'pf' });
+  const ageM = h('span', { class: 'mini-age' }, '0');
+  const nameM = h('strong', null, '');
+  const subM = h('small', null, '');
+  const cashM = h('span', null, '');
+  const hudM = h('header', { class: 'hud-m' },
+    h('button', { class: 'pm', 'aria-label': 'Open character sheet', onclick: () => go('character') }, portraitM, ageM),
+    h('div', { class: 'who' }, nameM, subM),
+    h('div', { class: 'cash-pill', title: 'Cash' }, svg(I.coin), cashM),
+    h('div', { class: 'gauges' }, Object.values(gaugesM).map((g) => g.el)));
+  // mobile tab bar
+  const fab = h('button', { class: 'age-fab', 'aria-label': 'Age up one year', onclick: ageAction }) as HTMLButtonElement;
+  const mob = (id: string) => { const n = navOf(id); return h('button', { class: 'nav-item', 'data-nav': n.id, style: `--c:${n.c}`, onclick: () => { app.profileId = ''; go(n.id); } }, h('span', { class: 'nav-ic' }, svg(n.icon)), h('span', null, n.label)); };
+  const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Main navigation' }, mob('life'), mob('work'), fab, mob('people'),
+    h('button', { class: 'nav-item', 'data-nav': 'more-m', style: '--c:var(--slate-d)', onclick: openSheet }, h('span', { class: 'nav-ic' }, svg(I.grid)), h('span', null, 'More')));
+  const game = h('div', { class: 'game' }, rail, hudM, stage, hud, tabbar);
+  root.appendChild(game);
+  shell = {
+    game, main, rail, hud, hudM, dock, tabbar, head: { icon: headIcon, title: headTitle, sub: headSub },
+    portrait, portraitM, ageOdo, ageM, name, nameM, sub, subM, gauges, gaugesM, cash, cashBox, worth, worthBox, cashM, meters, status, ageBtn, fab, ff,
+    last: { id: '', age: -1, cash: 0, worth: 0, avatar: '', screen: '' },
+  };
+}
+
+function occupation(s: GameState, p: Person, age: number): string {
+  if (!p.alive) return `Died aged ${age}`;
+  if (p.home.kind === 'prison') return 'Inmate';
+  if (p.fameCareer) return p.fameCareer.title;
+  const j = jobTitle(p);
+  if (j) return j;
+  if (age < 5) return age < 1 ? 'Newborn' : 'Toddler';
+  if (p.edu.current) return age < 18 ? 'Student' : 'University student';
+  if (p.flags.retired) return 'Retired';
+  return age < 18 ? 'Kid' : 'Unemployed';
+}
+
+export function updateShell(): void {
+  if (!shell) return;
+  const s = S(); const p = P();
+  const sh = shell;
+  const age = ageOf(s, p);
+  const c = country(p.country);
+  const nav = navOf(app.screen);
+  const pend = s.pending.length;
+  // nav state
+  for (const el of sh.game.querySelectorAll<HTMLElement>('[data-nav]')) {
+    const id = el.dataset.nav!;
+    const active = id === app.screen || (id === 'more' && navOf(app.screen).group === 2) || (id === 'people' && app.screen === 'tree' && false);
+    el.classList.toggle('active', active);
+    if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+    const dot = el.querySelector('.dot');
+    const want = id === 'life' && pend > 0;
+    if (want && !dot) el.appendChild(h('span', { class: 'dot' })); else if (!want && dot) dot.remove();
+  }
+  // stage header
+  sh.head.icon.style.setProperty('--c', nav.c);
+  sh.head.icon.replaceChildren(svg(nav.icon));
+  sh.head.title.textContent = app.screen === 'life' ? (p.alive ? `Age ${age}` : 'Rest in peace') : nav.title;
+  const stg = stageFor(age);
+  sh.head.sub.replaceChildren(h('span', { html: flagSvg(p.country, 18) }), h('span', null, app.screen === 'life' ? `${stg.name} · ${p.city}, ${c.name} · ${s.year}` : `${fullName(p)} · age ${age} · ${s.year}`));
+  // portrait
+  const mood = exprFor(p.stats.happiness, !p.alive);
+  const av = avatarSvg(p, age, { size: 160, dead: !p.alive });
+  if (av !== sh.last.avatar) {
+    sh.portrait.innerHTML = av;
+    sh.portraitM.innerHTML = avatarSvg(p, age, { size: 46, dead: !p.alive });
+    if (sh.last.avatar && sh.last.id === p.id) { const pp = sh.portrait.parentElement!; pp.classList.remove('swap'); void pp.offsetWidth; pp.classList.add('swap'); }
+    sh.last.avatar = av;
+  }
+  for (const el of [sh.portrait.parentElement!, sh.portraitM.parentElement!]) el.style.setProperty('--mood', MOOD_BG[mood]);
+  // age odometer
+  if (age !== sh.last.age || sh.last.id !== p.id) {
+    const span = h('span', null, String(age));
+    sh.ageOdo.replaceChildren(span);
+    if (sh.last.age >= 0 && sh.last.id === p.id) { sh.ageOdo.classList.remove('roll'); void sh.ageOdo.offsetWidth; sh.ageOdo.classList.add('roll'); }
+    sh.ageM.textContent = String(age);
+  }
+  sh.name.textContent = fullName(p);
+  sh.nameM.textContent = fullName(p);
+  const occ = occupation(s, p, age);
+  sh.sub.replaceChildren(svg(p.alive ? (p.job ? I.work : p.edu.current ? I.cap : I.user) : I.tomb), h('span', null, occ), h('span', null, '·'), h('span', { html: flagSvg(p.country, 16) }), h('span', null, p.city));
+  sh.subM.textContent = `${occ} · ${p.city}`;
+  // gauges
+  const fresh = sh.last.id !== p.id;
+  for (const k of ['happiness', 'health', 'smarts', 'looks'] as const) {
+    const d = fresh ? undefined : app.lastDiff[k];
+    sh.gauges[k]!.set(p.stats[k], d);
+    sh.gaugesM[k]!.set(p.stats[k], d);
+  }
+  // money
+  const worth = netWorth(s, p);
+  const fmt = (n: number) => money(s, n);
+  countUp(sh.cash, fresh ? p.cash : sh.last.cash, p.cash, fmt, 700);
+  countUp(sh.cashM, fresh ? p.cash : sh.last.cash, p.cash, fmt, 700);
+  countUp(sh.worth, fresh ? worth : sh.last.worth, worth, fmt, 700);
+  sh.cashBox.classList.toggle('neg', p.cash < 0);
+  sh.worthBox.classList.toggle('neg', worth < 0);
+  const dc = app.lastDiff.cash;
+  if (dc && !fresh) floatDelta(sh.cashBox, `${dc > 0 ? '+' : '−'}${money(s, Math.abs(dc))}`, dc > 0);
+  // meters
+  const meter = (k: 'fitness' | 'stress', c2: string, invert = false) => {
+    const v = p.ext[k];
+    const good = invert ? 100 - v : v;
+    return h('div', { class: 'meter', title: k === 'stress' ? 'Stress — high stress harms health' : 'Fitness — fades without exercise' }, ti(STAT_ICON[k]!, c2), h('span', { class: 'm-name' }, k), h('div', { class: `bar ${good >= 60 ? 'good' : good >= 30 ? 'mid' : 'low'}` }, h('div', { class: 'bar-fill', style: `width:${v}%` })), h('span', { class: 'm-val' }, String(v)));
+  };
+  sh.meters.replaceChildren(meter('fitness', 'var(--mint-d)'), meter('stress', 'var(--violet-d)', true));
+  // status chips
+  const chips: HTMLElement[] = [];
+  if (p.pregnancy) chips.push(h('div', { class: 'status-chip' }, ti(I.baby, 'var(--rose)'), h('span', null, p.pregnancy.adopted ? 'An adoption is on its way' : 'A baby is on the way!')));
+  if (p.justice.prison) chips.push(h('button', { class: 'status-chip', onclick: () => go('work', 'prison') }, ti(I.gavel, '#3B5174'), h('div', { style: 'flex:1' }, h('span', null, `Prison: ${p.justice.prison.served}/${p.justice.prison.sentence} years`), h('div', { class: 'pbar' }, h('i', { style: `width:${(p.justice.prison.served / Math.max(1, p.justice.prison.sentence)) * 100}%` })))));
+  if (s.challenge && !s.challenge.completed) chips.push(h('button', { class: 'status-chip', onclick: () => go('challenges') }, ti(I.target, '#D94E8F'), h('div', { style: 'flex:1' }, h('span', null, `${s.challenge.title}: ${s.challenge.done.length}/${s.challenge.goals.length}`), h('div', { class: 'pbar' }, h('i', { style: `width:${(s.challenge.done.length / Math.max(1, s.challenge.goals.length)) * 100}%` })))));
+  if (p.flags.vampire !== undefined) chips.push(h('div', { class: 'status-chip' }, ti(I.fang, '#5B3A8C'), h('span', null, 'Vampire — ageless')));
+  if (s.generation > 1) chips.push(h('button', { class: 'status-chip', onclick: () => go('tree') }, ti(I.tree, '#D9763A'), h('span', null, `Generation ${s.generation} of the family`)));
+  sh.status.replaceChildren(...chips);
+  // age button
+  const dead = !p.alive;
+  sh.ageBtn.className = `age-btn ${dead ? 'legacy' : pend ? 'respond' : ''}`;
+  sh.ageBtn.replaceChildren(
+    h('span', { class: 'age-plus' }, dead ? svg(I.star) : pend ? svg(I.chat) : ['+1', h('i', { class: 'flame' })]),
+    h('span', { class: 'age-txt' }, h('span', { class: 'age-label' }, dead ? 'Legacy' : pend ? 'Respond' : 'Age up'), h('span', { class: 'age-sub' }, dead ? 'See how you are remembered' : pend ? `${pend} ${pend > 1 ? 'events need' : 'event needs'} you` : `Turn ${age + 1} · ${s.year + 1}`)),
+    ...[!dead && !pend ? h('kbd', null, 'Space') : null, h('span', { class: 'ring' }), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
+  sh.ageBtn.setAttribute('aria-label', dead ? 'View life summary' : pend ? `Respond to ${pend} events` : `Age up to ${age + 1}`);
+  sh.fab.className = `age-fab ${dead ? 'legacy' : pend ? 'respond' : ''}`;
+  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : '+1'), h('small', null, dead ? 'LEGACY' : pend ? 'EVENT' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
+  for (const b of sh.ff.querySelectorAll<HTMLButtonElement>('.ff-btn')) b.disabled = dead || pend > 0;
+  sh.ff.style.visibility = dead ? 'hidden' : '';
+  sh.last.id = p.id; sh.last.age = age; sh.last.cash = p.cash; sh.last.worth = worth;
+}

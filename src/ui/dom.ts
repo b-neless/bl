@@ -70,3 +70,27 @@ export function debounce<T extends (...a: never[]) => void>(fn: T, ms: number): 
 export function plural(n: number, w: string): string {
   return `${n.toLocaleString()} ${w}${n === 1 ? '' : 's'}`;
 }
+
+/** Coloured icon tile — the basic visual unit of BL's interface. */
+export function ti(icon: string, colour: string, cls = ''): HTMLElement {
+  const el = h('span', { class: `ti ${cls}`, style: `--c:${colour}`, 'aria-hidden': 'true' });
+  el.appendChild(svg(icon));
+  return el;
+}
+
+/** Wrap an illustration string. */
+export function art(markup: string, cls = ''): HTMLElement {
+  const el = h('span', { class: `art ${cls}`, 'aria-hidden': 'true' });
+  el.innerHTML = markup;
+  return el;
+}
+
+/** Labelled meter with icon tile, bar and value. */
+export function meter(label: string, value: number, icon: string, colour: string, opts: { invert?: boolean; delta?: number; title?: string; max?: number } = {}): HTMLElement {
+  const v = opts.invert ? 100 - value : value;
+  const tone = v >= 60 ? 'good' : v >= 30 ? 'mid' : 'low';
+  const d = opts.delta;
+  return h('div', { class: 'meter', title: opts.title ?? '' },
+    ti(icon, colour), h('span', { class: 'm-name' }, label), bar(v, { label, tone, max: opts.max ?? 100 }),
+    h('span', { class: 'm-val' }, String(value), d ? h('span', { class: `chg ${(d > 0) !== !!opts.invert ? 'up' : 'down'}` }, `${d > 0 ? '+' : ''}${d}`) : null));
+}
