@@ -11,7 +11,7 @@ means it does not exist in this build.
 |---|---|---|
 | Native Windows executable | Done | `BL.exe` — a Go program that embeds the game and opens it in its own Edge/Chrome app window. Not a renamed HTML file. |
 | x64 + ARM64 builds | Done | Both cross-compiled; resources (icon, version, manifest) verified with `scripts/inspect-pe.py`. |
-| Installer | Partial | `BL-Setup.exe` is the same program in self-install mode: per-user install, Start Menu shortcut, optional desktop shortcut, Apps & Features uninstall entry. Not an MSI/NSIS package. The install flow itself has not been exercised on a real Windows desktop. |
+| Installer | Partial | `BL-Setup.exe` is the game built with the `installer` tag: per-user install, Start Menu shortcut, optional desktop shortcut, Apps & Features uninstall entry, all through the documented Windows Shell (IShellLink) and registry APIs — no scripts or helper processes (since 0.2.1, after the old PowerShell-based version caused antivirus false positives). `BL.exe`/`BL-Portable.exe` contain no installer code. Not an MSI/NSIS package and not code-signed. The install flow has been compile-checked for Windows but not exercised on a real Windows desktop. |
 | Portable build | Done | `BL-Portable.exe` keeps saves in a `BL-data` folder next to the exe. |
 | Code signing | Not done | No certificate was used. Windows SmartScreen may warn on first launch. |
 | Electron / React | Not used | Network access for package installs was unavailable while building, so the UI is dependency-free TypeScript and the shell is Go + the system's Edge (WebView-equivalent). Same separation of engine / UI / platform. |

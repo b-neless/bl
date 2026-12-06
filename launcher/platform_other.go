@@ -24,6 +24,3 @@ func openWindow(url, _ string) error {
 	fmt.Println("Open this address in a browser:", url)
 	return nil
 }
-
-func runInstaller(string) { fmt.Println("The installer is only available on Windows.") }
-func runUninstall(string) { fmt.Println("The uninstaller is only available on Windows.") }

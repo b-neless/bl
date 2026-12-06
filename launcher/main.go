@@ -52,11 +52,11 @@ func main() {
 
 	exe, _ := os.Executable()
 	exeName := strings.ToLower(filepath.Base(exe))
-	if *uninstall {
+	if installerBuild && *uninstall {
 		runUninstall(exe)
 		return
 	}
-	if *install || strings.Contains(exeName, "setup") {
+	if installerBuild && (*install || strings.Contains(exeName, "setup")) {
 		runInstaller(exe)
 		return
 	}

@@ -16,12 +16,17 @@ if [[ "${1:-web}" == "all" ]]; then
   rm -rf launcher/app && mkdir -p launcher/app && cp dist/web/index.html dist/web/styles.css dist/web/icon.svg dist/web/icon-256.png dist/web/app.js launcher/app/
   node scripts/make-resources.mjs "$VERSION"
   mkdir -p dist/win
+  # Game builds (no installer code) and the installer build (-tags installer).
+  # Symbols are kept (no -s -w): stripped Go GUI binaries are a common antivirus false-positive trigger.
+  LDF="-H windowsgui -X main.version=$VERSION"
   ( cd launcher
-    GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui -X main.version=$VERSION" -o ../dist/win/BL.exe .
-    GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui -X main.version=$VERSION" -o ../dist/win/BL-arm64.exe .
-    CGO_ENABLED=0 go build -trimpath -o ../dist/bl-linux . )
-  cp dist/win/BL.exe dist/win/BL-Setup.exe; cp dist/win/BL.exe dist/win/BL-Portable.exe
-  cp dist/win/BL-arm64.exe dist/win/BL-Setup-arm64.exe; cp dist/win/BL-arm64.exe dist/win/BL-Portable-arm64.exe
+    for ARCH in amd64 arm64; do
+      SUF=""; [[ "$ARCH" == arm64 ]] && SUF="-arm64"
+      GOOS=windows GOARCH=$ARCH CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags "$LDF" -o "../dist/win/BL$SUF.exe" .
+      GOOS=windows GOARCH=$ARCH CGO_ENABLED=0 go build -trimpath -buildvcs=false -tags installer -ldflags "$LDF" -o "../dist/win/BL-Setup$SUF.exe" .
+      cp "../dist/win/BL$SUF.exe" "../dist/win/BL-Portable$SUF.exe"
+    done
+    CGO_ENABLED=0 go build -trimpath -buildvcs=false -o ../dist/bl-linux . )
   ( cd dist/win && sha256sum *.exe > SHA256SUMS.txt )
   "$PY" scripts/inspect-pe.py dist/win/BL.exe
   ls -la dist/win

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-06
+
+### Fixed
+- Windows Defender and some browsers reported "virus detected" when downloading BL. This was a false positive caused by how the old installer worked: it created shortcuts with a hidden PowerShell script and removed itself with a hidden command-prompt trick, which antivirus software associates with malware. The installer now uses the standard Windows Shell and registry APIs directly, the game executables (`BL.exe`, `BL-Portable.exe`) contain no installer code at all, and executables are no longer stripped of symbols.
+
 ## 0.2.0 — 6 December 2026
 * **Businesses:** found and run companies in 34 industries — including a zoo, museum and casino — with staff, pay, prices, marketing, upgrades, branches, loans, dividends, managers, IPOs, sales and insolvency. Businesses are inherited.
 * **Royalty:** be born into a royal family; approval, public duties, state visits, succession and abdication.

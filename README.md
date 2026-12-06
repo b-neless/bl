@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-2f81f7">
+<img alt="Version 0.2.1" src="https://img.shields.io/badge/version-0.2.1-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -23,7 +23,7 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 
 **Requirements:** Windows 10 or 11 (x64 or ARM64) and Microsoft Edge (pre-installed on Windows) or Google Chrome. No internet, account, Node.js or anything else.
 
-> The executables are not code-signed, so you may see two warnings the first time: your browser may say *"BL.exe isn't commonly downloaded"* — choose **⋯ → Keep** — and Windows SmartScreen may say *"Windows protected your PC"* — choose **More info → Run anyway**.
+> The executables are not code-signed (a signing certificate costs money), so Windows treats them as unknown software. You may see *"BL.exe isn't commonly downloaded"* in your browser — choose **⋯ → Keep** — and *"Windows protected your PC"* — choose **More info → Run anyway**. Versions before 0.2.1 could also trigger a *"virus detected"* false positive because of how the old installer created shortcuts; that code has been rewritten. If an antivirus still objects, you can check the file against `SHA256SUMS.txt`, build it yourself from source, or report it as a false positive to [Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission).
 
 ## What it is
 
