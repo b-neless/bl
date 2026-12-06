@@ -2,23 +2,28 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<a href="https://github.com/b-neless/bl/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/b-neless/bl?label=release"></a>
+<img alt="Version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
 ## ⬇ Download for Windows
 
-**[Download for Windows — Installer](https://github.com/b-neless/bl/releases/latest/download/BL-Setup.exe)** · per-user install, Start Menu shortcut, uninstall entry, no admin rights needed
+<p align="center">
+<a href="https://github.com/b-neless/bl/raw/main/download/BL.exe"><img alt="Download BL.exe for Windows" src="https://img.shields.io/badge/%E2%AC%87%20Download-BL.exe%20for%20Windows-2f81f7?style=for-the-badge"></a>
+</p>
 
-**[Download for Windows — Portable](https://github.com/b-neless/bl/releases/latest/download/BL-Portable.exe)** · no installation; saves live in a `BL-data` folder next to the exe
+Click the button, then open **BL.exe** from your Downloads folder — the game opens straight away. Nothing to install, no admin rights; your lives save to `%APPDATA%\BL`.
 
-Other builds on the [releases page](https://github.com/b-neless/bl/releases/latest): `BL.exe` (run without installing, saves in `%APPDATA%\BL`), ARM64 versions, and `SHA256SUMS.txt`.
-
-> **Status:** the first release (v0.2.0) has not been published yet, so the two links above will return "Not Found" until it is. Every push to `main` is built and tested on a Windows runner, and the executables can be downloaded from the newest successful [build run](https://github.com/b-neless/bl/actions/workflows/build.yml) under **Artifacts → BL-windows** (GitHub sign-in required). To publish: on GitHub open **Releases → Draft a new release**, type the new tag `v0.2.0`, target `main`, and press **Publish release** — the build workflow then attaches the executables automatically.
+| Other downloads | |
+|---|---|
+| **[BL-Setup.exe](https://github.com/b-neless/bl/raw/main/download/BL-Setup.exe)** | Installs BL for your Windows account: Start Menu shortcut, optional desktop shortcut, uninstall entry in Settings → Apps. |
+| **[BL-Portable.exe](https://github.com/b-neless/bl/raw/main/download/BL-Portable.exe)** | Runs from anywhere (e.g. a USB stick); saves live in a `BL-data` folder next to it. |
+| [BL-arm64.exe](https://github.com/b-neless/bl/raw/main/download/BL-arm64.exe) · [Setup](https://github.com/b-neless/bl/raw/main/download/BL-Setup-arm64.exe) · [Portable](https://github.com/b-neless/bl/raw/main/download/BL-Portable-arm64.exe) | For ARM-based Windows PCs (e.g. Snapdragon laptops). |
+| [SHA256SUMS.txt](download/SHA256SUMS.txt) | Checksums to verify the files. |
 
 **Requirements:** Windows 10 or 11 (x64 or ARM64) and Microsoft Edge (pre-installed on Windows) or Google Chrome. No internet, account, Node.js or anything else.
 
-> The executables are not code-signed, so Windows SmartScreen may say *"Windows protected your PC"*. Choose **More info → Run anyway**.
+> The executables are not code-signed, so you may see two warnings the first time: your browser may say *"BL.exe isn't commonly downloaded"* — choose **⋯ → Keep** — and Windows SmartScreen may say *"Windows protected your PC"* — choose **More info → Run anyway**.
 
 ## What it is
 
@@ -128,7 +133,7 @@ Please report bugs and ideas on the [issue tracker](https://github.com/b-neless/
 
 ## Release history
 
-See [CHANGELOG.md](CHANGELOG.md) and the [releases page](https://github.com/b-neless/bl/releases).
+See [CHANGELOG.md](CHANGELOG.md). The current build always lives in the [`download`](download) folder.
 
 ## Licence & credits
 

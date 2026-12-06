@@ -6,4 +6,5 @@
 * New events: add to `src/content/events.ts` with a `when` guard; it is re-checked at resolve time.
 * Before committing: `npm run typecheck`, `npm test`, `npm run simulate -- 500`, `cd launcher && go test ./...`.
 * Build: `bash scripts/build.sh all` → `dist/win/*.exe`. UI tests: `node tests/ui/smoke.mjs` and `node tests/ui/lifecycle.mjs` (need the Linux launcher from the same build).
+* The README's download button serves `download/BL.exe` from `main`. After changing the game, rebuild and copy `dist/win/*` into `download/` (after the tests pass) so the download stays current.
 * Keep `docs/IMPLEMENTATION_STATUS.md` honest.

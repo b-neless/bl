@@ -15,7 +15,7 @@ means it does not exist in this build.
 | Portable build | Done | `BL-Portable.exe` keeps saves in a `BL-data` folder next to the exe. |
 | Code signing | Not done | No certificate was used. Windows SmartScreen may warn on first launch. |
 | Electron / React | Not used | Network access for package installs was unavailable while building, so the UI is dependency-free TypeScript and the shell is Go + the system's Edge (WebView-equivalent). Same separation of engine / UI / platform. |
-| GitHub repository & releases | Partial | Source at github.com/b-neless/bl. CI builds, tests and launch-tests BL.exe on a Windows runner (passing) and uploads the executables as a workflow artifact. Publishing a release is wired up (tag push or a release published on github.com triggers the build and attaches BL-Setup.exe, BL-Portable.exe, BL.exe, ARM64 builds and SHA256SUMS.txt), but the v0.2.0 release itself has **not** been published: the automated session that built the project was not permitted to create releases or push tags. Until it is published the README download links return 404. |
+| GitHub repository & downloads | Done | Source at github.com/b-neless/bl. The tested v0.2.0 executables are committed in `download/` and the README's download button links straight to them (`/raw/main/download/BL.exe`), so they download with one click. CI builds, tests and launch-tests BL.exe on a Windows runner on every push. A GitHub *Release* has not been published: the automated session was not permitted to create releases or push tags. The workflow is ready to attach the executables to one when a release is published on github.com. |
 | Offline play, no accounts, no ads, no purchases | Done | The launcher only listens on 127.0.0.1 with a per-session token. |
 
 ## Simulation
