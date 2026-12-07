@@ -6,7 +6,7 @@ import { R, ageOf, log, stat, ext, mod, wage, relate, feel, fullName, remember, 
 import { makeNPC, companyName } from './people.js';
 import { meetsReq, reqText } from './education.js';
 import { repHireMod } from './reputation.js';
-import { TRACKS, track, type Track } from '../content/careers.js';
+import { TRACKS, track, trackExists, type Track } from '../content/careers.js';
 import { country } from '../content/world.js';
 
 export interface Listing {
@@ -43,6 +43,8 @@ export function experienceIn(p: Person, trackId: string): number {
 export function whyLocked(s: GameState, p: Person, tr: Track, level = 0): string | undefined {
   const age = ageOf(s, p);
   if (p.home.kind === 'prison') return 'You are in prison.';
+  if (tr.from !== undefined && s.year < tr.from) return 'Nobody does this job yet.';
+  if (tr.until !== undefined && s.year > tr.until) return 'Nobody hires for this any more.';
   const ban = professionBan(p, tr.family, tr.id);
   if (ban) return ban;
   if (age < tr.minAge) return `Minimum age ${tr.minAge}.`;
@@ -64,6 +66,7 @@ export function listings(s: GameState, p: Person): Listing[] {
   const rng = new Rng(seedState(hashStr(`${s.seed}:${s.year}:${p.id}:jobs`)));
   const out: Listing[] = [];
   for (const tr of TRACKS) {
+    if (!trackExists(tr, s.year)) continue; // the board only shows jobs that exist this year
     const exp = experienceIn(p, tr.id);
     const level = Math.max(0, Math.min(tr.levels.length - 2, Math.floor(exp / Math.max(1, tr.promoYears + 1))));
     const lv = tr.levels[level]!;

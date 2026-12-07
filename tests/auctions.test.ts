@@ -47,11 +47,14 @@ test('winning pays hammer plus premium and brings the lot home; losing sends it 
 test('storage units hide their contents until you win them', () => {
   const { s, p } = rich(3);
   const unit = cityAuctions(s, p).find((x) => x.kind === 'unit')!;
-  const n = unit.items.length;
-  const before = ownedBy(s, p.id).length;
+  const inside = [...unit.items];
+  assert.ok(inside.length > 0);
+  for (const id of inside) assert.notEqual(s.world.items[id]!.owner, p.id, 'not yours before the hammer');
   const r = placeBid(s, p, unit.id, Math.max(...unit.bidders.map((b) => b.max)) * 2 + currentPrice(unit));
   assert.ok(r.won, r.text);
-  assert.equal(ownedBy(s, p.id).length, before + n);
+  // everything in the unit is now yours (moving it in may also unpack your own things for the first time)
+  for (const id of inside) assert.equal(s.world.items[id]!.owner, p.id);
+  assert.ok(ownedBy(s, p.id).length >= inside.length);
 });
 
 test('appraisals reveal true values and fakes; consigning sells for a commission', () => {

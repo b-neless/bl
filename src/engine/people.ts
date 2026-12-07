@@ -4,7 +4,7 @@ import type { GameState, Person, Gender, Appearance, Job } from './types.js';
 import { R, newId, relate, wage, ageOf, price } from './core.js';
 import { country, NAME_POOLS, COMPANY_WORDS_A, COMPANY_WORDS_B } from '../content/world.js';
 import { TRAITS, TRAIT_BY_ID } from '../content/catalog.js';
-import { TRACKS, track } from '../content/careers.js';
+import { TRACKS, track, trackExists } from '../content/careers.js';
 
 export interface PersonOpts {
   first?: string;
@@ -137,13 +137,14 @@ export function assignNpcJob(s: GameState, p: Person): void {
   const age = ageOf(s, p);
   if (age < 18 || age >= country(p.country).retireAge + 3) return;
   const byClass: string[][] = [
-    ['retail', 'cleaner', 'construction', 'waiter', 'careworker', 'security', 'taxi', 'farmer', 'baker', 'landscaper'],
-    ['retail', 'sales', 'mechanic', 'chef', 'ta', 'trucker', 'police', 'hairdresser', 'logistics', 'banking', 'cabin', 'nursery'],
-    ['teacher', 'nurse', 'electrician', 'plumber', 'accountant', 'itsupport', 'marketing', 'civilservant', 'firefighter', 'paramedic', 'hr', 'journalist', 'graphic'],
-    ['software', 'civileng', 'pharmacist', 'architect', 'analyst', 'physio', 'consultant', 'pilot', 'vet', 'datasci', 'professor'],
-    ['lawyer', 'physician', 'surgeon', 'ibanker', 'executive', 'dentist', 'techexec', 'judge', 'aieng'],
+    ['retail', 'cleaner', 'construction', 'waiter', 'careworker', 'security', 'taxi', 'farmer', 'baker', 'landscaper', 'housekeeper', 'kitchenporter', 'forklift', 'supportworker', 'porter', 'customerservice', 'docker', 'windowcleaner'],
+    ['retail', 'sales', 'mechanic', 'chef', 'ta', 'trucker', 'police', 'hairdresser', 'logistics', 'banking', 'cabin', 'nursery', 'admin', 'receptionist', 'butcher', 'plasterer', 'barber', 'claims', 'nursingassistant', 'callcentre', 'typist', 'switchboard'],
+    ['teacher', 'nurse', 'electrician', 'plumber', 'accountant', 'itsupport', 'marketing', 'civilservant', 'firefighter', 'paramedic', 'hr', 'journalist', 'graphic', 'projectmgr', 'recruiter', 'sysadmin', 'gasengineer', 'probation', 'labtech', 'socialmedia', 'customs', 'computerop'],
+    ['software', 'civileng', 'pharmacist', 'architect', 'analyst', 'physio', 'consultant', 'pilot', 'vet', 'datasci', 'professor', 'productmgr', 'statistician', 'taxadviser', 'speechtherapist', 'networkeng', 'editor', 'artdirector', 'opsmgr'],
+    ['lawyer', 'physician', 'surgeon', 'ibanker', 'executive', 'dentist', 'techexec', 'judge', 'aieng', 'anaesthetist', 'radiologist', 'fundmanager', 'trader', 'patentattorney', 'vc'],
   ];
-  const opts = byClass[Math.max(0, Math.min(4, p.wealthClass))]!;
+  const opts = byClass[Math.max(0, Math.min(4, p.wealthClass))]!.filter((id) => trackExists(track(id), s.year));
+  if (!opts.length) return;
   const tr = track(rng.pick(opts));
   if (age < tr.minAge) return;
   const level = Math.min(tr.levels.length - 1, Math.max(0, Math.floor((age - 22) / Math.max(3, tr.promoYears + 1)) + rng.int(-1, 0)));

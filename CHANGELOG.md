@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.24.0 — 2026-12-07 — Content volume: 179 new jobs
+- **179 new career tracks** (src/content/careers.ts): 341 in all, up from 162. They have **1,038 distinct job titles**, up from 556. The new jobs cover all fifteen families:
+  - **Healthcare:** anaesthetists, paediatricians, emergency physicians, radiologists, speech therapists, audiologists, lab scientists, porters and veterinary nurses.
+  - **Technology:** mobile and cloud engineers, database and network specialists, product managers, machine-learning engineers and game testers.
+  - **Science:** meteorologists, oceanographers, statisticians, archaeologists, and nuclear, biomedical and mining engineers.
+  - **Business:** fund managers, traders, tax advisers, recruiters, PR, advertising, compliance and risk, venture capitalists, and social media and SEO.
+  - **Law & government:** court clerks, policy analysts, immigration and customs officers, tax inspectors, probation officers, patent attorneys and bailiffs.
+  - **Emergency services:** the coastguard, bodyguards and fire investigators.
+  - **Trades:** glaziers, plasterers, scaffolders, gas engineers, solar and EV technicians, stonemasons, farriers, watchmakers, tailors and piano tuners.
+  - **Transport:** deckhands, metro drivers, dock workers, drone pilots, chauffeurs and aircraft mechanics.
+  - **Creative:** illustrators, sound engineers, radio presenters, book editors, VFX artists, florists, make-up artists and archivists.
+  - **Hospitality:** butchers, concierges, cruise crew, barbers and pastry chefs.
+  - **Outdoors:** foresters, tree surgeons, beekeepers, wind-turbine technicians, ski instructors and mountain guides.
+  - **Education:** driving, music, PE and language teachers, and educational psychologists.
+  - **Care & community:** youth workers, addiction counsellors, sign-language interpreters, funeral directors and nannies.
+  - **Part-time and military:** a dozen new part-time jobs, plus army reservists.
+- **Jobs exist in their own years.** A track can say when it starts and ends. The job board only shows jobs that exist that year, and applying outside those years explains why:
+  - No social media managers before 2008, no app developers before 2008, no ride-share drivers before 2012, no drone pilots before 2014.
+  - Typists only until 1995 and switchboard operators only until 1990.
+  - Older tech jobs were dated too: web developers from 1995, data scientists from 2010, AI engineers from 2015.
+- **Other people get jobs from the right decade too.** They now draw from a much wider set of jobs for their background.
+- **Every new job is playable as a shift**, using the deck that fits it: a butcher works the kitchen and the shop, the coastguard gets fire-and-rescue cards, a customs officer the police deck.
+- The storage-unit test now checks that the unit’s own items became yours. It used to count your whole inventory.
+
 ## 0.23.0 — 2026-12-07 — Content volume: 121 new life events
 - **121 new written events** (src/content/events3.ts), nearly doubling the total from 126 to 247 (621 choices). They cover every stage of a modern life:
   - **Childhood:** first steps, swimming lessons, learning to ride a bike and the tooth fairy.

@@ -1,5 +1,5 @@
 {
- "version": "0.23.0",
+ "version": "0.24.0",
  "counts": {
   "Persistent item definitions (modern)": 228,
   "Persistent item definitions (medieval)": 165,
@@ -15,8 +15,8 @@
   "Cities": 261,
   "Name pools / given names / surnames": 26,
   "Career families": 15,
-  "Career tracks": 162,
-  "Distinct job titles (ladder positions)": 556,
+  "Career tracks": 341,
+  "Distinct job titles (ladder positions)": 1038,
   "Special careers (own gameplay)": 6,
   "University majors": 38,
   "Vocational / college programmes": 15,
