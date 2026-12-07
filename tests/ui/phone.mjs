@@ -1,0 +1,90 @@
+// Screenshot tour of the phone-style interface (and a check for console errors).
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+const shots = process.argv[2] || '/tmp/bl-phone';
+const w = Number(process.argv[3] || 1440), hgt = Number(process.argv[4] || 900);
+fs.mkdirSync(shots, { recursive: true });
+const data = '/tmp/bl-data-ph-' + Date.now();
+const srv = spawn('dist/bl-linux', ['--no-browser', '--data', data], { stdio: ['ignore', 'pipe', 'pipe'] });
+const url = await new Promise((res, rej) => { srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error('no url')), 8000); });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: w, height: hgt } });
+const errors = [];
+page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+const snap = async (n) => { await page.waitForTimeout(250); await page.screenshot({ path: `${shots}/${n}.png` }); };
+async function closeModals() { for (let i = 0; i < 20; i++) { const m = page.locator('.modal-wrap:not(.closing)').last(); if (!(await m.count())) return; const b = m.locator('.modal-actions .btn:not(.locked)').first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); else await m.locator('.close').click().catch(() => {}); await page.waitForTimeout(80); } }
+await page.goto(url + (url.includes('?') ? '&' : '?') + 'test=1&ui=phone');
+await page.waitForSelector('.title-screen');
+await snap('01-title');
+await page.getByRole('button', { name: /^New life/i }).click();
+await snap('02-newlife');
+await page.locator('.modal select').filter({ hasText: '18 — adulthood' }).first().selectOption('18');
+await page.getByRole('button', { name: /Be born/ }).click();
+await page.waitForSelector('.ph-home');
+await closeModals();
+for (let i = 0; i < 2; i++) { await page.locator('.ph-notch .age-fab').click({ timeout: 5000 }); await page.waitForTimeout(300); const ev = page.locator('.modal-wrap:not(.closing)'); if (await ev.count()) { await snap('04-event-' + i); await closeModals(); } }
+await snap('03-home');
+for (const [id, n] of [['work', '05-job'], ['assets', '06-assets'], ['people', '07-people'], ['activities', '08-activities']]) { await page.locator(`.ph-bar [data-nav="${id}"]`).click(); await snap(n); }
+// play a little: run an activity, apply for a job, talk to family, skip ahead
+const step = async (name, fn) => { try { await fn(); } catch (e) { errors.push(`${name}: ${String(e).split('\n')[0]}`); } };
+await step('activity', async () => {
+  await page.locator('.ph-bar [data-nav="activities"]').click();
+  await page.locator('.cat-card').first().click();
+  await page.locator('.act:not(.locked)').first().click(); await page.waitForTimeout(250);
+  await snap('08b-activity'); await closeModals();
+});
+await step('job', async () => {
+  await page.locator('.ph-bar [data-nav="work"]').click();
+  const j = page.locator('.job-row:not(.locked)').first();
+  if (await j.count()) { await j.click(); await page.waitForTimeout(250); await snap('08c-job-apply'); await closeModals(); }
+});
+await step('talk', async () => {
+  await page.locator('.ph-bar [data-nav="people"]').click();
+  await page.locator('.pcard').first().click(); await page.waitForTimeout(250);
+  await snap('08d-profile');
+  const b = page.locator('.modal-wrap:not(.closing) .btn:not(.locked), .screen .int-btn, .screen .tile-btn').first();
+  if (await b.count()) { await b.click(); await page.waitForTimeout(250); }
+  await closeModals();
+});
+await step('skip', async () => {
+  await page.locator('.ph-bar [data-nav="life"], .ph-back').first().click().catch(() => {});
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
+  await page.getByRole('button', { name: '10 years' }).click(); await page.waitForTimeout(500); await closeModals();
+  await snap('08e-after-skip');
+});
+await page.locator('.ph-logo').click(); await snap('09-menu'); await page.keyboard.press('Escape'); await page.locator('.sheet-wrap').click({ position: { x: 5, y: 5 } }).catch(() => {});
+await page.evaluate(() => { const a = window.__bl; if (a) { a.screen = 'settings'; a.render(); } });
+await snap('10-settings');
+let k = 11;
+for (const scr of ['character', 'health', 'money', 'tree', 'world', 'business', 'challenges', 'achievements', 'time', 'bag', 'town', 'infinity']) {
+  await page.evaluate((x) => { const a = window.__bl; a.screen = x; a.render(); }, scr);
+  await snap(`${k++}-${scr}`);
+}
+// death screen
+await step('death', async () => {
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
+  for (let i = 0; i < 60 && !(await page.locator('.death, .ph-death, [data-screen="death"]').count()); i++) {
+    await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; if (p.alive) { p.stats.health = 0; p.conditions = [{ id: 'cancer_lung', since: a.s.year - 3, severity: 100, diagnosed: true }]; } a.render(); });
+    const fab = page.locator('.ph-notch .age-fab'); if (!(await fab.count())) break;
+    await fab.click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(150); await closeModals();
+    if (await page.evaluate(() => !window.__bl.s.people[window.__bl.s.playerId].alive)) break;
+  }
+  await page.waitForTimeout(400); await snap(`${k++}-death`);
+});
+// medieval life
+await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
+await page.locator('.ph-logo').click(); await page.waitForTimeout(200);
+const mm = page.getByRole('button', { name: /Main menu|Quit to title|Title screen/i }).first();
+if (await mm.count()) { await mm.click(); await closeModals(); }
+if (!(await page.locator('.title-screen').count())) { await page.evaluate(() => location.reload()); }
+await page.waitForSelector('.title-screen');
+await page.getByRole('button', { name: /Medieval Life/ }).click();
+await page.getByRole('button', { name: 'Begin' }).click();
+await page.waitForTimeout(600); await closeModals();
+await snap(`${k++}-medieval-day`);
+for (const id of ['farm', 'village', 'people', 'bag']) { const b = page.locator(`.ph-bar [data-nav="${id}"]`); if (await b.count()) { await b.click(); await closeModals(); await snap(`${k++}-med-${id}`); } }
+await browser.close(); srv.kill();
+console.log(JSON.stringify({ errors }, null, 1));
+if (errors.length) process.exit(1);

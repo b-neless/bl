@@ -1,3 +1,4 @@
+import { emojiOf, phoneUI } from './emoji.js';
 // Application core: state, settings, modals, toasts, saving and the main actions.
 import type { GameState, Outcome, Person, Stats, Ext } from '../engine/types.js';
 import { player, ageOf, fullName, netWorth, money } from '../engine/core.js';
@@ -29,6 +30,9 @@ export interface Settings {
   challengesDone: Record<string, number>;
   mods: Record<string, boolean>;
   safeMode: boolean;
+  /** 'phone' = the phone-style interface (default since 0.5); 'dashboard' = the 0.3 layout */
+  ui: 'phone' | 'dashboard';
+  uiVersion: number;
 }
 
 export const ACCENTS: [string, string, string][] = [ // name, colour, deep colour
@@ -36,9 +40,9 @@ export const ACCENTS: [string, string, string][] = [ // name, colour, deep colou
 ];
 
 export const DEFAULT_SETTINGS: Settings = {
-  theme: 'pine', accent: '#FF6B4A', fontScale: 1, reducedMotion: false, compact: false,
+  theme: 'day', accent: '#FF6B4A', fontScale: 1, reducedMotion: false, compact: false,
   volumes: { master: 0.7, ui: 0.45, events: 0.8, minigame: 0.7, music: 0 }, autosave: true, showBreakdown: true, confirmRisky: true, haptics: true,
-  challengesDone: {}, mods: {}, safeMode: false,
+  challengesDone: {}, mods: {}, safeMode: false, ui: 'phone', uiVersion: 5,
 };
 
 export const app = {
@@ -75,6 +79,9 @@ export function migrateSettings(x: Partial<Omit<Settings, 'theme'>> & { theme?: 
   // 'light' and 'dark' from 0.2.x both become the new default game theme
   if (!['pine', 'day', 'oled', 'contrast'].includes(st.theme)) st.theme = 'pine';
   if (!ACCENTS.some((a) => a[1] === st.accent)) st.accent = DEFAULT_SETTINGS.accent;
+  // 0.5 introduced the phone-style interface; everyone moves to it once (it can be switched back in Settings)
+  if ((x.uiVersion ?? 0) < 5) { st.ui = 'phone'; st.theme = 'day'; st.uiVersion = 5; }
+  if (st.ui !== 'phone' && st.ui !== 'dashboard') st.ui = 'phone';
   return st;
 }
 
@@ -88,6 +95,7 @@ export function applySettings(): void {
   root.style.setProperty('--font-scale', String(st.fontScale));
   root.classList.toggle('reduced-motion', st.reducedMotion);
   root.classList.toggle('compact', st.compact);
+  root.classList.toggle('ui-phone', st.ui === 'phone');
   audio.setVolumes(st.volumes);
 }
 export const persistSettings = debounce(() => { void storage.setSettings(app.settings); }, 400);
@@ -117,7 +125,8 @@ export function modal(opts: ModalOpts): () => void {
   const actions = (opts.actions ?? [{ label: 'OK', cls: 'primary' }]).map((a, i) =>
     btn(a.label, () => { sfx(a.cls?.includes('primary') ? 'confirm' : 'click'); if (!a.keepOpen) close(); a.onClick?.(); }, { cls: a.cls ?? '', disabled: a.locked ?? false, kbd: many ? String(i + 1) : undefined }));
   const toneCol = opts.tone === 'good' ? 'var(--mint-d)' : opts.tone === 'bad' ? 'var(--tomato-d)' : opts.tone === 'big' ? 'var(--sun-d)' : 'var(--sky-d)';
-  const hero = opts.hero ? h('div', { class: opts.hero.small ? 'res-hero' : 'ev-hero', style: `--c:${opts.hero.c}` },
+  const emo = phoneUI() ? (emojiOf(opts.hero?.tagIcon ?? '') ?? emojiOf(opts.icon ?? '') ?? (opts.tone === 'good' ? '😊' : opts.tone === 'bad' ? '😟' : opts.tone === 'big' ? '🎉' : undefined)) : undefined;
+  const hero = emo ? h('div', { class: 'ph-emo', 'aria-hidden': 'true' }, emo) : opts.hero ? h('div', { class: opts.hero.small ? 'res-hero' : 'ev-hero', style: `--c:${opts.hero.c}` },
     art(opts.hero.art, 'round'),
     opts.hero.tag ? h('span', { class: 'ev-tag' }, opts.hero.tagIcon ? svg(opts.hero.tagIcon) : null, opts.hero.tag) : null,
     opts.hero.corner ? h('span', { class: 'ev-age' }, opts.hero.corner) : null) : null;

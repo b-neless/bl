@@ -4,6 +4,8 @@ import { ageOf, fullName, money, netWorth, relLabel, player } from '../../engine
 import { newGame, eligibleHeirs, continueAs, lifeSummaryLines, type NewLifeOpts } from '../../engine/sim.js';
 import { migrate } from '../../engine/migrate.js';
 import { medNewLifeDialog } from './medieval.js';
+import { cardRow } from './phone.js';
+import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
 import { COUNTRIES, country } from '../../content/world.js';
 import { TRAITS } from '../../content/catalog.js';
@@ -42,6 +44,23 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
     [sample('t-elder', 'female', { skin: 2, hairStyle: 6, hairColor: 1, glasses: true }), 74, 'Legacy'],
   ];
   const day = dailyChallenge(new Date());
+  if (app.settings.ui === 'phone') {
+    root.appendChild(h('div', { class: 'title-screen game ph' }, h('div', { class: 'ph-card' }, h('div', { class: 'ph-band' }),
+      h('header', { class: 'ph-head' }, h('span', { class: 'ph-logo', html: logoMark(46) }), h('span', { class: 'ph-word' }, 'BL LIFE'), h('span', { class: 'grow' })),
+      h('section', { class: 'stage' }, h('div', { class: 'main' }, h('div', { class: 'screen ph-home' },
+        h('div', { class: 'ph-title-hero' }, h('div', { class: 'lifeline', 'aria-hidden': 'true' }, line.map(([p, age, l], i) => h('div', { class: 'll', style: `--i:${i}` }, h('span', { html: avatarSvg(p, age, { size: 56 }) }), h('span', null, l)))),
+          h('p', null, 'Live any life. Every choice echoes.')),
+        h('div', { class: 'ph-list' },
+          latest ? cardRow('▶️', latestP ? `Continue as ${latest.player.split(' ')[0]}` : 'Continue', `Age ${latest.age} · ${latest.year} · generation ${latest.generation}${latest.alive ? '' : ' · deceased'}`, () => void loadSlot(latest.slot)) : null,
+          cardRow('👶', 'New Life', 'Start a brand-new life anywhere in the world', () => newLifeDialog()),
+          cardRow('🏰', 'Medieval Life', 'England, 1340 — live day by day', () => medNewLifeDialog()),
+          cardRow('💾', 'Saved Lives', saves.length ? `${saves.length} saved` : 'No saved lives yet', () => savesDialog(saves), undefined, saves.length ? undefined : 'No saved lives yet'),
+          cardRow('🎯', 'Challenges', `Today: ${day.title}`, () => challengesDialog()),
+          cardRow('📤', 'Import a Save', 'Load a life exported from another PC', () => importSave()),
+          cardRow('⚙️', 'Settings', 'Sound, look and data', () => settingsDialog())),
+        h('p', { class: 'title-foot' }, `${storage.mode === 'desktop' ? 'Saves are stored on this PC' : 'Saves are stored in this browser'} · version ${VERSION} · no ads, ever`)))))));
+    return;
+  }
   root.appendChild(h('div', { class: 'title-screen' },
     h('div', { class: 'title-wrap' },
       h('div', { class: 'title-hero' },
@@ -121,7 +140,7 @@ function importSave(): void {
 
 // ------------------------------------------------------------ new life (with a live preview of the family you will be born into)
 export function newLifeDialog(challenge?: ActiveChallenge): void {
-  const f = { royal: false, supernatural: false, first: '', last: '', gender: '' as Gender | '', country: '', city: '', year: 2026, wealth: '', mode: 'classic', difficulty: 'normal', startAge: 0, seed: '', traits: [] as string[] };
+  const f = { royal: false, supernatural: false, first: '', last: '', gender: '' as Gender | '', country: '', city: '', year: 2026, wealth: '', mode: 'classic', difficulty: 'hard', startAge: 0, seed: '', traits: [] as string[] };
   let roll = (Math.random() * 2 ** 31) >>> 0;
   const seedOf = () => f.seed ? (Number(f.seed.replace(/\D/g, '').slice(0, 9)) || hashSeed(f.seed)) : roll;
   const opts = (): NewLifeOpts => ({
@@ -160,7 +179,7 @@ export function newLifeDialog(challenge?: ActiveChallenge): void {
     h('div', { class: 'grid2' }, select('Birth year (era)', [['2026', '2026 — present day'], ['2000', '2000'], ['1980', '1980'], ['1960', '1960'], ['1940', '1940'], ['1920', '1920'], ['2050', '2050 — near future']], (v) => { f.year = Number(v); }, '2026'),
       select('Start at age', [['0', 'Birth'], ['5', '5 — starting school'], ['18', '18 — adulthood'], ['30', '30']], (v) => { f.startAge = Number(v); }, '0')),
     h('div', { class: 'grid2' }, select('Mode', [['classic', 'Classic'], ['realistic', 'Realistic'], ['sandbox', 'Sandbox (editor on, no achievements)']], (v) => { f.mode = v; }, 'classic'),
-      select('Difficulty', [['easy', 'Easy'], ['normal', 'Normal'], ['hard', 'Hard']], (v) => { f.difficulty = v; }, 'normal')),
+      select('Difficulty', [['hard', 'Harsh — realistic (recommended)'], ['normal', 'Normal'], ['easy', 'Gentle']], (v) => { f.difficulty = v; }, 'hard')),
     h('label', { class: 'field' }, 'Personality (up to 3, or leave blank for random)', traitBox),
     input('Seed (optional — same seed, same world)', 'seed', 'Random'),
     h('label', { class: 'check', title: 'Adds an optional vampire storyline. Realistic lives are unaffected when this is off.' }, h('input', { type: 'checkbox', onchange: (e: Event) => { f.supernatural = (e.target as HTMLInputElement).checked; refresh(); } }), 'Supernatural world (optional vampire storyline)'),
@@ -289,6 +308,7 @@ function settingsBody(inGame: boolean): HTMLElement {
   return h('div', { class: inGame ? 'screen settings' : 'settings' },
     h('div', { class: 'grid2' },
       h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.palette, 'var(--coral)'), h('h3', null, 'Look & feel')),
+        h('div', { class: 'seg', role: 'group', 'aria-label': 'Interface' }, ([['phone', 'Phone style'], ['dashboard', 'Dashboard (0.3)']] as const).map(([v, label]) => h('button', { class: st.ui === v ? 'on' : '', onclick: () => { set('ui', v); rerender(); } }, label))),
         h('div', { class: 'theme-pick seg' }, THEMES.map(([t, label, cols]) => h('button', { class: st.theme === t ? 'on' : '', onclick: () => { set('theme', t); rerender(); } }, h('span', { class: 'tp', style: `background:${cols[0]}` }, h('i', { style: `background:${cols[1]}` }), h('i', { style: `background:${cols[2]}` })), label))),
         h('h4', null, 'Signature colour'),
         h('div', { class: 'swatches' }, ACCENTS.map(([n, c]) => h('button', { class: `swatch ${st.accent === c ? 'on' : ''}`, style: `background:${c}`, title: n, 'aria-label': `${n} accent colour`, onclick: () => { set('accent', c); rerender(); } }))),

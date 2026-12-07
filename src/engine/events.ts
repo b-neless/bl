@@ -129,7 +129,13 @@ export function resolveEvent(s: GameState, uid: string, choice: number): { title
   try { still = d.when ? d.when(ctx) : true; } catch { still = false; }
   if (!still) return { title: ev.title, text: 'Circumstances changed — the moment passed.' };
   const lock = ch.lock?.(ctx);
-  if (lock) { s.pending.splice(idx, 0, ev); return { title: ev.title, text: lock }; }
+  if (lock) {
+    // circumstances changed since the event was shown: refresh every choice's lock, and let the moment pass if none is left open
+    ev.choices = ev.choices.map((c, i) => { let l: string | undefined; try { l = d.choices[i]?.lock?.(ctx) || undefined; } catch { l = 'Not possible right now.'; } const { locked: _old, ...rest } = c; void _old; return l ? { ...rest, locked: l } : rest; });
+    if (ev.choices.every((c) => c.locked)) return { title: ev.title, text: `${lock} The moment passed.` };
+    s.pending.splice(idx, 0, ev);
+    return { title: ev.title, text: lock };
+  }
   const text = ch.run(ctx);
   log(s, text, 'neutral');
   return { title: ev.title, text };

@@ -273,7 +273,7 @@ export const EVENTS: EventDef[] = [
     text: (c) => `${O(c).first} is getting married abroad and really wants you there. Flights and hotel will cost about ${M(c, $(c, 1800))}.`,
     choices: [
       { label: 'Go and celebrate', lock: afford(1800), run: (c) => { spend(c, 1800, 'Travel', `${O(c).first}'s wedding`); feel(c.s, O(c), c.p, 15, 5, 0, { t: 'came all the way to my wedding', w: 9 }); fx(c, { happiness: 8 }); return `I travelled to ${O(c).first}'s wedding. I gave a toast that made everyone cry.`; } },
-      { label: 'Send a gift instead', run: (c) => { spend(c, 100, 'Gifts', 'Wedding gift'); feel(c.s, O(c), c.p, -4, 0, 0, { t: 'missed my wedding', w: -4 }); return `I sent ${O(c).first} a gift but missed the wedding.`; } },
+      { label: 'Send a gift instead', lock: afford(100), run: (c) => { spend(c, 100, 'Gifts', 'Wedding gift'); feel(c.s, O(c), c.p, -4, 0, 0, { t: 'missed my wedding', w: -4 }); return `I sent ${O(c).first} a gift but missed the wedding.`; } },
     ] },
   { id: 'new_year', title: 'New Year, New Me', cat: 'health', min: 16, cooldown: 3, weight: 2,
     text: () => 'It is January 1st. Time for a resolution.',
@@ -515,7 +515,7 @@ export const EVENTS: EventDef[] = [
   { id: 'busker', title: 'Street Performer', cat: 'random', min: 6, cooldown: 6, weight: 1,
     text: () => 'A busker is playing a beautiful song outside the station.',
     choices: [
-      { label: 'Leave a generous tip', run: (c) => { spend(c, 10, 'Charity', 'Tip for a busker'); fx(c, { happiness: 3, karma: 2 }); return 'I dropped a note into the guitar case. The busker winked and played my request.'; } },
+      { label: 'Leave a generous tip', lock: afford(10), run: (c) => { spend(c, 10, 'Charity', 'Tip for a busker'); fx(c, { happiness: 3, karma: 2 }); return 'I dropped a note into the guitar case. The busker winked and played my request.'; } },
       { label: 'Stop and listen', run: (c) => { fx(c, { happiness: 2, stress: -2 }); return 'I stopped and listened for a while. Lovely.'; } },
       { label: 'Walk past', run: () => 'I hurried past.' },
     ] },

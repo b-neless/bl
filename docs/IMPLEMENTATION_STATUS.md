@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.5.0 is a presentation and balance release: a phone-style interface for every screen (the old dashboard remains as an option), harsh difficulty as the default for new lives with real effects on money, relationships and jobs, and four bug fixes (stale event choices, businesses of dead NPC owners, Infinity stat locks, phone layout). It adds **no** phone apps, playable jobs or day-by-day modern life yet — those are the next stages in [NEXT.md](NEXT.md).
+
 > Version 0.4.0 added the first stage of Project Infinity. Its feature-by-feature ledger — including everything from those briefs that is **not** built yet — is in [INFINITY_LEDGER.md](INFINITY_LEDGER.md). The tables below describe the original 0.2/0.3 game, which is unchanged.
 
 This is an honest checklist of what version 0.2.0 actually contains, measured

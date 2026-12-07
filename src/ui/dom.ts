@@ -1,3 +1,4 @@
+import { emojiOf, phoneUI } from './emoji.js';
 // Tiny DOM helpers — no framework, no runtime dependencies.
 type Child = Node | string | number | null | undefined | false | Child[];
 type Attrs = Record<string, unknown> & { class?: string; style?: string; onclick?: (e: MouseEvent) => void };
@@ -72,7 +73,9 @@ export function plural(n: number, w: string): string {
 }
 
 /** Coloured icon tile — the basic visual unit of BL's interface. */
-export function ti(icon: string, colour: string, cls = ''): HTMLElement {
+export function ti(icon: string, colour: string, cls = '', emoji?: string): HTMLElement {
+  const e = phoneUI() ? (emoji ?? emojiOf(icon)) : undefined;
+  if (e) return h('span', { class: `ti emo ${cls}`, 'aria-hidden': 'true' }, e);
   const el = h('span', { class: `ti ${cls}`, style: `--c:${colour}`, 'aria-hidden': 'true' });
   el.appendChild(svg(icon));
   return el;

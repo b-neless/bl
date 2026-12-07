@@ -22,6 +22,7 @@ import { infinityScreen, timeScreen } from './screens/infinity.js';
 import { bagScreen, townScreen } from './screens/world2.js';
 import { dayScreen, farmScreen, villageScreen, medPeopleScreen } from './screens/medieval.js';
 import { setNavEra, shellEra } from './shell.js';
+import { phoneLife } from './screens/phone.js';
 import { NAV, mountShell, shellMounted, updateShell, mainEl, lastScreen, setLastScreen, setSearchHook, menusOpen, closeMenus } from './shell.js';
 import { pressFx } from './fx.js';
 
@@ -48,7 +49,7 @@ function screen(): HTMLElement {
     case 'day': return dayScreen();
     case 'farm': return farmScreen();
     case 'village': return villageScreen();
-    default: return journalScreen();
+    default: return app.settings.ui === 'phone' ? phoneLife() : journalScreen();
   }
 }
 
@@ -57,7 +58,7 @@ function render(): void {
   const root = document.getElementById('app')!;
   if (!app.s) { renderKey = ''; void titleScreen(root); return; }
   setNavEra(app.s.era);
-  if (!shellMounted(root) || shellEra() !== app.s.era) mountShell(root);
+  if (!shellMounted(root) || shellEra() !== `${app.s.era}|${app.settings.ui}`) mountShell(root);
   if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town'].includes(app.screen)) app.screen = 'day';
   if (app.s.era === 'modern' && ['day', 'farm', 'village'].includes(app.screen)) app.screen = 'life';
   const main = mainEl()!;
@@ -159,6 +160,7 @@ async function boot(): Promise<void> {
   }
   const saved = await storage.getSettings<Settings>();
   app.settings = migrateSettings(saved);
+  { const q = new URLSearchParams(location.search); const ui = q.get('ui'); if (q.has('test') && (ui === 'phone' || ui === 'dashboard')) app.settings.ui = ui; } // automated UI tests pick a layout
   try { app.query.favs = localStorage.getItem('bl.favs') ?? ''; } catch { /* ignore */ }
   applySettings();
   await loadMods();

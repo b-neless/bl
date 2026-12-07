@@ -1,3 +1,4 @@
+import { emojiOf } from './emoji.js';
 import { medSkipUI, medHudMeters, medHeader } from './screens/medieval.js';
 // The persistent game shell: navigation, HUD, Age Up dock and mobile bars.
 // It is built once per loaded life and then updated in place, so values can
@@ -216,9 +217,24 @@ export function mountShell(root: HTMLElement): void {
   const mob = (id: string) => { const n = navOf(id); return h('button', { class: 'nav-item', 'data-nav': n.id, style: `--c:${n.c}`, onclick: () => { app.profileId = ''; go(n.id); } }, h('span', { class: 'nav-ic' }, svg(n.icon)), h('span', null, n.label)); };
   const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Main navigation' }, mob(med ? 'day' : 'life'), mob(med ? 'farm' : 'work'), fab, mob('people'),
     h('button', { class: 'nav-item', 'data-nav': 'more-m', style: '--c:var(--slate-d)', onclick: openSheet }, h('span', { class: 'nav-ic' }, svg(I.grid)), h('span', null, 'More')));
-  const game = h('div', { class: 'game' }, rail, hudM, stage, hud, tabbar);
+  let game: HTMLElement;
+  if (app.settings.ui === 'phone') {
+    const back = h('button', { class: 'ph-back', 'aria-label': 'Back', onclick: () => { app.profileId = ''; go(med ? 'day' : 'life'); } }, svg(I.back));
+    const phStage = h('section', { class: 'stage' }, h('header', { class: 'stage-head ph-sh' }, back, h('div', { class: 'ph-sh-t' }, headIcon, headTitle), h('span', { class: 'ph-sh-sp' })), main);
+    const menuBtn = h('button', { class: 'ph-pill', onclick: openSheet, 'aria-label': 'Menu' }, 'Menu ☰');
+    const bal = h('div', { class: 'ph-bal' }, cash, h('small', null, med ? 'Purse' : 'Bank Balance'));
+    const head = h('header', { class: 'ph-head' },
+      h('button', { class: 'ph-logo', 'aria-label': 'Menu', title: 'Menu', onclick: openSheet, html: logoMark(46) }),
+      h('span', { class: 'ph-word' }, 'BL LIFE'), h('span', { class: 'grow' }), menuBtn, bal);
+    const tab = (id: string, emo: string, label: string) => h('button', { class: 'ph-tab', 'data-nav': id, onclick: () => { app.profileId = ''; closeMenus(); go(id); } }, h('span', { class: 'ph-tab-e', 'aria-hidden': 'true' }, emo), h('span', null, label));
+    const bar = h('nav', { class: 'ph-bar', 'aria-label': 'Main navigation' },
+      ...(med ? [tab('farm', '🌾', 'Farm'), tab('village', '🏘️', 'Village')] : [tab('work', '💼', 'Job'), tab('assets', '🏠', 'Assets')]),
+      h('span', { class: 'ph-notch' }, fab),
+      ...(med ? [tab('people', '❤️', 'People'), tab('bag', '🎒', 'Stuff')] : [tab('people', '❤️', 'People'), tab('activities', '⭐', 'Activities')]));
+    game = h('div', { class: 'game ph' }, h('div', { class: 'ph-card' }, h('div', { class: 'ph-band' }), head, phStage, bar));
+  } else game = h('div', { class: 'game' }, rail, hudM, stage, hud, tabbar);
   root.appendChild(game);
-  shellMountedEra = navEra;
+  shellMountedEra = `${navEra}|${app.settings.ui}`;
   shell = {
     game, main, rail, hud, hudM, dock, tabbar, head: { icon: headIcon, title: headTitle, sub: headSub },
     portrait, portraitM, ageOdo, ageM, name, nameM, sub, subM, gauges, gaugesM, cash, cashBox, worth, worthBox, cashM, meters, status, ageBtn, fab, ff,
@@ -330,8 +346,16 @@ export function updateShell(): void {
     ...[!dead && !pend ? h('kbd', null, 'Space') : null, h('span', { class: 'ring' }), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   sh.ageBtn.setAttribute('aria-label', dead ? 'View life summary' : pend ? `Respond to ${pend} events` : `Age up to ${age + 1}`);
   sh.fab.className = `age-fab ${dead ? 'legacy' : pend ? 'respond' : ''}`;
-  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : s.era === 'medieval' ? '☾' : '+1'), h('small', null, dead ? 'LEGACY' : pend ? 'EVENT' : s.era === 'medieval' ? 'SLEEP' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
+  const phone = app.settings.ui === 'phone';
+  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : phone ? '+' : s.era === 'medieval' ? '☾' : '+1'), h('small', null, dead ? (phone ? 'Legacy' : 'LEGACY') : pend ? (phone ? 'Event' : 'EVENT') : phone ? (s.era === 'medieval' ? 'Day' : 'Age') : s.era === 'medieval' ? 'SLEEP' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   for (const b of sh.ff.querySelectorAll<HTMLButtonElement>('.ff-btn')) b.disabled = dead || pend > 0;
   sh.ff.style.visibility = dead ? 'hidden' : '';
   sh.last.id = p.id; sh.last.age = age; sh.last.cash = p.cash; sh.last.worth = worth;
+  if (app.settings.ui === 'phone') {
+    const home = app.screen === 'life' || app.screen === 'day' || app.screen === 'death';
+    sh.game.classList.toggle('home', home);
+    const e = emojiOf(nav.icon);
+    if (e) sh.head.icon.replaceChildren(h('span', { class: 'ph-sh-e' }, e));
+    sh.head.title.textContent = nav.title;
+  }
 }

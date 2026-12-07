@@ -10,6 +10,7 @@ import { app, S, P, act, modal, toast, go, sfx } from '../app.js';
 import { talkDialog } from './world2.js';
 import { avatarSvg } from '../avatar.js';
 import { startGame } from './meta.js';
+import { phoneMedHeader } from './phone.js';
 
 const PLACE_ICON: Record<string, [string, string]> = {
   home: [I.home, 'var(--teal-d)'], fields: [I.leaf, '#5E8C31'], green: [I.store, 'var(--amber-d)'], church: [I.halo, 'var(--violet-d)'], mill: [I.gear, 'var(--sky-d)'],
@@ -53,6 +54,7 @@ export function dayScreen(): HTMLElement {
   const feast = CALENDAR.filter((f) => f.doy >= m.doy).slice(0, 2);
   const news = m.events.slice(-4).reverse();
   return h('div', { class: 'screen stack' },
+    ...(app.settings.ui === 'phone' ? phoneMedHeader() : []),
     h('div', { class: 'panel', style: `--c:${c}` },
       h('div', { class: 'panel-head' }, ti(ic, c), h('div', { style: 'flex:1' }, h('h3', null, pl.name), h('div', { class: 'muted small' }, `${d.label}${d.feast ? ' · ' + d.feast : ''} · ${hourLabel(m.hour)}`)), h('span', { class: 'chip' }, svg(m.weather.kind === 'rain' || m.weather.kind === 'storm' ? I.umbrella : m.weather.kind === 'snow' || m.weather.kind === 'frost' ? I.moon : m.weather.kind === 'cloud' || m.weather.kind === 'fog' ? I.storm : I.sun), weatherText(m.weather))),
       h('p', { class: 'muted' }, pl.desc),

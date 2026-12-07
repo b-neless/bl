@@ -66,6 +66,10 @@ point is in `docs/baseline.json`.
 | Automated routine with interruptions (skip a week, month or season) | Tested | |
 | Screens: Today, Fields & Beasts, Village, People, Possessions, Time, Infinity | Polished | Checked at 1440×900 and 390×844 |
 
+## Version 0.5.0 — changes that touch Project Infinity
+- Stat locks now hold at every change, not only at the yearly check (previously an event answered after a birthday could drop a locked stat until the next year).
+- No new Infinity features; everything under "Not started yet" is still not started.
+
 ## Not started yet (honest list)
 
 From the briefs, these do **not** exist in 0.4.0:

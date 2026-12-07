@@ -7,7 +7,7 @@ const shots = process.argv[2] || '/tmp/bl-shots';
 const data = '/tmp/bl-data-' + Date.now();
 fs.mkdirSync(shots, { recursive: true });
 const srv = spawn('dist/bl-linux', ['--no-browser', '--data', data], { stdio: ['ignore', 'pipe', 'pipe'] });
-const url = await new Promise((res, rej) => { srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error('no url')), 8000); });
+const url = await new Promise((res, rej) => { srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1] + '&test=1&ui=' + (process.env.BL_UI || 'dashboard')); }); setTimeout(() => rej(new Error('no url')), 8000); });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
@@ -25,7 +25,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + 
 await page.goto(url);
 await page.waitForSelector('.title-screen');
 await page.screenshot({ path: `${shots}/01-title.png` });
-await page.getByRole('button', { name: /New life/ }).click();
+await page.getByRole('button', { name: /New life/i }).click();
 await page.screenshot({ path: `${shots}/02-newlife.png` });
 await page.getByRole('button', { name: /Be born/ }).click();
 await page.waitForSelector('.timeline');

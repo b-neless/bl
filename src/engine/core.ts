@@ -51,11 +51,14 @@ export function cap(t: string): string {
 }
 
 // ------------------------------------------------------------ stats
+// a stat locked in Infinity Mode (flag `lock:<stat>`) can rise but never fall below its locked value
 export function stat(p: Person, k: StatKey, d: number): void {
-  p.stats[k] = Math.round(clamp(p.stats[k] + d));
+  const v = Math.round(clamp(p.stats[k] + d)); const lk = p.flags['lock:' + k];
+  p.stats[k] = lk !== undefined && v < lk ? Math.max(p.stats[k], lk) : v;
 }
 export function ext(p: Person, k: ExtKey, d: number): void {
-  p.ext[k] = Math.round(clamp(p.ext[k] + d));
+  const v = Math.round(clamp(p.ext[k] + d)); const lk = p.flags['lock:' + k];
+  p.ext[k] = lk !== undefined && v < lk ? Math.max(p.ext[k], lk) : v;
 }
 export function mod(p: Person, key: ModKey): number {
   let m = 0;
@@ -262,4 +265,10 @@ export function fmtMoney(cents: number, currency: string): string {
 
 export function money(s: GameState, cents: number, p?: Person): string {
   return fmtMoney(cents, currencyOf(p ?? player(s)));
+}
+
+/** Difficulty scaling for the player only: `easy` and `hard` are multipliers (normal = 1). NPCs always live on normal. */
+export function diffMul(s: GameState, p: Person, easy: number, hard: number): number {
+  if (p.id !== s.playerId) return 1;
+  return s.opts.difficulty === 'hard' ? hard : s.opts.difficulty === 'easy' ? easy : 1;
 }

@@ -2,7 +2,7 @@ import { cheatOn } from './cheatflags.js';
 // Jobs: listings, applications, interviews, performance, promotions, retirement.
 import { Rng, seedState, clamp } from './rng.js';
 import type { GameState, Person, Job } from './types.js';
-import { R, ageOf, log, stat, ext, mod, wage, relate, feel, fullName, remember, person, hasTrait } from './core.js';
+import { R, ageOf, log, stat, ext, mod, wage, relate, feel, fullName, remember, person, hasTrait, diffMul } from './core.js';
 import { makeNPC, companyName } from './people.js';
 import { meetsReq, reqText } from './education.js';
 import { TRACKS, track, type Track } from '../content/careers.js';
@@ -273,13 +273,13 @@ export function jobTick(s: GameState, p: Person): number {
   if (j.perf >= 78 && j.years >= tr.promoYears && j.level < tr.levels.length - 1 && rng.chance(0.4)) {
     promote(s, p);
     log(s, `My hard work paid off — I was promoted to ${jobTitle(p)}!`, 'big');
-  } else if (j.perf < 18 && !(p.id === s.playerId && cheatOn(s, 'noFiring')) && rng.chance(0.5)) {
+  } else if (j.perf < 18 * diffMul(s, p, 0.7, 1.35) && !(p.id === s.playerId && cheatOn(s, 'noFiring')) && rng.chance(0.5)) {
     const t = jobTitle(p);
     endJob(s, p, 'Fired');
     p.flags.fired = (p.flags.fired ?? 0) + 1;
     stat(p, 'happiness', -12);
     log(s, `I was fired from my job as ${t} for poor performance.`, 'bad');
-  } else if (s.econ.phase === 'recession' && !tr.partTime && !(p.id === s.playerId && cheatOn(s, 'noFiring')) && rng.chance(0.06)) {
+  } else if (s.econ.phase === 'recession' && !tr.partTime && !(p.id === s.playerId && cheatOn(s, 'noFiring')) && rng.chance(0.06 * diffMul(s, p, 0.6, 1.5))) {
     const t = jobTitle(p);
     endJob(s, p, 'Made redundant');
     stat(p, 'happiness', -10);

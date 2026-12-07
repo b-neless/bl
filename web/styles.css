@@ -1126,3 +1126,227 @@ button.status-chip:hover { background: var(--bg3); }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
 .reduced-motion .bubble { animation: none; }
 @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
+
+/* =================================================================
+   Phone-style interface (0.5) — white phone screens on a warm gradient,
+   pink header with the balance, emoji list cards, coral stat bars,
+   dark event cards with a coral border and a big round "+" button.
+   ================================================================= */
+.ui-phone body { background: linear-gradient(115deg, #FFA36C 0%, #FF8A72 45%, #FF6B80 100%) fixed; }
+.ui-phone #app { display: grid; place-items: center; min-height: 100%; }
+.ui-phone .ph-card, .ui-phone .modal-layer, .ui-phone .sheet, .ui-phone #toast-layer {
+  --bg: #FFFFFF; --bg2: #F4F4F4; --bg3: #FFFFFF; --text: #2E2E2E; --text2: #6E6E6E; --text3: #9C9C9C; --line: #E2E2E2;
+  --ph-coral: #FF7468; --ph-pink: #FF6F86; --ph-grad: linear-gradient(90deg, #FF8A6B, #FF6F86); --ph-border: #DCDCDC;
+  font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.ui-phone .game.ph { display: block; width: 100%; height: 100%; padding: 22px; }
+.ph-card { position: relative; margin: 0 auto; width: min(460px, 100%); height: min(940px, calc(100vh - 44px)); background: #fff; color: #2E2E2E; border-radius: 46px; overflow: hidden;
+  display: grid; grid-template-rows: 34px auto minmax(0, 1fr) auto; box-shadow: 0 30px 70px rgba(120, 30, 40, .35), 0 4px 14px rgba(0, 0, 0, .08); }
+.ph-band { background: linear-gradient(100deg, #FF8E6C, #FF6E80); }
+.ph-head { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: #FDEDEC; border-bottom: 1px solid #EAD7D7; }
+.ph-logo { width: 46px; height: 46px; border: 0; padding: 0; border-radius: 12px; overflow: hidden; background: #1E2326; cursor: pointer; flex: none; display: grid; place-items: center; }
+.ph-logo svg { width: 40px; height: 40px; }
+.ph-word { font-size: 1.15rem; letter-spacing: .32em; color: #8E8E8E; font-weight: 500; white-space: nowrap; }
+.ph-head .grow { flex: 1; }
+.ph-bal { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.ph-bal strong { font-size: 1.35rem; font-weight: 800; color: #2B2B2B; font-family: inherit; }
+.ph-bal small { font-size: .72rem; color: #3A3A3A; }
+.ph-pill { display: none; border: 2px solid #FF8A7C; color: #FF7A6E; background: transparent; border-radius: 999px; padding: 7px 14px; font: 600 .82rem/1 inherit; cursor: pointer; }
+.game.ph.home .ph-head .ph-bal { display: none; }
+.game.ph.home .ph-pill { display: inline-block; }
+.ui-phone .stage { display: flex; flex-direction: column; min-height: 0; background: #fff; }
+.ui-phone .stage .main { flex: 1; overflow-y: auto; padding: 6px 18px 28px; scrollbar-width: thin; }
+.ph-sh { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; padding: 14px 18px 6px; background: #fff; border: 0; }
+.game.ph.home .ph-sh { display: none; }
+.ph-back { width: 38px; height: 38px; border-radius: 50%; border: 2.5px solid #2E2E2E; background: #fff; color: #2E2E2E; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.ph-back svg { width: 18px; height: 18px; }
+.ph-sh-t { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+.ph-sh-t h1 { font-size: 1.5rem; font-weight: 800; color: #2E2E2E; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: inherit; }
+.ph-sh-t .ti { width: auto; height: auto; background: none; box-shadow: none; }
+.ph-sh-e { font-size: 1.7rem; line-height: 1; }
+/* bottom bar with the notched round button */
+.ph-bar { position: relative; display: grid; grid-template-columns: 1fr 1fr 118px 1fr 1fr; align-items: end; padding: 10px 10px 14px; background: #F2F2F2; border-top: 1px solid #E4E4E4; }
+.ph-tab { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #4A4A4A; font: 700 .8rem/1 inherit; cursor: pointer; padding: 6px 0; border-radius: 14px; }
+.ph-tab-e { font-size: 1.75rem; line-height: 1; filter: grayscale(.15); }
+.ph-tab.active, .ph-tab[aria-current] { color: var(--ph-coral); }
+.ph-tab:hover { background: rgba(0, 0, 0, .04); }
+.ph-notch { position: relative; height: 54px; }
+.ph-notch::before { content: ''; position: absolute; left: 50%; top: -52px; width: 128px; height: 128px; transform: translateX(-50%); border-radius: 50%; background: #fff; border-top: 1px solid #E4E4E4; }
+.ui-phone .ph-notch .age-fab { position: absolute; left: 50%; top: -46px; transform: translateX(-50%); width: 104px; height: 104px; border-radius: 50%; border: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  background: linear-gradient(160deg, #FF8B6E, #FF6A7E); color: #fff; box-shadow: 0 10px 24px rgba(255, 106, 126, .45); cursor: pointer; transition: transform .12s var(--out), box-shadow .12s; }
+.ui-phone .ph-notch .age-fab b { font-size: 3rem; line-height: .8; font-weight: 300; }
+.ui-phone .ph-notch .age-fab small { font-size: 1.15rem; font-weight: 700; letter-spacing: 0; }
+.ui-phone .ph-notch .age-fab:active { transform: translateX(-50%) scale(.94); }
+.ui-phone .ph-notch .age-fab.respond { background: linear-gradient(160deg, #FFB347, #FF7A45); }
+.ui-phone .ph-notch .age-fab.legacy { background: linear-gradient(160deg, #6F7BF7, #9B6CF5); }
+.ui-phone .ph-notch .age-fab .count { position: absolute; top: 4px; right: 8px; background: #2E2E2E; color: #fff; border-radius: 99px; font-size: .75rem; padding: 2px 7px; }
+/* home: character row, stats card, life log */
+.ph-home { display: flex; flex-direction: column; gap: 16px; padding-top: 12px; }
+.ph-who { display: flex; align-items: center; gap: 12px; padding: 8px 2px 2px; }
+.ph-face { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; border: 0; padding: 0; background: #FFE9DF; flex: none; cursor: pointer; }
+.ph-face svg { width: 100%; height: 100%; }
+.ph-who-t { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.ph-who-t b { font-size: 1.45rem; font-weight: 800; color: #2B2B2B; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-who-t small { font-size: .82rem; color: #4A4A4A; }
+.ph-bal.in strong { font-size: 1.3rem; }
+.ph-stats { border: 2.5px solid #E3E3E3; border-radius: 24px; padding: 14px 18px 10px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+.ph-stat { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; font-size: .85rem; color: #2E2E2E; }
+.ph-stat-l { display: flex; align-items: center; gap: 6px; }
+.ph-stat-l i { font-style: normal; font-size: .9rem; }
+.ph-stat-v { font-variant-numeric: tabular-nums; }
+.ph-stat-b { grid-column: 1 / -1; height: 9px; border-radius: 99px; background: #E3E3E3; overflow: hidden; }
+.ph-stat-b span { display: block; height: 100%; border-radius: 99px; background: #FF7468; transition: width .6s var(--out); }
+.ph-stat.mid .ph-stat-b span { background: #FFB02E; }
+.ph-stat.low .ph-stat-b span { background: #E8453C; }
+.ph-log { border: 2.5px solid #E3E3E3; border-radius: 24px; padding: 6px 18px 12px; background: #fff; }
+.ph-yr { padding: 10px 0 8px; border-bottom: 1px solid #F0F0F0; }
+.ph-yr:last-child { border-bottom: 0; }
+.ph-yr h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; color: #2B2B2B; font-family: inherit; }
+.ph-yr h3 small { font-weight: 500; color: #9A9A9A; font-size: .8rem; }
+.ph-ln { display: flex; gap: 8px; margin: 4px 0; font-size: .92rem; line-height: 1.4; color: #333; }
+.ph-ln i { font-style: normal; flex: none; width: 1.3em; text-align: center; }
+.ph-ln.good span { color: #1E8E5A; } .ph-ln.bad span { color: #C8362D; } .ph-ln.big span { font-weight: 700; } .ph-ln.quiet { color: #9A9A9A; }
+.ph-more { width: 100%; margin: 8px 0 2px; border: 0; background: #F4F4F4; border-radius: 12px; padding: 8px; font: 600 .85rem inherit; color: #555; cursor: pointer; }
+.ph-skip { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: .82rem; color: #777; }
+.ph-skip button { border: 2px solid #E0E0E0; background: #fff; border-radius: 99px; padding: 6px 12px; font: 600 .8rem inherit; color: #444; cursor: pointer; }
+.ph-list { display: flex; flex-direction: column; gap: 14px; }
+.ph-row { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fff; border: 3px solid var(--ph-border, #DCDCDC); border-radius: 26px; padding: 16px 18px; cursor: pointer; color: #2E2E2E; font-family: inherit; transition: transform .1s, border-color .15s; }
+.ph-row:hover { border-color: #C9C9C9; }
+.ph-row:active { transform: scale(.985); }
+.ph-row.locked { opacity: .55; cursor: not-allowed; }
+.ph-row-e { font-size: 2.1rem; line-height: 1; flex: none; width: 44px; text-align: center; }
+.ph-row-t { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ph-row-t b { font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+.ph-row-t small { font-size: .8rem; color: #333; margin-top: 3px; }
+.ph-row-c { font-size: 2rem; color: #2E2E2E; font-weight: 300; line-height: 1; }
+.ph-row-v { font-size: 1.15rem; font-weight: 500; color: #2E2E2E; }
+/* existing components restyled for the phone look */
+.ui-phone .ph-card .screen { display: flex; flex-direction: column; gap: 14px; }
+.ui-phone .ph-card .panel, .ui-phone .ph-card .gcard, .ui-phone .ph-card .feature, .ui-phone .ph-card .pcard, .ui-phone .ph-card .snap-card, .ui-phone .ph-card .quest {
+  background: #fff !important; border: 2.5px solid #E3E3E3 !important; border-radius: 24px !important; box-shadow: none !important; color: #2E2E2E; }
+.ui-phone .ph-card .panel-head h3, .ui-phone .ph-card .gc-title, .ui-phone .ph-card h3, .ui-phone .ph-card h4 { color: #2B2B2B; font-family: inherit; font-weight: 800; }
+.ui-phone .ph-card .muted, .ui-phone .ph-card small.muted { color: #777 !important; }
+.ui-phone .ph-card .grid2, .ui-phone .ph-card .grid3, .ui-phone .ph-card .asset-grid, .ui-phone .ph-card .pgrid { grid-template-columns: 1fr !important; }
+.ui-phone .ph-card .li, .ui-phone .ph-card .list-item, .ui-phone .ph-card .act, .ui-phone .ph-card .cat-card, .ui-phone .ph-card .job-row, .ui-phone .ph-card .asset-card {
+  background: #fff !important; border: 2.5px solid #E3E3E3 !important; border-radius: 20px !important; box-shadow: none !important; color: #2E2E2E !important; }
+.ui-phone .ph-card .tile-grid, .ui-phone .sheet .tile-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+.ui-phone .ph-card .tile-btn, .ui-phone .sheet .tile-btn { flex-direction: row !important; justify-content: flex-start !important; gap: 14px !important; padding: 14px 18px !important; background: #fff !important; border: 3px solid #DCDCDC !important; border-radius: 24px !important; color: #2E2E2E !important; font: 800 1.15rem/1.2 Roboto, "Segoe UI", sans-serif !important; text-align: left; min-height: 0 !important; box-shadow: none !important; }
+.ui-phone .ph-card .tile-btn::after, .ui-phone .sheet .tile-btn::after { content: '›'; margin-left: auto; font-size: 1.8rem; font-weight: 300; }
+.ui-phone .ph-card .tile-btn.active { border-color: #FF8A7C !important; }
+.ui-phone .ti.emo { width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; font-size: 1.7rem; line-height: 1; flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 1.4em; }
+.ui-phone .ph-card .btn, .ui-phone .modal .btn { background: var(--ph-grad, linear-gradient(90deg, #FF8A6B, #FF6F86)) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: none !important; font-weight: 600; font-family: Roboto, "Segoe UI", sans-serif; text-shadow: none; }
+.ui-phone .ph-card .btn.ghost, .ui-phone .ph-card .btn:not(.primary).small { background: #3A3A3A !important; }
+.ui-phone .ph-card .btn.primary.small, .ui-phone .ph-card .btn.small.good { background: var(--ph-grad, linear-gradient(90deg, #FF8A6B, #FF6F86)) !important; }
+.ui-phone .ph-card .btn.locked, .ui-phone .modal .btn.locked { background: #D6D6D6 !important; color: #777 !important; }
+.ui-phone .ph-card .btn.danger { background: #C8362D !important; }
+.ui-phone .ph-card .chip { background: #F3F3F3 !important; color: #333 !important; border: 0 !important; }
+.ui-phone .ph-card .chip.good { background: #E3F6EC !important; color: #1E7A4C !important; }
+.ui-phone .ph-card .chip.bad { background: #FDE6E3 !important; color: #B23127 !important; }
+.ui-phone .ph-card .chip.gold { background: #FFF2D6 !important; color: #8A5A00 !important; }
+.ui-phone .ph-card input, .ui-phone .ph-card select, .ui-phone .modal input, .ui-phone .modal select { background: #fff !important; color: #2E2E2E !important; border: 2px solid #E0E0E0 !important; border-radius: 12px !important; }
+.ui-phone .ph-card .bar { background: #E3E3E3 !important; height: 9px; border-radius: 99px; }
+.ui-phone .ph-card .bar .bar-fill { background: #FF7468 !important; border-radius: 99px; }
+.ui-phone .ph-card .bar.mid .bar-fill { background: #FFB02E !important; }
+.ui-phone .ph-card .bar.low .bar-fill { background: #E8453C !important; }
+.ui-phone .ph-card .meter { display: grid !important; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 5px; align-items: center; }
+.ui-phone .ph-card .meter .bar { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+.ui-phone .ph-card .meter .ti.emo { font-size: .95rem; min-width: 1em; }
+.ui-phone .ph-card .meter .m-name { text-transform: none; font-size: .85rem; color: #2E2E2E; }
+.ui-phone .ph-card .tabs, .ui-phone .ph-card .seg { background: #F3F3F3 !important; border-radius: 999px; }
+.ui-phone .ph-card .tab.on, .ui-phone .ph-card .tab.active, .ui-phone .ph-card .seg .on { background: var(--ph-grad) !important; color: #fff !important; }
+.ui-phone .ph-card .section-title { color: #2B2B2B; font-weight: 800; }
+.ui-phone .ph-card a { color: #E8574C; }
+/* event & result cards: dark with a coral border */
+.ui-phone .modal-wrap { background: rgba(20, 20, 20, .55); }
+.ui-phone .modal { background: #2C2C2C !important; color: #fff !important; border: 5px solid #FF7A7A !important; border-radius: 34px !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .45) !important; max-width: min(420px, 92vw); text-align: center; overflow: hidden; }
+.ui-phone .modal.wide { max-width: min(560px, 94vw); text-align: left; }
+.ui-phone .modal .ph-emo { font-size: 2.6rem; line-height: 1; padding: 22px 0 0; }
+.ui-phone .modal .modal-head { justify-content: center; padding-top: 12px; border: 0; background: none; }
+.ui-phone .modal.wide .modal-head { justify-content: flex-start; }
+.ui-phone .modal .modal-head h2 { color: #fff; font-family: Roboto, "Segoe UI", sans-serif; font-weight: 800; font-size: 1.55rem; }
+.ui-phone .modal .modal-head .ti { display: none; }
+.ui-phone .modal .modal-head .close { position: absolute; top: 14px; right: 14px; background: rgba(255, 255, 255, .1); color: #fff; }
+.ui-phone .modal .modal-body { color: #F2F2F2; font-size: .95rem; line-height: 1.5; }
+.ui-phone .modal .modal-body .muted { color: #C9C9C9 !important; }
+.ui-phone .modal .modal-actions { flex-direction: column; gap: 12px; padding: 8px 24px 24px; }
+.ui-phone .modal .modal-actions .btn { width: 100%; min-height: 46px; justify-content: center; font-size: .95rem; }
+.ui-phone .modal .modal-actions .btn kbd { display: none; }
+.ui-phone .modal .li, .ui-phone .modal .list-item, .ui-phone .modal .panel { background: #383838 !important; border: 1px solid #4A4A4A !important; color: #F2F2F2 !important; }
+.ui-phone .modal .deltas .delta { background: #3A3A3A; color: #fff; }
+.ui-phone .modal .bubble.them { background: #3D3D3D; color: #fff; }
+.ui-phone .modal .bubble.me { background: #FF7A6E; color: #fff; }
+.ui-phone .modal .chat-opts .btn { width: auto; }
+/* menu sheet and toasts */
+.ui-phone .sheet { background: #fff !important; color: #2E2E2E; border-radius: 30px 30px 0 0 !important; max-width: 460px; margin: 0 auto; }
+.ui-phone .sheet .tile-btn span { color: #2E2E2E; }
+.ui-phone .toast { background: #2C2C2C !important; color: #fff !important; border: 2px solid #FF7A7A !important; border-radius: 18px !important; }
+@media (max-width: 520px) {
+  .ui-phone .game.ph { padding: 0; }
+  .ph-card { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; grid-template-rows: max(6px, env(safe-area-inset-top, 0px)) auto minmax(0, 1fr) auto; }
+  .ph-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ph-word { letter-spacing: .2em; font-size: 1rem; }
+}
+.ph-bar { z-index: 6; }
+.ui-phone .stage { position: relative; z-index: 1; }
+.ui-phone .ph-card { --f-display: Roboto, "Segoe UI", system-ui, sans-serif; --f-text: Roboto, "Segoe UI", system-ui, sans-serif; }
+.ui-phone .modal { --f-display: Roboto, "Segoe UI", system-ui, sans-serif; --f-text: Roboto, "Segoe UI", system-ui, sans-serif; }
+.ui-phone .modal .modal-body p, .ui-phone .modal .modal-body .event-text, .ui-phone .modal .modal-body .result-text, .ui-phone .modal .modal-body div { color: #F2F2F2; }
+.ui-phone .modal .modal-body .btn, .ui-phone .modal .modal-body .btn span { color: #fff; }
+/* the home header (you + your stats) stays in view while the log scrolls */
+.ph-top { position: sticky; top: -6px; z-index: 3; background: #fff; display: flex; flex-direction: column; gap: 12px; padding: 6px 0 10px; margin-top: -6px; }
+/* activity categories as list cards */
+.ui-phone .ph-card .cat-grid, .ui-phone .ph-card .cats { grid-template-columns: 1fr !important; }
+.ui-phone .ph-card .cat-card { flex-direction: row; min-height: 0; background: #fff !important; color: #2E2E2E !important; border: 3px solid #DCDCDC !important; border-radius: 26px !important; box-shadow: none !important; }
+.ui-phone .ph-card .cat-card:hover, .ui-phone .ph-card .cat-card:active { transform: none; }
+.ui-phone .ph-card .cat-card .cc-art { display: none; }
+.ui-phone .ph-card .cat-card .cc-body { display: grid; grid-template-columns: 52px 1fr auto; grid-template-rows: auto auto auto; align-items: center; width: 100%; padding: 14px 18px; column-gap: 8px; row-gap: 1px; }
+.ui-phone .ph-card .cat-card .cc-ic { grid-row: 1 / 4; background: none; width: 44px; height: 44px; }
+.ui-phone .ph-card .cat-card .cc-emo { font-size: 2.1rem; line-height: 1; }
+.ui-phone .ph-card .cat-card b { margin: 0; font-size: 1.35rem; font-weight: 800; text-shadow: none; color: #2E2E2E; grid-column: 2; }
+.ui-phone .ph-card .cat-card small { grid-column: 2; color: #333; font-size: .8rem; }
+.ui-phone .ph-card .cat-card .cc-body::after { content: '›'; grid-column: 3; grid-row: 1 / 4; font-size: 2rem; font-weight: 300; color: #2E2E2E; }
+.ui-phone .ph-card .li-side, .ui-phone .ph-card .price { color: #2E2E2E !important; }
+.ui-phone .ph-card .feature-grid, .ui-phone .ph-card .cat-cards { grid-template-columns: 1fr !important; }
+.ui-phone .ph-card .shelf { grid-template-columns: 1fr !important; display: grid; gap: 14px; }
+/* phone title screen */
+.ui-phone .title-screen.game.ph { display: block; background: transparent; padding: 22px; overflow: hidden; }
+@media (max-width: 520px) { .ui-phone .title-screen.game.ph { padding: 0; } }
+.ph-title-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px; text-align: center; }
+.ph-title-hero p { margin: 0; font-weight: 700; font-size: 1.05rem; color: #2E2E2E; }
+.ph-title-hero .lifeline { display: flex; gap: 4px; justify-content: center; }
+.ph-title-hero .ll { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .72rem; color: #8E8E8E; font-weight: 600; }
+.ui-phone .title-screen .title-foot { text-align: center; color: #9A9A9A; font-size: .75rem; margin: 4px 0 12px; }
+/* forms inside the dark phone dialogs (new life, settings, editors) */
+.ui-phone .modal .field, .ui-phone .modal .field > span { color: #D6D6D6 !important; }
+.ui-phone .modal .field input, .ui-phone .modal .field select, .ui-phone .modal select, .ui-phone .modal input[type="text"], .ui-phone .modal input[type="number"], .ui-phone .modal input[type="search"], .ui-phone .modal textarea { min-width: 0; width: 100%; background: #fff !important; color: #2E2E2E !important; border: 2px solid #DCDCDC !important; border-radius: 14px !important; }
+.ui-phone .modal .form .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ui-phone .modal .newlife { grid-template-columns: minmax(0, 1fr); }
+.ui-phone .modal .nl-preview { position: static; background: #383838; color: #fff; border: 1px solid #4A4A4A; }
+.ui-phone .modal .nl-preview b { color: #fff; font-size: 1.15rem; }
+.ui-phone .modal .nl-preview .muted, .ui-phone .modal .nl-preview small { color: #CFCFCF !important; }
+.ui-phone .modal .nl-preview .baby svg { width: 110px; height: 110px; }
+.ui-phone .modal .chips.selectable .chip { background: #3A3A3A !important; color: #EDEDED !important; border: 1px solid #555 !important; }
+.ui-phone .modal .chips.selectable .chip.on, .ui-phone .modal .chips.selectable .chip[aria-pressed="true"] { background: var(--ph-grad) !important; color: #fff !important; border-color: transparent !important; }
+.ui-phone .modal .chip { background: #3A3A3A; color: #EDEDED; }
+.ui-phone .ph-card .salary, .ui-phone .ph-card .money-big, .ui-phone .ph-card .gold-text { color: #E8574C !important; font-weight: 800; }
+.ui-phone .ph-card, .ui-phone .sheet { --sun: #D9822B; }
+/* narrow phone column: heroes stack, no skyline behind the text */
+.ui-phone .ph-card .hero { flex-direction: column; text-align: center; background: #FDEDEC !important; border: 3px solid #F4D9D7; border-radius: 26px; }
+.ui-phone .ph-card .hero .h-art { display: none; }
+.ui-phone .ph-card .hero .h-portrait svg { width: 104px; height: 104px; }
+.ui-phone .ph-card .hero h1 { font-size: 1.5rem; font-weight: 800; color: #2E2E2E; }
+.ui-phone .ph-card .hero .h-sub { justify-content: center; flex-wrap: wrap; font-size: .85rem; }
+.ui-phone .ph-card .hero .chips { justify-content: center; }
+.ui-phone .ph-card .grid2, .ui-phone .ph-card .grid3 { grid-template-columns: minmax(0, 1fr) !important; }
+.ui-phone .ph-card .feature { grid-template-columns: minmax(0, 1fr); }
+.ui-phone .ph-card .feature > .art { min-height: 120px; max-height: 150px; }
+.ui-phone .ph-card .tabs, .ui-phone .ph-card .seg { flex-wrap: wrap; border-radius: 22px !important; }
+.ui-phone .ph-card .tabs.wrap { background: none !important; gap: 8px; padding: 0; }
+.ui-phone .ph-card .tabs.wrap .tab { background: #F3F3F3; border-radius: 999px; padding: 7px 12px; }
+/* everything inside a dark phone dialog reads light-on-dark */
+.ui-phone .modal { --bg: #2C2C2C; --bg0: #2C2C2C; --bg1: #333; --bg2: #383838; --bg3: #3A3A3A; --text: #F2F2F2; --text2: #CFCFCF; --text3: #A8A8A8; --line: #4A4A4A; }
+.ui-phone .modal .kv > div { background: #383838; }
+.ui-phone .modal .kv strong { color: #fff; }
+.ui-phone .modal strong, .ui-phone .modal b, .ui-phone .modal h3, .ui-phone .modal h4 { color: #fff; }
+/* short windows: the stats scroll away with the story instead of pinning half the screen */
+@media (max-height: 780px) { .ph-top { position: static; margin-top: 0; } }

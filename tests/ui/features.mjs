@@ -6,7 +6,7 @@ const shots = process.argv[2] || '/tmp/bl-shots3';
 fs.mkdirSync(shots, { recursive: true });
 const data = '/tmp/bl-data3-' + Date.now();
 const srv = spawn('dist/bl-linux', ['--no-browser', '--data', data], { stdio: ['ignore', 'pipe', 'pipe'] });
-const url = await new Promise((res) => srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1] + '&test=1'); }));
+const url = await new Promise((res) => srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1] + '&test=1&ui=' + (process.env.BL_UI || 'dashboard')); }));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
@@ -24,7 +24,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 const clear = async () => { for (let i = 0; i < 30; i++) { const m = page.locator('.modal-wrap:not(.closing)').last(); if (!(await m.count())) return; const b = m.locator('.modal-actions .btn:not(.locked)').first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); else { const c = m.locator('.close'); if (await c.count()) await c.click(); else return; } await page.waitForTimeout(60); } };
 await page.goto(url);
 // challenges from the title screen
-await page.getByRole('button', { name: 'Challenges' }).click();
+await page.getByRole('button', { name: /^Challenges/ }).click();
 await page.waitForTimeout(200);
 await page.screenshot({ path: `${shots}/01-challenges.png` });
 await page.locator('.modal .chal-card .btn', { hasText: 'Start a life' }).first().click();

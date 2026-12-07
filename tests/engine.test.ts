@@ -5,10 +5,10 @@ import { migrate } from '../src/engine/migrate.js';
 import { player, ageOf, price, netWorth } from '../src/engine/core.js';
 import { Rng, seedState } from '../src/engine/rng.js';
 import { meetsReq } from '../src/engine/education.js';
-import { taxOn, annuity } from '../src/engine/finance.js';
+import { taxOn, annuity, livingCost } from '../src/engine/finance.js';
 import { allEvents, queueEvent, resolveEvent, isEligible } from '../src/engine/events.js';
 import { ACTIVITIES, activityLock, runActivity } from '../src/engine/activities.js';
-import { interactionsFor, interact } from '../src/engine/relationships.js';
+import { interactionsFor, interact, killPerson } from '../src/engine/relationships.js';
 import { ACHIEVEMENTS } from '../src/content/achievements.js';
 import { TRACKS } from '../src/content/careers.js';
 import { playYear } from './autoplayer.js';
@@ -317,4 +317,41 @@ test('children at home never pay pet upkeep, and jobless adults at home owe no h
   const b2 = s2.ledger.length;
   advanceYear(s2);
   assert.equal(s2.ledger.slice(b2).filter((x) => x.cat === 'Living costs').length, 0, 'jobless adult at home was charged a household contribution');
+});
+
+test('harsh difficulty: living costs more for the player only', () => {
+  const mk = (difficulty: 'easy' | 'normal' | 'hard') => newGame({ seed: 991, startAge: 25, opts: { mode: 'classic', difficulty, gambling: true, crime: true } });
+  const [e, n, h] = (['easy', 'normal', 'hard'] as const).map((d) => { const s = mk(d); const p = player(s); p.home = { ...p.home, kind: 'owned' }; return livingCost(s, p); });
+  assert.ok(e! < n! && n! < h!, `${e} < ${n} < ${h}`);
+});
+
+test('a choice that became unaffordable is re-locked, and the event passes if nothing is left', () => {
+  const s = newGame({ seed: 77, startAge: 30 });
+  const p = player(s);
+  const d = allEvents().find((x) => x.id === 'busker')!;
+  p.cash = price(s, p.country, 1000);
+  assert.ok(queueEvent(s, d));
+  const ev = s.pending[s.pending.length - 1]!;
+  const tip = ev.choices.findIndex((c) => /tip/i.test(c.label));
+  assert.ok(tip >= 0 && !ev.choices[tip]!.locked);
+  p.cash = 0; // spent the money before answering
+  const r = resolveEvent(s, ev.uid, tip);
+  assert.match(r!.text, /need/i);
+  const again = s.pending.find((x) => x.uid === ev.uid);
+  if (again) assert.ok(again.choices[tip]!.locked, 'the tip is now shown as locked');
+  assert.equal(p.cash, 0);
+});
+
+test('an NPC business owner’s death passes the business to family', () => {
+  const s = newGame({ seed: 4243, startAge: 30, wealth: 4 });
+  const p = player(s);
+  const mum = s.people[p.parents[0]!]!;
+  mum.cash += price(s, mum.country, 3_000_000);
+  p.cash += price(s, p.country, 2_000_000);
+  foundBusiness(s, p, 'cafe', 'cash', 'Family Café');
+  const b = ownedBusinesses(s, p)[0]!;
+  b.ownerId = mum.id; // the café belongs to mum
+  killPerson(s, mum, 'Old age');
+  assert.equal(b.ownerId, p.id);
+  for (const e of checkInvariants(s)) assert.fail(e);
 });

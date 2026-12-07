@@ -1,3 +1,4 @@
+import { itemEmoji, shopEmoji } from '../emoji.js';
 // Conversations, possessions & rooms, and the shops in town.
 import type { Item } from '../../engine/itypes.js';
 import { fullName, money, person, ageOf } from '../../engine/core.js';
@@ -44,7 +45,7 @@ function itemRow(it: Item, actions: HTMLElement[]): HTMLElement {
   const s = S(); const p = P();
   const d = def(it);
   const v = resaleValue(s, it, p.country);
-  return h('div', { class: 'li item-row' }, ti(d.slot ? I.user : d.cat === 'food' || d.cat === 'drink' ? I.chef : d.cat === 'tool' ? I.hammer : d.cat === 'collectible' || d.cat === 'art' ? I.gem : d.cat === 'book' ? I.book : I.bag, it.eq ? 'var(--mint-d)' : 'var(--slate-d)'),
+  return h('div', { class: 'li item-row' }, ti(d.slot ? I.user : d.cat === 'food' || d.cat === 'drink' ? I.chef : d.cat === 'tool' ? I.hammer : d.cat === 'collectible' || d.cat === 'art' ? I.gem : d.cat === 'book' ? I.book : I.bag, it.eq ? 'var(--mint-d)' : 'var(--slate-d)', '', itemEmoji(d.name, d.cat)),
     h('button', { class: 'linkish', style: 'flex:1;min-width:0;text-align:left', onclick: () => inspect(it) }, h('b', null, `${it.qty > 1 ? it.qty + ' × ' : ''}${itemName(it)}`),
       h('div', { class: 'muted small' }, [it.eq ? `Wearing (${SLOT_NAME[it.eq]})` : '', `quality ${it.q}`, `condition ${it.cond}`, v ? `worth ~${money(s, v)}` : '', isSpoiled(s, it) ? 'SPOILED' : ''].filter(Boolean).join(' · '))),
     ...actions);
@@ -112,8 +113,8 @@ export function townScreen(): HTMLElement {
   const owner = person(s, pick.ownerId);
   const mineToSell = Object.values(s.world.items).filter((it) => it.owner === p.id && sellOffer(s, pick, it) > 0);
   return h('div', { class: 'screen stack' },
-    h('div', { class: 'tile-grid' }, shops.map((sh) => h('button', { class: `tile-btn ${sh.id === pick.id ? 'active' : ''}`, style: '--c:var(--amber-d)', onclick: () => { app.tab.town = sh.id; app.render(); } }, ti(I.store, 'var(--amber-d)'), h('span', null, sh.name), h('small', { class: 'muted' }, SHOP_TYPE[sh.type]?.name ?? '')))),
-    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.store, 'var(--amber-d)'), h('div', { style: 'flex:1' }, h('h3', null, pick.name), h('div', { class: 'muted small' }, `${SHOP_TYPE[pick.type]?.name} · ${p.city} · run by ${owner ? fullName(owner) : 'new owners'} since ${pick.opened} · reputation ${pick.rep}`)), h('span', { class: 'chip' }, `${stock.length} lines in stock`)),
+    h('div', { class: 'tile-grid' }, shops.map((sh) => h('button', { class: `tile-btn ${sh.id === pick.id ? 'active' : ''}`, style: '--c:var(--amber-d)', onclick: () => { app.tab.town = sh.id; app.render(); } }, ti(I.store, 'var(--amber-d)', '', shopEmoji(sh.type)), h('span', null, sh.name), h('small', { class: 'muted' }, SHOP_TYPE[sh.type]?.name ?? '')))),
+    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.store, 'var(--amber-d)', '', shopEmoji(pick.type)), h('div', { style: 'flex:1' }, h('h3', null, pick.name), h('div', { class: 'muted small' }, `${SHOP_TYPE[pick.type]?.name} · ${p.city} · run by ${owner ? fullName(owner) : 'new owners'} since ${pick.opened} · reputation ${pick.rep}`)), h('span', { class: 'chip' }, `${stock.length} lines in stock`)),
       h('p', { class: 'muted small' }, 'Stock is limited and sells out; the shop restocks from its suppliers once a year, paying for it from its own till.'),
       stock.length ? h('div', { class: 'list' }, stock.map((it) => itemRow(it, [btn(`Buy ${money(s, askPrice(s, pick, it))}`, () => { act(() => buy(s, p, pick.id, it.id, 1), { title: pick.name }); sfx('money'); }, { cls: 'small primary', disabled: buyLock(s, p, pick, it, 1) ?? false })]))) : h('p', { class: 'muted' }, 'Sold out — come back next year.')),
     SHOP_TYPE[pick.type]?.buys ? h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.coin, 'var(--sun-d)'), h('h3', null, `Sell to ${pick.name}`)),

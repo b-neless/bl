@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-2f81f7">
+<img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,16 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.5.0 — a new look, and harsh by default
+
+* **Phone-style design** — the game is laid out like a phone app: your bank balance up top, you and your stats over the story of your life, big list cards, a round back button, and a bottom bar with a raised **+ Age** button. Events are dark cards with coral answers. It works at every window size and fills the screen on a phone. (Prefer the old dashboard? Settings → Look & feel.)
+* **Harsh & realistic by default** — bills and children cost more, neglected people drift away faster, bad work gets you fired, recessions bite, and your body gives out sooner. Normal and Gentle are one click away when you start a life.
+
+| | | |
+|---|---|---|
+| ![Your life](docs/screenshots/phone-home.png) | ![An event](docs/screenshots/phone-event.png) | ![Activities](docs/screenshots/phone-activities.png) |
+| ![Title screen](docs/screenshots/phone-title.png) | ![Jobs](docs/screenshots/phone-job.png) | ![Medieval Life](docs/screenshots/phone-medieval.png) |
 
 ## New in 0.4.0 — Project Infinity, first stage
 

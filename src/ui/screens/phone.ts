@@ -1,0 +1,99 @@
+// Phone-style home screens: character row, stat card, life log and menu cards.
+import type { Person, JournalYear } from '../../engine/types.js';
+import { ageOf, fullName, money, netWorth } from '../../engine/core.js';
+import { jobTitle } from '../../engine/career.js';
+import { h } from '../dom.js';
+import { app, S, P, go, skipAhead } from '../app.js';
+import { avatarSvg, exprFor } from '../avatar.js';
+import { classifyLine, CAT } from '../classify.js';
+import { STAT_EMOJI, emojiOf } from '../emoji.js';
+import { ACHIEVEMENTS } from '../../content/achievements.js';
+
+/** A tappable list card: emoji, bold title, subtitle, chevron (or a value on the right). */
+export function cardRow(emoji: string, title: string, sub: string, onclick: () => void, right?: string, locked?: string): HTMLElement {
+  return h('button', { class: `ph-row ${locked ? 'locked' : ''}`, type: 'button', title: locked ?? '', 'aria-disabled': locked ? 'true' : undefined, onclick: () => { if (!locked) onclick(); } },
+    h('span', { class: 'ph-row-e', 'aria-hidden': 'true' }, emoji),
+    h('span', { class: 'ph-row-t' }, h('b', null, title), h('small', null, locked ?? sub)),
+    right ? h('span', { class: 'ph-row-v' }, right) : h('span', { class: 'ph-row-c', 'aria-hidden': 'true' }, '›'));
+}
+
+export function occupationOf(p: Person): string {
+  const s = S();
+  const age = ageOf(s, p);
+  if (!p.alive) return `Died aged ${age}`;
+  if (s.era === 'medieval') return p.trade ?? (age < 14 ? 'Child' : 'Villager');
+  if (p.home.kind === 'prison') return 'Inmate';
+  if (p.fameCareer) return p.fameCareer.title;
+  const j = jobTitle(p);
+  if (j) return j;
+  if (age < 5) return age < 1 ? 'Newborn' : 'Toddler';
+  if (p.edu.current) return age < 18 ? 'Student' : 'University student';
+  if (p.flags.retired) return 'Retired';
+  return age < 18 ? 'Kid' : 'Unemployed';
+}
+
+export function charRow(): HTMLElement {
+  const s = S(); const p = P();
+  const age = ageOf(s, p);
+  return h('div', { class: 'ph-who' },
+    h('button', { class: 'ph-face', 'aria-label': 'Open character sheet', onclick: () => go('character'), html: avatarSvg(p, age, { size: 64, dead: !p.alive, expr: exprFor(p.stats.happiness, !p.alive) }) }),
+    h('div', { class: 'ph-who-t' }, h('b', null, fullName(p)), h('small', null, `💼 ${occupationOf(p)} · ${age} ${age === 1 ? 'year' : 'years'} old`)),
+    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : 'Bank Balance')));
+}
+
+export function statCard(rows: [string, string, number][]): HTMLElement {
+  return h('div', { class: 'ph-stats', role: 'group', 'aria-label': 'Stats' }, rows.map(([key, label, v]) => {
+    const val = Math.max(0, Math.min(100, Math.round(v)));
+    const tone = key === 'stress' ? (val > 60 ? 'low' : 'good') : val < 25 ? 'low' : val < 50 ? 'mid' : 'good';
+    return h('div', { class: `ph-stat ${tone}`, role: 'meter', 'aria-label': label, 'aria-valuenow': String(val), 'aria-valuemin': '0', 'aria-valuemax': '100' },
+      h('span', { class: 'ph-stat-l' }, h('i', { 'aria-hidden': 'true' }, STAT_EMOJI[key] ?? '•'), label), h('span', { class: 'ph-stat-v' }, `${val}%`),
+      h('span', { class: 'ph-stat-b' }, h('span', { style: `width:${val}%` })));
+  }));
+}
+
+function yearBlock(y: JournalYear): HTMLElement {
+  return h('section', { class: 'ph-yr' }, h('h3', null, `Age ${y.age} `, h('small', null, `· ${y.year}`)),
+    y.lines.length ? y.lines.map((l) => {
+      const c = classifyLine(l.t, l.tone);
+      const e = emojiOf(CAT[c.cat].icon) ?? '•';
+      return h('p', { class: `ph-ln ${l.tone ?? ''}` }, h('i', { 'aria-hidden': 'true' }, c.ms ? '🌟' : e), h('span', null, l.t));
+    }) : h('p', { class: 'ph-ln quiet' }, h('i', null, '🌙'), h('span', null, 'A quiet year.')));
+}
+
+let showAll = false;
+export function lifeLog(): HTMLElement {
+  const s = S();
+  const years = s.journal;
+  const shown = showAll ? years : years.slice(-12);
+  return h('div', { class: 'ph-log', 'aria-live': 'polite' },
+    years.length > shown.length ? h('button', { class: 'ph-more', onclick: () => { showAll = true; app.render(); } }, `Show ${years.length - shown.length} earlier years`) : null,
+    shown.map(yearBlock));
+}
+
+export function phoneLife(): HTMLElement {
+  const s = S(); const p = P();
+  const n = ACHIEVEMENTS.length;
+  const got = Object.keys(s.achievements).length;
+  const el = h('div', { class: 'screen ph-home' },
+    h('div', { class: 'ph-top' }, charRow(),
+      statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),
+    lifeLog(),
+    p.alive ? h('div', { class: 'ph-skip' }, h('span', null, 'Skip ahead'), [3, 5, 10].map((y) => h('button', { onclick: () => skipAhead(y) }, `${y} years`))) : null,
+    h('div', { class: 'ph-list' },
+      cardRow('🎒', 'Possessions & Home', 'What you carry, your rooms and cupboards', () => go('bag')),
+      cardRow('🏙️', 'Shops in Town', 'Real shops with limited stock', () => go('town')),
+      cardRow('🩺', 'Health', 'Doctors, conditions and treatment', () => go('health')),
+      cardRow('👛', 'Finances', `Net worth ${money(s, netWorth(s, p))}`, () => go('money')),
+      cardRow('🏆', 'Achievements', `${got} of ${n} earned`, () => go('achievements')),
+      cardRow('⏳', 'Time Machine', 'Rewind to any year', () => go('time')),
+      cardRow('⚡', 'Infinity Mode', 'Optional sandbox and editors', () => go('infinity'))));
+  requestAnimationFrame(() => { const m = document.getElementById('main'); if (m && app.screen === 'life') m.scrollTop = Math.max(0, (el.querySelector('.ph-log') as HTMLElement | null)?.offsetTop ?? 0) + ((el.querySelector('.ph-log') as HTMLElement | null)?.offsetHeight ?? 0) - m.clientHeight + 140; });
+  return el;
+}
+
+/** Medieval home: the same header pieces above the Today screen. */
+export function phoneMedHeader(): HTMLElement[] {
+  const p = P();
+  const n = p.needs ?? { food: 0, drink: 0, energy: 0, warmth: 0, clean: 0 };
+  return [charRow(), statCard([['health', 'Health', p.stats.health], ['food', 'Food', n.food], ['energy', 'Energy', n.energy], ['warmth', 'Warmth', n.warmth]])];
+}

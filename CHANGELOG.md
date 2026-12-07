@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0 — 2026-12-07 — Phone Life look, harsh by default
+- **New look**: the whole game now sits in a phone-shaped card on a coral gradient — a bank-balance header, a character row and stat card on top of your life story, list cards with big emoji and a chevron, a round back button on every sub-screen, and a bottom bar with a raised round **+ Age** button (it becomes **+ Day** in Medieval Life and **Event**/**Legacy** when it needs you). Events and results are dark cards with a coral border and full-width coral answers. Every screen and dialog follows it, at every window size, down to a full-screen phone layout. The old dashboard is still in Settings → Look & feel.
+- Emoji icons everywhere in the new look, including per-shop and per-item icons (a knife looks like a knife).
+- The title screen is a list of cards: continue, new life, Medieval Life, saved lives, challenges, import, settings.
+- **Harsh & realistic is the default difficulty** for new lives (Normal and Gentle are still there). Harsh now means more than a higher chance of dying: living costs and raising children cost more, relationships you neglect cool faster, poor work gets you fired sooner and recessions lay off more people. Other people's lives are not affected.
+
+### Fixed
+- An event choice that was affordable when the event appeared but not when you answered it stayed clickable forever and could leave the event stuck; choices are now re-checked, and the event passes if none is left.
+- When someone other than you died owning a business, it stayed registered to a dead person; it now passes to their family (to you first, if you are family) or closes.
+- Stats locked in Infinity Mode could still drop between birthdays (for example after answering an event); a lock now holds at every change.
+- Tipping a busker or sending a wedding gift no longer works with an empty wallet.
+- On phones, the header and bottom bar could be pushed off screen; the layout now always fits.
+
 ## 0.4.0 — 2026-12-07 — Project Infinity, first stage
 - **Medieval Life** (England, 1340): daily clock, weather, needs, household meals from real stores, open-field strips with rotation, sowing to threshing, livestock, 30 recipes, village and town markets with supply-driven prices, rent, week-work, fines, the king's fifteenth, leasing land, buying freedom, marriage, births, heirs, foraging, poaching, the Black Death in Historical Mode, and an automated routine.
 - **Infinity Mode**: 45 independent switches and actions, 10 presets plus your own, favourites, search, undo, stat locks, character and relationship editors, NPC resurrection, item spawner. Separate sandbox medal record.

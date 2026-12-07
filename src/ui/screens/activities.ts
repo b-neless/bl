@@ -1,3 +1,4 @@
+import { emojiOf, phoneUI } from '../emoji.js';
 // Activity library and health centre.
 import { ageOf, money } from '../../engine/core.js';
 import { ACTIVITIES, activityLock, runActivity, type Activity } from '../../engine/activities.js';
@@ -62,7 +63,7 @@ export function activitiesScreen(): HTMLElement {
       const open = ACTIVITIES.filter((a) => a.cat === c && !activityLock(s, p, a)).length;
       return h('button', { class: 'cat-card', style: `--c:${col}`, onclick: () => go('activities', c) },
         h('span', { class: 'cc-art', html: artFn() }),
-        h('span', { class: 'cc-body' }, h('span', { class: 'cc-ic' }, svg(ic)), h('b', null, c), h('small', null, blurb), h('small', null, `${open}/${n} available`)));
+        h('span', { class: 'cc-body' }, h('span', { class: 'cc-ic' }, phoneUI() ? h('span', { class: 'cc-emo' }, emojiOf(ic) ?? '✨') : svg(ic)), h('b', null, c), h('small', null, blurb), h('small', null, `${open}/${n} available`)));
     })));
 }
 

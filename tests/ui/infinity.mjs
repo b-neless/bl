@@ -8,7 +8,7 @@ const shots = process.argv[2] || '/tmp/bl-shots-inf';
 const data = '/tmp/bl-data-inf-' + Date.now();
 fs.mkdirSync(shots, { recursive: true });
 const srv = spawn('dist/bl-linux', ['--no-browser', '--data', data], { stdio: ['ignore', 'pipe', 'pipe'] });
-const url = await new Promise((res, rej) => { srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error('no url')), 8000); });
+const url = await new Promise((res, rej) => { srv.stdout.on('data', (d) => { const m = String(d).match(/BL_URL=(\S+)/); if (m) res(m[1] + '&test=1&ui=' + (process.env.BL_UI || 'dashboard')); }); setTimeout(() => rej(new Error('no url')), 8000); });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const errors = [];
@@ -35,7 +35,7 @@ async function goScreen(id) {
 await page.goto(url);
 await page.waitForSelector('.title-screen');
 // ---- modern life with the new systems
-await page.getByRole('button', { name: /^New life/ }).click();
+await page.getByRole('button', { name: /^New life/i }).click();
 await page.locator('.modal select').filter({ hasText: '18 — adulthood' }).first().selectOption('18');
 await page.getByRole('button', { name: /Be born/ }).click();
 await page.waitForSelector('.timeline');

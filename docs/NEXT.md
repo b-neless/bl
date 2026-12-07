@@ -11,7 +11,7 @@ Answers to the design questions:
 - Realism priorities: money pressure, body & health, consequences, relationships.
 
 Stages (each ends with tests, a build and delivery):
-1. BitLife-style redesign + polish pass + harsh default.            
+1. Phone-style redesign (from the player's mock) + polish pass + harsh default. **Done in 0.5.0.**
 2. Phone: messages & calls, social feed, video channel, dating app.
 3. Playable jobs: shift framework for every career family + deep decks for the four named families.
 4. Live-a-day for modern life + needs, weather, addiction/mental health, reputation.

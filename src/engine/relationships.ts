@@ -5,6 +5,7 @@ import type { GameState, Person, RelKind, Gender } from './types.js';
 import {
   R, ageOf, log, stat, ext, mod, feel, relate, remember, memoryWeight, fullName, heShe, himHer, hisHer, cap,
   pay, price, money, person, hasTrait, use, diminish, relLabel,
+  diffMul,
 } from './core.js';
 import { makeNPC, makePerson, linkNewbornToFamily, pickName } from './people.js';
 import { dropRel } from './education.js';
@@ -532,7 +533,7 @@ export function relationsTick(s: GameState, p: Person): void {
     const together = (age < 18 && r.kind === 'parent') || (r.kind === 'child' && ageOf(s, o) < 18) || !!o.flags.livesWithPlayer;
     const base = ({ parent: 62, child: 66, sibling: 52, grandparent: 60, grandchild: 62, spouse: 60, partner: 54, fiance: 58, bestfriend: 52, friend: 40, classmate: 34, coworker: 36, boss: 40, rival: 12, ex: 22, cellmate: 30 } as Record<string, number>)[r.kind] ?? 40;
     const neglect = together ? 0 : ['friend', 'classmate', 'coworker', 'cellmate', 'bestfriend'].includes(r.kind) ? Math.min(32, gap * 5) : ['partner', 'fiance', 'spouse'].includes(r.kind) ? Math.min(28, gap * 4) : Math.min(15, gap * 1.5);
-    const loyal = 1 - mod(o, 'loyalty') * 0.5;
+    const loyal = (1 - mod(o, 'loyalty') * 0.5) * diffMul(s, p, 0.7, 1.35);
     if (back) {
       const target = clamp(base + (together ? 8 : 0) - neglect * loyal + Math.max(-40, Math.min(30, memoryWeight(s, o, p.id) * 1.5)));
       back.aff = Math.round(clamp(back.aff + (target - back.aff) * (back.aff > target ? 0.18 : 0.1)));
@@ -658,6 +659,16 @@ export function killPerson(s: GameState, o: Person, cause: string): void {
     }
   }
   for (const pet of Object.values(s.pets)) if (pet.ownerId === o.id && pet.alive) pet.ownerId = pl.id;
+  // a dead owner's businesses pass to family (the player first, if they are family), or close
+  const family = [o.spouseId, ...o.children].map((id) => person(s, id)).filter((x): x is Person => !!x && x.alive);
+  const heir = family.find((x) => x.id === pl.id) ?? family[0];
+  for (const b of Object.values(s.businesses)) {
+    if (b.ownerId !== o.id || b.closed) continue;
+    if (heir) {
+      b.ownerId = heir.id;
+      if (heir.id === pl.id) log(s, `I inherited ${b.name} from ${o.first}.`, 'big');
+    } else { b.closed = s.year; b.closedReason = 'Owner died without heirs'; }
+  }
   if (pl.spouseId === o.id) delete pl.spouseId;
 }
 function rng0(s: GameState, a: number, b: number): number { return R(s).int(a, b); }

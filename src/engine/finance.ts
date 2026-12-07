@@ -2,7 +2,7 @@ import { cheatOn } from './cheatflags.js';
 // Personal finance, taxes, loans, property, vehicles, investments and the economy.
 import { clamp } from './rng.js';
 import type { GameState, Person, Economy, Asset, Loan } from './types.js';
-import { R, ageOf, log, stat, price, wage, pay, newId, money, toUsd, localFxFactor, player } from './core.js';
+import { R, ageOf, log, stat, price, wage, pay, newId, money, toUsd, localFxFactor, player, diffMul } from './core.js';
 import { country } from '../content/world.js';
 import { SECURITIES, HOME_BY_ID, VEHICLE_BY_ID, ITEM_BY_ID, RENTALS, PETS } from '../content/catalog.js';
 import { track } from '../content/careers.js';
@@ -115,8 +115,8 @@ export interface FinanceSummary { gross: number; tax: number; net: number; livin
 
 export function livingCost(s: GameState, p: Person): number {
   const age = ageOf(s, p);
-  if (age < 18 || p.home.kind === 'parents' || p.home.kind === 'prison') return age >= 18 && p.home.kind === 'parents' ? price(s, p.country, 2500) : 0;
-  return price(s, p.country, 9000);
+  if (age < 18 || p.home.kind === 'parents' || p.home.kind === 'prison') return age >= 18 && p.home.kind === 'parents' ? Math.round(price(s, p.country, 2500) * diffMul(s, p, 0.8, 1.2)) : 0;
+  return Math.round(price(s, p.country, 9000) * diffMul(s, p, 0.8, 1.25));
 }
 
 export function financeTick(s: GameState, p: Person, salary: number): FinanceSummary {
@@ -171,7 +171,7 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
   }
   const kids = p.children.map((id) => s.people[id]).filter((ch): ch is Person => !!ch && ch.alive && ageOf(s, ch) < 18 && ch.parents.includes(p.id));
   if (kids.length && !noBills) {
-    const cost = kids.length * price(s, p.country, 6500);
+    const cost = Math.round(kids.length * price(s, p.country, 6500) * diffMul(s, p, 0.85, 1.2));
     pay(s, p, -cost, 'Children', `Raising ${kids.length} child${kids.length > 1 ? 'ren' : ''}`);
     sum.living += cost;
   }
