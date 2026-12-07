@@ -1260,6 +1260,7 @@ button.status-chip:hover { background: var(--bg3); }
 .ui-phone .modal-wrap { background: rgba(20, 20, 20, .55); }
 .ui-phone .modal { background: #2C2C2C !important; color: #fff !important; border: 5px solid #FF7A7A !important; border-radius: 34px !important; box-shadow: 0 24px 60px rgba(0, 0, 0, .45) !important; max-width: min(420px, 92vw); text-align: center; overflow: hidden; }
 .ui-phone .modal.wide { max-width: min(560px, 94vw); text-align: left; }
+.modal .ph-emo { display: block; font-size: 2.4rem; line-height: 1; text-align: center; padding: 20px 0 2px; }
 .ui-phone .modal .ph-emo { font-size: 2.6rem; line-height: 1; padding: 22px 0 0; }
 .ui-phone .modal .modal-head { justify-content: center; padding-top: 12px; border: 0; background: none; }
 .ui-phone .modal.wide .modal-head { justify-content: flex-start; }

@@ -11,6 +11,7 @@ import { SHIFT_CARDS } from '../content/shifts.js';
 import { shiftNames, SHIFT_HOOKS, SHIFT_FX } from './shifts.js';
 import { SPECIES, SPECIES_BY_ID, LEGACY_ANIMALS, EXHIBITIONS, EXHIBITION_BY_ID, MARKET_PIECES } from '../content/venues.js';
 import { INDUSTRY_BY_ID } from '../content/business.js';
+import { opsActions, opsAct, opsYear, hotelOf, airlineOf } from './operations.js';
 
 const COLD = new Set(['gb', 'ie', 'ca', 'ru', 'se', 'no', 'fi', 'dk', 'de', 'nl', 'be', 'pl', 'ch', 'at', 'is', 'cz', 'us', 'kr', 'jp', 'cn']);
 const DISPLAYABLE = new Set(['collectible', 'art', 'jewellery', 'coin', 'book']);
@@ -85,6 +86,7 @@ export function venueActions(s: GameState, p: Person, b: Business): VenueAction[
     for (const it of displayable(s, p)) out.push({ id: `m_display:${it.id}`, label: `Put your ${itemName(it).toLowerCase()} on display`, group: 'Lend from your own collection', detail: `worth ≈ ${money(s, it.appraised ?? resaleValue(s, it, p.country))}` });
     MARKET_PIECES.forEach((mp, i) => { if (m.pieces.some((x) => x.name === mp.name)) return; const c = usd(s, b, mp.value); out.push({ id: `m_buy:${i}`, label: `Buy ${mp.name.charAt(0).toLowerCase() + mp.name.slice(1)}`, group: 'Acquire on the art market', detail: money(s, c), ...(fund(c) ? { locked: fund(c)! } : once('buy') ? { locked: 'One acquisition a year.' } : {}) }); });
   }
+  for (const a of opsActions(s, p, b)) out.push(a.id === 'v_day' && dayLock && s.shift?.kind !== 'venue' ? { ...a, locked: dayLock, hint: `${VENUE_DAYS_PER_YEAR - useCount(s, `venueday:${b.id}`)} left this year` } : a.id === 'v_day' ? { ...a, hint: `${VENUE_DAYS_PER_YEAR - useCount(s, `venueday:${b.id}`)} left this year` } : a);
   return out;
 }
 
@@ -104,6 +106,7 @@ export function venueAct(s: GameState, p: Person, b: Business, id: string): stri
   const z = b.zoo; const m = b.museum;
   const done = (k: string) => use(s, `venue:${b.id}:${k}`);
   let out = 'Done.';
+  if (/^[ha]_/.test(verb!)) return opsAct(s, p, b, id);
   switch (verb) {
     case 'v_day': out = startVenueDay(s, p, b); break;
     case 'z_security': spend(usd(s, b, 150000), 'Security'); done('security'); z!.security = Math.min(100, z!.security + 20); out = 'New fences, double-gated enclosures, keeper radios and CCTV.'; break;
@@ -180,7 +183,9 @@ export function returnDisplays(s: GameState, b: Business): void {
 }
 
 // ------------------------------------------------------------ the year at the zoo or museum
-export function venueYear(s: GameState, b: Business, isPlayer: boolean): { boost: number; cost: number; news: string[] } | undefined {
+export function venueYear(s: GameState, b: Business, isPlayer: boolean): { boost: number; cost: number; news: string[]; revenue?: number; staffNeed?: number } | undefined {
+  const ops = opsYear(s, b, isPlayer);
+  if (ops) return ops;
   const z = zooOf(s, b);
   const m = museumOf(s, b);
   if (!z && !m) return undefined;
@@ -289,11 +294,12 @@ export function startVenueDay(s: GameState, p: Person, b: Business): string {
   if (lock) return lock;
   const rng = R(s);
   use(s, `venueday:${b.id}`);
-  const deck = b.zoo ? 'zoo_day' : 'museum_day';
+  hotelOf(s, b); airlineOf(s, b);
+  const deck = b.zoo ? 'zoo_day' : b.museum ? 'museum_day' : b.hotel ? 'hotel_day' : 'airline_day';
   const pool = SHIFT_CARDS.filter((c) => c.deck === deck);
   const cards = rng.shuffle(pool.map((c) => c.id)).slice(0, 3);
   const names = shiftNames(s, p);
-  names.opp = b.zoo ? (SPECIES_BY_ID[rng.pick(b.zoo.animals)?.sp ?? 'meerkat']?.name.toLowerCase() ?? 'animals') : (rng.pick(b.museum?.pieces.filter((x) => !x.exposed) ?? [])?.name ?? 'your finest piece');
+  names.opp = b.zoo ? (SPECIES_BY_ID[rng.pick(b.zoo.animals)?.sp ?? 'meerkat']?.name.toLowerCase() ?? 'animals') : b.museum ? (rng.pick(b.museum.pieces.filter((x) => !x.exposed))?.name ?? 'your finest piece') : b.airline ? (rng.pick(b.airline.routes)?.city ?? 'the hub') : 'Room 214';
   s.shift = {
     kind: 'venue', track: b.id, decks: [deck], cards, step: 0, score: 0, ok: 0, perf: 0, earned: 0, names, notes: [],
     tier: Math.round(clamp(40 + (s.year - b.founded) * 2 + (p.stats.smarts - 50) / 4)),

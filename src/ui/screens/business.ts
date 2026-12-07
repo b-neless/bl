@@ -10,6 +10,9 @@ import { playMinigame } from '../minigames.js';
 import { industryArt, eventArt } from '../art.js';
 import { zooOf, museumOf, venueActions, venueAct } from '../../engine/venues.js';
 import { SPECIES_BY_ID, EXHIBITION_BY_ID } from '../../content/venues.js';
+import { hotelOf, airlineOf, opsSummary } from '../../engine/operations.js';
+import { AMENITY_BY_ID, AIRCRAFT_BY_ID, ROOM_KINDS } from '../../content/operations.js';
+import { COUNTRY_BY_ID as CBI } from '../../content/world.js';
 import { playShift } from './shift.js';
 
 const SECTOR: Record<string, [string, string]> = {
@@ -98,6 +101,8 @@ function detail(b: Business): HTMLElement {
   const groups = [...new Set(acts.map((a) => a.group))];
   const last = b.history[b.history.length - 1];
   const util = last && last.demand ? Math.round((last.revenue / last.demand) * 100) : 0;
+  // hotels and airlines measure demand in beds and seats, not in staff capacity
+  const fill = ind.special === 'hotel' ? { k: 'Occupancy', v: b.hotel?.occupancy ?? 0 } : ind.special === 'airline' ? { k: 'Seats filled', v: b.airline?.routes.length ? Math.round(b.airline.routes.reduce((t2, r) => t2 + r.load, 0) / b.airline.routes.length) : 0 } : undefined;
   return h('div', { class: 'screen' },
     h('button', { class: 'back', onclick: () => { app.query.biz = ''; app.render(); } }, svg(I.back), 'All businesses'),
     h('div', { class: 'feature', style: 'margin-bottom:14px' }, art(industryArt(ind.id)),
@@ -113,8 +118,10 @@ function detail(b: Business): HTMLElement {
           h('div', null, ti(I.people, 'var(--sky-d)', 's'), h('div', null, h('small', null, 'Team'), h('strong', null, `${b.staff} · pay ${b.wageLevel < 1 ? 'below' : b.wageLevel > 1 ? 'above' : 'at'} market`))),
           h('div', null, ti(I.coin, 'var(--sun-d)', 's'), h('div', null, h('small', null, 'Prices'), h('strong', null, b.priceLevel < 1 ? 'Budget' : b.priceLevel > 1 ? 'Premium' : 'Standard'))),
           h('div', null, ti(I.building, 'var(--teal-d)', 's'), h('div', null, h('small', null, 'Sites'), h('strong', null, String(b.branches)))),
-          h('div', null, ti(I.target, util < 95 && last ? 'var(--amber-d)' : 'var(--mint-d)', 's'), h('div', null, h('small', null, 'Demand met'), h('strong', null, last ? `${Math.min(100, util)}%` : '—')))),
-        last && util < 95 ? h('p', { class: 'muted small' }, 'Hire more staff to serve every customer.') : null,
+          fill
+            ? h('div', null, ti(I.target, fill.v < 65 && last ? 'var(--amber-d)' : 'var(--mint-d)', 's'), h('div', null, h('small', null, fill.k), h('strong', null, last ? `${fill.v}%` : '—')))
+            : h('div', null, ti(I.target, util < 95 && last ? 'var(--amber-d)' : 'var(--mint-d)', 's'), h('div', null, h('small', null, 'Demand met'), h('strong', null, last ? `${Math.min(100, util)}%` : '—')))),
+        !fill && last && util < 95 ? h('p', { class: 'muted small' }, 'Hire more staff to serve every customer.') : null,
         b.upgrades.length ? h('div', { class: 'chips', style: 'margin-top:8px' }, b.upgrades.map((u) => h('span', { class: 'chip good' }, svg(I.check), u))) : null,
         b.collection.length ? [h('h4', null, ind.special === 'zoo' ? 'Animals' : ind.special === 'museum' ? 'Exhibits' : 'Attractions'), h('div', { class: 'chips' }, b.collection.map((c) => h('span', { class: 'chip gold' }, c)))] : null),
       h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.chart, 'var(--sky-d)'), h('h3', null, 'Trading history')), chart(b))),
@@ -135,15 +142,30 @@ function venuePanel(b: Business): HTMLElement | null {
   const s = S(); const p = P();
   const z = zooOf(s, b);
   const m = museumOf(s, b);
-  if (!z && !m) return null;
+  const ho = hotelOf(s, b);
+  const al = airlineOf(s, b);
+  if (!z && !m && !ho && !al) return null;
   const acts = venueActions(s, p, b);
   const groups = [...new Set(acts.map((a) => a.group))];
   const run = (id: string) => {
     let r = '';
     act(() => { r = venueAct(s, p, b, id); return ''; }, { quiet: true });
     if (r === 'VENUE') { playShift('venue'); return; }
-    modal({ title: z ? b.name : b.name, emoji: z ? '🦒' : '🏛️', body: h('p', { class: 'event-text' }, r), actions: [{ label: 'Continue', cls: 'primary' }] });
+    modal({ title: b.name, emoji: z ? '🦒' : m ? '🏛️' : ho ? '🛎️' : '✈️', body: h('p', { class: 'event-text' }, r), actions: [{ label: 'Continue', cls: 'primary' }] });
   };
+  if (ho || al) {
+    const facts = opsSummary(s, b);
+    const list2 = ho
+      ? h('div', { class: 'list' }, ...(Object.keys(ROOM_KINDS) as (keyof typeof ROOM_KINDS)[]).map((k) => h('div', { class: 'li venue-li' }, h('span', { class: 'rb-emo' }, k === 'suite' ? '👑' : k === 'deluxe' ? '🛏️' : '🚪'), h('div', { style: 'flex:1' }, h('b', null, `${ROOM_KINDS[k].name}: ${ho.rooms[k] * b.branches}`)))),
+        ho.amenities.length ? h('div', { class: 'li venue-li' }, h('span', { class: 'rb-emo' }, '✨'), h('div', { style: 'flex:1' }, h('b', null, 'Amenities'), h('div', { class: 'muted small' }, ho.amenities.map((x) => AMENITY_BY_ID[x]?.name ?? x).join(' · ')))) : null)
+      : h('div', { class: 'list' }, al!.routes.length ? al!.routes.map((r) => { const pl = al!.fleet.find((x) => x.id === r.plane); return h('div', { class: 'li venue-li' }, h('span', { class: 'rb-emo' }, '✈️'), h('div', { style: 'flex:1;min-width:0' }, h('b', null, `${al!.hub.city} – ${r.city}${r.country !== al!.hub.country ? `, ${CBI[r.country]?.name ?? r.country}` : ''}`), h('div', { class: 'muted small' }, `${r.km.toLocaleString('en-GB')} km · ${r.flights}× daily · ${pl ? AIRCRAFT_BY_ID[pl.type]?.name : '—'} · ${Math.round(r.pax / 1000)}k passengers`), meter('Seats filled', r.load, I.people, r.load < 55 ? 'var(--tomato-d)' : 'var(--mint-d)'))); }) : [h('p', { class: 'muted small' }, `No routes yet: ${al!.fleet.length} aircraft are waiting on the apron at ${al!.hub.city}. Open a route below.`)]);
+    return h('div', { class: 'panel venue-panel', style: 'margin-top:14px' },
+      h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, ho ? '🛎️' : '✈️'), h('h3', null, ho ? 'The hotel' : 'The airline')),
+      h('div', { class: 'row wrap' }, facts.map((f) => h('span', { class: 'chip' }, f))), list2,
+      groups.map((g) => h('details', { class: 'int-group', open: g.startsWith('Run') || g === 'Open a route' }, h('summary', null, h('h4', { style: 'display:inline' }, g)),
+        g === 'Open a route' && acts.filter((x) => x.group === g).every((x) => x.locked) ? h('p', { class: 'muted small' }, 'Every aircraft is already flying a route. Lease another under Fleet to open more.') : null,
+        h('div', { class: 'actions' }, acts.filter((x) => x.group === g).map((x) => btn(x.label + (x.detail ? ` · ${x.detail}` : ''), () => run(x.id), { disabled: x.locked ?? false, cls: `small ${x.id === 'v_day' ? 'primary' : ''}`, title: x.locked ?? x.hint }))))));
+  }
   const head = z
     ? h('div', { class: 'row wrap' }, h('span', { class: 'chip' }, `👥 ${z.visitors.toLocaleString('en-GB')} visitors last year`), h('span', { class: 'chip' }, `🔒 security ${z.security}/100`), h('span', { class: `chip ${z.vets ? 'good' : ''}` }, z.vets ? '🩺 full-time vets' : '🩺 vets on call'), h('span', { class: 'chip good' }, `🍼 ${z.births} born`), z.escapes ? h('span', { class: 'chip bad' }, `⚠️ ${z.escapes} escapes`) : null, z.conservation ? h('span', { class: 'chip good' }, `🌍 conservation ${z.conservation}`) : null)
     : h('div', { class: 'row wrap' }, h('span', { class: 'chip' }, `👥 ${m!.visitors.toLocaleString('en-GB')} visitors last year`), h('span', { class: 'chip' }, `🔒 security ${m!.security}/100`), h('span', { class: 'chip' }, `🧪 conservation ${m!.conservation}/100`), m!.show ? h('span', { class: 'chip good' }, `🎟️ ${EXHIBITION_BY_ID[m!.show.id]?.name ?? ''} (${m!.show.y})`) : null, m!.thefts ? h('span', { class: 'chip bad' }, `🕵️ ${m!.thefts} thefts`) : null);

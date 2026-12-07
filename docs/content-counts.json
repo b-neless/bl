@@ -1,5 +1,5 @@
 {
- "version": "0.16.0",
+ "version": "0.17.0",
  "counts": {
   "Persistent item definitions (modern)": 228,
   "Persistent item definitions (medieval)": 165,
@@ -27,7 +27,7 @@
   "Activities": 94,
   "Crimes (abstract)": 8,
   "Written events": 126,
-  "Business industries": 34,
+  "Business industries": 35,
   "Challenge goal types": 35,
   "Homes for sale": 16,
   "Rental types": 6,
@@ -35,7 +35,7 @@
   "Shop items": 32,
   "Pet species / breeds": 10,
   "Tradable securities": 16,
-  "Achievements": 138,
+  "Achievements": 141,
   "Mini-games": 23
  }
 }

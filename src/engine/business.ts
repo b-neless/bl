@@ -93,6 +93,8 @@ export function bizActions(s: GameState, p: Person, b: Business): BizAction[] {
     { id: 'upgrade', group: 'Growth', label: nextUp ? `Invest: ${nextUp}` : 'Refresh & modernise', detail: money(s, up), ...(fund(up) ? { locked: fund(up)! } : once('upgrade') ? { locked: once('upgrade')! } : {}) },
     { id: 'branch', group: 'Growth', label: ind.special ? 'Expand the site' : 'Open a new branch', detail: money(s, br), ...(fund(br) ? { locked: fund(br)! } : b.branches >= 25 ? { locked: 'Maximum size reached.' } : once('branch') ? { locked: once('branch')! } : {}) },
   ];
+  if (ind.special === 'airline') { const i = a.findIndex((x) => x.id === 'branch'); if (i >= 0) a.splice(i, 1); }
+  if (ind.special === 'hotel') { const br2 = a.find((x) => x.id === 'branch'); if (br2) br2.label = 'Open another hotel in a new city'; }
   if (ind.special === 'casino') a.push({ id: 'tables', group: 'Collection', label: 'Add gaming tables & a headline show', detail: money(s, Math.round(up * 0.6)), ...(fund(Math.round(up * 0.6)) ? { locked: fund(Math.round(up * 0.6))! } : once('tables') ? { locked: once('tables')! } : {}) });
   a.push(
     { id: 'dividend', group: 'Money', label: 'Take a dividend (25% of business cash)', ...(b.cash <= 0 ? { locked: 'The business has no spare cash.' } : {}) },
@@ -135,7 +137,7 @@ export function bizAction(s: GameState, p: Person, b: Business, id: string, arg?
     case 'branch': {
       const c = branchCost(s, p, b);
       spend(c, 'Expansion');
-      b.branches += 1; b.staff += ind.special ? 6 : 2; b.invested += c;
+      b.branches += 1; b.staff += ind.special === 'hotel' && b.hotel ? Math.round(b.staff / Math.max(1, b.branches - 1)) : ind.special ? 6 : 2; b.invested += c;
       counter(s, 'branchesOpened');
       return ind.special ? `${b.name} expanded its site.` : `${b.name} opened branch number ${b.branches} in ${rng.pick([p.city, 'a nearby town', 'the city centre', 'a retail park', 'the next city over'])}.`;
     }
@@ -211,7 +213,7 @@ export function bizTick(s: GameState, b: Business): BizYear | undefined {
   const absent = !b.manager && owner.job && !track(owner.job.trackId).partTime ? 0.9 : 1;
   const demand = price(s, c, ind.marketSize) * b.branches * econF * (0.35 + b.reputation / 100 * 0.85) * (0.65 + b.quality / 100 * 0.7) * elasticity * b.priceLevel * (1 + mkt) * collectionBoost * rng.float(0.85, 1.15);
   const capacity = b.staff * price(s, c, ind.revenuePerStaff) * (0.7 + b.morale / 300) * b.priceLevel * absent;
-  const revenue = Math.round(Math.max(0, Math.min(demand, capacity)));
+  const revenue = venue?.revenue !== undefined ? venue.revenue : Math.round(Math.max(0, Math.min(demand, capacity)));
   const wages = Math.round(b.staff * price(s, c, ind.wage) * b.wageLevel);
   const rent = Math.round(b.branches * price(s, c, ind.rent));
   const cogs = Math.round(revenue * ind.cogs / Math.sqrt(b.priceLevel));
@@ -223,13 +225,13 @@ export function bizTick(s: GameState, b: Business): BizYear | undefined {
   const tax = Math.max(0, Math.round(profit * 0.2));
   b.cash += profit - tax;
   // drifts
-  const util = capacity > 0 ? demand / capacity : 0;
+  const util = venue?.staffNeed ? venue.staffNeed / Math.max(1, b.staff) : capacity > 0 ? demand / capacity : 0;
   b.morale = Math.round(clamp(b.morale + (50 + (b.wageLevel - 1) * 90 - b.morale) * 0.25 - (util > 1.15 ? 8 : 0) + rng.normal(0, 3)));
   b.quality = Math.round(clamp(b.quality - 3 + (b.morale > 70 ? 2 : 0) + rng.normal(0, 1.5)));
   b.reputation = Math.round(clamp(b.reputation + (b.quality - 55) / 8 + b.marketing * 1.5 - (util > 1.25 ? 4 : 0) + rng.normal(0, 3)));
   // the general manager right-sizes the team
   if (b.manager) {
-    const need = Math.max(1, Math.round(demand / Math.max(1, price(s, c, ind.revenuePerStaff) * b.priceLevel * (0.7 + b.morale / 300)) * 1.05));
+    const need = venue?.staffNeed ?? Math.max(1, Math.round(demand / Math.max(1, price(s, c, ind.revenuePerStaff) * b.priceLevel * (0.7 + b.morale / 300)) * 1.05));
     b.staff = Math.max(1, Math.round(b.staff + (need - b.staff) * 0.6));
   }
   // random business news

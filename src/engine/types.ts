@@ -369,6 +369,10 @@ export interface Business {
   zoo?: ZooState;
   /** museums: what is on display */
   museum?: MuseumState;
+  /** hotels: rooms, amenities, stars and reviews */
+  hotel?: HotelState;
+  /** airlines: the fleet and the routes */
+  airline?: AirlineState;
   invested: number;     // book value of fit-out and upgrades (cents)
   manager: boolean;
   public: boolean;
@@ -382,6 +386,33 @@ export interface ZooGroup { sp: string; n: number; welfare: number; enclosure: n
 export interface ZooState { animals: ZooGroup[]; security: number; vets: boolean; visitors: number; escapes: number; births: number; deaths: number; conservation: number }
 export interface MuseumPiece { id: string; name: string; value: number; itemId?: string; since: number; fake?: boolean; exposed?: boolean }
 export interface MuseumState { pieces: MuseumPiece[]; security: number; conservation: number; show?: { id: string; y: number }; visitors: number; thefts: number }
+
+export interface HotelState {
+  tier: 'budget' | 'mid' | 'luxury';
+  rooms: { standard: number; deluxe: number; suite: number };
+  amenities: string[];
+  housekeeping: 'basic' | 'standard' | 'immaculate';
+  stars: number;
+  /** guest reviews, 10-50 (= 1.0-5.0) */
+  reviews: number;
+  /** last year’s occupancy, % */
+  occupancy: number;
+  guests: number;
+}
+export interface AirlinePlane { id: string; type: string; since: number }
+export interface AirlineRoute { id: string; country: string; city: string; km: number; plane: string; flights: number; pax: number; load: number }
+export interface AirlineState {
+  hub: { country: string; city: string };
+  fleet: AirlinePlane[];
+  routes: AirlineRoute[];
+  fare: 'lowcost' | 'full';
+  maint: 'minimum' | 'standard' | 'gold';
+  alliance?: string;
+  safety: number;
+  incidents: number;
+  pax: number;
+  onTime: number;
+}
 
 export interface ActiveChallenge { id: string; title: string; goals: { text: string; key: string; arg?: number }[]; done: string[]; completed?: number; started: number }
 

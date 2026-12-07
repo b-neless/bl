@@ -1404,6 +1404,57 @@ c('vik_guard', 'polutasvarf', 'Palace-Plundering', 'The emperor has died. By cus
   safe('Take only a little', 'Enough, and no enemies.', { cash: 200 }),
 ]);
 
+// ---------------------------------------------------------------- a day running your hotel or airline
+c('hotel_day', 'complaint', 'The Complaint', 'The guest in {opp} says the room is noisy, the shower is cold and the minibar was empty. He wants a refund — and he writes reviews.', [
+  ch('Upgrade him to a suite yourself', 'looks', 45, 'He left a five-star review mentioning you by name.', { rep: 4, bizCash: -800 }, 'He took the suite and still wrote a one-star review.', { rep: -3, bizCash: -800 }),
+  safe('Offer a free breakfast', 'He grumbled and ate three croissants.', { bizCash: -60 }),
+]);
+c('hotel_day', 'wedding', 'The Wedding', 'A three-hundred-guest wedding in the ballroom tonight. The cake has arrived — on its side.', [
+  ch('Rescue it with the pastry chef', 'smarts', 50, 'Nobody ever knew. The bride cried happy tears.', { rep: 5, bizCash: 2000 }, 'The bride cried unhappy tears.', { rep: -6, bizCash: -5000 }),
+  safe('Confess and order an emergency replacement', 'Honest, expensive, forgiven.', { bizCash: -3000, rep: 1 }),
+]);
+c('hotel_day', 'inspector', 'The Star Inspector', 'You suspect the quiet woman at table six is from the hotel rating guide.', [
+  ch('Make sure everything is perfect without letting on', 'discipline', 55, 'Your rating went up.', { rep: 6 }, 'The waiter dropped soup in her lap.', { rep: -6 }),
+  safe('Treat her like any other guest', 'A fair report: no better, no worse.', {}),
+]);
+c('hotel_day', 'celebrity', 'A Famous Guest', 'A pop star has checked in under a fake name. Photographers are gathering outside.', [
+  ch('Smuggle her out through the kitchens', 'discipline', 50, 'She tweeted that it was the best hotel in the country.', { rep: 8 }, 'A photographer was waiting by the bins.', { rep: -2 }),
+  safe('Tip off a friendly journalist', 'Great publicity. She will never come back.', { rep: 2, karma: -4 }),
+]);
+c('hotel_day', 'leak', 'The Flood', 'A bath overflowed on the fourth floor. Water is coming through the ceiling of the restaurant.', [
+  ch('Move dinner service to the lobby with candles', 'confidence', 50, 'Guests loved it. “So romantic.”', { rep: 3 }, 'Chaos. Several guests left without paying.', { bizCash: -2500 }),
+  safe('Close the restaurant for the night', 'Lost takings, but no disasters.', { bizCash: -1500 }),
+]);
+c('hotel_day', 'staff', 'Short-Staffed', 'Half the housekeepers are off sick and a coach party arrives at two.', [
+  ch('Make beds yourself alongside the staff', 'fitness', 45, 'Every room was ready at two. The staff will remember.', { rep: 2 }, 'Room 312 was missed. The coach party noticed.', { rep: -2 }),
+  safe('Pay agency staff double', 'Expensive, and done.', { bizCash: -1200 }),
+]);
+
+c('airline_day', 'ash', 'The Ash Cloud', 'A volcano has erupted and an ash cloud is drifting across the route to {opp}. The authorities have not closed the airspace — yet.', [
+  safe('Cancel the flights', 'Thousands stranded, angry, and safe.', { bizCash: -400000, rep: 1 }),
+  ch('Fly round the edge of the cloud', 'smarts', 60, 'Your planes got through while rivals stayed on the ground.', { bizCash: 300000, rep: 3 }, 'An engine ingested ash and flamed out; the crew restarted it. The regulators were furious.', { rep: -12, bizCash: -800000 }),
+]);
+c('airline_day', 'delay', 'The Delay', 'The evening flight to {opp} is six hours late and a passenger is filming the queue at the desk.', [
+  ch('Go to the gate yourself and apologise', 'looks', 50, 'The video of you handing out pizzas went viral — in a good way.', { rep: 5, bizCash: -3000 }, 'You were filmed being shouted at.', { rep: -4 }),
+  safe('Issue meal vouchers', 'Standard, forgettable.', { bizCash: -6000 }),
+]);
+c('airline_day', 'strike', 'Strike Ballot', 'The pilots’ union has balloted for a strike over rosters. Talks are at the airport hotel.', [
+  ch('Sit in on the talks yourself', 'confidence', 55, 'A deal by midnight. No strike.', { rep: 2, bizCash: -150000 }, 'You said the wrong thing. The strike went ahead.', { rep: -8, bizCash: -900000 }),
+  safe('Give them what they want', 'Expensive, and peace for a year.', { bizCash: -500000 }),
+]);
+c('airline_day', 'fault', 'A Fault', 'An engineer reports a hydraulic warning on the first flight to {opp}. It is probably a sensor.', [
+  safe('Ground the plane until it’s fixed', 'It was a sensor. You were right to check.', { bizCash: -60000, rep: 1 }),
+  ch('Let it fly after a quick check', 'smarts', 70, 'It was a sensor.', {}, 'It was not a sensor. The plane turned back with smoke in the cabin. Nobody was hurt.', { rep: -15, bizCash: -500000, karma: -4 }),
+]);
+c('airline_day', 'slots', 'Airport Slots', 'A failing rival is selling its take-off slots at the busiest airport in the region.', [
+  ch('Bid hard', 'smarts', 50, 'You got the slots. They are worth a fortune.', { bizCash: -2000000, rep: 4 }, 'You overpaid badly.', { bizCash: -4000000 }),
+  safe('Stay out of it', 'A rival got them.', {}),
+]);
+c('airline_day', 'passenger', 'The Unruly Passenger', 'A drunk passenger on the flight to {opp} is trying to open the door. The captain wants to divert.', [
+  safe('Back the captain', 'Diverted, removed, banned for life.', { bizCash: -40000, rep: 2 }),
+  ch('Let the crew restrain him and carry on', 'discipline', 55, 'The crew handled it perfectly.', { rep: 3 }, 'Footage of the struggle was all over the news.', { rep: -6 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1433,7 +1484,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

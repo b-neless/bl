@@ -15,7 +15,7 @@ export interface Industry {
   cyclical: number;      // 0 = recession-proof, 1 = very sensitive
   req?: string;          // degree requirement (same grammar as careers)
   minAge: number;
-  special?: 'zoo' | 'museum' | 'casino';
+  special?: 'zoo' | 'museum' | 'casino' | 'hotel' | 'airline';
   upgrades: string[];    // flavour names for quality investments
 }
 
@@ -27,7 +27,7 @@ export const INDUSTRIES: Industry[] = [
   ind('restaurant', 'Restaurant', 'Hospitality', 180000, 90000, 0.34, 30000, 70000, 1600000, 0.7, 'Chef’s table|Wine cellar|Terrace seating|Tasting menu'),
   ind('bakery', 'Bakery', 'Hospitality', 70000, 65000, 0.3, 26000, 26000, 550000, 0.3, 'Stone-deck ovens|Wedding cakes|Sourdough programme'),
   ind('bar', 'Bar', 'Hospitality', 120000, 95000, 0.28, 26000, 50000, 1100000, 0.6, 'Cocktail bar|Live music stage|Rooftop'),
-  ind('hotel', 'Boutique Hotel', 'Hospitality', 900000, 85000, 0.22, 30000, 160000, 4500000, 0.8, 'Spa|Restaurant|Suite renovation|Conference rooms'),
+  ind('hotel', 'Hotel', 'Hospitality', 900000, 85000, 0.22, 30000, 160000, 4500000, 0.8, 'Lobby refit|Room refurbishment|Loyalty programme|Signature suite', { special: 'hotel' }),
   ind('brewery', 'Craft Brewery', 'Food & Drink', 250000, 130000, 0.35, 34000, 60000, 2200000, 0.5, 'New brew kit|Taproom|Canning line|Distribution deal'),
   ind('boutique', 'Clothing Boutique', 'Retail', 90000, 110000, 0.48, 27000, 45000, 900000, 0.7, 'Own label|Online store|Flagship refit'),
   ind('shop', 'Convenience Store', 'Retail', 80000, 160000, 0.72, 25000, 35000, 1200000, 0.1, 'Longer hours|Fresh food counter|Self-checkout'),
@@ -46,6 +46,7 @@ export const INDUSTRIES: Industry[] = [
   ind('construction', 'Construction Company', 'Trades', 300000, 180000, 0.45, 48000, 50000, 15000000, 0.9, 'Heavy plant|Design-and-build|Green building'),
   ind('plumbing', 'Plumbing & Heating Firm', 'Trades', 60000, 120000, 0.3, 45000, 25000, 2500000, 0.2, 'Emergency call-outs|Heat pumps|Fleet vans'),
   ind('cleaning', 'Cleaning Service', 'Services', 30000, 55000, 0.12, 25000, 15000, 2000000, 0.3, 'Commercial contracts|Eco products|Booking app'),
+  ind('airline', 'Airline', 'Transport', 25000000, 300000, 0.12, 55000, 1500000, 200000000, 0.9, 'Airport lounges|Frequent-flyer scheme|New livery|In-flight wifi', { special: 'airline', minAge: 21 }),
   ind('logistics', 'Logistics Firm', 'Transport', 500000, 200000, 0.4, 42000, 90000, 18000000, 0.7, 'Warehouse|Electric fleet|Same-day delivery'),
   ind('realestate', 'Estate Agency', 'Property', 90000, 170000, 0.1, 50000, 45000, 5000000, 1.0, 'Lettings arm|Luxury division|Online valuations'),
   ind('farm', 'Farm', 'Agriculture', 500000, 110000, 0.45, 30000, 30000, 2500000, 0.2, 'Irrigation|Organic certification|Farm shop|Agritourism'),

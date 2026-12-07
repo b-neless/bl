@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.17.0 makes hotels and airlines businesses you actually run (src/engine/operations.ts, src/content/operations.ts, the hotel_day and airline_day decks, tests/operations.test.ts, tests/ui/operations.mjs): rooms, tiers, amenities, housekeeping, stars, reviews and occupancy; leased aircraft by era, routes at real distances, fares, fuel, maintenance, safety, strikes and alliances. Not built yet: buying aircraft, rival airlines by name, cargo, separate hotel properties.
+
 > Version 0.16.0 adds Viking Life (src/engine/norse/life.ts, src/content/norse.ts, the vik_* decks in src/content/shifts.ts, src/ui/screens/norse.ts, tests/norse.test.ts): Scandinavia from AD 860, a year at a time — farm and winter stores, raids and trading voyages, ships and followers, feuds and the Thing, gods and poetry, Iceland, Greenland, Vinland and the Varangian Guard. Not built yet: towns, ship-to-ship warfare, day-by-day life.
 
 > Version 0.15.0 gives fame dimensions and fans (src/engine/celebrity.ts, src/ui/screens/fame.ts, tests/celebrity.test.ts): reach at home and abroad, image, acclaim, notoriety, fan segments, countries, paparazzi, stalkers, scandals, brand deals and fan clubs. Not built yet: named individual fans, award ceremonies, NPC celebrity profiles.
@@ -63,7 +65,7 @@ means it does not exist in this build.
 | Special careers | Done | Acting, music, professional sport (12 sports), politics (elections, approval, policies that move the economy), content creation, and royalty (by birth). Model, astronaut and film director exist as career ladders rather than special modules. |
 | Finances | Done | Integer minor-unit money, ledger, taxes by country, savings interest, credit score, loans, mortgages, car finance, overdraft→debt, insolvency, bankruptcy, inheritance, wills. |
 | Investing & economy | Done | 16 fictional securities (index, bonds, gold, crypto, stocks) driven by a simulated business cycle, dividends, fees, bankruptcies and IPOs. |
-| Business ownership | Done | 34 industries (incl. zoo, museum, casino, clinics, law firms, tech startups). Staff, pay, prices, marketing, upgrades, branches, loans, dividends, general managers, awards, inspections, strikes, buyout offers, IPOs, selling (with negotiation), insolvency. Businesses pass to heirs. |
+| Business ownership | Done | 35 industries (incl. zoo, museum, hotel, airline, casino, clinics, law firms, tech startups); zoos, museums, hotels and airlines have their own operations (animals, collections, rooms, fleets and routes). Staff, pay, prices, marketing, upgrades, branches, loans, dividends, general managers, awards, inspections, strikes, buyout offers, IPOs, selling (with negotiation), insolvency. Businesses pass to heirs. |
 | Property | Done | 16 home types, mortgages, renovation, tenants, rent, moving, foreclosure, rentals. |
 | Vehicles & possessions | Done | 269 fictional vehicle models in 19 types, 32 items (instruments, jewellery, art, collectibles), depreciation/appreciation, licences. |
 | Health | Done | 40 conditions, diagnosis, treatment tiers, insurance vs universal healthcare, emergencies, mental health, ageing, mortality. |
@@ -75,7 +77,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 138 achievements (26 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 141 achievements (27 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

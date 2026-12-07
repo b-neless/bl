@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.0 — 2026-12-07 — Hotels and airlines you run
+- **Hotels** (src/engine/operations.ts, src/content/operations.ts): standard rooms, deluxe rooms and suites; budget, mid-range or luxury positioning with real nightly rates; six amenities (restaurant, bar, spa, pool, gym, conference centre) that add stars, draw guests and earn extra; housekeeping from basic to immaculate. Star ratings and guest reviews follow service, cleanliness and staffing; occupancy follows the economy, your reviews and your reputation. Famous guests, bed bugs, conferences and overbooking. “Open a branch” becomes opening another hotel in a new city.
+- **Airlines**: a leased fleet of real aircraft from the DC-3 to the A321XLR, each available only in its years; routes from your home city to real cities at real great-circle distances, only within your aircraft’s range; frequency set by demand; low-cost or full-service fares; fuel, airport charges and leases; maintenance standards that move your safety record, with emergency landings, groundings and fines; on-time performance; strikes; an alliance once you fly five routes. Before 1978 flying is a luxury, with high fares and few passengers; 2020 empties the planes.
+- **Run them yourself**: a day at the hotel (complaints, weddings, the star inspector, a famous guest, floods, short staffing) or at the airline (ash clouds, delays, strike ballots, a hydraulic warning, airport slots, an unruly passenger), 12 new cards.
+- The business screen shows occupancy or seats filled instead of “demand met” for hotels and airlines. Three new achievements.
+
+### Fixed
+- Emoji headers on shift cards and results (jobs, wars, arenas, raids, zoo and museum days) were tiny and clipped in the desktop layout; they are now large and centred.
+
 ## 0.16.0 — 2026-12-07 — Viking Life
 - **A new era: Scandinavia from AD 860** (src/engine/norse/, src/content/norse.ts), lived a year at a time. Start in a free farmer’s family, as landless folk, in a smith’s family or a chieftain’s family; names run father to son (Ragnar’s son is Ragnarsson, his daughter Ragnarsdóttir); money is weighed hack-silver, in grams and marks.
 - **The farm and the winter**: land, cattle and sheep; a harvest that depends on the weather and how hard you worked; food stores that must last the household through the dark months — buy grain, or go hungry and slaughter the breeding stock. Landless families can lease a farm from the chieftain.
