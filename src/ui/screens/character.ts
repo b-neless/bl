@@ -1,4 +1,6 @@
 // Character sheet: portrait, personality, statistics, skills and profile.
+import { reputationOf, repLabel, repItems } from '../../engine/reputation.js';
+import { HABITS, HABIT_KEYS, habitLevel, LEVEL_LABEL } from '../../engine/habits.js';
 import type { Person } from '../../engine/types.js';
 import { ageOf, fullName, money, netWorth, relLabel } from '../../engine/core.js';
 import { highestDegree, degreeText } from '../../engine/education.js';
@@ -87,6 +89,7 @@ export function characterScreen(): HTMLElement {
           return h('button', { class: 'mini-person', onclick: () => { app.profileId = id; go('people'); } }, h('span', { class: 'portrait sm', html: avatarSvg(o, ageOf(s, o), { size: 48, dead: !o.alive, mood: o.rels[p.id]?.aff }) }), h('span', null, o.first), h('small', null, relLabel(p, o, r.kind)));
         })) : h('p', { class: 'muted' }, 'Nobody close yet.'))),
     p.justice.record.length ? h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.gavel, '#3B5174'), h('h3', null, 'Criminal record')), h('div', { class: 'list' }, p.justice.record.map((r) => h('div', { class: 'list-item' }, h('span', { class: 'li-main' }, h('strong', null, r.crime), h('small', null, `${r.year} · ${r.outcome}`)))))) : null,
+    s.era !== 'medieval' ? lifePanels() : null,
     sandbox ? sandboxPanel() : null,
     h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.globe, 'var(--sky-d)'), h('h3', null, `${p.city}, ${c.name}`), btn('About this country', () => go('world'), { cls: 'small' })), art(skylineArt(p.country), '')));
 }
@@ -99,4 +102,22 @@ function sandboxPanel(): HTMLElement {
       return h('label', { class: 'field' }, label, h('div', { class: 'row' }, inp, btn('Set', () => act(() => sandboxEdit(S(), k, Number(inp.value)), { quiet: true }), { cls: 'small' })));
     })),
     h('h4', null, 'Economy'), h('div', { class: 'actions' }, ['Boom', 'Growth', 'Slowdown', 'Recession'].map((x, i) => btn(x, () => act(() => sandboxEdit(S(), 'econ', i === 0 ? 0 : i), { quiet: true }), { cls: 'small' }))));
+}
+
+/** Reputation, habits and mental health: what follows you around. */
+function lifePanels(): HTMLElement {
+  const s = S(); const p = P();
+  const rep = reputationOf(s, p);
+  const items = repItems(s, p);
+  const habits = HABIT_KEYS.map((k) => [k, p.habits?.[k]] as const).filter(([, hb]) => hb && hb.dep >= 5);
+  const mental = p.conditions.filter((c) => (c.id === 'depression' || c.id === 'anxiety'));
+  return h('div', { class: 'grid2' },
+    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.megaphone, 'var(--violet-d)'), h('h3', null, 'Reputation'), h('span', { class: `muted rep-label ${rep < -15 ? 'bad' : rep >= 18 ? 'good' : ''}` }, repLabel(rep))),
+      h('div', { class: 'rep-bar', title: `${rep}` }, h('i', { style: `left:${(rep + 100) / 2}%` })),
+      items.length ? h('ul', { class: 'rep-list' }, items.map((x) => h('li', { class: x.good ? 'good' : 'bad' }, `${x.good ? '👍' : '👎'} People know you ${x.text} (${x.y})`))) : h('p', { class: 'muted' }, 'Nobody is talking about you. Yet.'),
+      h('p', { class: 'muted small' }, 'Employers, new people and dates take your reputation into account. Old news fades; fame makes it louder.')),
+    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.pulse, 'var(--tomato-d)'), h('h3', null, 'Habits & mind')),
+      habits.length ? h('div', { class: 'habit-list' }, habits.map(([k, hb]) => h('div', { class: `habit ${habitLevel(hb)}` }, h('b', null, HABITS[k].name), h('span', null, LEVEL_LABEL[habitLevel(hb)] + (hb!.recovering !== undefined ? ' · in recovery' : '')), h('div', { class: 'bar' }, h('i', { style: `width:${hb!.dep}%` }))))) : h('p', { class: 'muted' }, 'No habits to speak of.'),
+      mental.length ? h('ul', { class: 'rep-list' }, mental.map((c) => h('li', { class: 'bad' }, `${c.id === 'depression' ? 'Depression' : 'Anxiety'}${c.diagnosed ? '' : ' (not diagnosed — see a doctor)'} · ${c.severity >= 50 ? 'severe' : c.severity >= 25 ? 'moderate' : 'mild'}${p.mind?.meds ? ' · on medication' : ''}`))) : null,
+      habits.length || mental.length ? btn('Get help', () => go('activities', 'Health'), { cls: 'small' }) : null));
 }

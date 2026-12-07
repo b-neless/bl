@@ -222,6 +222,12 @@ export interface Person {
   justice: Justice;
   /** work consequences waiting to be settled (lawsuits, inquiries, reviews) */
   cases?: WorkCase[];
+  /** habits and dependence (drinking, smoking, drugs, gambling, screens) */
+  habits?: Partial<Record<HabitKey, Habit>>;
+  /** mental-health care */
+  mind?: { meds?: number };
+  /** needs while living day by day */
+  dayNeeds?: DayNeeds;
   licenses: string[];
   skills: Record<string, number>;
   home: { kind: 'parents' | 'rent' | 'owned' | 'none' | 'prison'; rent: number; label: string; assetId?: string };
@@ -402,6 +408,12 @@ export interface GameState {
   shift?: ActiveShift;
   /** recently seen shift cards, so shifts don't repeat */
   shiftSeen?: string[];
+  /** day of the year (1-365) when living day by day */
+  doy?: number;
+  /** time slot of the current day (0 morning … 3 night) */
+  slot?: number;
+  /** what happened today */
+  today?: string[];
 }
 
 export interface ActiveShift {
@@ -452,3 +464,21 @@ export interface Outcome {
   minigame?: string;
   sfx?: 'good' | 'bad' | 'money' | 'big' | 'neutral';
 }
+
+export type HabitKey = 'alcohol' | 'nicotine' | 'cannabis' | 'stimulants' | 'gambling' | 'screens';
+export interface Habit {
+  /** dependence 0-100 */
+  dep: number;
+  /** uses this year */
+  uses: number;
+  since: number;
+  last: number;
+  /** years in a row without using */
+  clean: number;
+  quits: number;
+  /** the year you quit (while you're staying clean) */
+  recovering?: number;
+  relapses?: number;
+  rehab?: number;
+}
+export interface DayNeeds { food: number; energy: number; social: number; fun: number; hygiene: number }

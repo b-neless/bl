@@ -1,8 +1,9 @@
 import { cheatOn } from './cheatflags.js';
+import { HABITS, HABIT_KEYS, LEVEL_LABEL, habitLevel, useHabit, quitHabit, quitLock, worstHabit, meetingLock, supportMeeting, rehabLock, goToRehab, medicationLock, startMedication, stopMedication } from './habits.js';
 // The activity library. Every activity validates age, money, location and
 // state before running, and explains exactly why it is locked when it is.
 import { clamp } from './rng.js';
-import type { GameState, Person, Outcome } from './types.js';
+import type { GameState, Person, Outcome, HabitKey } from './types.js';
 import { R, ageOf, stat, ext, mod, price, pay, money, use, diminish, counter, fullName, log } from './core.js';
 import { makeFriend, datingCandidates, adoptChild } from './relationships.js';
 import { seeDoctor, toggleInsurance } from './health.js';
@@ -27,6 +28,15 @@ export interface Activity {
 }
 
 const ok = (text: string, tone: Outcome['tone'] = 'good'): Outcome => ({ text, tone });
+/** Age and legality gates for vices. */
+const vice = (s: GameState, p: Person, k: HabitKey): string | undefined => {
+  const d = HABITS[k];
+  const age = ageOf(s, p);
+  if (age < d.minAge) return 'You are too young.';
+  if (k === 'alcohol' && age < Math.min(16, country(p.country).drinkAge) ) return 'You are too young.';
+  if (d.illegal && !s.opts.crime) return 'Illegal drugs are turned off in settings (crime content).';
+  return undefined;
+};
 const notPrison = (s: GameState, p: Person) => (p.home.kind === 'prison' ? 'Not available in prison.' : undefined);
 const cost = (usd: number) => (s: GameState, p: Person) => (ageOf(s, p) >= 16 && p.cash < price(s, p.country, usd) ? `Costs ${money(s, price(s, p.country, usd))}.` : undefined);
 const all = (...fs: ((s: GameState, p: Person) => string | undefined)[]) => (s: GameState, p: Person) => { for (const f of fs) { const r = f(s, p); if (r) return r; } return undefined; };
@@ -72,7 +82,31 @@ export const ACTIVITIES: Activity[] = [
   simple('therapy', 'Health', 'See a therapist', 'Talk things through with a professional.', 10, 120, (s, p, d) => { ext(p, 'stress', -Math.round(10 * d)); stat(p, 'happiness', Math.round(6 * d)); const m = p.conditions.find((c) => ['depression', 'anxiety', 'burnout', 'insomnia'].includes(c.id)); if (m && R(s).chance(0.3)) { p.conditions.splice(p.conditions.indexOf(m), 1); return 'Therapy has really helped — I feel like myself again.'; } return 'I had a session with my therapist. It helped to talk.'; }),
   { id: 'insurance', cat: 'Health', label: 'Health insurance', desc: 'Sign up or cancel private health insurance.', min: 18, lock: (s, p) => (country(p.country).universalHealth ? 'Your country has universal healthcare.' : undefined), run: (s, p) => ok(toggleInsurance(s, p), 'neutral') },
   simple('diet', 'Health', 'Start a healthy diet', 'Eat better for a year.', 12, 0, (s, p, d) => { stat(p, 'health', Math.round(3 * d)); stat(p, 'looks', d > 0.5 ? 1 : 0); stat(p, 'happiness', -1); return R(s).pick(['I swapped takeaways for home-cooked vegetables.', 'I cut out sugary drinks.', 'I started meal-prepping on Sundays.']); }),
-  simple('quitsmoke', 'Health', 'Quit smoking', 'Kick the habit for good.', 12, 0, (s, p) => { if (!p.flags.smoker) return 'I do not smoke.'; if (R(s).chance(0.35 + p.ext.discipline / 200)) { delete p.flags.smoker; stat(p, 'health', 5); return 'I quit smoking for good!'; } return 'I tried to quit smoking but caved after a week.'; }),
+  { id: 'quit', cat: 'Health', label: 'Quit a habit', desc: 'Drinking, smoking, drugs, gambling or screens — willpower, with or without help.', min: 10,
+    lock: (s, p) => (worstHabit(p) ? undefined : 'You have no habits to quit.'),
+    options: (s, p) => HABIT_KEYS.filter((k) => (p.habits?.[k]?.dep ?? 0) >= 5).map((k) => ({ id: k, label: `Quit ${HABITS[k].noun} (${LEVEL_LABEL[habitLevel(p.habits?.[k])].toLowerCase()})`, ...(quitLock(s, p, k) ? { locked: quitLock(s, p, k)! } : {}) })),
+    run: (s, p, arg) => { const k = (arg ?? worstHabit(p)?.[0]) as HabitKey | undefined; if (!k) return ok('Nothing to quit.', 'neutral'); const r = quitHabit(s, p, k); return ok(r, /quit /.test(r) && !/tried/.test(r) ? 'good' : 'bad'); } },
+  { id: 'meeting', cat: 'Health', label: 'Go to a support group', desc: 'Free meetings with people who understand. Regular attendance helps you stay clean.', min: 12, lock: (s, p) => meetingLock(s, p), run: (s, p) => ok(supportMeeting(s, p), 'neutral') },
+  { id: 'rehab', cat: 'Health', label: 'Check into rehab', desc: 'A month of residential treatment for a serious addiction.', min: 14, lock: (s, p) => rehabLock(s, p), run: (s, p) => ok(goToRehab(s, p), 'big') },
+  { id: 'meds', cat: 'Health', label: 'Ask about medication', desc: 'For diagnosed depression or anxiety, a doctor may prescribe medication.', min: 12, lock: (s, p) => (p.mind?.meds ? undefined : medicationLock(s, p)),
+    run: (s, p) => ok(p.mind?.meds ? stopMedication(s, p) : startMedication(s, p), 'neutral') },
+  // ---------------------------------------------------------------- vices (real habits: see engine/habits.ts)
+  { id: 'v_drink', cat: 'Vices', label: 'Have a few drinks', desc: 'Takes the edge off. Too often, and it takes over.', min: 14, lock: (s, p) => notPrison(s, p) ?? vice(s, p, 'alcohol') ?? cost(15)(s, p),
+    run: (s, p) => { charge(s, p, 15, 'Leisure', 'Drinks'); const extra = useHabit(s, p, 'alcohol', 1); return ok(R(s).pick(['A couple of pints and a good laugh.', 'Wine on the sofa. Bliss.', 'One drink turned into four.']) + extra, 'neutral'); } },
+  { id: 'v_binge', cat: 'Vices', label: 'Get drunk', desc: 'A big night. Expect a bigger morning.', min: 14, lock: (s, p) => notPrison(s, p) ?? vice(s, p, 'alcohol') ?? cost(40)(s, p),
+    run: (s, p) => { const r = R(s); charge(s, p, 40, 'Leisure', 'A big night out'); const extra = useHabit(s, p, 'alcohol', 2); stat(p, 'health', -2); if (r.chance(0.12)) { stat(p, 'health', -6); return ok('I woke up with no memory of the night and a bruise I can’t explain.' + extra, 'bad'); } return ok(r.pick(['Best night in ages. Worst morning in ages.', 'I danced on a table. There is video.', 'I don’t remember getting home.']) + extra, 'neutral'); } },
+  { id: 'v_smoke', cat: 'Vices', label: 'Have a cigarette', desc: 'Calms the nerves. Cigarettes are the most addictive thing here.', min: 12, lock: (s, p) => notPrison(s, p) ?? vice(s, p, 'nicotine') ?? cost(8)(s, p),
+    run: (s, p) => { charge(s, p, 8, 'Leisure', 'Cigarettes'); return ok('I had a cigarette.' + useHabit(s, p, 'nicotine', 1), 'neutral'); } },
+  { id: 'v_vape', cat: 'Vices', label: 'Vape', desc: 'Not as bad as smoking. Still nicotine.', min: 12, lock: (s, p) => (s.year < 2008 ? 'Vapes don’t exist yet.' : notPrison(s, p) ?? vice(s, p, 'nicotine') ?? cost(6)(s, p)),
+    run: (s, p) => { charge(s, p, 6, 'Leisure', 'Vape'); return ok('Mango ice, apparently.' + useHabit(s, p, 'nicotine', 0.6), 'neutral'); } },
+  { id: 'v_weed', cat: 'Vices', label: 'Smoke weed', desc: 'Illegal in most places. Mellow — and habit-forming for some.', min: 14, lock: (s, p) => notPrison(s, p) ?? vice(s, p, 'cannabis') ?? cost(20)(s, p),
+    run: (s, p) => { charge(s, p, 20, 'Leisure', 'Weed'); return ok(R(s).pick(['Everything was hilarious for an hour.', 'I ate an entire family-size bag of crisps.', 'I felt paranoid and wanted to go home.']) + useHabit(s, p, 'cannabis', 1), 'neutral'); } },
+  { id: 'v_party', cat: 'Vices', label: 'Take party drugs', desc: 'Illegal and dangerous. People die from this.', min: 16, lock: (s, p) => notPrison(s, p) ?? vice(s, p, 'stimulants') ?? cost(60)(s, p),
+    run: (s, p) => { charge(s, p, 60, 'Leisure', 'A night out'); const extra = useHabit(s, p, 'stimulants', 1); return ok((extra ? 'The night went very wrong.' : R(s).pick(['I felt incredible — then awful for three days.', 'I danced until sunrise and couldn’t sleep for two days.', 'The comedown was brutal.'])) + extra, extra ? 'bad' : 'neutral'); } },
+  { id: 'v_bet', cat: 'Vices', label: 'Bet on sport', desc: 'A flutter on the weekend’s games. The odds are never yours.', min: 18, lock: (s, p) => (!s.opts.gambling ? 'Gambling content is turned off in settings.' : notPrison(s, p) ?? vice(s, p, 'gambling') ?? cost(50)(s, p)),
+    run: (s, p) => { const r = R(s); const stake = price(s, p.country, 50); const win = r.chance(0.42); pay(s, p, win ? Math.round(stake * r.float(0.6, 2.5)) : -stake, 'Gambling', win ? 'Bet won' : 'Bet lost'); useHabit(s, p, 'gambling', 1); return ok(win ? 'My team came through. I won!' : 'Lost again. Next week, surely.', win ? 'good' : 'bad'); } },
+  { id: 'v_scroll', cat: 'Vices', label: 'Doomscroll for hours', desc: 'It feels like rest. It isn’t.', min: 8, lock: (s, p) => (s.year < 2007 ? 'Smartphones don’t exist yet.' : notPrison(s, p)),
+    run: (s, p) => { ext(p, 'stress', 2); useHabit(s, p, 'screens', 1); return ok(R(s).pick(['Three hours vanished.', 'I learned everything about a stranger’s divorce.', 'It was 3 a.m. somehow.']), 'neutral'); } },
   simple('cosmetic', 'Health', 'Cosmetic treatment', 'Optional cosmetic procedure. Results vary.', 18, 6000, (s, p) => { const r = R(s); if (r.chance(0.8)) { stat(p, 'looks', r.int(4, 10)); return 'The cosmetic treatment went well. I love the result.'; } stat(p, 'looks', -r.int(3, 8)); stat(p, 'happiness', -6); return 'The cosmetic treatment did not go as planned.'; }),
 
   // ---------------------------------------------------------------- appearance
@@ -267,6 +301,9 @@ export function runActivity(s: GameState, p: Person, id: string, arg?: string, s
     if (opt?.locked) return { text: opt.locked, tone: 'bad' };
   }
   const out = a.run(s, p, arg, score);
+  const drinks: Record<string, number> = { nightclub: 1.5, party: 1, pubquiz: 0.6 };
+  if (drinks[id] && ageOf(s, p) >= 16 && s.era !== 'medieval') useHabit(s, p, 'alcohol', drinks[id]!, true);
+  if ((id === 'casino' || id === 'roulette') && !out.minigame) useHabit(s, p, 'gambling', 1, true);
   if (out.text && !out.minigame) log(s, out.text, out.tone);
   return out;
 }

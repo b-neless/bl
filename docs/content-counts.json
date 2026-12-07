@@ -1,5 +1,5 @@
 {
- "version": "0.7.0",
+ "version": "0.8.0",
  "counts": {
   "Persistent item definitions (modern)": 227,
   "Persistent item definitions (medieval)": 156,
@@ -24,7 +24,7 @@
   "School clubs": 14,
   "Personality traits": 40,
   "Health conditions": 40,
-  "Activities": 83,
+  "Activities": 94,
   "Crimes (abstract)": 8,
   "Written events": 126,
   "Business industries": 34,

@@ -5,6 +5,7 @@ import type { GameState, Person, Job } from './types.js';
 import { R, ageOf, log, stat, ext, mod, wage, relate, feel, fullName, remember, person, hasTrait, diffMul } from './core.js';
 import { makeNPC, companyName } from './people.js';
 import { meetsReq, reqText } from './education.js';
+import { repHireMod } from './reputation.js';
 import { TRACKS, track, type Track } from '../content/careers.js';
 import { country } from '../content/world.js';
 
@@ -90,6 +91,7 @@ export function hireChance(s: GameState, p: Person, tr: Track, level: number, in
   c += (p.ext.confidence - 50) / 250;
   c += Math.min(0.2, experienceIn(p, tr.id) * 0.03);
   if (p.justice.record.length) c -= 0.12 * Math.min(3, p.justice.record.length);
+  if (p.id === s.playerId) c += repHireMod(s, p); // employers look you up
   if (tr.partTime) c += 0.25;
   c -= level * 0.05;
   if (p.ext.fame > 50) c += 0.05;

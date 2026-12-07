@@ -26,6 +26,7 @@ const MODERN_NAV: NavItem[] = [
   { id: 'money', label: 'Money', title: 'Finances', icon: I.wallet, c: 'var(--sun-d)', group: 1, desc: 'Cash, investments, loans' },
   { id: 'assets', label: 'Assets', title: 'Assets', icon: I.home, c: 'var(--teal-d)', group: 1, desc: 'Homes, cars and stuff' },
   { id: 'business', label: 'Business', title: 'Business', icon: I.store, c: '#2E9E62', group: 1, desc: 'Found and run companies' },
+  { id: 'today', label: 'Today', title: 'Live Today', icon: I.calendar, c: 'var(--sky-d)', group: 1, desc: 'Live day by day: needs, weather, choices' },
   { id: 'phone', label: 'Phone', title: 'Phone', icon: I.phone, c: 'var(--coral)', group: 1, desc: 'Messages, feed, channel and dating' },
   { id: 'bag', label: 'Stuff', title: 'Possessions & Home', icon: I.bag, c: 'var(--slate-d)', group: 1, desc: 'What you carry and what is in each room' },
   { id: 'town', label: 'Shops', title: 'Shops in Town', icon: I.building, c: 'var(--amber-d)', group: 2, desc: 'Real shops with limited stock' },

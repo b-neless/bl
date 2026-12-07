@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.7.0" src="https://img.shields.io/badge/version-0.7.0-2f81f7">
+<img alt="Version 0.8.0" src="https://img.shields.io/badge/version-0.8.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,18 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.8.0 — day by day, and things that follow you
+
+* **Live today** (optional — the + Age button still turns the whole year): live a modern day in four parts — morning, afternoon, evening, night. Go to work or school (or call in sick), eat, run, shower, see friends, drink, game, study, sleep. Your **food, energy, social life, fun and hygiene** move with what you do, and how they end the day changes your health, mood and stress. Small daily gains add up within sensible yearly limits, weekends and holidays are real, and finishing day 365 turns the year.
+* **Weather & seasons** — every country has its own climate: real seasons (flipped in the southern hemisphere, wet and dry in the tropics) and daily weather that changes what you can do. Some years bring a heatwave, a cold snap, a storm, a flood or a drought — dangerous for the very old and young, expensive for homeowners, and floods can ruin the things you own.
+* **Habits & addiction** — drinking, smoking or vaping, cannabis, party drugs, gambling and doomscrolling now build real dependence. It costs money every year, damages your health, your job and your relationships, brings cravings and withdrawal, and can end in an overdose, a caution or getting fired. Quit with willpower, support groups, therapy or rehab — and watch out for relapse.
+* **Mental health** — loneliness, unemployment, stress, grief and addiction raise the risk of depression and anxiety; friends, exercise, therapy and medication (once diagnosed) help you recover.
+* **Reputation follows you** — your public record (convictions, scandals, viral moments, awards, being struck off) gives you a reputation that employers, new acquaintances and dates react to. Old news fades; fame makes it louder. See it on your Character page with your habits and mental health.
+
+| | |
+|---|---|
+| ![Live today](docs/screenshots/today.png) | ![Reputation and habits](docs/screenshots/character-rep.png) |
 
 ## New in 0.7.0 — do the job yourself
 

@@ -14,6 +14,7 @@ import { prisonAction } from '../src/engine/justice.js';
 import { petAction, myPets } from '../src/engine/pets.js';
 import { autoResolve } from '../src/engine/events.js';
 import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
+import { dayLock, dayView, dayAction } from '../src/engine/day.js';
 import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift } from '../src/engine/shifts.js';
 import { phoneLock, phoneOf, contacts, textOptions, sendText, phoneCall, answerAsk, appLock, postOptions, makePost, likePost, commentPost, channelLock, startChannel, CHANNEL_NICHES, videoLock, makeVideo, channelTopics, datingLock, datingSetup, swipe, sendScamMoney, askOutLock, appDate, matchChat, OPENERS } from '../src/engine/phone.js';
 import { ownedBusinesses, bizActions, bizAction, foundBusiness, foundLock, INDUSTRIES } from '../src/engine/business.js';
@@ -93,6 +94,14 @@ export function playYear(s: GameState, seed: number): void {
       }
     } catch (e) {
       throw new Error(`autoplayer action failed at age ${age}, roll ${roll.toFixed(2)}: ${(e as Error).stack}`);
+    }
+  }
+  // a few days lived one at a time
+  if (p.alive && rng.chance(0.3) && !dayLock(s, p)) {
+    try {
+      for (let d = 0; d < rng.int(1, 6) && !dayLock(s, p); d++) { const o = dayView(s, p).options.filter((x) => !x.locked); if (!o.length) break; dayAction(s, p, rng.pick(o).id); }
+    } catch (e) {
+      throw new Error(`autoplayer day failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   // doing the job yourself: shifts and matches

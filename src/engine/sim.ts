@@ -13,6 +13,8 @@ import { fameTick, startRoyal, nextInLine, royalTitle } from './fame.js';
 import { businessesTick, inheritBusinesses } from './business.js';
 import { phoneYearTick } from './phone.js';
 import { shiftYearTick } from './shifts.js';
+import { habitsYearTick } from './habits.js';
+import { weatherYearTick } from './weather.js';
 import { businessWorth } from './core.js';
 import { petsTick } from './pets.js';
 import { rollEvents, registerEvents, allEvents, queueById, resolveEvent, type EventDef } from './events.js';
@@ -161,6 +163,7 @@ export function advanceYear(s: GameState): void {
   s.year += 1;
   s.prevUse = s.yearUse;
   s.yearUse = {};
+  s.doy = 1; s.slot = 0; s.today = [];
   const rng = R(s);
   const age = ageOf(s, p);
   // start this year's journal block
@@ -196,6 +199,8 @@ export function advanceYear(s: GameState): void {
     if (o.job && oa >= country(o.country).retireAge + rng.int(-2, 4)) { o.flags.retired = 1; o.job = undefined; }
   }
   shiftYearTick(s, p);
+  habitsYearTick(s, p);
+  weatherYearTick(s, p);
   phoneYearTick(s, p);
   if (p.cash < 0) settleOverdraft(s, p); // damages and fines from work land on debt like any other shortfall
   applyYearCheats(s, p);

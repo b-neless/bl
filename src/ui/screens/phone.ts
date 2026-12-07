@@ -10,6 +10,8 @@ import { STAT_EMOJI, emojiOf } from '../emoji.js';
 import { ACHIEVEMENTS } from '../../content/achievements.js';
 import { phoneBadge } from './phoneapp.js';
 import { playShift } from './shift.js';
+import { todayWeather } from '../../engine/weather.js';
+import { dayLock, dateOf, SLOTS } from '../../engine/day.js';
 import { shiftLock, matchLock } from '../../engine/shifts.js';
 import { phoneLock } from '../../engine/phone.js';
 
@@ -86,6 +88,7 @@ export function phoneLife(): HTMLElement {
     lifeLog(),
     p.alive ? h('div', { class: 'ph-skip' }, h('span', null, 'Skip ahead'), [3, 5, 10].map((y) => h('button', { onclick: () => skipAhead(y) }, `${y} years`))) : null,
     h('div', { class: 'ph-list' },
+      s.era !== 'medieval' ? cardRow(todayWeather(s, p).emoji, 'Live today', dayLock(s, p) ?? `${dateOf(s.year, s.doy ?? 1).label} · ${todayWeather(s, p).temp}°C ${todayWeather(s, p).label.toLowerCase()} · ${SLOTS[Math.min(3, s.slot ?? 0)]}`, () => go('today')) : null,
       p.job && s.era !== 'medieval' ? cardRow('⏱️', s.shift?.kind === 'job' ? 'Continue your shift' : 'Work a shift', shiftLock(s, p) ?? `Do the job yourself as ${jobTitle(p)}`, () => playShift('job')) : null,
       p.fameCareer?.kind === 'athlete' ? cardRow(['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? '🥊' : '🏟️', ['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? 'Take a fight' : 'Play a match', matchLock(s, p) ?? `${p.fameCareer.extra.sport} · record ${p.fameCareer.extra.wins ?? 0}–${p.fameCareer.extra.losses ?? 0}`, () => playShift('match')) : null,
       s.era !== 'medieval' ? cardRow('📱', 'Phone', phoneSub(), () => { app.tab.phone = 'home'; go('phone'); }, phoneBadge() ? `${phoneBadge()} new` : undefined) : null,

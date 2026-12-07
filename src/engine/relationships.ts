@@ -1,3 +1,4 @@
+import { repFirstImpression } from './reputation.js';
 import { cheatOn } from './cheatflags.js';
 // Relationship interactions, romance, family life and NPC social simulation.
 import { clamp } from './rng.js';
@@ -470,7 +471,7 @@ export function makeFriend(s: GameState, p: Person, where: string): string {
   const o = makeNPC(s, { minAge: Math.max(5, age - 5), maxAge: age + (age > 25 ? 10 : 3), country: p.country, city: p.city });
   const chance = 0.45 + mod(p, 'social') * 0.3 + (p.ext.confidence - 50) / 200;
   if (!rng.chance(chance)) { delete s.people[o.id]; return `I tried to make friends at ${where}, but nobody really clicked.`; }
-  relate(s, p, o, 'friend', 'friend', rng.int(45, 65), rng.int(45, 70));
+  relate(s, p, o, 'friend', 'friend', rng.int(45, 65), Math.round(clamp(rng.int(45, 70) + (p.id === s.playerId ? repFirstImpression(s, p) : 0))));
   remember(s, o, p.id, `met at ${where}`, 4);
   p.flags.friendsMade = (p.flags.friendsMade ?? 0) + 1;
   return `I met ${fullName(o)} at ${where} and we hit it off. We're friends now.`;

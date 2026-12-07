@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.8.0 adds living day by day (src/engine/day.ts), weather & seasons (weather.ts), habits, addiction & mental health (habits.ts) and reputation (reputation.ts), with tests in tests/living.test.ts and the autoplayer using all of them. Not built yet: hour-by-hour time, travelling or holidays inside a day, weather in Medieval Life (it has its own seasons), NPC addictions, and reputation that differs city by city.
+
 > Version 0.7.0 adds playable shifts (src/engine/shifts.ts, src/content/shifts.ts, tests/shifts.test.ts): every job maps to a deck; 167 situation cards; consequences settled yearly; matches and fights for athletes. Not built yet: choosing which shift to work (night/day), shifts in Medieval Life, team-mates as named NPCs inside matches, and per-employer reputations.
 
 > Version 0.6.0 adds the phone (src/engine/phone.ts, tests/phone.test.ts): Messages & calls, Feed, Channel and Dating, all acting on real people, relationships, items and money, exercised by the autoplayer in every mass simulation. Not built yet: group chats, blocking, photos you choose, a separate social network per platform, livestreams or sponsorship deals inside the Channel app (the older Occupation → Special career actions still offer those), dating-app preferences beyond gender.

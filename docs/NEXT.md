@@ -14,4 +14,4 @@ Stages (each ends with tests, a build and delivery):
 1. Phone-style redesign (from the player's mock) + polish pass + harsh default. **Done in 0.5.0.**
 2. Phone: messages & calls, social feed, video channel, dating app. **Done in 0.6.0.**
 3. Playable jobs: shift framework for every career family + deep decks for the four named families. **Done in 0.7.0.**
-4. Live-a-day for modern life + needs, weather, addiction/mental health, reputation.
+4. Live-a-day for modern life + needs, weather, addiction/mental health, reputation. **Done in 0.8.0.**

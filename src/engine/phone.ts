@@ -13,6 +13,7 @@ import { interact, startDating, endRomance, isRomantic, compatibility, romanceLo
 import { makeNPC } from './people.js';
 import { startFame, fameLock } from './fame.js';
 import { track } from '../content/careers.js';
+import { reputationOf } from './reputation.js';
 
 // ------------------------------------------------------------ access
 export const PHONE_DEFS = ['phone_basic', 'phone_mid', 'phone_flagship'] as const;
@@ -873,7 +874,7 @@ export function swipe(s: GameState, p: Person, id: string, right: boolean): stri
   if (!o) return 'Not possible.';
   if (!right) { refillDeck(s, p, ph); return `Passed on ${o.first}.`; }
   const rng = R(s);
-  const chance = clamp(0.22 + (p.stats.looks - o.stats.looks) / 110 + compatibility(o, p) / 400 + (o.flags.scammer ? 0.5 : 0) + (o.flags.catfish ? 0.25 : 0), 0.04, 0.95);
+  const chance = clamp(0.22 + (p.stats.looks - o.stats.looks) / 110 + compatibility(o, p) / 400 + reputationOf(s, p) / 500 + (o.flags.scammer ? 0.5 : 0) + (o.flags.catfish ? 0.25 : 0), 0.04, 0.95);
   refillDeck(s, p, ph);
   if (!rng.chance(chance)) return `No match with ${o.first}.`;
   d.matches[id] = { y: s.year, spark: rng.int(5, 25), msgs: [{ from: 'sys', t: 'You matched! Say hi 👋' }] };

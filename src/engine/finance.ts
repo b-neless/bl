@@ -243,9 +243,17 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
 /** Any negative cash balance at year end becomes high-interest debt. */
 export function settleOverdraft(s: GameState, p: Person): void {
   if (p.cash >= 0) return;
-  const owed = -p.cash;
+  let owed = -p.cash;
   p.cash = 0;
   if (p.id !== s.playerId) return;
+  // savings go first — nobody sensible puts bills on a 19% card while money sits in the bank
+  const fromSavings = Math.min(Math.max(0, p.savings), owed);
+  if (fromSavings > 0) {
+    p.savings -= fromSavings;
+    owed -= fromSavings;
+    s.ledger.push({ y: s.year, amt: 0, cat: 'Savings', d: `Covered a ${money(s, fromSavings)} shortfall from savings` });
+    if (owed <= 0) { log(s, `I had to dip into my savings to cover ${money(s, fromSavings)} of bills.`, 'neutral'); return; }
+  }
   const debt = p.loans.find((l) => l.kind === 'debt');
   if (debt) { debt.balance += owed; debt.payment = Math.max(debt.payment, Math.round(debt.balance * 0.25)); }
   else p.loans.push({ id: newId(s, 'l'), kind: 'debt', desc: 'Credit card & overdraft debt', balance: owed, rate: 0.19, payment: Math.round(owed * 0.25) });

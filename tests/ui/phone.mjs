@@ -14,7 +14,7 @@ const errors = [];
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
 const snap = async (n) => { await page.waitForTimeout(250); await page.screenshot({ path: `${shots}/${n}.png` }); };
-async function closeModals() { for (let i = 0; i < 20; i++) { const m = page.locator('.modal-wrap:not(.closing)').last(); if (!(await m.count())) return; const b = m.locator('.modal-actions .btn:not(.locked)').first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); else await m.locator('.close').click().catch(() => {}); await page.waitForTimeout(80); } }
+async function closeModals() { for (let i = 0; i < 20; i++) { const m = page.locator('.modal-wrap:not(.closing)').last(); if (!(await m.count())) return; const b = m.locator('.modal-actions .btn:not(.locked)').first(); if (await b.count()) await b.click({ timeout: 3000 }).catch(() => {}); else { const c = m.locator('.close'); if (await c.count()) await c.click({ timeout: 2000 }).catch(() => {}); else { { const txt = (await m.innerText()).replace(/\s+/g, ' ').slice(0, 160); console.error('STUCK', txt); errors.push(`stuck dialog: ${txt}`); } await page.keyboard.press('Escape'); return; } } await page.waitForTimeout(80); } }
 await page.goto(url + (url.includes('?') ? '&' : '?') + 'test=1&ui=phone');
 await page.waitForSelector('.title-screen');
 await snap('01-title');
@@ -23,8 +23,9 @@ await snap('02-newlife');
 await page.locator('.modal select').filter({ hasText: '18 — adulthood' }).first().selectOption('18');
 await page.getByRole('button', { name: /Be born/ }).click();
 await page.waitForSelector('.ph-home');
+async function tapFab() { for (let k = 0; k < 8; k++) { try { await page.locator('.ph-notch .age-fab').click({ timeout: 2000 }); return; } catch { await closeModals(); await page.waitForTimeout(200); } } throw new Error('the age button stayed blocked'); }
 await closeModals();
-for (let i = 0; i < 2; i++) { await page.locator('.ph-notch .age-fab').click({ timeout: 5000 }); await page.waitForTimeout(300); const ev = page.locator('.modal-wrap:not(.closing)'); if (await ev.count()) { await snap('04-event-' + i); await closeModals(); } }
+for (let i = 0; i < 2; i++) { await tapFab(); await page.waitForTimeout(300); const ev = page.locator('.modal-wrap:not(.closing)'); if (await ev.count()) { await snap('04-event-' + i); await closeModals(); } }
 await snap('03-home');
 for (const [id, n] of [['work', '05-job'], ['assets', '06-assets'], ['people', '07-people'], ['activities', '08-activities']]) { await page.locator(`.ph-bar [data-nav="${id}"]`).click(); await snap(n); }
 // play a little: run an activity, apply for a job, talk to family, skip ahead
@@ -69,6 +70,20 @@ await step('shift', async () => {
   if (picked < 3) errors.push(`shift: only ${picked} choices made`);
   const logged = await page.evaluate(() => window.__bl.s.journal.at(-1).lines.some((l) => /shift as/.test(l.t)));
   if (!logged) errors.push('shift: no journal line after the shift');
+});
+await step('today', async () => {
+  await page.evaluate(() => { const a = window.__bl; a.s.pending = []; a.screen = 'life'; a.render(); });
+  await page.locator('.ph-row', { hasText: 'Live today' }).first().click(); await page.waitForTimeout(200);
+  await snap('37-today');
+  const doy0 = await page.evaluate(() => window.__bl.s.doy ?? 1);
+  for (let i = 0; i < 6; i++) {
+    const o = page.locator('.td-opt:not(.locked)').first();
+    if (!(await o.count())) break;
+    await o.click(); await page.waitForTimeout(150); await closeModals();
+    if ((await page.evaluate(() => window.__bl.s.doy ?? 1)) > doy0) break;
+  }
+  if ((await page.evaluate(() => window.__bl.s.doy ?? 1)) <= doy0) errors.push('today: the day never ended');
+  await snap('38-today-next');
 });
 await step('phone', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });

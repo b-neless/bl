@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 — 2026-12-07 — Day by day
+- **Live today** (src/engine/day.ts): an optional day-by-day mode for modern life with four parts of the day, 30 choices that depend on the day of the week, holidays, your job, school, partner, friends, phone, cravings and the weather; five needs (food, energy, social, fun, hygiene) with end-of-day effects; capped yearly gains from daily routines; finishing the year turns it.
+- **Weather & seasons** (src/engine/weather.ts): climates for all 35 countries, hemispheres and wet/dry seasons, deterministic daily weather that never touches the game's random numbers, and yearly notable weather (heatwaves, cold snaps, storms, floods, droughts) with real effects on health, bills, jobs, homes and belongings.
+- **Habits & addiction** (src/engine/habits.ts): alcohol, nicotine, cannabis, party drugs, gambling and screens with dependence, yearly costs, health damage (including high blood pressure, COPD and lung cancer risks), work and family consequences, cravings, withdrawal, relapse, overdoses and police cautions. Recovery through quitting, support groups, therapy and rehab. New *Vices* activities; nightclubs, parties, pub quizzes and casinos now feed the habits; the old smoking flag became a real habit.
+- **Mental health**: depression and anxiety are now driven by loneliness, unemployment, stress, grief, illness and addiction, and eased by close relationships, exercise, therapy and medication (prescribed after a diagnosis).
+- **Reputation** (src/engine/reputation.ts): a score and label from public facts, convictions, professional bans, commendations and karma, amplified by fame and fading with time; it changes hiring chances, first impressions and dating-app matches. New Reputation and Habits & mind panels on the Character page.
+
+### Fixed
+- A shortfall at the end of the year went onto 19% credit-card debt even when there was money in savings; savings now cover it first (this also stopped centuries-long Infinity lives spiralling into unrepresentable numbers).
+
 ## 0.7.0 — 2026-12-07 — Do the job yourself
 - **Shifts for every job** (all 163 careers): four situations per shift (three for part-time jobs), drawn from 167 cards in 25 decks, with the odds of each choice shown up front (based on your stats and job skill). Up to six played shifts a year (eight for part-time jobs). A good shift counts as working hard that year.
 - Deep decks for **medicine** (13), **police** (13), **law** (12), **kitchens** (12), **shops** (12) and **offices** (12); six or more situations for tech, trades, transport, creative, science, teaching, military, care, outdoors, emergency services and hospitality service.
