@@ -1,4 +1,5 @@
 import { cheatOn } from './cheatflags.js';
+import { addFact } from './worldtick.js';
 // Fictional, abstract crime-and-justice simulation. Outcomes are probability
 // rolls against character stats — the game never describes how to commit crimes.
 import { clamp } from './rng.js';
@@ -45,10 +46,12 @@ export function commitCrime(s: GameState, p: Person, id: string): { text: string
     p.justice.heat = Math.round(clamp(p.justice.heat + c.heat * 0.4));
     stat(p, 'happiness', 2);
     if (id === 'embezzle' && p.job) p.flags.embezzled = (p.flags.embezzled ?? 0) + loot;
+    addFact(s, p.id, 'crime', `got away with ${c.name.toLowerCase()}`, false, [], 8);
     return { text: `${c.name}: I got away with it${loot ? ` and came away with ${money(s, loot)}` : ''}. My conscience is a little heavier.`, arrested: false };
   }
   p.justice.heat = Math.round(clamp(p.justice.heat + c.heat));
   if (rng.chance(0.75)) {
+    addFact(s, p.id, 'crime', `was arrested for ${c.name.toLowerCase()}`, true, [], 9);
     const t = arrest(s, p, c);
     return { text: t, arrested: true };
   }

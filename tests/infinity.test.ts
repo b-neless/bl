@@ -67,7 +67,7 @@ test('rewinding restores the actual previous world state', () => {
   const was = JSON.parse(before) as Record<string, unknown>;
   for (const k of Object.keys(was)) assert.equal(JSON.stringify(back[k]), JSON.stringify(was[k]), `state field ${k} restored`);
   assert.equal(back.year, JSON.parse(snap.data).year);
-  assert.equal(back.chrono.branches.length, 2, 'a new timeline branch was recorded');
+  assert.equal((back.chrono as { branches: unknown[] }).branches.length, 2, 'a new timeline branch was recorded');
 });
 
 test('Time Machine keeps yearly snapshots and named checkpoints', () => {

@@ -67,7 +67,7 @@ function spreadFacts(s: GameState): void {
       if (kid === f.about) continue;
       const k = s.people[kid];
       if (!k || !k.alive) continue;
-      const loose = (k.traits.includes('gossip') ? 0.5 : k.traits.includes('loyal') ? 0.05 : 0.15) * (f.w / 10);
+      const loose = (k.traits.includes('sly') || k.traits.includes('outgoing') ? 0.45 : k.traits.includes('loyal') || k.traits.includes('honest') ? 0.05 : 0.15) * (f.w / 10);
       // loyal friends of the person protect their secrets
       const loyalty = (k.rels[f.about]?.aff ?? 40) / 100;
       for (const [oid, r] of Object.entries(k.rels)) {

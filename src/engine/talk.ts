@@ -1,0 +1,329 @@
+// Conversations. Every line is built from the simulation: the other person's
+// personality, mood and circumstances, your shared memories, promises between
+// you, and only the facts they actually know. The engine decides what
+// happens; the text describes it. Nothing here invents people or events.
+import type { GameState, Person, Memory } from './types.js';
+import { R, ageOf, fullName, feel, remember, log, hasTrait, relLabel, person, money, price, pay, heShe, hisHer, cap, FAMILY_KINDS } from './core.js';
+import { clamp } from './rng.js';
+import { knows, addFact } from './worldtick.js';
+import { jobTitle } from './career.js';
+import { isRomantic, compatibility } from './relationships.js';
+
+export interface TalkLine { who: 'me' | 'them' | 'note'; text: string; tone?: 'warm' | 'cool' | 'hurt' | 'happy' | 'neutral' }
+export interface TalkOption { id: string; label: string; group: string; locked?: string }
+export interface TalkSession { withId: string; lines: TalkLine[]; mood: number; turns: number; ended: boolean; used: string[]; setting: string }
+
+const MAX_TURNS = 7;
+const medieval = (s: GameState) => s.era === 'medieval';
+
+function ago(s: GameState, y: number): string {
+  const n = s.year - y;
+  return n <= 0 ? 'this year' : n === 1 ? 'last year' : n < 10 ? `${['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n]} years ago` : `${n} years ago`;
+}
+function strongest(mem: Memory[], sign: 1 | -1): Memory | undefined {
+  return [...mem].filter((m) => m.w * sign > 0).sort((a, b) => Math.abs(b.w) - Math.abs(a.w) || b.y - a.y)[0];
+}
+function voice(o: Person): { warm: boolean; terse: boolean; funny: boolean; blunt: boolean } {
+  return {
+    warm: hasTrait(o, 'warm') || hasTrait(o, 'empathetic') || hasTrait(o, 'romantic'),
+    terse: hasTrait(o, 'shy') || hasTrait(o, 'cold'),
+    funny: hasTrait(o, 'funny'),
+    blunt: hasTrait(o, 'hotheaded') || hasTrait(o, 'stubborn') || hasTrait(o, 'proud'),
+  };
+}
+function moodOf(s: GameState, o: Person, p: Person): number {
+  const r = o.rels[p.id];
+  const base = (r?.aff ?? 40) / 25 + (o.stats.happiness - 50) / 40 - (o.ext.stress - 40) / 50;
+  return Math.round(clamp(base - 2, -3, 3) * 10) / 10;
+}
+
+/** What the conversation is like, where and how it starts. */
+export function openTalk(s: GameState, p: Person, otherId: string): TalkSession {
+  const o = person(s, otherId);
+  if (!o) throw new Error('No such person');
+  const r = o.rels[p.id];
+  const v = voice(o);
+  const rk = p.rels[o.id]?.kind;
+  const setting = medieval(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'by the hearth' : 'on the village green') : rk === 'spouse' || rk === 'partner' ? 'at home' : rk === 'coworker' || rk === 'boss' ? 'at work' : 'over coffee';
+  const sess: TalkSession = { withId: o.id, lines: [], mood: moodOf(s, o, p), turns: 0, ended: false, used: [], setting };
+  const say = (text: string, tone: TalkLine['tone'] = 'neutral') => sess.lines.push({ who: 'them', text, tone });
+  // 1) a broken promise is the first thing on their mind
+  const broken = s.world.pledges.filter((x) => x.from === p.id && x.to === o.id && x.state === 'broken' && x.due >= s.year - 2).sort((a, b) => b.due - a.due)[0];
+  // 2) something they heard about you and haven't raised yet
+  const news = s.world.facts.filter((f) => f.about === p.id && f.y >= s.year - 2 && knows(s, o, f.id) && !(s.world.talk[o.id]?.topics['fact:' + f.id])).sort((a, b) => b.w - a.w)[0];
+  if (broken) {
+    say(v.blunt ? `You promised me you would ${broken.what.replace(/^to /, '')}. You didn't.` : v.warm ? `I keep thinking about your promise ${broken.what}. I really believed you.` : `You said you would ${broken.what.replace(/^to /, '')}.`, 'hurt');
+    sess.mood -= 1;
+  } else if (news) {
+    s.world.talk[o.id] ??= { n: 0, last: 0, topics: {} };
+    s.world.talk[o.id]!.topics['fact:' + news.id] = s.year;
+    const yt = news.text.replace(/^was /, 'were ');
+    say(news.kind === 'crime' ? `I heard you ${yt}. Tell me that isn't true.` : `I heard you ${yt}! ${v.warm ? 'I’m so pleased for you.' : 'Is that right?'}`, news.kind === 'crime' ? 'cool' : 'happy');
+    if (news.kind === 'crime') sess.mood -= 0.7;
+  } else {
+    // 3) their own life right now
+    const bereaved = Object.entries(o.rels).find(([id, rr]) => FAMILY_KINDS.includes(rr.kind) && s.people[id] && !s.people[id]!.alive && s.people[id]!.deathYear! >= s.year - 1);
+    if (bereaved) say(`It’s been hard since ${s.people[bereaved[0]]!.first} died. ${v.terse ? '' : 'Some days I forget, and then I remember.'}`.trim(), 'hurt');
+    else if (o.stats.happiness < 30) say(v.terse ? 'Oh. Hello.' : `I’m not having the best time, if I’m honest.`, 'cool');
+    else if (!r || r.aff < 25) say(v.blunt ? 'What do you want?' : 'Oh — it’s you.', 'cool');
+    else if (sess.mood > 1.2) say(v.funny ? `There you are! I was starting to think you’d moved ${medieval(s) ? 'to London' : 'abroad'} without telling me.` : `It’s so good to see you${p.first ? ', ' + p.first : ''}.`, 'warm');
+    else say(medieval(s) ? `Good day to you. ${s.med ? weatherSmallTalk(s) : ''}`.trim() : `Hey. How have you been?`, 'neutral');
+  }
+  return sess;
+}
+
+function weatherSmallTalk(s: GameState): string {
+  const w = s.med!.weather;
+  return w.kind === 'rain' || w.kind === 'storm' ? 'Foul weather again — the lanes are all mud.' : w.kind === 'snow' || w.kind === 'frost' ? 'Bitter cold. Mind the ice by the well.' : w.kind === 'heat' ? 'Hot enough to wilt the beans.' : 'Fine weather for once.';
+}
+
+export function talkOptions(s: GameState, p: Person, sess: TalkSession): TalkOption[] {
+  const o = s.people[sess.withId]!;
+  const r = o.rels[p.id];
+  const mine = p.rels[o.id];
+  const out: TalkOption[] = [];
+  const add = (id: string, label: string, group: string, locked?: string) => out.push({ id, label, group, ...(locked ? { locked } : {}) });
+  if (sess.ended) return out;
+  const used = (id: string) => sess.used.includes(id) ? 'You already talked about that.' : undefined;
+  const adultPair = ageOf(s, p) >= 18 && ageOf(s, o) >= 18;
+  const family = !!mine && FAMILY_KINDS.includes(mine.kind) && mine.kind !== 'spouse';
+  add('ask_how', `Ask how ${heShe(o)} really is`, 'Ask', used('ask_how'));
+  add('ask_family', `Ask about ${hisHer(o)} family`, 'Ask', used('ask_family'));
+  add('ask_work', medieval(s) ? `Ask about ${hisHer(o)} work` : `Ask about ${hisHer(o)} work`, 'Ask', used('ask_work'));
+  add('gossip', 'Ask what news there is', 'Ask', used('gossip'));
+  add('reminisce', 'Share a memory', 'Share', used('reminisce') ?? (r && r.mem.some((m) => m.w > 0) ? undefined : 'You have no shared memories yet.'));
+  add('about_me', 'Tell them what’s new with you', 'Share', used('about_me'));
+  const secret = s.world.facts.find((f) => f.about === p.id && !f.pub && !f.knownBy.includes(o.id));
+  add('confide', 'Confide a secret', 'Share', used('confide') ?? (secret ? undefined : 'You have no secrets they don’t know.'));
+  add('joke', 'Make a joke', 'Feelings', used('joke'));
+  add('compliment', 'Pay a compliment', 'Feelings', used('compliment'));
+  const sad = o.stats.happiness < 45 || sess.lines.some((l) => l.tone === 'hurt');
+  add('comfort', 'Comfort them', 'Feelings', sad ? used('comfort') : 'They don’t seem to need comforting.');
+  const grudge = r?.mem.some((m) => m.w < -2 && m.y >= s.year - 15) || s.world.pledges.some((x) => x.from === p.id && x.to === o.id && x.state === 'broken');
+  add('apologise', 'Apologise', 'Feelings', used('apologise') ?? (grudge ? undefined : 'There is nothing to apologise for.'));
+  add('debate', medieval(s) ? 'Argue about the lord’s new rules' : 'Debate politics', 'Feelings', used('debate'));
+  const romanticOK = adultPair && !family && (isRomantic(mine?.kind) || (!p.spouseId && !o.spouseId && !p.partnerId && !o.partnerId));
+  add('flirt', 'Flirt', 'Feelings', !adultPair ? 'Only between adults.' : family ? 'Not with family.' : romanticOK ? used('flirt') : 'One of you is with someone else.');
+  add('promise_visit', 'Promise to see them more often', 'Promise', used('promise_visit') ?? (s.world.pledges.some((x) => x.from === p.id && x.to === o.id && x.state === 'open') ? 'You already have a promise outstanding.' : undefined));
+  add('ask_help', medieval(s) ? 'Ask to borrow a few shillings' : 'Ask to borrow money', 'Promise', used('ask_help') ?? (ageOf(s, p) < 16 ? 'You are too young.' : undefined));
+  add('end', 'Say goodbye', 'End');
+  return out;
+}
+
+/** Take one conversational turn. Returns the updated session. */
+export function talkTurn(s: GameState, p: Person, sess: TalkSession, optId: string): TalkSession {
+  const o = s.people[sess.withId]!;
+  const opt = talkOptions(s, p, sess).find((x) => x.id === optId);
+  if (!opt || opt.locked) return sess;
+  const rng = R(s);
+  const r = o.rels[p.id] ?? (o.rels[p.id] = { kind: 'friend', aff: 40, trust: 50, respect: 50, since: s.year, last: s.year, mem: [] });
+  const v = voice(o);
+  const me = (t: string) => sess.lines.push({ who: 'me', text: t });
+  const them = (t: string, tone: TalkLine['tone'] = 'neutral') => sess.lines.push({ who: 'them', text: t, tone });
+  const note = (t: string) => sess.lines.push({ who: 'note', text: t });
+  const stat = (s.world.talk[o.id] ??= { n: 0, last: 0, topics: {} });
+  sess.used.push(optId);
+  sess.turns += 1;
+  const receptive = clamp(0.35 + r.aff / 220 + r.trust / 400 + sess.mood * 0.08 + (p.ext.confidence - 50) / 400, 0.05, 0.95);
+  const ok = rng.chance(receptive);
+  const name = o.first;
+
+  switch (optId) {
+    case 'ask_how': {
+      me(`How are you — really?`);
+      const ill = o.conditions.find((c) => c.diagnosed);
+      if (ill && r.trust > 45) them(`Truthfully? The ${ill.id.replace(/_/g, ' ')} has been wearing me down. Thank you for asking.`, 'hurt');
+      else if (!o.job && ageOf(s, o) >= 18 && ageOf(s, o) < 64 && !medieval(s)) them(v.terse ? 'Still looking for work.' : 'Still looking for work. It’s harder than I expected.', 'cool');
+      else if (o.stats.happiness >= 70) them(v.funny ? 'Disgustingly well, thanks.' : 'Happy, honestly. Things are good.', 'happy');
+      else them(v.terse ? 'Fine.' : 'Getting by. Some days are better than others.', 'neutral');
+      feel(s, o, p, ok ? 3 : 1, 2);
+      break;
+    }
+    case 'ask_family': {
+      me(`How’s the family?`);
+      const kids = o.children.map((id) => s.people[id]).filter((x): x is Person => !!x && x.alive);
+      const sp = person(s, o.spouseId);
+      if (kids.length) {
+        const k = kids[rng.int(0, kids.length - 1)]!;
+        const ka = ageOf(s, k);
+        them(`${k.first} is ${ka} now${ka >= 18 && k.job ? ` and working as ${jobTitle(k).toLowerCase()}` : ka < 5 ? ' and into everything' : ''}. ${kids.length > 1 ? `And ${kids.filter((x) => x !== k).map((x) => x.first).join(' and ')} ${kids.length > 2 ? 'are' : 'is'} keeping me busy too.` : ''}`.trim(), 'warm');
+      } else if (sp) them(`${sp.first} and I are ${(o.rels[sp.id]?.aff ?? 50) > 60 ? 'doing well' : 'having a rough patch, if I’m honest'}.`, (o.rels[sp.id]?.aff ?? 50) > 60 ? 'warm' : 'cool');
+      else them(v.terse ? 'Not much to tell.' : 'It’s just me at the moment. I don’t mind.', 'neutral');
+      feel(s, o, p, ok ? 3 : 1, 1);
+      break;
+    }
+    case 'ask_work': {
+      me(medieval(s) ? `How goes the work?` : `How’s work going?`);
+      if (medieval(s)) them(o.trade ? `Same as ever — ${o.trade.toLowerCase()} is never finished. ${o.trade.match(/miller/i) ? 'Everyone wants their grain ground at once after harvest.' : o.trade.match(/smith/i) ? 'Ploughshares to mend, always.' : o.trade.match(/ale/i) ? 'The ale-taster came round again.' : 'But it keeps bread on the table.'}` : 'There’s always work on the land.', 'neutral');
+      else if (o.job) them(`Still ${jobTitle(o).toLowerCase()} at ${o.job.employer}. ${o.job.perf > 70 ? 'They’ve been very happy with me lately.' : o.job.perf < 35 ? 'My boss isn’t thrilled with me.' : 'Steady enough.'}`, o.job.perf > 70 ? 'happy' : 'neutral');
+      else if (o.flags.retired) them('Retired! I recommend it.', 'happy');
+      else them(ageOf(s, o) < 18 ? 'I’m still at school.' : 'I’m between jobs.', 'neutral');
+      feel(s, o, p, ok ? 2 : 1);
+      break;
+    }
+    case 'gossip': {
+      me(medieval(s) ? `What news is there?` : `So — any news?`);
+      const heard = s.world.facts.filter((f) => f.about !== p.id && f.about !== o.id && knows(s, o, f.id) && !f.knownBy.includes(p.id) && !f.pub).sort((a, b) => b.w - a.w)[0];
+      if (heard && (hasTrait(o, 'sly') || hasTrait(o, 'outgoing') || r.trust > 60)) {
+        const who = s.people[heard.about];
+        them(`Between us? ${who ? fullName(who) : 'Someone'} ${heard.text}. You didn’t hear it from me.`, 'neutral');
+        heard.knownBy.push(p.id);
+        note(`You learned something about ${who?.first ?? 'someone'}.`);
+      } else if (heard) them('I might have heard something, but it’s not my place to say.', 'cool');
+      else them(medieval(s) ? 'Nothing that hasn’t already gone round the alehouse twice.' : 'Honestly, nothing exciting.', 'neutral');
+      break;
+    }
+    case 'reminisce': {
+      const m = strongest(r.mem, 1)!;
+      me(`Do you remember — ${ago(s, m.y)} — when you said I ${m.t}?`);
+      them(v.warm ? `Of course I remember. I think about it more often than you’d guess.` : v.funny ? `How could I forget? I still tell people about it.` : `I remember.`, 'warm');
+      feel(s, o, p, Math.round(3 + m.w / 3), 2);
+      remember(s, o, p.id, 'we talked for hours about old times', 3);
+      break;
+    }
+    case 'about_me': {
+      const block = s.journal.slice(-2).flatMap((y) => y.lines).filter((l) => l.tone === 'big' || l.tone === 'good');
+      const pick = block[block.length - 1];
+      if (pick) {
+        me(pick.t.replace(/^I /, 'I '));
+        them(ok ? (v.warm ? 'That’s wonderful. I’m proud of you.' : 'Good for you.') : v.blunt ? 'Right. Well.' : 'Oh. Good.', ok ? 'happy' : 'cool');
+        addFact(s, p.id, 'news', pick.t.replace(/^I /, '').replace(/\.$/, ''), false, [o.id], 3);
+      } else {
+        me('Honestly? Not much has happened lately.');
+        them(v.funny ? 'Then let’s make something happen.' : 'Quiet can be good.', 'neutral');
+      }
+      feel(s, o, p, ok ? 2 : 0, 2);
+      break;
+    }
+    case 'confide': {
+      const f = s.world.facts.find((x) => x.about === p.id && !x.pub && !x.knownBy.includes(o.id))!;
+      me(`Can I tell you something? I ${f.text}.`);
+      f.knownBy.push(o.id);
+      const shock = f.kind === 'crime' ? (hasTrait(o, 'honest') ? -10 : -4) : 2;
+      them(shock < 0 ? (hasTrait(o, 'honest') ? 'I… I wish you hadn’t told me that.' : 'I won’t pretend that doesn’t worry me. But thank you for trusting me.') : 'Thank you for telling me. It stays between us.', shock < 0 ? 'cool' : 'warm');
+      feel(s, o, p, shock, 8, shock < 0 ? -4 : 1, { t: 'trusted me with a secret', w: 5 });
+      break;
+    }
+    case 'joke': {
+      me(medieval(s) ? rng.pick(['Did you hear the reeve tried to count the geese and came up two short — both of them were his?', 'They say the miller’s thumb is made of gold — it’s been on the scales long enough.']) : rng.pick(['I told my plants a joke yesterday. Nothing. Tough crowd.', 'My phone autocorrected “on my way” to “one my whey”. Cheese emergency.']));
+      const lands = hasTrait(o, 'funny') ? 0.85 : hasTrait(o, 'cold') || hasTrait(o, 'perfectionist') ? 0.25 : receptive;
+      if (rng.chance(lands)) { them(v.funny ? 'Ha! That’s terrible. I love it.' : 'Ha! You haven’t changed.', 'happy'); feel(s, o, p, 4, 1); sess.mood += 0.4; }
+      else { them(v.blunt ? 'That’s not funny.' : '…Right.', 'cool'); feel(s, o, p, -2); sess.mood -= 0.4; }
+      break;
+    }
+    case 'compliment': {
+      me(o.job && !medieval(s) ? `You’re really good at what you do, you know.` : `You always know how to make people feel welcome.`);
+      if (hasTrait(o, 'humble')) them('Oh, stop it. But — thank you.', 'warm');
+      else if (hasTrait(o, 'proud')) them('I know. But it’s nice to hear.', 'happy');
+      else them(ok ? 'That means a lot coming from you.' : 'Thanks, I suppose.', ok ? 'warm' : 'neutral');
+      feel(s, o, p, ok ? 4 : 1, 0, 1);
+      break;
+    }
+    case 'comfort': {
+      me('Whatever it is, you don’t have to carry it alone.');
+      them(hasTrait(o, 'proud') && !ok ? 'I don’t need pity.' : 'Thank you. I needed to hear that.', hasTrait(o, 'proud') && !ok ? 'cool' : 'warm');
+      if (!(hasTrait(o, 'proud') && !ok)) { o.stats.happiness = Math.round(clamp(o.stats.happiness + 4)); feel(s, o, p, 6, 4, 1, { t: 'was there for me when I was low', w: 7 }); sess.mood += 0.6; }
+      break;
+    }
+    case 'apologise': {
+      const pledge = s.world.pledges.filter((x) => x.from === p.id && x.to === o.id && x.state === 'broken').sort((a, b) => b.due - a.due)[0];
+      const m = strongest(r.mem.filter((x) => x.y >= s.year - 15), -1);
+      const what = pledge ? `for breaking my promise ${pledge.what}` : m ? `for when I ${m.t.replace(/^I /, '')}` : 'for everything';
+      me(`I’m sorry ${what}.`);
+      const weight = Math.abs(m?.w ?? 6) + (pledge ? 4 : 0);
+      const forgiving = hasTrait(o, 'forgiving') ? 0.25 : hasTrait(o, 'grudging') ? -0.25 : 0;
+      const priorApologies = stat.topics['apology'] ?? 0;
+      const accept = rng.chance(clamp(receptive + forgiving - weight / 60 - priorApologies * 0.08, 0.05, 0.95));
+      stat.topics['apology'] = priorApologies + 1;
+      if (accept) { them(v.warm ? 'Thank you. I forgive you — I just needed to hear it.' : 'Alright. Apology accepted. Don’t make me regret it.', 'warm'); feel(s, o, p, 5, 6, 2, { t: `apologised ${what}`, w: Math.min(12, weight * 0.6) }); sess.mood += 0.8; }
+      else { them(priorApologies >= 2 ? 'You always say sorry. Nothing changes.' : 'Sorry doesn’t undo it.', 'hurt'); feel(s, o, p, -1); sess.mood -= 0.3; }
+      break;
+    }
+    case 'debate': {
+      me(medieval(s) ? 'The lord takes too much — two days a week on his demesne while our own crops rot.' : 'I think the government has got this completely wrong.');
+      const agrees = rng.chance(0.45);
+      if (agrees) { them(medieval(s) ? 'Say it louder and the reeve will hear — but you’re not wrong.' : 'Finally, someone who sees it.', 'happy'); feel(s, o, p, 3, 0, 2); }
+      else if (hasTrait(o, 'hotheaded') || hasTrait(o, 'stubborn')) { them('That’s nonsense and you know it.', 'cool'); feel(s, o, p, -5, -1, -1, { t: 'we argued', w: -3 }); sess.mood -= 0.8; }
+      else { them('I see it differently. But fair enough.', 'neutral'); feel(s, o, p, 0, 0, 2); }
+      break;
+    }
+    case 'flirt': {
+      me(rng.pick(['You look especially good today.', 'I could listen to you talk all day.', 'Has anyone told you that you have a lovely smile?']));
+      const attraction = clamp(compatibility(p, o) / 100 * 0.6 + (p.stats.looks - 50) / 200 + r.aff / 300 + (isRomantic(p.rels[o.id]?.kind) ? 0.35 : 0) + sess.mood * 0.05, 0.03, 0.95);
+      if (rng.chance(attraction)) { them(isRomantic(p.rels[o.id]?.kind) ? 'Still trying to charm me after all this time? It’s working.' : 'Are you flirting with me? …Don’t stop.', 'happy'); feel(s, o, p, 6, 1, 0, { t: 'flirted with me', w: 4 }); sess.mood += 0.6; }
+      else { them(v.blunt ? 'I’m not interested. Please don’t.' : 'That’s sweet, but I don’t see you that way.', 'cool'); feel(s, o, p, -3, -1); sess.mood -= 0.6; }
+      break;
+    }
+    case 'promise_visit': {
+      me(`I promise I’ll make more time for you this year.`);
+      s.world.pledges.push({ id: 'pg' + (s.nextId += 1).toString(36), from: p.id, to: o.id, what: 'to make more time for them', kind: 'visit', made: s.year, due: s.year + 1, state: 'open' });
+      const doubts = s.world.pledges.filter((x) => x.from === p.id && x.to === o.id && x.state === 'broken').length;
+      them(doubts ? `You said that before. I’ll believe it when I see it.` : `I’ll hold you to that.`, doubts ? 'cool' : 'warm');
+      feel(s, o, p, doubts ? 0 : 3, doubts ? -2 : 2);
+      note('Promise made: see them again before the end of next year.');
+      break;
+    }
+    case 'ask_help': {
+      const amt = medieval(s) ? 48 * 4 : price(s, p.country, 500);
+      me(medieval(s) ? `Could you spare four shillings until Michaelmas?` : `Could you lend me ${money(s, amt)}? I’ll pay you back.`);
+      const can = o.cash >= amt * 2;
+      const generous = hasTrait(o, 'generous') ? 0.25 : hasTrait(o, 'frugal') ? -0.2 : 0;
+      if (can && rng.chance(clamp(r.trust / 120 + r.aff / 300 + generous, 0.05, 0.9))) {
+        o.cash -= amt;
+        pay(s, p, amt, 'Loans', `Borrowed from ${fullName(o)}`);
+        s.world.pledges.push({ id: 'pg' + (s.nextId += 1).toString(36), from: p.id, to: o.id, what: `to repay ${money(s, amt)}`, kind: 'money', amount: amt, made: s.year, due: s.year + 2, state: 'open' });
+        them('Alright. But I need it back.', 'neutral');
+        note(`Borrowed ${money(s, amt)}. Repay it within two years (from their profile).`);
+        feel(s, o, p, -1, -2);
+      } else them(can ? 'I’m sorry, I can’t.' : 'I wish I could. I’m stretched thin myself.', 'cool');
+      break;
+    }
+    case 'end': {
+      me(rng.pick(['I should get going.', 'Let’s do this again soon.', 'Take care of yourself.']));
+      them(sess.mood > 1 ? (v.warm ? 'Don’t be a stranger.' : 'See you soon.') : sess.mood < -0.5 ? 'Fine.' : 'Bye, then.', sess.mood > 1 ? 'warm' : sess.mood < -0.5 ? 'cool' : 'neutral');
+      sess.ended = true;
+      break;
+    }
+  }
+  if (sess.turns >= MAX_TURNS && !sess.ended) { note(`${name} has to go.`); sess.ended = true; }
+  if (sess.ended) finishTalk(s, p, sess);
+  return sess;
+}
+
+/** Book-keeping when a conversation ends: contact time, a summary memory if it mattered. */
+export function finishTalk(s: GameState, p: Person, sess: TalkSession): void {
+  const o = s.people[sess.withId];
+  if (!o) return;
+  const st = (s.world.talk[o.id] ??= { n: 0, last: 0, topics: {} });
+  st.n += 1;
+  st.last = s.year;
+  st.lastMood = sess.mood;
+  for (const t of sess.used) st.topics[t] = (st.topics[t] ?? 0) + 1;
+  const r = o.rels[p.id];
+  if (r) r.last = s.year;
+  const mine = p.rels[o.id];
+  if (mine) mine.last = s.year;
+  if (sess.mood >= 2) remember(s, o, p.id, 'we had a long, lovely talk', 2);
+  else if (sess.mood <= -1.5) remember(s, o, p.id, 'our conversation went badly', -2);
+  if (sess.turns >= 3 && p.id === s.playerId && (sess.mood >= 2 || sess.mood <= -1.5)) log(s, sess.mood >= 2 ? `${o.first} and I had a long talk ${sess.setting}. It did us both good.` : `A talk with ${o.first} went badly.`, sess.mood >= 2 ? 'good' : 'bad');
+}
+
+/** Paying back a loan you promised to repay. */
+export function repay(s: GameState, p: Person, otherId: string): string {
+  const pl = s.world.pledges.find((x) => x.from === p.id && x.to === otherId && x.kind === 'money' && x.state === 'open');
+  const o = person(s, otherId);
+  if (!pl || !o) return 'You don’t owe them anything.';
+  const amt = pl.amount ?? 0;
+  if (p.cash < amt) return `You need ${money(s, amt)}.`;
+  pay(s, p, -amt, 'Loans', `Repaid ${fullName(o)}`);
+  o.cash += amt;
+  p.flags['repaid:' + o.id] = (p.flags['repaid:' + o.id] ?? 0) + amt;
+  pl.state = 'kept';
+  feel(s, o, p, 4, 10, 3, { t: 'paid back what they owed me', w: 6 });
+  return `You paid ${o.first} back ${money(s, amt)}. ${cap(heShe(o))} looked relieved.`;
+}
+
+export function relLabelFor(s: GameState, p: Person, o: Person): string {
+  const k = p.rels[o.id]?.kind;
+  return k ? relLabel(p, o, k) : 'Acquaintance';
+}
