@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.23.0 — 2026-12-07 — Content volume: 121 new life events
+- **121 new written events** (src/content/events3.ts), nearly doubling the total from 126 to 247 (621 choices). They cover every stage of a modern life:
+  - **Childhood:** first steps, swimming lessons, learning to ride a bike and the tooth fairy.
+  - **School:** spelling bees, school trips, the class hamster, Sports Day, after-school clubs, a first phone and the group chat.
+  - **Teenage years:** a Saturday job, driving lessons, exam season, concerts and slammed doors.
+  - **University:** Freshers’ Week, the dissertation, running out of money.
+  - **Adult life:** flatmates and deposits, a first payslip, weddings abroad, moving in together, the in-laws, a partner’s job in another city.
+  - **Work:** reply-all, meetings, new managers, stolen credit, asking for a rise, whistleblowing, and moments for teachers, nurses, tradespeople, chefs, shop staff, police and creatives.
+  - **Parenting:** 3 a.m., the school run, homework, screen time, the dog question, leaving home.
+  - **Money, health and home:** boilers, pensions, dentists, burnout, DIY and gardens.
+  - **Later life:** retirement, grandchildren, old letters.
+  - **History in its year:** the Moon landing, the Berlin Wall, the millennium bug, the first email, the smartphone, the 2020 lockdown and solar eclipses.
+- **Rules every new event follows:**
+  - Events appear only in years where their technology exists.
+  - They follow the content switches: alcohol, affairs, hard events and gambling.
+  - None of them happen in prison.
+  - An event about a particular person (your child, a coworker, a partner, an ex) appears only when that person exists.
+- **A slot is never wasted:** when an event is drawn but nobody fits it, the year draws another event instead of losing that slot. This also helps the older events.
+- **Fixed: savings interest now comes in tiers.** A deposit beyond about two million (in today’s money) earns a much lower rate. Before this, an immortal life’s savings could compound for centuries until they were too large for the game to hold exactly.
+- The gossip test now checks the real rule: a secret moves along at most one relationship per year. It used to assume a stranger never learns a secret, which is not what the game does.
+
 ## 0.22.0 — 2026-12-07 — Classical Athens
 - **A new era: Classical Athens, from 480 BC** (src/content/greek.ts, src/engine/greek/, src/ui/screens/greek.ts; “Classical Athens — 480 BC” on the title screen). Live a year at a time in the Athens of Themistocles, Pericles, Socrates and Demosthenes, from the year Xerxes burned the Acropolis to the Macedonian garrison of 322 BC. Money is in drachmas and obols (talents for the rich), and citizens are named for their deme.
 - **The five ranks of Athens**: thetes (rowers in the fleet, no land), zeugitai (a few fields and a hoplite’s armour), hippeis (horses and cavalry), the richest pentakosiomedimnoi (who pay for warships and choruses), and metics — free foreigners who pay the metic tax, can’t own land or vote, and keep the city’s trades going.

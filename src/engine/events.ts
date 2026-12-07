@@ -75,7 +75,8 @@ export function rollEvents(s: GameState, count: number): void {
     const d = rng.weighted(pool, (x) => (typeof x.weight === 'function' ? x.weight(base) : x.weight ?? 1));
     if (!d) break;
     picked.add(d.id);
-    queueEvent(s, d);
+    // an event about someone who isn't there (no child, no coworker) gives its slot to another
+    if (!queueEvent(s, d)) i--;
   }
 }
 

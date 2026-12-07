@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.23.0 adds 121 written life events (src/content/events3.ts, tests/events3.test.ts), bringing the total to 247 with 621 choices. Each one is gated by year, the content switches, prison and whether the person it is about exists. A drawn event with nobody to bind now gives its slot to another event (src/engine/events.ts). Savings interest is tiered so centuries of compounding stay bounded (src/engine/finance.ts).
+
 > Version 0.22.0 adds Classical Athens from 480 BC (src/content/greek.ts, src/engine/greek/, src/ui/screens/greek.ts, the gk_* decks in src/content/shifts.ts, tests/greek.test.ts, the Athens step in tests/ui/phone.mjs): five ranks including metics, 43 dated events, 22 wars with battle cards (rower, hoplite, horseman, trierarch), the Assembly, Council, juries, generals, ostracism, oligarchies, the Olympic Games, the Dionysia, the Mysteries, trades, fields, marriage and heirs. BC years now read as BC throughout the UI.
 
 > Version 0.21.0 lets Roman Life begin in the Republic, 133 BC (src/content/rome.ts REPUBLIC_*, src/engine/rome/life.ts, 18 battle cards in src/content/shifts.ts, tests/republic.test.ts): its chronicle, wars, legions, pay, offices, elections, new men, proscriptions and grain laws, running on into the Empire. Not built yet: voting in the assemblies, patricians and plebeians as orders.
@@ -85,7 +87,7 @@ means it does not exist in this build.
 | Travel & emigration | Partial | Trips with real distances, passports and borders, lived day by day in real districts and sights (53 written city guides, generic guides elsewhere); emigration with currency conversion across 35 countries. |
 | Politics / royalty | Done | Politics via special career. Royal families in monarchies: titles, approval, engagements, patronages, state visits, succession by birth order, abdication, royal events. |
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
-| Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
+| Events | Done | 247 hand-written events, 621 choices, gated by year, content settings and who is in your life, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
 | Achievements & challenges | Done | 150 achievements (29 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |

@@ -27,6 +27,7 @@ import { adoptPet } from './pets.js';
 import { trialOptions, trial } from './justice.js';
 import { EVENTS } from '../content/events.js';
 import { EVENTS2 } from '../content/events2.js';
+import { EVENTS3 } from '../content/events3.js';
 import { ACHIEVEMENTS } from '../content/achievements.js';
 import { country, COUNTRIES } from '../content/world.js';
 import { track } from '../content/careers.js';
@@ -49,7 +50,7 @@ const SYSTEM_EVENTS: EventDef[] = [
     })),
   },
 ];
-if (!allEvents().length) registerEvents([...EVENTS, ...EVENTS2, ...SYSTEM_EVENTS]);
+if (!allEvents().length) registerEvents([...EVENTS, ...EVENTS2, ...EVENTS3, ...SYSTEM_EVENTS]);
 setChildSchoolHook(ensureSchoolForChild);
 
 export interface NewLifeOpts {

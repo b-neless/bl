@@ -34,9 +34,17 @@ test('NPCs only know what they have discovered', () => {
   assert.ok(!sess.lines.some((l) => /shoplifting/.test(l.text)), 'they cannot mention what they do not know');
   talkTurn(s, p, sess, 'confide');
   assert.equal(knows(s, o, f), true);
-  // a stranger with no link to anyone who knows never finds out
-  const stranger = Object.values(s.people).find((x) => x.id !== p.id && x.id !== o.id && !x.rels[o.id] && !x.rels[p.id]);
-  if (stranger) { for (let i = 0; i < 5; i++) { autoResolve(s, true); advanceYear(s); } assert.equal(knows(s, stranger, f), false); }
+  // a secret travels only along real relationships, one step a year: nobody learns it
+  // unless someone who already knew is linked to them
+  const fact = s.world.facts.find((x) => x.id === f)!;
+  const reach = (ids: Iterable<string>) => { const r = new Set<string>(); for (const id of ids) for (const oid of Object.keys(s.people[id]?.rels ?? {})) r.add(oid); return r; };
+  for (let i = 0; i < 5; i++) {
+    const before = new Set(fact.knownBy);
+    const linked = reach(before);
+    autoResolve(s, true); advanceYear(s);
+    for (const id of reach(before)) linked.add(id);
+    for (const id of fact.knownBy) assert.ok(before.has(id) || linked.has(id), `${s.people[id]?.first} learned it with no link to anyone who knew`);
+  }
 });
 
 test('public facts reach the people who know you; they raise it in conversation', () => {

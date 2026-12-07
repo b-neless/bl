@@ -17,5 +17,5 @@ Stages (each ends with tests, a build and delivery):
 4. Live-a-day for modern life + needs, weather, addiction/mental health, reputation. **Done in 0.8.0.**
 
 After the four stages (the player asked to keep going through the Project Infinity list):
-- 0.9.0 auctions & storage units · 0.10.0 crime that follows you · 0.11.0 travel & the world map · **0.12.0 the king’s war in Medieval Life** · **0.13.0 Roman Life** · **0.14.0 zoos & museums you run** · **0.15.0 fame & fans** · **0.16.0 Viking Life** · **0.17.0 hotels & airlines** · **0.18.0 city guides & trips day by day** · **0.19.0 floor plans & building** · **0.20.0 content & maturity settings** · **0.21.0 the Roman Republic** · **0.22.0 Classical Athens**.
-- Next: content volume (more events, cards and lines in the eras that exist), then Late Antiquity.
+- 0.9.0 auctions & storage units · 0.10.0 crime that follows you · 0.11.0 travel & the world map · **0.12.0 the king’s war in Medieval Life** · **0.13.0 Roman Life** · **0.14.0 zoos & museums you run** · **0.15.0 fame & fans** · **0.16.0 Viking Life** · **0.17.0 hotels & airlines** · **0.18.0 city guides & trips day by day** · **0.19.0 floor plans & building** · **0.20.0 content & maturity settings** · **0.21.0 the Roman Republic** · **0.22.0 Classical Athens** · **0.23.0 121 new life events**.
+- Next: more content volume (occupations and items), then Late Antiquity.

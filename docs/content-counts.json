@@ -1,5 +1,5 @@
 {
- "version": "0.22.0",
+ "version": "0.23.0",
  "counts": {
   "Persistent item definitions (modern)": 228,
   "Persistent item definitions (medieval)": 165,
@@ -26,7 +26,7 @@
   "Health conditions": 40,
   "Activities": 94,
   "Crimes (abstract)": 8,
-  "Written events": 126,
+  "Written events": 247,
   "Business industries": 35,
   "Challenge goal types": 35,
   "Homes for sale": 16,

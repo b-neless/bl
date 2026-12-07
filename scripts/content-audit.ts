@@ -6,6 +6,7 @@ import { MAJORS, TRADE_PROGRAMMES, GRAD_SCHOOLS, CLUBS } from '../src/content/ed
 import { TRAITS, CONDITIONS, HOMES, RENTALS, VEHICLES, ITEMS, PETS, SECURITIES } from '../src/content/catalog.js';
 import { EVENTS } from '../src/content/events.js';
 import { EVENTS2 } from '../src/content/events2.js';
+import { EVENTS3 } from '../src/content/events3.js';
 import { INDUSTRIES } from '../src/content/business.js';
 import { GOALS, CLASSIC_CHALLENGES } from '../src/content/challenges.js';
 import { ACHIEVEMENTS } from '../src/content/achievements.js';
@@ -45,7 +46,7 @@ const rows: [string, number, string][] = [
   ['Health conditions', CONDITIONS.length, ''],
   ['Activities', ACTIVITIES.length, `${new Set(ACTIVITIES.map((a) => a.cat)).size} categories`],
   ['Crimes (abstract)', CRIMES.length, ''],
-  ['Written events', EVENTS.length + EVENTS2.length, `${[...EVENTS, ...EVENTS2].reduce((a, e) => a + e.choices.length, 0)} choices`],
+  ['Written events', EVENTS.length + EVENTS2.length + EVENTS3.length, `${[...EVENTS, ...EVENTS2, ...EVENTS3].reduce((a, e) => a + e.choices.length, 0)} choices`],
   ['Business industries', INDUSTRIES.length, 'including zoo, museum and casino'],
   ['Challenge goal types', GOALS.length, `${CLASSIC_CHALLENGES.length} classic challenges + endless daily/weekly`],
   ['Homes for sale', HOMES.length, ''],

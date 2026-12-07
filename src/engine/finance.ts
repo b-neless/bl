@@ -151,7 +151,10 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
   if (tax) pay(s, p, -tax, 'Tax', `Income tax (${c.name})`);
   // ---- savings interest & dividends
   if (p.savings > 0) {
-    const interest = Math.round(p.savings * s.econ.rate * 0.8);
+    // tiered like real accounts: a deposit beyond a couple of million (in today's money) earns little,
+    // so a fortune left in the bank for centuries can't compound past every number the game can hold
+    const tier = price(s, p.country, 2_000_000);
+    const interest = Math.round(Math.min(p.savings, tier) * s.econ.rate * 0.8 + Math.max(0, p.savings - tier) * s.econ.rate * 0.25);
     p.savings += interest;
     if (interest) s.ledger.push({ y: s.year, amt: interest, cat: 'Interest', d: 'Savings interest (added to savings)' });
   }
