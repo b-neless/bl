@@ -30,6 +30,7 @@ const MODERN_NAV: NavItem[] = [
   { id: 'phone', label: 'Phone', title: 'Phone', icon: I.phone, c: 'var(--coral)', group: 1, desc: 'Messages, feed, channel and dating' },
   { id: 'bag', label: 'Stuff', title: 'Possessions & Home', icon: I.bag, c: 'var(--slate-d)', group: 1, desc: 'What you carry and what is in each room' },
   { id: 'town', label: 'Shops', title: 'Shops in Town', icon: I.building, c: 'var(--amber-d)', group: 2, desc: 'Real shops with limited stock' },
+  { id: 'travel', label: 'Travel', title: 'Travel', icon: I.plane, c: 'var(--sky-d)', group: 2, desc: 'A world map, trips and places you’ve been' },
   { id: 'justice', label: 'Legal', title: 'Police & Courts', icon: I.police, c: '#3B5174', group: 2, desc: 'Your court case, investigations and crimes against you' },
   { id: 'auctions', label: 'Auctions', title: 'Auction Rooms', icon: I.hammer, c: 'var(--violet-d)', group: 2, desc: 'Lots, storage units and appraisals' },
   { id: 'tree', label: 'Family', title: 'Family Tree', icon: I.tree, c: '#D9763A', group: 2, desc: 'Your family line' },

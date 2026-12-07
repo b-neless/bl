@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 — 2026-12-07 — See the world
+- **Travel** (src/engine/travel.ts, src/content/geo.ts): coordinates for all 260 cities; great-circle distances; five ways to travel with land-only rules for road and rail; three trip lengths, three kinds of stay and four kinds of company; quotes with journey time, time difference and costs at destination prices converted to your currency.
+- **Passports** (ten years), a **25-day holiday allowance** for full-time jobs (unpaid leave hurts your performance), and **border refusals** for prison records in some countries.
+- Trip effects: happiness and stress scaled by length, comfort, first visits, the destination's weather, long journeys and jet lag; companions grow closer; chance events (lost luggage, food poisoning, pickpockets, upgrades, delays, new friends or a holiday romance abroad); souvenirs as real items; a record of every country and city visited.
+- A hand-drawn **world map** with your home, visited countries and the planned route.
+
 ## 0.10.0 — 2026-12-07 — Crime that follows you
 - **Persistent investigations** (src/engine/investigations.ts): crimes you get away with can open a police case whose evidence grows each year with the crime's seriousness, witnesses and your notoriety; at 65 you're charged (even years later), and cases go cold after a crime-specific number of years. Covering your tracks (lying low, destroying evidence, paying off a witness) can help or backfire.
 - **Trials played in court**: a not-guilty plea starts a six-stage trial (bail, evidence, two of witness/character/plea-deal, testimony, closing) with odds set by your lawyer (public defender, solid lawyer, elite team) against the strength of the evidence. Verdicts weigh evidence, your lawyer, your performance and your notoriety; remorse and a plea deal reduce sentences. Unplayed trials are settled when the year turns.

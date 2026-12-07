@@ -149,7 +149,7 @@ export const ACTIVITIES: Activity[] = [
   { id: 'adopt', cat: 'Love', label: 'Adopt a child', desc: 'Grow your family through adoption.', min: 21, lock: all(notPrison, cost(15000)), run: (s, p) => ok(adoptChild(s, p), 'big') },
 
   // ---------------------------------------------------------------- travel
-  { id: 'vacation', cat: 'Travel', label: 'Go on holiday', desc: 'Take a trip.', min: 16, lock: notPrison,
+  { id: 'vacation', cat: 'Travel', label: 'Quick holiday', desc: 'A package trip without the planning. (Menu → Travel plans the real thing.)', min: 16, lock: notPrison,
     options: (s, p) => [
       { id: 'local', label: 'Weekend road trip', detail: money(s, price(s, p.country, 400)), ...(p.cash < price(s, p.country, 400) ? { locked: 'Cannot afford.' } : {}) },
       { id: 'abroad', label: 'Week abroad', detail: money(s, price(s, p.country, 2000)), ...(p.cash < price(s, p.country, 2000) ? { locked: 'Cannot afford.' } : {}) },

@@ -251,6 +251,7 @@ export const MODERN_ITEMS: ItemDef[] = [
   M('cd_box', 'Box of CDs', 'household', 20, 5),
   M('lamp_old', 'Retro Lamp', 'furniture', 45, 3),
   M('trophy', 'Old Trophy', 'keepsake', 10, 1),
+  M('souvenir', 'Souvenir', 'keepsake', 12, 0.3, { desc: 'A little piece of somewhere you went.' }),
 ];
 
 // ------------------------------------------------------------ medieval (pence)

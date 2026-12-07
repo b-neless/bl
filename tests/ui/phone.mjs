@@ -85,6 +85,18 @@ await step('today', async () => {
   if ((await page.evaluate(() => window.__bl.s.doy ?? 1)) <= doy0) errors.push('today: the day never ended');
   await snap('38-today-next');
 });
+await step('travel', async () => {
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 50000000; a.screen = 'travel'; a.render(); });
+  await page.waitForTimeout(200);
+  const pass = page.getByRole('button', { name: /Get a passport/ }); if (await pass.count()) { await pass.click(); await page.waitForTimeout(150); await closeModals(); }
+  await snap('44-travel');
+  if (!(await page.locator('.worldmap').count())) errors.push('travel: no map');
+  const book = page.getByRole('button', { name: /Book it/ });
+  if (await book.count()) { await book.click(); await page.waitForTimeout(250); await snap('45-trip'); await closeModals(); }
+  else errors.push('travel: could not book');
+  const went = await page.evaluate(() => Object.keys(window.__bl.s.people[window.__bl.s.playerId].visited ?? {}).length);
+  if (!went) errors.push('travel: the trip was not recorded');
+});
 await step('auctions', async () => {
   await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 50000000; a.screen = 'auctions'; a.render(); });
   await page.waitForTimeout(200);

@@ -15,6 +15,7 @@ import { phoneScreen } from './screens/phoneapp.js';
 import { todayScreen } from './screens/today.js';
 import { auctionsScreen } from './screens/auctions.js';
 import { justiceScreen } from './screens/justice.js';
+import { travelScreen } from './screens/travel.js';
 import { playShift } from './screens/shift.js';
 import { characterScreen } from './screens/character.js';
 import { occupationScreen } from './screens/occupation.js';
@@ -55,6 +56,7 @@ function screen(): HTMLElement {
     case 'today': return todayScreen();
     case 'auctions': return auctionsScreen();
     case 'justice': return justiceScreen();
+    case 'travel': return travelScreen();
     case 'town': return townScreen();
     case 'day': return dayScreen();
     case 'farm': return farmScreen();
@@ -69,7 +71,7 @@ function render(): void {
   if (!app.s) { renderKey = ''; void titleScreen(root); return; }
   setNavEra(app.s.era);
   if (!shellMounted(root) || shellEra() !== `${app.s.era}|${app.settings.ui}`) mountShell(root);
-  if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town', 'auctions', 'today', 'phone', 'justice'].includes(app.screen)) app.screen = 'day';
+  if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town', 'auctions', 'today', 'phone', 'justice', 'travel'].includes(app.screen)) app.screen = 'day';
   if (app.s.era === 'modern' && ['day', 'farm', 'village'].includes(app.screen)) app.screen = 'life';
   const main = mainEl()!;
   const changed = lastScreen() !== app.screen || renderKey !== app.s.seed + ':' + P().id;

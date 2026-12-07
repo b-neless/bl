@@ -234,6 +234,8 @@ export interface Person {
   mind?: { meds?: number };
   /** needs while living day by day */
   dayNeeds?: DayNeeds;
+  /** countries you have been to: first visit, trips, cities */
+  visited?: Record<string, { first: number; trips: number; cities: string[] }>;
   licenses: string[];
   skills: Record<string, number>;
   home: { kind: 'parents' | 'rent' | 'owned' | 'none' | 'prison'; rent: number; label: string; assetId?: string };

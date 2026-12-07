@@ -1,7 +1,7 @@
 {
- "version": "0.10.0",
+ "version": "0.11.0",
  "counts": {
-  "Persistent item definitions (modern)": 227,
+  "Persistent item definitions (modern)": 228,
   "Persistent item definitions (medieval)": 156,
   "Shop types (each a business with owner, till and stock)": 23,
   "Infinity Mode switches and actions": 43,

@@ -1554,3 +1554,27 @@ button.status-chip:hover { background: var(--bg3); }
 .justice { display: flex; flex-direction: column; gap: 14px; }
 .ju-banner { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border-radius: 22px; background: #EEF2FA; border: 3px solid #C8D3EA; color: #2B3A55; }
 .ju-banner small { color: #4A5874; }
+
+/* ------------------------------------------------------------ travel */
+.travel { display: flex; flex-direction: column; gap: 14px; }
+.tr-map { border-radius: 22px; overflow: hidden; }
+.worldmap { width: 100%; height: auto; display: block; }
+.wm-sea { fill: #CFE8F7; }
+.wm-land polygon { fill: #EADFC6; stroke: #C2B08C; stroke-width: 1.2; }
+.wm-dot { fill: #8E8676; }
+.wm-dot.v { fill: #FF7A6B; stroke: #fff; stroke-width: 1.2; }
+.wm-home { fill: #2E2E2E; stroke: #fff; stroke-width: 2; }
+.wm-dest { fill: #FF5A7A; stroke: #fff; stroke-width: 2; }
+.wm-route { fill: none; stroke: #FF5A7A; stroke-width: 2.2; stroke-dasharray: 6 5; }
+.tr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tr-stats span { display: flex; flex-direction: column; align-items: center; padding: 10px; border-radius: 18px; background: var(--bg2); border: 2px solid var(--line); text-align: center; }
+.tr-stats b { font-size: 1.05rem; font-weight: 900; }
+.tr-stats small { color: var(--text2); font-size: .72rem; }
+.tr-plan { display: flex; flex-direction: column; gap: 8px; }
+.tr-plan .seg { flex-wrap: wrap; }
+.tr-l { font-size: .78rem; font-weight: 800; color: var(--text2); text-transform: uppercase; letter-spacing: .05em; margin-top: 4px; }
+.tr-quote { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; padding: 10px; border-radius: 16px; background: var(--bg3); }
+.tr-quote span { display: flex; flex-direction: column; }
+.tr-quote small { color: var(--text3); font-size: .7rem; text-transform: uppercase; font-weight: 700; }
+.tr-quote .tot b { color: #E8574C; font-size: 1.1rem; }
+.ui-phone .ph-card .tr-stats span { background: #fff; border-color: #DCDCDC; }

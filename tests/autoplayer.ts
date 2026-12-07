@@ -15,6 +15,7 @@ import { petAction, myPets } from '../src/engine/pets.js';
 import { autoResolve } from '../src/engine/events.js';
 import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
 import { dayLock, dayView, dayAction } from '../src/engine/day.js';
+import { travelLock, hasPassport, getPassport, destinations, quote, takeTrip } from '../src/engine/travel.js';
 import { auctionLock, cityAuctions, appraise, placeBid, sellables, consign } from '../src/engine/auctions.js';
 import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift, prisonDayLock, startPrisonDay } from '../src/engine/shifts.js';
 import { casesAgainst, crimesAgainst, coverLock, coverTracks, reportLock, reportCrime } from '../src/engine/investigations.js';
@@ -107,6 +108,18 @@ export function playYear(s: GameState, seed: number): void {
       for (const inc of crimesAgainst(s, p)) if (!reportLock(s, p, inc) && rng.chance(0.7)) reportCrime(s, p, inc.id);
     } catch (e) {
       throw new Error(`autoplayer justice failed at age ${age}: ${(e as Error).stack}`);
+    }
+  }
+  // trips
+  if (p.alive && age >= 16 && rng.chance(0.25) && !travelLock(s, p)) {
+    try {
+      if (!hasPassport(s, p) && rng.chance(0.5)) getPassport(s, p);
+      const d = rng.pick(destinations(s, p));
+      const cities = d.cities.filter((c) => !(d.country === p.country && c === p.city));
+      const plan = { country: d.country, city: cities.length ? rng.pick(cities) : '', mode: rng.pick(['car', 'coach', 'train', 'flight', 'business'] as const), nights: rng.pick([2, 7, 14]), stay: rng.pick(['hostel', 'hotel', 'luxury'] as const), who: rng.pick(['alone', 'partner', 'family', 'friends'] as const) };
+      if (plan.city && !quote(s, p, plan).lock) takeTrip(s, p, plan);
+    } catch (e) {
+      throw new Error(`autoplayer trip failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   // the auction rooms
