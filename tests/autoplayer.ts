@@ -7,7 +7,7 @@ import { ACTIVITIES, activityLock, runActivity } from '../src/engine/activities.
 import { interactionsFor, interact, datingCandidates, pursueCandidate } from '../src/engine/relationships.js';
 import { listings, applyForJob, workHarder, askPromotion, askRaise, retire } from '../src/engine/career.js';
 import { universityOptions, tradeOptions, gradOptions, enroll, studyHarder } from '../src/engine/education.js';
-import { homeListings, buyHome, tradeShares, moveSavings, rentHome, buyVehicle, buyItem, sellAsset } from '../src/engine/finance.js';
+import { homeListings, buyHome, tradeShares, moveSavings, rentHome, buyVehicle, buyItem, sellAsset, moveInto } from '../src/engine/finance.js';
 import { treat, seeDoctor } from '../src/engine/health.js';
 import { fameActions, fameAction } from '../src/engine/fame.js';
 import { celebActions, celebAct } from '../src/engine/celebrity.js';
@@ -19,6 +19,8 @@ import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
 import { dayLock, dayView, dayAction } from '../src/engine/day.js';
 import { travelLock, hasPassport, getPassport, destinations, quote } from '../src/engine/travel.js';
 import { takeTrip } from '../src/engine/trip.js';
+import { buildLock, buildTargets, checkDraft, planRoom, convertRoom, demolishRoom, commitWorks, buyPlot, uninhabitable } from '../src/engine/build.js';
+import { ROOM_KINDS } from '../src/content/rooms.js';
 import { auctionLock, cityAuctions, appraise, placeBid, sellables, consign } from '../src/engine/auctions.js';
 import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift, prisonDayLock, startPrisonDay } from '../src/engine/shifts.js';
 import { casesAgainst, crimesAgainst, coverLock, coverTracks, reportLock, reportCrime } from '../src/engine/investigations.js';
@@ -115,6 +117,26 @@ export function playYear(s: GameState, seed: number): void {
       for (const inc of crimesAgainst(s, p)) if (!reportLock(s, p, inc) && rng.chance(0.7)) reportCrime(s, p, inc.id);
     } catch (e) {
       throw new Error(`autoplayer justice failed at age ${age}: ${(e as Error).stack}`);
+    }
+  }
+  // building work on a home you own, or a plot
+  if (p.alive && age >= 18 && rng.chance(0.15) && !buildLock(s, p)) {
+    try {
+      const t = rng.pick(buildTargets(s, p));
+      if (t) {
+        const k = rng.pick(ROOM_KINDS.filter((x) => !x.legacy));
+        const w = rng.int(2, 6); const hh = rng.int(2, 6);
+        const d = { kind: k.id, f: rng.int(-1, Math.max(0, t.plan.floors)), x: rng.int(0, Math.max(0, t.plan.w - w)), y: rng.int(0, Math.max(0, t.plan.h - hh)), w, h: hh };
+        if (!checkDraft(s, p, t, d).lock) planRoom(s, p, t.asset.id, d);
+        const built = t.plan.rooms.filter((r) => r.state === 'built');
+        if (built.length > 3 && rng.chance(0.2)) convertRoom(s, p, t.asset.id, rng.pick(built).id, rng.pick(ROOM_KINDS.filter((x) => !x.legacy)).id);
+        if (built.length > 4 && rng.chance(0.1)) demolishRoom(s, p, t.asset.id, rng.pick(built).id);
+        if (rng.chance(0.5)) commitWorks(s, p, t.asset.id);
+      }
+      if (rng.chance(0.03)) buyPlot(s, p, rng.pick(['plot_s', 'plot_m', 'plot_l']));
+      for (const a of p.assets) if (a.defId.startsWith('plot_') && !uninhabitable(s, a) && rng.chance(0.3)) moveInto(s, p, a.id);
+    } catch (e) {
+      throw new Error(`autoplayer building failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   // trips

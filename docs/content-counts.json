@@ -1,5 +1,5 @@
 {
- "version": "0.17.0",
+ "version": "0.19.0",
  "counts": {
   "Persistent item definitions (modern)": 228,
   "Persistent item definitions (medieval)": 165,
@@ -35,7 +35,7 @@
   "Shop items": 32,
   "Pet species / breeds": 10,
   "Tradable securities": 16,
-  "Achievements": 143,
+  "Achievements": 145,
   "Mini-games": 23
  }
 }

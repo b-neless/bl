@@ -99,6 +99,8 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('zoo_owner', 'Zookeeper-in-Chief', 'Own a zoo.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'zoo')),
   a('museum_owner', 'Curator', 'Own a museum.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'museum')),
   a('ark', 'Noah’s Ark', 'Breed an endangered species at your own zoo.', 'Business', (_s, p) => f(p, 'rareBirths') >= 1),
+  a('extension', 'More Room', 'Finish an extension, a new storey or a basement.', 'Money', (_s, p) => f(p, 'extensionsBuilt') >= 1),
+  a('grand_designs', 'Grand Designs', 'Buy an empty plot, build a house on it and move in.', 'Money', (_s, p) => f(p, 'selfBuilt') >= 1),
   a('sightseer', 'Seen It All', 'Visit 25 different sights in cities around the world.', 'Character', (_s, p) => Object.values(p.visited ?? {}).reduce((n, v) => n + (v.sights?.length ?? 0), 0) >= 25),
   a('wonders', 'Wonders of the World', 'See five of the New Seven Wonders: the Great Wall, the Colosseum, Christ the Redeemer, Chichén Itzá and the Taj Mahal.', 'Character', (_s, p) => Object.values(p.visited ?? {}).reduce((n, v) => n + (v.sights ?? []).filter((id) => WONDERS.has(id)).length, 0) >= 5, true),
   a('five_star', 'Five Stars', 'Run a five-star hotel.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && (b.hotel?.stars ?? 0) >= 5)),

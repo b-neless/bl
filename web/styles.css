@@ -1602,6 +1602,29 @@ button.status-chip:hover { background: var(--bg3); }
 .sc-fee { font: 800 .74rem var(--f-text); color: var(--mint-d); padding: .12rem .45rem; border-radius: 999px; background: var(--bg3); }
 .sc-tag { font: 700 .7rem var(--f-text); color: var(--text3); padding: .12rem .45rem; border-radius: 999px; background: var(--bg3); }
 .sc-lock { font-size: .74rem; color: var(--tomato-d); font-weight: 700; }
+/* floor-plan editor */
+.build .fp-floors { flex-wrap: wrap; margin: 10px 0 6px; }
+.fp-palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.fp-palette .chip { cursor: pointer; }
+.fp-scroll { overflow: auto; max-width: 100%; padding: 4px 0 8px; }
+.fp-grid { --cell: clamp(16px, calc((min(100vw, 1100px) - 140px) / var(--w)), 30px); display: grid; grid-auto-rows: var(--cell); position: relative; width: max-content; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 2px var(--lip); }
+.ui-phone .fp-grid { --cell: clamp(16px, calc((100vw - 48px) / var(--w)), 26px); }
+.fp-cell { width: var(--cell); height: var(--cell); padding: 0; margin: 0; border: 0; border-right: 1px solid rgba(0,0,0,.06); border-bottom: 1px solid rgba(0,0,0,.06); background: #F7F3EA; cursor: crosshair; }
+.fp-cell.garden { background: #D9EFC9; }
+.fp-cell.void { background: repeating-linear-gradient(45deg, #EEE 0 4px, #E2E2E2 4px 8px); }
+.fp-cell.anchor { background: var(--coral); }
+.fp-cell:hover { filter: brightness(.94); }
+.fp-ghost { position: absolute; border: 1px dashed rgba(0,0,0,.25); pointer-events: none; }
+.fp-room { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px; border: 2px solid rgba(0,0,0,.35); background: var(--rc); color: #2B2B2B; font: 700 .68rem var(--f-text); text-align: center; overflow: hidden; cursor: pointer; line-height: 1.1; }
+.fp-room.planned { border-style: dashed; background: color-mix(in srgb, var(--rc) 55%, white); }
+.fp-room.building { background: repeating-linear-gradient(135deg, var(--rc) 0 8px, color-mix(in srgb, var(--rc) 60%, #F5C04A) 8px 16px); }
+.fp-room.sel { outline: 3px solid var(--coral); outline-offset: -3px; z-index: 2; }
+.fp-emo { font-size: 1rem; }
+.fp-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-m2 { font-weight: 600; font-size: .6rem; opacity: .75; }
+.fp-draft { position: absolute; pointer-events: none; border: 3px solid var(--mint-d); background: rgba(46, 158, 98, .18); }
+.fp-draft.bad { border-color: var(--tomato-d); background: rgba(217, 78, 60, .18); }
+.fp-check.bad { border: 2px solid var(--tomato-d); }
 .ui-phone .ph-card .tr-stats span { background: #fff; border-color: #DCDCDC; }
 
 /* ---------- Medieval Life: the realm, the war, village office ---------- */

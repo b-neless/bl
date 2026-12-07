@@ -192,7 +192,7 @@ function homes(): HTMLElement {
   const s = S(); const p = P();
   if (ageOf(s, p) < 18) return h('div', { class: 'panel empty' }, art(eventArt('home'), 'round'), h('p', null, 'You can buy property from age 18.'));
   const mood = s.econ.housing > 1.1 ? ['Hot market', 'chip bad'] : s.econ.housing < 0.9 ? ['Buyer’s market', 'chip good'] : ['Steady market', 'chip'];
-  return h('div', { class: 'stack' }, h('div', { class: 'row' }, h('span', { class: 'muted small' }, `Homes for sale in ${p.city}`), h('span', { class: mood[1]! }, mood[0]!)),
+  return h('div', { class: 'stack' }, h('div', { class: 'row' }, h('span', { class: 'muted small' }, `Homes for sale in ${p.city}`), h('span', { class: mood[1]! }, mood[0]!), h('span', { style: 'flex:1' }), btn('🏗️ Buy land and build your own', () => go('build'), { cls: 'small' })),
     h('div', { class: 'asset-grid' }, homeListings(s, p).map((l) => {
       const t = mortgageTerms(s, p, l.price);
       const def = HOME_BY_ID[l.defId]!;

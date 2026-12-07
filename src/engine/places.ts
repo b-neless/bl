@@ -100,7 +100,10 @@ export function homePlace(s: GameState, p: Person): Place {
   // parents' home: share the parents' place if they have one
   const hk = homeKind(s, p);
   const label = p.home.kind === 'parents' ? 'Family home' : p.home.label || 'Home';
-  const pl = makePlace(s, { kind: 'home', name: label, era: s.era, ownerId: p.home.kind === 'parents' ? (p.parents.find((id) => person(s, id)?.alive) ?? p.id) : p.id, country: p.country, city: p.city, key }, modernRooms(hk.kind, hk.beds));
+  // a home you own keeps its rooms (and floor plan) while you live elsewhere, and a house you built is waiting for you
+  const existing = key.startsWith('owned|') ? Object.values(s.world.places).find((x) => x.kind === 'home' && x.key === key) : undefined;
+  if (existing) existing.ownerId = p.id;
+  const pl = existing ?? makePlace(s, { kind: 'home', name: label, era: s.era, ownerId: p.home.kind === 'parents' ? (p.parents.find((id) => person(s, id)?.alive) ?? p.id) : p.id, country: p.country, city: p.city, key }, modernRooms(hk.kind, hk.beds));
   s.world.homeOf[p.id] = pl.id;
   if (cur) {
     // moving house: belongings come along in boxes to the first room
@@ -113,13 +116,23 @@ export function homePlace(s: GameState, p: Person): Place {
         for (const it of itemsAt(s, loc)) if (it.owner === p.id) { move(s, it.id, it.qty, 'r:' + first); moved++; }
       }
     }
-    if (cur.ownerId === p.id) cur.ownerId = undefined;
+    if (cur.ownerId === p.id && !cur.key?.startsWith('owned|')) cur.ownerId = undefined;
     if (moved && p.id === s.playerId) log(s, `I moved my belongings (${moved} boxes and bags) to my new home.`);
-  } else {
+  } else if (!existing) {
     furnish(s, p, pl);
   }
   return pl;
 }
+
+/** Add a new, empty room to a place (building work). Nothing is hidden in a room you just built. */
+export function addRoom(s: GameState, pl: Place, name: string, kind: string, containers: [string, string, number][]): Room {
+  const room: Room = { id: newId(s, 'rm'), place: pl.id, name, kind, containers: containers.map(([n, k, cap]): Container => ({ id: newId(s, 'ct'), name: n, kind: k, cap })), searched: 0, found: 0 };
+  s.world.rooms[room.id] = room;
+  pl.rooms.push(room.id);
+  return room;
+}
+/** The kind of home this person lives in, for floor plans. */
+export function homeKindOf(s: GameState, p: Person): string { return homeKind(s, p).kind; }
 
 /** Starting belongings for someone who has never had any tracked possessions. */
 function furnish(s: GameState, p: Person, pl: Place): void {

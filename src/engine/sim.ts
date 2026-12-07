@@ -14,6 +14,7 @@ import { businessesTick, inheritBusinesses } from './business.js';
 import { phoneYearTick } from './phone.js';
 import { shiftYearTick } from './shifts.js';
 import { autoTrip, finishTrip } from './trip.js';
+import { buildYearTick } from './build.js';
 import { investigationsYearTick } from './investigations.js';
 import { habitsYearTick } from './habits.js';
 import { celebYear } from './celebrity.js';
@@ -206,6 +207,7 @@ export function advanceYear(s: GameState): void {
     if (o.job && oa >= country(o.country).retireAge + rng.int(-2, 4)) { o.flags.retired = 1; o.job = undefined; }
   }
   shiftYearTick(s, p);
+  buildYearTick(s, p);
   investigationsYearTick(s, p);
   auctionsYearTick(s);
   habitsYearTick(s, p);

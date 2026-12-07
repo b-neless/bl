@@ -3,6 +3,7 @@ import { cheatOn } from './cheatflags.js';
 import { clamp } from './rng.js';
 import type { GameState, Person, Economy, Asset, Loan } from './types.js';
 import { R, ageOf, log, stat, price, wage, pay, newId, money, toUsd, localFxFactor, player, diffMul } from './core.js';
+import { uninhabitable } from './build.js';
 import { country } from '../content/world.js';
 import { SECURITIES, HOME_BY_ID, VEHICLE_BY_ID, ITEM_BY_ID, RENTALS, PETS } from '../content/catalog.js';
 import { track } from '../content/careers.js';
@@ -384,6 +385,7 @@ export function rentOut(s: GameState, p: Person, assetId: string): string {
   const a = p.assets.find((x) => x.id === assetId && x.kind === 'home');
   if (!a) return 'You do not own that property.';
   if (p.home.assetId === a.id) return 'You live there. Move out first.';
+  if (!a.tenant && uninhabitable(s, a)) return 'Nobody can rent a plot with no house on it.';
   if (a.tenant) {
     const name = a.tenant.name;
     delete a.tenant;
@@ -399,7 +401,10 @@ export function moveInto(s: GameState, p: Person, assetId: string): string {
   const a = p.assets.find((x) => x.id === assetId && x.kind === 'home');
   if (!a) return 'You do not own that property.';
   if (a.tenant) return 'Your tenant lives there. End the tenancy first.';
+  const empty = uninhabitable(s, a);
+  if (empty) return empty;
   p.home = { kind: 'owned', rent: 0, label: a.name, assetId: a.id };
+  if (a.defId.startsWith('plot_')) { p.flags.selfBuilt = (p.flags.selfBuilt ?? 0) + 1; return `I moved into the house I built myself. ${a.name} is home.`; }
   return `I moved into my ${a.name}.`;
 }
 

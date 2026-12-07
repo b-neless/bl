@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.19.0 adds floor plans and building work (src/engine/build.ts, src/content/rooms.ts, src/ui/screens/build.ts, tests/build.test.ts, tests/ui/build.mjs): a grid plan for every owned home, drawing rooms, planning permission, builders, conversions, demolition, basements, value and perks, and self-built houses on empty plots. Not built yet: furniture placement, doors and windows, property development for others.
+
 > Version 0.18.0 adds places below city level abroad (src/content/cityguides.ts, src/engine/trip.ts, src/ui/screens/trip.ts, tests/trip.test.ts, tests/ui/trip.mjs): every city has districts and sights (53 written guides, 482 real places), sights open and close in their real years, and trips are played day and evening, with market goods coming home as items. Not built yet: explorable rooms abroad, district-level emigration, transport within cities.
 
 > Version 0.17.0 makes hotels and airlines businesses you actually run (src/engine/operations.ts, src/content/operations.ts, the hotel_day and airline_day decks, tests/operations.test.ts, tests/ui/operations.mjs): rooms, tiers, amenities, housekeeping, stars, reviews and occupancy; leased aircraft by era, routes at real distances, fares, fuel, maintenance, safety, strikes and alliances. Not built yet: buying aircraft, rival airlines by name, cargo, separate hotel properties.
@@ -68,7 +70,7 @@ means it does not exist in this build.
 | Finances | Done | Integer minor-unit money, ledger, taxes by country, savings interest, credit score, loans, mortgages, car finance, overdraft→debt, insolvency, bankruptcy, inheritance, wills. |
 | Investing & economy | Done | 16 fictional securities (index, bonds, gold, crypto, stocks) driven by a simulated business cycle, dividends, fees, bankruptcies and IPOs. |
 | Business ownership | Done | 35 industries (incl. zoo, museum, hotel, airline, casino, clinics, law firms, tech startups); zoos, museums, hotels and airlines have their own operations (animals, collections, rooms, fleets and routes). Staff, pay, prices, marketing, upgrades, branches, loans, dividends, general managers, awards, inspections, strikes, buyout offers, IPOs, selling (with negotiation), insolvency. Businesses pass to heirs. |
-| Property | Done | 16 home types, mortgages, renovation, tenants, rent, moving, foreclosure, rentals. |
+| Property | Done | 16 home types, mortgages, renovation, tenants, rent, moving, foreclosure, rentals; floor plans with extensions, conversions, demolition, planning permission and self-built houses on empty plots. |
 | Vehicles & possessions | Done | 269 fictional vehicle models in 19 types, 32 items (instruments, jewellery, art, collectibles), depreciation/appreciation, licences. |
 | Health | Done | 40 conditions, diagnosis, treatment tiers, insurance vs universal healthcare, emergencies, mental health, ageing, mortality. |
 | Activities | Done | 83 activities in 14 searchable categories with favourites and diminishing returns; many are played as mini-games. |
@@ -79,7 +81,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 143 achievements (28 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 145 achievements (28 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

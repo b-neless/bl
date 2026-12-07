@@ -89,6 +89,19 @@ export interface Place {
   rooms: string[];
   created: number;
   key?: string;             // what this place represents (e.g. home label) so it can be re-found
+  plan?: FloorPlan;         // a floor plan, once someone has looked at one (src/engine/build.ts)
+}
+
+/** A room drawn on a floor plan. Cells are one metre square; f is the floor (-1 basement, 0 ground…). */
+export interface PlanRoom { id: string; room?: string; kind: string; name: string; x: number; y: number; w: number; h: number; f: number; state: 'built' | 'planned' | 'building'; cost?: number; permit?: boolean; struct?: 'extension' | 'storey' | 'basement' | 'newbuild' }
+export interface FloorPlan {
+  plot: string; w: number; h: number;
+  /** The house's original footprint; building outside it on the ground floor is an extension. */
+  fx: number; fy: number; fw: number; fh: number;
+  floors: number; max: number; basement: boolean; flat?: boolean; listed?: boolean;
+  rooms: PlanRoom[];
+  permits?: { y: number; ok: boolean }[];
+  asset?: string;
 }
 
 export interface Shop {

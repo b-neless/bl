@@ -31,6 +31,7 @@ const MODERN_NAV: NavItem[] = [
   { id: 'today', label: 'Today', title: 'Live Today', icon: I.calendar, c: 'var(--sky-d)', group: 1, desc: 'Live day by day: needs, weather, choices' },
   { id: 'phone', label: 'Phone', title: 'Phone', icon: I.phone, c: 'var(--coral)', group: 1, desc: 'Messages, feed, channel and dating' },
   { id: 'bag', label: 'Stuff', title: 'Possessions & Home', icon: I.bag, c: 'var(--slate-d)', group: 1, desc: 'What you carry and what is in each room' },
+  { id: 'build', label: 'Build', title: 'Floor Plans & Building', icon: I.hammer, c: '#B86B2E', group: 2, desc: 'Draw rooms, extend, convert, or build a house from scratch' },
   { id: 'town', label: 'Shops', title: 'Shops in Town', icon: I.building, c: 'var(--amber-d)', group: 2, desc: 'Real shops with limited stock' },
   { id: 'travel', label: 'Travel', title: 'Travel', icon: I.plane, c: 'var(--sky-d)', group: 2, desc: 'A world map, trips and places you’ve been' },
   { id: 'justice', label: 'Legal', title: 'Police & Courts', icon: I.police, c: '#3B5174', group: 2, desc: 'Your court case, investigations and crimes against you' },

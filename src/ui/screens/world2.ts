@@ -8,7 +8,7 @@ import { homePlace, roomContents, searchRoom, hiddenLeft, locLabel, roomRef } fr
 import { townShops, shopStock, askPrice, buy, buyLock, sellOffer, sellToShop, SHOP_TYPE } from '../../engine/shops.js';
 import { h, btn, svg, ti } from '../dom.js';
 import { I } from '../icons.js';
-import { app, S, P, act, modal, toast, sfx } from '../app.js';
+import { app, S, P, act, modal, toast, sfx, go } from '../app.js';
 import { avatarSvg, exprFor } from '../avatar.js';
 
 // ------------------------------------------------------------ conversations
@@ -99,7 +99,7 @@ export function bagScreen(): HTMLElement {
     h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.bag, 'var(--slate-d)'), h('h3', null, 'Carrying'), h('span', { class: 'chip' }, `${load(s, p)} / ${carryCap(s, p)} kg`)),
       h('div', { class: 'row wrap' }, h('span', { class: 'chip' }, `Outfit smartness ${outfitStyle(s, p)}/10`), h('span', { class: 'chip' }, `Warmth ${outfitWarmth(s, p)}`), ...Object.entries(eq).map(([sl, it]) => h('span', { class: 'chip good' }, `${SLOT_NAME[sl as keyof typeof SLOT_NAME]}: ${def(it!).name}`))),
       mine.length ? h('div', { class: 'list' }, mine.map((it) => itemRow(it, carryActs(it)))) : h('p', { class: 'muted' }, 'Your pockets are empty.')),
-    home ? h('div', { class: 'stack' }, h('h3', { class: 'section-title' }, `${home.name}${s.era === 'modern' ? ` · ${p.city}` : ''}`), home.rooms.map(roomPanel))
+    home ? h('div', { class: 'stack' }, h('div', { class: 'row' }, h('h3', { class: 'section-title', style: 'flex:1' }, `${home.name}${s.era === 'modern' ? ` · ${p.city}` : ''}`), s.era === 'modern' && p.home.kind === 'owned' ? btn('📐 Floor plan & building work', () => go('build'), { cls: 'small' }) : null), home.rooms.map(roomPanel))
       : h('p', { class: 'muted' }, 'You have no home right now.'));
 }
 
