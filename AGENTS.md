@@ -9,3 +9,7 @@
 * The README's download button serves `download/BL.exe` from `main`. After changing the game, rebuild and copy `dist/win/*` into `download/` (after the tests pass) so the download stays current.
 * UI: presentation lives in `src/ui` (design tokens in `web/styles.css`). Never put game rules in the UI. After visual changes run `node tests/ui/tour.mjs` and look at the screenshots at every size.
 * Keep `docs/IMPLEMENTATION_STATUS.md` honest.
+* Project Infinity: new items must be defined in `src/content/items.ts` (with `era`) and anything time-dependent registered in `src/engine/tech.ts`. Never create items except through `spawn()`, and move them with `move()`/`take()` so quantities are conserved.
+* Medieval Life lives in `src/engine/medieval/`; modern systems must not run there (check `s.era`).
+* Keep `docs/INFINITY_LEDGER.md` honest — a button is not a feature. Medieval tests: `npx tsx --test tests/medieval.test.ts` (slow: a few minutes).
+

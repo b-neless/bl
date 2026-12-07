@@ -1,0 +1,15 @@
+{
+ "note": "Machine-readable content baseline of BL 0.3.0 (commit 1b4b367), recorded with scripts/content-audit.ts before the Project Infinity work began. Current counts: docs/content-counts.json (npm run audit -- --json).",
+ "version": "0.3.0",
+ "counts": {
+  "Countries": 35, "Cities": 261, "Name pools": 22, "Given names": 836, "Surnames": 466,
+  "Career families": 15, "Career tracks": 162, "Distinct job titles": 556, "Special careers": 6,
+  "University majors": 38, "Vocational programmes": 15, "Graduate schools": 8, "School clubs": 14,
+  "Personality traits": 40, "Health conditions": 40, "Activities": 83, "Crimes (abstract)": 8,
+  "Written events": 126, "Event choices": 323, "Business industries": 34, "Challenge goal types": 35,
+  "Homes for sale": 16, "Rental types": 6, "Vehicle models": 269, "Shop items": 32,
+  "Pet species": 10, "Pet breeds": 39, "Tradable securities": 16, "Achievements": 122, "Mini-games": 23,
+  "Persistent item definitions": 0, "Shops (with stock)": 0, "Explorable rooms per home": 0,
+  "Infinity Mode switches": 0, "Historical periods playable": 0
+ }
+}

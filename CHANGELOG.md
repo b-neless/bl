@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-07 — Project Infinity, first stage
+- **Medieval Life** (England, 1340): daily clock, weather, needs, household meals from real stores, open-field strips with rotation, sowing to threshing, livestock, 30 recipes, village and town markets with supply-driven prices, rent, week-work, fines, the king's fifteenth, leasing land, buying freedom, marriage, births, heirs, foraging, poaching, the Black Death in Historical Mode, and an automated routine.
+- **Infinity Mode**: 45 independent switches and actions, 10 presets plus your own, favourites, search, undo, stat locks, character and relationship editors, NPC resurrection, item spawner. Separate sandbox medal record.
+- **Time Machine**: yearly/decade/daily snapshots of the entire world, named checkpoints, timeline branches, copying a life into a new save. Snapshots are stored in their own file.
+- **Persistent possessions** with provenance; homes with rooms, containers and searchable hidden finds; wearing, using and gifting objects.
+- **Shops in town**: 23 shop types, real owners, tills, limited stock, restocking and closures.
+- **Conversations** that use personality, shared memories, knowledge boundaries, rumours and promises.
+- **Technology/era registry** so nothing appears before it was invented, and nothing modern appears in the past.
+- Save format 3 (older saves migrate automatically); currency reforms and share splits keep very long lives exact.
+
 ## 0.3.0 — 2026-12-06
 
 ### A complete visual overhaul

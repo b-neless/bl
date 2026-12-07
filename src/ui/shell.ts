@@ -330,7 +330,7 @@ export function updateShell(): void {
     ...[!dead && !pend ? h('kbd', null, 'Space') : null, h('span', { class: 'ring' }), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   sh.ageBtn.setAttribute('aria-label', dead ? 'View life summary' : pend ? `Respond to ${pend} events` : `Age up to ${age + 1}`);
   sh.fab.className = `age-fab ${dead ? 'legacy' : pend ? 'respond' : ''}`;
-  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : '+1'), h('small', null, dead ? 'LEGACY' : pend ? 'EVENT' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
+  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : s.era === 'medieval' ? '☾' : '+1'), h('small', null, dead ? 'LEGACY' : pend ? 'EVENT' : s.era === 'medieval' ? 'SLEEP' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   for (const b of sh.ff.querySelectorAll<HTMLButtonElement>('.ff-btn')) b.disabled = dead || pend > 0;
   sh.ff.style.visibility = dead ? 'hidden' : '';
   sh.last.id = p.id; sh.last.age = age; sh.last.cash = p.cash; sh.last.worth = worth;

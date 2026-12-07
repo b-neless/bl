@@ -54,7 +54,7 @@ export function dayScreen(): HTMLElement {
   const news = m.events.slice(-4).reverse();
   return h('div', { class: 'screen stack' },
     h('div', { class: 'panel', style: `--c:${c}` },
-      h('div', { class: 'panel-head' }, ti(ic, c), h('div', { style: 'flex:1' }, h('h3', null, pl.name), h('div', { class: 'muted small' }, `${d.label}${d.feast ? ' · ' + d.feast : ''} · ${hourLabel(m.hour)}`)), h('span', { class: 'chip' }, svg(I.sun), weatherText(m.weather))),
+      h('div', { class: 'panel-head' }, ti(ic, c), h('div', { style: 'flex:1' }, h('h3', null, pl.name), h('div', { class: 'muted small' }, `${d.label}${d.feast ? ' · ' + d.feast : ''} · ${hourLabel(m.hour)}`)), h('span', { class: 'chip' }, svg(m.weather.kind === 'rain' || m.weather.kind === 'storm' ? I.umbrella : m.weather.kind === 'snow' || m.weather.kind === 'frost' ? I.moon : m.weather.kind === 'cloud' || m.weather.kind === 'fog' ? I.storm : I.sun), weatherText(m.weather))),
       h('p', { class: 'muted' }, pl.desc),
       h('div', { class: 'row wrap' },
         h('span', { class: `chip ${sum.days < 7 ? 'bad' : 'good'}` }, svg(I.chef), `Food for ${sum.days} day${sum.days === 1 ? '' : 's'}`),

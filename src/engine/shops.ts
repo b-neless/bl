@@ -146,7 +146,7 @@ export function buy(s: GameState, p: Person, shopId: string, itemId: string, qty
     shop.sales += total;
     const got = move(s, it.id, qty, dest, p.id, `Bought by ${fullName(p)} from ${shop.name} for ${money(s, total, p)}${free ? ' (Infinity Mode: free)' : ''}`);
     s.world.trades.push({ y: s.year, buyer: p.id, seller: 'shop:' + shop.id, item: got.def, qty, amt: total });
-    if (s.world.trades.length > 500) s.world.trades.splice(0, s.world.trades.length - 500);
+    if (s.world.trades.length > 200) s.world.trades.splice(0, s.world.trades.length - 200);
   } catch (e) {
     p.cash = snapshot.cash; shop.cash = snapshot.till; shop.sales = snapshot.sales;
     return 'The sale could not be completed: ' + (e as Error).message;

@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.4.0 added the first stage of Project Infinity. Its feature-by-feature ledger — including everything from those briefs that is **not** built yet — is in [INFINITY_LEDGER.md](INFINITY_LEDGER.md). The tables below describe the original 0.2/0.3 game, which is unchanged.
+
 This is an honest checklist of what version 0.2.0 actually contains, measured
 against the original master specification. **Done** means implemented, reachable
 from the interface and covered by automated tests or the UI test pass. **Partial**

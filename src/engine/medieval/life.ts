@@ -186,7 +186,7 @@ export function newMedievalGame(o: MedStart = {}): GameState {
 }
 
 /** Fields that aren't in the shared MedState type (kept here so the type stays readable). */
-interface MedExt { at: string; hay?: number; bin?: number; work?: boolean; warned?: number; water: number; house: number; owed: number; fines: number; town: MedState['market']; eggBank: number; history: 'historical' | 'alternate'; lastCourt: number; pregnancy?: { due: number; father: string }; tax: number; offer?: Offer; plague?: number; leased?: number }
+interface MedExt { skipping?: boolean; hwarned?: number; at: string; hay?: number; bin?: number; work?: boolean; warned?: number; water: number; house: number; owed: number; fines: number; town: MedState['market']; eggBank: number; history: 'historical' | 'alternate'; lastCourt: number; pregnancy?: { due: number; father: string }; tax: number; offer?: Offer; plague?: number; leased?: number }
 export interface Offer { id: string; from: string; text: string; give: [string, number]; get: [string, number]; }
 export function ext_(s: GameState): MedExt { return M(s) as unknown as MedExt; }
 
@@ -242,8 +242,22 @@ export function homeLocs(s: GameState, p: Person): string[] {
   for (const rid of pl.rooms) { const r = s.world.rooms[rid]!; out.push('r:' + rid, ...r.containers.map((c) => 'c:' + c.id)); }
   return out;
 }
-export function stock(s: GameState, p: Person, defId: string): number { return countOf(s, p.id, defId, homeLocs(s, p)); }
+// While the action list is being built, stock and tool checks read from one precomputed index.
+let INV: { counts: Record<string, number>; tags: Set<string> } | null = null;
+function buildIndex(s: GameState, p: Person): { counts: Record<string, number>; tags: Set<string> } {
+  const locs = new Set(homeLocs(s, p));
+  const counts: Record<string, number> = {};
+  const tags = new Set<string>();
+  for (const it of Object.values(s.world.items)) {
+    if (it.owner !== p.id || !locs.has(it.loc)) continue;
+    counts[it.def] = (counts[it.def] ?? 0) + it.qty;
+    if (it.cond > 0) for (const t of def(it).tags ?? []) tags.add(t);
+  }
+  return { counts, tags };
+}
+export function stock(s: GameState, p: Person, defId: string): number { return INV ? INV.counts[defId] ?? 0 : countOf(s, p.id, defId, homeLocs(s, p)); }
 export function hasTool(s: GameState, p: Person, tag: string): boolean {
+  if (INV) return INV.tags.has(tag);
   const locs = new Set(homeLocs(s, p));
   return Object.values(s.world.items).some((it) => it.owner === p.id && locs.has(it.loc) && it.cond > 0 && (def(it).tags ?? []).includes(tag));
 }
@@ -318,6 +332,10 @@ export function travelTo(s: GameState, p: Person, place: string): string {
 }
 
 export function medActions(s: GameState, p: Person): MedAction[] {
+  INV = buildIndex(s, p);
+  try { return buildActions(s, p); } finally { INV = null; }
+}
+function buildActions(s: GameState, p: Person): MedAction[] {
   const m = M(s);
   const x = ext_(s);
   const at = x.at;
@@ -756,6 +774,7 @@ export function marketBuy(s: GameState, p: Person, mkName: 'village' | 'town', i
   g.stock -= qty;
   gain(s, p, id, qty, `Bought at ${mkName === 'town' ? 'Kingsford' : VILLAGE} market for ${money(s, total)}`);
   s.world.trades.push({ y: s.year, d: M(s).doy, buyer: p.id, seller: 'market:' + mkName, item: id, qty, amt: total });
+  if (s.world.trades.length > 200) s.world.trades.shift();
   passHours(s, p, 0.1, 'light', true);
   return `You bought ${qty} × ${itemDef(id).name.toLowerCase()} for ${free ? 'nothing (Infinity Mode)' : money(s, total)}.`;
 }
@@ -941,7 +960,25 @@ function advanceDay(s: GameState, lines: string[]): void {
     m.obligations.push({ id: newId(s, 'ob'), kind: 'rent', label: `Quarter rent — ${q.name.replace(/ \(rent due\)/, '')} ${s.year}`, due: dayStamp(s) + 14, amount: due, done: 0, state: 'open' });
     lines.push(`${q.name.replace(' (rent due)', '')}: ${money(s, due)} rent is due at the manor within a fortnight.`);
   }
-  for (const o of m.obligations) if (o.state === 'open' && dayStamp(s) > o.due && o.kind !== 'labour') { o.state = 'late'; m.rep.lord = clamp(m.rep.lord - 5); m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: `Fine for late payment (${o.label})`, due: dayStamp(s) + 21, amount: 3 * 4, done: 0, state: 'open' }); lines.push('You missed a payment to the manor. The steward has fined you.'); }
+  for (const o of [...m.obligations]) if (o.state === 'open' && dayStamp(s) > o.due && o.kind !== 'labour') {
+    o.state = 'late'; m.rep.lord = clamp(m.rep.lord - 5);
+    if (o.kind !== 'fine') { m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: `Fine for late payment (${o.label})`, due: dayStamp(s) + 21, amount: 3 * 4, done: 0, state: 'open' }); lines.push('You missed a payment to the manor. The steward has fined you.'); }
+  }
+  // everything overdue is carried as one arrears account; large arrears are taken in goods (distraint)
+  const late = m.obligations.filter((o) => o.state === 'late');
+  if (late.length > 1) {
+    const total = late.reduce((t, o) => t + o.amount - o.done, 0);
+    m.obligations = m.obligations.filter((o) => o.state !== 'late');
+    m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: 'Arrears owed to the manor', due: dayStamp(s), amount: total, done: 0, state: 'late' });
+  }
+  const arrears = m.obligations.find((o) => o.state === 'late');
+  if (arrears && arrears.amount - arrears.done > 480 && m.doy % 28 === 0) {
+    const beast = Object.values(m.beasts).filter((b) => b.owner === p.id).sort((a, b) => SPECIES_BY_ID[b.sp]!.price - SPECIES_BY_ID[a.sp]!.price)[0];
+    const lord = person(s, m.lord);
+    if (beast) { const v = SPECIES_BY_ID[beast.sp]!.price * 4; delete m.beasts[beast.id]; arrears.done += v; lines.push(`The bailiff took ${beast.name} the ${SPECIES_BY_ID[beast.sp]!.name.toLowerCase()} against your arrears.`); log(s, `The lord’s bailiff seized ${beast.name} for the arrears I owed.`, 'bad'); }
+    else { const grain = ['m_wheat', 'm_barley', 'm_oats', 'm_peas', 'm_rye'].find((id) => stock(s, p, id) >= 8); if (grain) { useUp(s, p, grain, 8); if (lord) gain(s, lord, grain, 8, 'Taken in distraint'); arrears.done += Math.round(GOODS[grain]!.base * 4 * 8); lines.push('The bailiff carried off grain against your arrears.'); } }
+    if (arrears.done >= arrears.amount) arrears.state = 'paid';
+  }
   if (date.wd === 1 && m.status === 'villein') {
     if (x.owed > 1) { m.rep.lord = clamp(m.rep.lord - 3 * (x.owed - 1)); m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: `Fine for ${x.owed - 1} day${x.owed > 2 ? 's' : ''} of week-work not done`, due: dayStamp(s) + 21, amount: (x.owed - 1) * 4, done: 0, state: 'open' }); lines.push('The reeve noted the week-work you did not do. You will be fined at court.'); }
     x.owed = 1 + (m.doy >= 210 && m.doy <= 245 ? 1 : 0);
@@ -975,8 +1012,9 @@ function advanceDay(s: GameState, lines: string[]): void {
   }
   if (survivesAll(s, p) && p.stats.health <= 0) p.stats.health = 1;
   if (cheatOn(s, 'noNeeds')) p.needs = { food: 100, drink: 100, energy: 100, warmth: 100, clean: 100 };
-  // a daily snapshot for the Time Machine
-  snapshot(s, 'day');
+  if (cheatOn(s, 'perfectHealth')) { p.stats.health = 100; p.conditions = []; }
+  // a daily snapshot for the Time Machine (weekly while days are being skipped on routine)
+  if (!x.skipping || m.doy % 7 === 0) snapshot(s, 'day');
 }
 
 function historyTick(s: GameState, lines: string[]): void {
@@ -1042,7 +1080,7 @@ function newYear(s: GameState, lines: string[]): void {
   // the king’s tax on movable goods (a fifteenth), most years in the 1340s
   if (rng.chance(0.6)) {
     const movables = Object.values(m.beasts).filter((b) => b.owner === p.id).reduce((t, b) => t + SPECIES_BY_ID[b.sp]!.price, 0) * 4;
-    if (movables > 40 * 4) { const tax = Math.round(movables / 15); m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: `The king’s fifteenth (tax on movables) ${s.year}`, due: dayStamp(s) + 60, amount: tax, done: 0, state: 'open' }); log(s, `The king’s collectors assessed my goods for the fifteenth: ${money(s, tax)}.`); }
+    if (movables > 120 * 4) { const tax = Math.round(movables / 15); m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: `The king’s fifteenth (tax on movables) ${s.year}`, due: dayStamp(s) + 60, amount: tax, done: 0, state: 'open' }); log(s, `The king’s collectors assessed my goods for the fifteenth: ${money(s, tax)}.`); }
   }
   // rotation: fallow strips rest, and last year's fields come back into use
   for (const pl of m.plots) if (pl.field === fallowField(s) && pl.stage !== 'sown') { pl.stage = 'fallow'; pl.fert = clamp(pl.fert + 14); pl.weeds = clamp(pl.weeds + 10); }
@@ -1108,6 +1146,7 @@ export function autoDay(s: GameState): string[] {
       if (stock(s, p, 'm_pottage') < 4) { tryAct('craft', 'pottage') || tryAct('craft', 'pottage_peas'); }
     }
     if (x.house < 50) tryAct('repair_house');
+    if (p.needs!.clean < 30 && medDate(s).wd === 6) { travelTo(s, p, 'river'); tryAct('wash'); travelTo(s, p, 'home'); }
   }
   if (x.at !== 'home') travelTo(s, p, 'home');
   done.push(sleep(s));
@@ -1131,6 +1170,11 @@ function sellSurplus(s: GameState, p: Person, done: string[]): void {
 export function skipDays(s: GameState, days: number): { days: number; stopped?: string; notes: string[] } {
   const p = player(s);
   const notes: string[] = [];
+  const xs = ext_(s);
+  xs.skipping = days > 1;
+  try { return skipLoop(s, p, days, notes); } finally { xs.skipping = false; }
+}
+function skipLoop(s: GameState, p: Person, days: number, notes: string[]): { days: number; stopped?: string; notes: string[] } {
   for (let i = 0; i < days; i++) {
     const famBefore = household(s, p).length;
     const before = s.journal.reduce((t, y) => t + y.lines.length, 0);
@@ -1138,7 +1182,8 @@ export function skipDays(s: GameState, days: number): { days: number; stopped?: 
     if (!p.alive) return { days: i + 1, stopped: 'You died.', notes };
     const big = s.journal.flatMap((y) => y.lines).slice(before).filter((l) => l.tone === 'big' || l.tone === 'bad');
     notes.push(...big.map((l) => l.t));
-    if (p.stats.health < 30) return { days: i + 1, stopped: 'Your health is failing.', notes };
+    const xw = ext_(s);
+    if (p.stats.health < 30 && (xw.hwarned ?? 0) < dayStamp(s) - 14) { xw.hwarned = dayStamp(s); return { days: i + 1, stopped: 'Your health is failing.', notes }; }
     if (household(s, p).length !== famBefore) return { days: i + 1, stopped: 'Something has happened in the family.', notes };
     if (big.some((l) => l.tone === 'big')) return { days: i + 1, stopped: 'Something important happened.', notes };
     const food = medSummary(s).food;

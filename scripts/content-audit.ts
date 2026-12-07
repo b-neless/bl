@@ -12,8 +12,24 @@ import { ACHIEVEMENTS } from '../src/content/achievements.js';
 import { ACTIVITIES } from '../src/engine/activities.js';
 import { CRIMES } from '../src/engine/justice.js';
 import { FAME, SPORTS, POLICIES } from '../src/engine/fame.js';
+import { MODERN_ITEMS, MEDIEVAL_ITEMS } from '../src/content/items.js';
+import { SHOP_TYPES } from '../src/engine/shops.js';
+import { CHEATS, PRESETS } from '../src/engine/cheats.js';
+import { CROPS, SPECIES, RECIPES, GOODS, TOWN_GOODS, MED_PLACES } from '../src/content/medieval.js';
+import { TECH } from '../src/engine/tech.js';
+import { writeFileSync } from 'node:fs';
 
 const rows: [string, number, string][] = [
+  ['Persistent item definitions (modern)', MODERN_ITEMS.length, 'real 2025–26 US reference prices, converted per country'],
+  ['Persistent item definitions (medieval)', MEDIEVAL_ITEMS.length, 'pence, England c. 1340'],
+  ['Shop types (each a business with owner, till and stock)', SHOP_TYPES.length, ''],
+  ['Infinity Mode switches and actions', CHEATS.length, `${PRESETS.length} built-in presets`],
+  ['Technologies in the era registry', Object.keys(TECH).length, ''],
+  ['Medieval crops', CROPS.length, ''],
+  ['Medieval livestock species', SPECIES.length, ''],
+  ['Medieval recipes (cooking, brewing, dairy, textiles, crafts)', RECIPES.length, ''],
+  ['Medieval market goods', Object.keys({ ...GOODS, ...TOWN_GOODS }).length, ''],
+  ['Medieval places', MED_PLACES.length, ''],
   ['Countries', COUNTRIES.length, 'each with currency, tax bands, healthcare model, ages and cities'],
   ['Cities', COUNTRIES.reduce((a, c) => a + c.cities.length, 0), ''],
   ['Name pools / given names / surnames', Object.keys(NAME_POOLS).length, `${Object.values(NAME_POOLS).reduce((a, p) => a + p.m.length + p.f.length, 0)} given names, ${Object.values(NAME_POOLS).reduce((a, p) => a + p.last.length, 0)} surnames`],
@@ -46,4 +62,9 @@ if (process.argv.includes('--md')) {
   for (const [k, v, n] of rows) console.log(`| ${k} | ${v.toLocaleString()} | ${n} |`);
 } else {
   for (const [k, v, n] of rows) console.log(`${k.padEnd(40)} ${String(v).padStart(6)}  ${n}`);
+}
+if (process.argv.includes('--json')) {
+  const out = Object.fromEntries(rows.map(([k, v]) => [k, v]));
+  writeFileSync('docs/content-counts.json', JSON.stringify({ version: process.env.npm_package_version ?? '', counts: out }, null, 1) + '\n');
+  console.log('wrote docs/content-counts.json');
 }

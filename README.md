@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-2f81f7">
+<img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -31,6 +31,17 @@ You are born into a randomly generated family in one of 35 countries — or into
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
 
+## New in 0.4.0 — Project Infinity, first stage
+
+* **Medieval Life** — a second way to play: England, Lady Day 1340. A day-by-day life in an open-field village: plough and sow your strips, harvest and thresh, milk the cow, make cheese and ale, feed your household from real stores, pay rent on quarter days and week-work to the lord, trade at market, court and marry at the church door — and live through the Black Death of 1348. No modern technology can exist there.
+* **Infinity Mode** — an optional, completely free sandbox: immortality (through every cause of death), freeze or reverse your body's age, infinite money, editors for yourself and your relationships, an item spawner, presets and undo. Medals earned this way go to a separate record.
+* **Time Machine** — the whole world is snapshotted every year (and every day in Medieval Life); travel back to any of them, name your own checkpoints, and keep alternate timelines.
+* **Real possessions** — everything you own is a single object with a history; your home has rooms and cupboards you can search (what's hidden is found once, never regenerated), and you can wear, use and give things away.
+* **Shops in town** — 23 kinds of shop with owners, tills and limited stock that sells out.
+* **Conversations** — people answer in character, bring up shared memories and broken promises, and only know what they've actually heard.
+
+What is and isn't built yet: [docs/INFINITY_LEDGER.md](docs/INFINITY_LEDGER.md). Price sources: [docs/ECONOMY_SOURCES.md](docs/ECONOMY_SOURCES.md).
+
 ## Screenshots (from the actual game)
 
 | | |
@@ -41,6 +52,8 @@ No adverts, no subscriptions, no microtransactions, no premium currency. Everyth
 | ![Finances](docs/screenshots/finances.png) | ![Trophy room](docs/screenshots/achievements.png) |
 | ![Legacy screen](docs/screenshots/legacy.png) | ![Daylight theme](docs/screenshots/daylight.png) |
 | ![Phone layout](docs/screenshots/mobile.png) | ![The cast — characters age from baby to elder](docs/screenshots/characters.png) |
+| ![Medieval Life — a day in the village](docs/screenshots/medieval-today.png) | ![Medieval fields and beasts](docs/screenshots/medieval-farm.png) |
+| ![Infinity Mode](docs/screenshots/infinity.png) | ![A conversation](docs/screenshots/conversation.png) |
 
 ## Features
 * **Life simulation:** birth to death, seeded and deterministic; the world keeps moving — NPCs marry, have children, change jobs and die; the economy cycles through booms and recessions.
