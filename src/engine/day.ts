@@ -27,7 +27,7 @@ export function dateOf(year: number, doy: number): { weekday: string; label: str
 }
 
 export function dayLock(s: GameState, p: Person): string | undefined {
-  if (s.era === 'medieval') return 'Medieval Life already runs day by day.';
+  if (s.era !== 'modern') return s.era === 'medieval' ? 'Medieval Life already runs day by day.' : 'Not in this era.';
   if (!p.alive) return 'Not possible.';
   if (p.home.kind === 'prison') return 'Days in prison all look the same.';
   if (ageOf(s, p) < 5) return 'You are too young to plan your own days.';

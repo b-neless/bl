@@ -89,7 +89,7 @@ export function characterScreen(): HTMLElement {
           return h('button', { class: 'mini-person', onclick: () => { app.profileId = id; go('people'); } }, h('span', { class: 'portrait sm', html: avatarSvg(o, ageOf(s, o), { size: 48, dead: !o.alive, mood: o.rels[p.id]?.aff }) }), h('span', null, o.first), h('small', null, relLabel(p, o, r.kind)));
         })) : h('p', { class: 'muted' }, 'Nobody close yet.'))),
     p.justice.record.length ? h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.gavel, '#3B5174'), h('h3', null, 'Criminal record')), h('div', { class: 'list' }, p.justice.record.map((r) => h('div', { class: 'list-item' }, h('span', { class: 'li-main' }, h('strong', null, r.crime), h('small', null, `${r.year} · ${r.outcome}`)))))) : null,
-    s.era !== 'medieval' ? lifePanels() : null,
+    s.era === 'modern' ? lifePanels() : null,
     sandbox ? sandboxPanel() : null,
     h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.globe, 'var(--sky-d)'), h('h3', null, `${p.city}, ${c.name}`), btn('About this country', () => go('world'), { cls: 'small' })), art(skylineArt(p.country), '')));
 }

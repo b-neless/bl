@@ -38,7 +38,7 @@ function abroad(s: GameState, p: Person, dest: string, usd: number): number {
 }
 
 export function travelLock(s: GameState, p: Person): string | undefined {
-  if (s.era === 'medieval') return 'Travel in this era is a different story.';
+  if (s.era !== 'modern') return 'Travel in this era is a different story.';
   if (!p.alive) return 'Not possible.';
   if (p.home.kind === 'prison') return 'You are in prison.';
   if (ageOf(s, p) < 16) return 'You are too young to travel without your parents.';

@@ -4,6 +4,7 @@ import { ageOf, fullName, money, netWorth, relLabel, player } from '../../engine
 import { newGame, eligibleHeirs, continueAs, lifeSummaryLines, type NewLifeOpts } from '../../engine/sim.js';
 import { migrate } from '../../engine/migrate.js';
 import { medNewLifeDialog } from './medieval.js';
+import { romeNewLifeDialog } from './rome.js';
 import { cardRow } from './phone.js';
 import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
@@ -54,6 +55,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           latest ? cardRow('▶️', latestP ? `Continue as ${latest.player.split(' ')[0]}` : 'Continue', `Age ${latest.age} · ${latest.year} · generation ${latest.generation}${latest.alive ? '' : ' · deceased'}`, () => void loadSlot(latest.slot)) : null,
           cardRow('👶', 'New Life', 'Start a brand-new life anywhere in the world', () => newLifeDialog()),
           cardRow('🏰', 'Medieval Life', 'England, 1340 — live day by day', () => medNewLifeDialog()),
+          cardRow('🏛️', 'Roman Life', 'Rome, AD 54 — the legions, the arena, the Senate', () => romeNewLifeDialog()),
           cardRow('💾', 'Saved Lives', saves.length ? `${saves.length} saved` : 'No saved lives yet', () => savesDialog(saves), undefined, saves.length ? undefined : 'No saved lives yet'),
           cardRow('🎯', 'Challenges', `Today: ${day.title}`, () => challengesDialog()),
           cardRow('📤', 'Import a Save', 'Load a life exported from another PC', () => importSave()),
@@ -73,6 +75,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
         btn('New life', () => newLifeDialog(), { cls: latest ? 'big gold block' : 'big primary block', icon: svg(I.plus) }),
         btn(`Load a saved life${saves.length ? ` (${saves.length})` : ''}`, () => savesDialog(saves), { cls: 'big block', icon: svg(I.save), disabled: saves.length ? false : 'No saved lives yet.' }),
         btn('Medieval Life — England, 1340', () => medNewLifeDialog(), { cls: 'big block', icon: svg(I.crown) }),
+        btn('Roman Life — Rome, AD 54', () => romeNewLifeDialog(), { cls: 'big block', icon: svg(I.building) }),
         btn('Challenges', () => challengesDialog(), { cls: 'big block', icon: svg(I.target) }),
         h('div', { class: 'row' }, btn('Import save', () => importSave(), { cls: 'ghost small', icon: svg(I.upload) }), h('span', { class: 'spacer' }), btn('Settings', () => settingsDialog(), { cls: 'ghost small', icon: svg(I.gear) })),
         h('button', { class: 'daily-teaser', onclick: () => challengesDialog() }, ti(I.target, 'var(--sky-d)'), h('span', null, h('small', null, 'Today’s challenge'), h('b', null, day.title))),
@@ -88,7 +91,7 @@ export async function loadSlot(slot: string): Promise<void> {
     app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = app.s.era === 'medieval' ? 'day' : 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -200,7 +203,7 @@ export function startGame(s: GameState): void {
   app.slot = newSlot();
   app.saveName = fullName(player(s));
   app.tmKey = '';
-  app.screen = s.era === 'medieval' ? 'day' : 'life';
+  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();

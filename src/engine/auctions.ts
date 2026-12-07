@@ -19,7 +19,7 @@ const JUNK_DEFS = ['old_clothes', 'broken_tv', 'magazines', 'photo_album', 'lett
 const APPRAISABLE = new Set(['collectible', 'art', 'jewellery', 'coin']);
 
 export function auctionLock(s: GameState, p: Person): string | undefined {
-  if (s.era === 'medieval') return 'There are no auction rooms here.';
+  if (s.era !== 'modern') return 'There are no auction rooms here.';
   if (!p.alive) return 'Not possible.';
   if (p.home.kind === 'prison') return 'You are in prison.';
   return undefined;

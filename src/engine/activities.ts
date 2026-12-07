@@ -302,7 +302,7 @@ export function runActivity(s: GameState, p: Person, id: string, arg?: string, s
   }
   const out = a.run(s, p, arg, score);
   const drinks: Record<string, number> = { nightclub: 1.5, party: 1, pubquiz: 0.6 };
-  if (drinks[id] && ageOf(s, p) >= 16 && s.era !== 'medieval') useHabit(s, p, 'alcohol', drinks[id]!, true);
+  if (drinks[id] && ageOf(s, p) >= 16 && s.era === 'modern') useHabit(s, p, 'alcohol', drinks[id]!, true);
   if ((id === 'casino' || id === 'roulette') && !out.minigame) useHabit(s, p, 'gambling', 1, true);
   if (out.text && !out.minigame) log(s, out.text, out.tone);
   return out;

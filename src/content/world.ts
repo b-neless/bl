@@ -76,6 +76,7 @@ export const COUNTRY_BY_ID: Record<string, Country> = Object.fromEntries(COUNTRI
 // shown as pounds, shillings and pence ('LSD').
 export const HIST_COUNTRIES: Country[] = [
   { id: 'eng1340', name: 'Kingdom of England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'medieval_en', cities: ['Ashby Parva', 'Kingsford', 'Wexcombe', 'Little Holme'] },
+  { id: 'rome54', name: 'Roman Empire', demonym: 'Roman', currency: 'HS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'roman', cities: ['Rome', 'Ostia', 'Puteoli', 'Capua'] },
 ];
 for (const hc of HIST_COUNTRIES) COUNTRY_BY_ID[hc.id] = hc;
 
@@ -89,6 +90,12 @@ export function country(id: string): Country {
 const s = (x: string) => x.split(' ').map((n) => n.replace(/_/g, ' '));
 export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string[] }> = {
   // 14th-century English names (poll-tax and court-roll favourites); surnames from trades, places and fathers' names
+  // Imperial Rome: praenomina for men; women go by the feminine of the family name; surnames are nomen + cognomen
+  roman: {
+    m: s('Gaius Lucius Marcus Publius Quintus Titus Gnaeus Sextus Aulus Decimus Servius Tiberius Manius Spurius Appius'),
+    f: s('Julia Cornelia Claudia Valeria Aemilia Fabia Livia Octavia Antonia Calpurnia Terentia Pomponia Servilia Sempronia Licinia Junia Fulvia Caecilia Marcia Domitia Flavia Vibia Annia Plautia Sulpicia'),
+    last: s('Julius_Rufus Cornelius_Lentulus Claudius_Nero Valerius_Flaccus Aemilius_Paullus Fabius_Maximus Licinius_Crassus Tullius_Longus Antonius_Felix Domitius_Celer Caecilius_Niger Calpurnius_Piso Junius_Silanus Sulpicius_Galba Terentius_Varro Octavius_Balbus Vibius_Pansa Fulvius_Nobilior Plautius_Sabinus Mucius_Scaevola Sergius_Priscus Flavius_Sabinus Petronius_Arbiter Annius_Verus Rutilius_Gallicus Statilius_Taurus Volusius_Saturninus Cassius_Longinus Pompeius_Magnus Sempronius_Gracchus Popillius_Laenas Arruntius_Stella Vettius_Bolanus Seius_Strabo Lollius_Urbicus'),
+  },
   medieval_en: {
     m: s('John William Richard Robert Thomas Walter Henry Roger Hugh Nicholas Simon Adam Geoffrey Ralph Stephen Peter Gilbert Philip Laurence Reginald Alan Martin Andrew Hamo Osbert'),
     f: s('Alice Agnes Joan Margery Matilda Emma Isabel Juliana Cecily Margaret Christina Edith Avice Beatrice Mabel Petronilla Sibyl Amice Felicia Rose Lucy Denise Eleanor Hawise Maud'),

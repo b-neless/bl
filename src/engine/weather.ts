@@ -84,7 +84,7 @@ function homeItems(s: GameState, p: Person) {
 }
 
 export function weatherYearTick(s: GameState, p: Person): void {
-  if (s.era === 'medieval' || !p.alive || p.home.kind === 'prison') return;
+  if (s.era !== 'modern' || !p.alive || p.home.kind === 'prison') return;
   const rng = R(s);
   const cl = climateOf(p.country);
   const age = ageOf(s, p);

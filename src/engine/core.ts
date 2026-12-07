@@ -249,8 +249,19 @@ export function fmtLsd(farthings: number): string {
   return (neg ? '−' : '') + parts.join(' ');
 }
 
+/** Roman money: asses, shown as sestertii (HS) — four asses to the sestertius. */
+export function fmtHs(asses: number): string {
+  const neg = asses < 0;
+  const a = Math.round(Math.abs(asses));
+  const hs = Math.floor(a / 4);
+  const r = a - hs * 4;
+  const frac = r === 0 ? '' : r === 1 ? '¼' : r === 2 ? '½' : '¾';
+  return `${neg ? '−' : ''}${hs || !frac ? hs.toLocaleString('en-GB') : ''}${frac} HS`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
+  if (currency === 'HS') return fmtHs(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

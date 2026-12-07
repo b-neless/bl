@@ -1585,3 +1585,7 @@ button.status-chip:hover { background: var(--bg3); }
 .rb-emo { font-size: 22px; line-height: 1; width: 30px; text-align: center; flex: none; }
 .ui-phone .realm-banner { border-radius: 18px; }
 .ui-phone .realm-banner p { color: inherit; }
+
+/* ---------- Roman Life ---------- */
+.rome-hero { background: linear-gradient(180deg, rgba(178, 58, 46, .09), rgba(244, 197, 66, .06) 60%, transparent); border-color: rgba(178, 58, 46, .35); }
+.rome-hero h3 { letter-spacing: .02em; }

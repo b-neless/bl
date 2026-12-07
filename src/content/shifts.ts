@@ -1033,6 +1033,167 @@ named('mine', 'Under the Walls', 'The miners are digging under the walls of the 
   ch('Guard the mouth of the tunnel', 'discipline', 45, 'You beat off a sally from the town.', { valour: 1 }, 'The sally caught you unready.', { hp: -8 }),
 ]);
 
+// ---------------------------------------------------------------- Roman Life: the legions and the arena
+// Cash on these cards is in sestertii; {boss} is your centurion (or the lanista), {co} a tent-mate.
+c('leg_march', 'road', 'Thirty Miles a Day', 'Full kit — armour, shield, two stakes, a spade, a saw, rations for three days — and twenty Roman miles before the camp is dug.', [
+  ch('Set the pace for your contubernium', 'fitness', 50, 'Your eight finished together. {boss} noticed.', { valour: 1 }, 'Your feet were raw by the third day.', { hp: -5 }),
+  safe('Keep in the middle and save your strength', 'You arrived, which is all the army asks.', {}),
+]);
+c('leg_march', 'camp', 'Digging the Camp', 'Every night the legion digs a ditch and builds a rampart, whatever the weather. Tonight it is raining.', [
+  ch('Dig like a man possessed', 'fitness', 45, 'The rampart was up before dark. Your section ate first.', { co: 3 }, 'You twisted your back.', { hp: -5 }),
+  ch('Bribe the optio to put you on the easy work', 'confidence', 50, 'You carried water while others dug.', { cash: -10 }, 'He took the money and gave you latrine duty.', { cash: -10, hap: -3 }),
+]);
+c('leg_march', 'river', 'The River Crossing', 'The bridge is out. The engineers want swimmers to carry a rope across.', [
+  ch('Strip and swim', 'fitness', 55, 'You got the rope across. The tribune asked your name.', { valour: 2 }, 'The current took you half a mile downstream.', { hp: -10, slain: 0.05 }),
+  safe('Wait for the boats', 'The crossing took two days. Nobody drowned.', {}),
+]);
+c('leg_march', 'decimation', 'A Cohort Broke', 'Another cohort ran in yesterday’s skirmish. The legate is talking about decimation — one man in ten, chosen by lot, beaten to death by his comrades.', [
+  ch('Speak up for them to the centurion', 'confidence', 60, 'The legate settled for barley rations and tents outside the rampart. Men will remember who spoke.', { co: 6, karma: 4 }, 'You were told to hold your tongue — with the vine stick.', { hp: -4 }),
+  safe('Keep your head down', 'Barley rations for the cohort, in the end. You said nothing.', {}),
+]);
+
+c('leg_camp', 'vine', 'The Vine Stick', 'Your centurion — the men call him “Bring Me Another” because he breaks his vine stick on their backs — has picked you out.', [
+  ch('Take it without a sound', 'discipline', 50, 'He moved on to someone else. Respect, of a kind.', { valour: 1 }, 'You flinched. He broke a second stick.', { hp: -6, hap: -3 }),
+  ch('Slip him a few sesterces for lighter duties', 'confidence', 45, 'Money talks, even in the legions.', { cash: -20 }, 'He took it and doubled your duties anyway.', { cash: -20, hap: -4 }),
+]);
+c('leg_camp', 'dice', 'Dice in the Barracks', 'Knucklebones and dice by lamplight. {co} has been winning all week.', [
+  ch('Play for your pay', 'confidence', 50, 'A good night.', { cash: 40 }, 'There goes a month’s pay.', { cash: -60 }),
+  safe('Write a letter home instead', 'You wrote to your mother. Someone else will read it to her.', { hap: 3 }),
+]);
+c('leg_camp', 'fever', 'Camp Fever', 'Fever is going through the barracks. The medicus is overworked.', [
+  ch('Keep clean and drink only boiled water', 'discipline', 45, 'You stayed well.', {}, 'It caught you anyway.', { hp: -14 }),
+  safe('Pray to Aesculapius', 'Whether it was the god or luck, you lived.', { hp: -6 }),
+]);
+c('leg_camp', 'local', 'A Local Woman', 'Soldiers may not marry, but half the men have a woman and children in the town outside the fort. One has caught your eye.', [
+  ch('Court her', 'looks', 50, 'You have someone waiting for you now, whatever the law says.', { hap: 8 }, 'Her brothers made it very clear you were not welcome.', { hp: -5 }),
+  safe('Stay in the barracks', 'Twenty-five years is a long time.', {}),
+]);
+c('leg_camp', 'theft', 'Thief in the Barracks', 'Someone has been stealing from the men’s savings, kept with the standards.', [
+  ch('Find the thief', 'smarts', 55, 'You caught him. The centurion was pleased.', { valour: 1 }, 'You accused the wrong man. Nobody will forget it.', { co: -8 }),
+  safe('Leave it to the officers', 'They hanged someone. You hope it was the right man.', {}),
+]);
+
+c('leg_after', 'spoils', 'The Spoils', 'The enemy camp is taken. By custom the soldiers get a share of the plunder.', [
+  safe('Take your share', 'Coins, a silver cup and a fine cloak, sold to the traders who follow the army.', { plunder: 1 }),
+  ch('Grab more before the officers arrive', 'fitness', 55, 'You came away heavy.', { plunder: 2, karma: -3 }, 'Caught and flogged.', { hp: -8 }),
+]);
+c('leg_after', 'wounded', 'The Wounded', '{co}, your tent-mate, is lying in the field with a spear through the thigh.', [
+  ch('Carry him to the surgeons', 'fitness', 45, 'The surgeons saved him. He swore he’d never forget it.', { co: 15, karma: 5, valour: 1 }, 'He died in your arms.', { hap: -10 }),
+  safe('Leave him for the stretcher-bearers', 'They found him in the end.', { co: -5 }),
+]);
+c('leg_after', 'prisoners', 'The Prisoners', 'Hundreds of prisoners will be sold as slaves; the soldiers get a share of the price. One of them is a boy no older than twelve.', [
+  safe('Take your share and say nothing', 'The dealers paid well.', { cash: 80, karma: -4 }),
+  ch('Persuade the tribune to let the boy go', 'confidence', 60, 'The tribune shrugged and let him run. You will never know what became of him.', { karma: 8 }, 'The tribune laughed at you.', { hap: -3 }),
+]);
+
+const lnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('leg_named', id, title, text, choices);
+const holdLine = safe('Hold your place in the line', 'You did your duty and lived.', {});
+lnamed('tigranocerta', 'Before Tigranocerta, 59', 'Corbulo’s army has marched across Armenia. The capital’s walls are high and the defenders are watching from them.', [
+  ch('Volunteer for the storming party', 'fitness', 60, 'The town surrendered after your cohort took the first gate.', { valour: 3, plunder: 1 }, 'Arrows from the walls.', { hp: -16, slain: 0.08 }),
+  holdLine,
+]);
+lnamed('boudica', 'The Battle against Boudica, 61', 'Ten thousand Romans in a defile with a forest behind them; the Britons, many times as many, with their wagons and families watching from behind.', [
+  ch('Throw your pila and push forward in the wedge', 'discipline', 50, 'The Britons broke against the wedge and were trapped by their own wagons.', { valour: 2, plunder: 1 }, 'A war-band reached your line.', { hp: -14, slain: 0.07 }),
+  holdLine,
+]);
+lnamed('jerusalem', 'The Siege of Jerusalem, 70', 'Three walls, the fortress Antonia and the Temple itself. The defenders fight for every street.', [
+  ch('Be first over the wall', 'fitness', 65, 'You won the mural crown — the gold crown for the first man over an enemy wall.', { valour: 4, plunder: 2 }, 'You were thrown back off the wall.', { hp: -20, slain: 0.12 }),
+  ch('Work the siege engines', 'smarts', 45, 'Your ram brought down the second wall.', { valour: 1 }, 'A sally burned the engines.', { hp: -8 }),
+  holdLine,
+]);
+lnamed('bedriacum', 'Bedriacum, 69', 'Romans against Romans in the vineyards near Cremona — legion against legion, the same armour, the same shouts.', [
+  ch('Fight hard for your emperor', 'skill', 55, 'Your side won. Cremona was sacked for four days afterwards.', { valour: 2, plunder: 2, karma: -3 }, 'You were cut down by a man who might have been your cousin.', { hp: -16, slain: 0.08 }),
+  safe('Fight just enough to live', 'You came through. You will not talk about it.', { hap: -5 }),
+]);
+lnamed('civilis', 'The Batavian Revolt, 70', 'The Batavian auxiliaries have turned on Rome. Their leader Civilis knows every Roman trick — he learned them in the legions.', [
+  ch('Hold the causeway through the marsh', 'discipline', 55, 'The causeway held and the revolt broke.', { valour: 2 }, 'You were driven into the marsh.', { hp: -12, slain: 0.06 }),
+  holdLine,
+]);
+lnamed('graupius', 'Mons Graupius, 83', 'Agricola has brought the Caledonians to battle at last, far in the north. Their chariots race across the plain.', [
+  ch('Watch the auxiliaries do the fighting — and be ready', 'discipline', 45, 'The auxiliaries won it without the legions even being needed.', { valour: 1 }, 'A chariot broke through.', { hp: -10 }),
+  ch('Push forward to the hillside', 'fitness', 55, 'You chased them into the forests.', { valour: 2, plunder: 1 }, 'They ambushed the pursuers in the trees.', { hp: -14, slain: 0.06 }),
+]);
+lnamed('chatti', 'Against the Chatti, 83', 'The emperor is building roads and forts deep into the Chatti’s forests. They strike from the trees and vanish.', [
+  ch('Hunt them through the forest', 'skill', 55, 'You caught a war-band at a ford.', { valour: 2, plunder: 1 }, 'An ambush.', { hp: -14, slain: 0.06 }),
+  ch('Guard the road-builders', 'discipline', 45, 'The road went through.', {}, 'Night raids.', { hp: -8 }),
+]);
+lnamed('tapae', 'Tapae, 88', 'The Iron Gates of Transylvania. The Dacians hold the pass.', [
+  ch('Storm the pass', 'fitness', 60, 'The pass was forced; the Dacians fell back.', { valour: 3 }, 'Rocks rolled down from above.', { hp: -18, slain: 0.1 }),
+  holdLine,
+]);
+lnamed('sarmizegetusa', 'Sarmizegetusa, 106', 'The Dacian capital in the mountains, behind walls of cut stone. Decebalus is inside.', [
+  ch('Assault the walls', 'fitness', 60, 'The capital fell. The Dacian treasure was found hidden under a river.', { valour: 3, plunder: 2 }, 'Boiling oil.', { hp: -20, slain: 0.1 }),
+  ch('Cut off the water supply', 'smarts', 50, 'Thirst opened the gates.', { valour: 2 }, 'A sally caught your work party.', { hp: -10 }),
+  holdLine,
+]);
+lnamed('ctesiphon', 'Ctesiphon', 'The Parthian capital on the Tigris. Trajan’s fleet came down the Euphrates by canal.', [
+  ch('Board the river boats for the assault', 'fitness', 55, 'Ctesiphon fell. The Parthian king’s golden throne was taken.', { valour: 2, plunder: 2 }, 'Horse archers caught the boats in the shallows.', { hp: -14, slain: 0.08 }),
+  holdLine,
+]);
+lnamed('betar', 'Betar, 135', 'The last fortress of Bar Kokhba’s revolt, high in the Judaean hills.', [
+  ch('Climb the ramp with the assault', 'fitness', 60, 'The fortress fell and the war ended.', { valour: 3 }, 'Stones from the walls.', { hp: -18, slain: 0.1 }),
+  holdLine,
+]);
+lnamed('danube', 'On the Frozen Danube', 'The Iazyges ride across the frozen river. The legion forms up on the ice.', [
+  ch('Stand on your shield and hold their charge', 'discipline', 55, 'The ice was your friend: their horses slid and fell.', { valour: 2, plunder: 1 }, 'The ice cracked under the fighting.', { hp: -16, slain: 0.08 }),
+  holdLine,
+]);
+lnamed('skirmish', 'Skirmish on the Frontier', 'Raiders have crossed the frontier and burned a village. Your century is sent after them.', [
+  ch('Lead the pursuit', 'skill', 50, 'You caught them before they reached the river.', { valour: 2, plunder: 1 }, 'They turned and fought.', { hp: -12, slain: 0.05 }),
+  holdLine,
+]);
+lnamed('pitched', 'A Pitched Battle', 'The enemy have gathered every warrior they have. The legions form three lines.', [
+  ch('Fight in the front line', 'skill', 55, 'Rome won the day.', { valour: 2, plunder: 1 }, 'You fell in the press.', { hp: -16, slain: 0.08 }),
+  holdLine,
+]);
+lnamed('siege', 'A Siege', 'A walled town in the hills refuses to submit. The legion builds a ramp.', [
+  ch('Work on the ramp under fire', 'fitness', 55, 'The ramp reached the wall and the town fell.', { valour: 2, plunder: 1 }, 'Slingers on the walls.', { hp: -12, slain: 0.05 }),
+  holdLine,
+]);
+
+// the arena: three moments of a bout
+c('arena_r1', 'entrance', 'The Parade', 'The procession into the arena: the crowd roars, the editor of the games watches from his box. Your opponent, {name}, is a {opp}.', [
+  ch('Play to the crowd', 'looks', 50, 'They liked you. Some are already chanting your name.', { pts: 1, fame: 1 }, 'They laughed at you.', { pts: -1 }),
+  safe('Ignore them and study your man', 'You watched how he moved. He favours his left.', { pts: 0 }),
+]);
+c('arena_r1', 'beasts', 'Morning Beasts', 'Before the gladiators, the beast hunts. A leopard has escaped its handlers and is loose near the gate where you wait.', [
+  ch('Help drive it back', 'confidence', 55, 'The crowd saw you do it.', { pts: 1, fame: 1 }, 'Claws across your arm.', { hp: -8 }),
+  safe('Stay behind the gate', 'The handlers dealt with it.', {}),
+]);
+c('arena_r1', 'oath', 'The Salute', 'Before the fight you face the editor’s box. Your lanista {boss} has bet on you.', [
+  ch('Salute boldly and promise blood', 'confidence', 50, 'A roar went up.', { pts: 1 }, 'Your voice cracked.', { pts: -1 }),
+  safe('Salute and keep your mouth shut', 'You saved your breath.', {}),
+]);
+c('arena_r2', 'clash', 'The First Clash', '{name} comes at you fast, testing your guard.', [
+  ch('Meet him head on', 'skill', 50, 'You drove him back and drew blood.', { pts: 2 }, 'He got under your shield.', { pts: -2, hp: -10 }),
+  ch('Give ground and tire him', 'discipline', 50, 'He wore himself out chasing you.', { pts: 1 }, 'The crowd jeered at your caution.', { pts: -1 }),
+]);
+c('arena_r2', 'wound', 'First Blood', 'His blade opens a cut above your knee. The crowd shouts “Habet!” — he’s got him!', [
+  ch('Fight through the pain', 'discipline', 55, 'You kept your feet and struck back.', { pts: 2, hp: -4 }, 'You stumbled.', { pts: -2, hp: -8 }),
+  ch('Feint a fall and counter', 'smarts', 55, 'He fell for it. The crowd loved it.', { pts: 3 }, 'He didn’t fall for it.', { pts: -2, hp: -10 }),
+]);
+c('arena_r2', 'net', 'The Net', 'A net or a shield edge — he has you tangled and off balance.', [
+  ch('Cut yourself free', 'fitness', 55, 'Free, and angry.', { pts: 1 }, 'You went down.', { pts: -3, hp: -8 }),
+  ch('Pull him in close', 'skill', 55, 'Close in, where you are stronger.', { pts: 2 }, 'His dagger found you.', { pts: -2, hp: -12 }),
+]);
+c('arena_r2', 'tired', 'The Long Middle', 'Both of you are tiring. The referee separates you for water.', [
+  ch('Press him before he recovers', 'fitness', 55, 'You caught him still drinking.', { pts: 2 }, 'You were the one who ran out of breath.', { pts: -2 }),
+  safe('Take the water and wait', 'A breath, then back to it.', {}),
+]);
+c('arena_r3', 'finish', 'The Moment', 'One of you is going to fall. The crowd is on its feet.', [
+  ch('Go for the decisive blow', 'skill', 55, 'He went down and raised a finger to ask for mercy. You won.', { pts: 2, ko: 'win' }, 'He was faster. You are on the sand.', { pts: -2, ko: 'loss', hp: -12, slain: 0.08 }),
+  ch('Disarm him — a clean win', 'smarts', 60, 'His sword went flying. The crowd went mad.', { pts: 3, ko: 'win', fame: 2 }, 'He kept hold and you overreached.', { pts: -2, hp: -8 }),
+  safe('Fight on, carefully', 'Neither of you could finish it.', {}),
+]);
+c('arena_r3', 'crowd', 'The Crowd Decides', 'You stand over him. The editor looks to the crowd before deciding his fate — but the fight is not over until he yields.', [
+  ch('Press until he yields', 'discipline', 50, 'He laid down his shield. You won.', { pts: 1, ko: 'win' }, 'He came up off the sand at you.', { pts: -2, hp: -10 }),
+  ch('Show off for the crowd first', 'looks', 55, 'They adored it. He yielded.', { pts: 2, ko: 'win', fame: 2 }, 'He used the moment to strike.', { pts: -3, hp: -12, slain: 0.05 }),
+]);
+c('arena_r3', 'desperate', 'Desperate', 'You are bleeding and he knows it.', [
+  ch('One last attack', 'fitness', 60, 'Somehow it landed. He yielded.', { pts: 3, ko: 'win', fame: 2 }, 'It didn’t. You are down.', { ko: 'loss', hp: -14, slain: 0.1 }),
+  safe('Raise your finger and ask for mercy', 'You yielded. Now the crowd will decide.', { ko: 'loss', pts: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1062,7 +1223,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

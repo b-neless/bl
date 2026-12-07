@@ -214,6 +214,39 @@ await step('war', async () => {
   await page.evaluate(() => { const a = window.__bl; if (a.s.people[a.s.playerId].alive) { a.screen = 'village'; a.render(); } });
   await page.waitForTimeout(150); await snap(`${k++}-med-realm`);
 });
+// Roman Life: the Forum, the arena, the year turning
+await step('rome', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Roman Life/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(2).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'forum'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.rome-hero').count())) throw new Error('no forum');
+  await snap(`${k++}-rome-forum`);
+  await page.locator('.btn', { hasText: /afternoon at the baths/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.stats.health = 95; a.s.cheats.on.immortal = true; a.render(); });
+  await page.locator('.btn', { hasText: /gladiator school as a murmillo/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.locator('.btn', { hasText: /Fight in the arena/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-rome-arena`); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the bout never opened');
+  if (await page.evaluate(() => window.__bl.s.people[window.__bl.s.playerId].alive)) {
+    await page.locator('.btn', { hasText: /^End AD/ }).first().click(); await page.waitForTimeout(300);
+    await snap(`${k++}-rome-year`); await closeModals();
+    await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+    await page.waitForTimeout(150); await snap(`${k++}-rome-people`);
+  }
+});
 await browser.close(); srv.kill();
 console.log(JSON.stringify({ errors }, null, 1));
 if (errors.length) process.exit(1);

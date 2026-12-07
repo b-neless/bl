@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.13.0 — 2026-12-07 — Roman Life
+- **A new era: Imperial Rome from AD 54** (src/engine/rome/, src/content/rome.ts), lived a year at a time. Start as a plebeian, the freeborn child of a freedman, an equestrian or a senatorial family; Roman names (praenomen, nomen, cognomen; women take the feminine of the family name); money in sestertii.
+- **Making a living**: twelve trades (porter to doctor) with skill, a shop of your own, school and rhetoric; rent for a garret, an apartment or a town house; bread, the free grain dole, moneylenders at 12% and creditors who take your land or your shop.
+- **Patrons and public life**: the morning salutatio and the sportula, asking favours, pleading cases in the courts, enrolment among the equites, the broad stripe from the emperor, and the senatorial career — vigintivir, quaestor, aedile, praetor, governor (and the temptation to squeeze the provincials, with extortion trials to follow), consul. Favour at the palace matters: under Nero, Domitian and Commodus informers bring treason charges that end in acquittal, exile or an order to take your own life.
+- **The legions**: enlist for 25 years in one of twelve real legions; play campaigns in the real wars of your province (Boudica, the Jewish War, the civil war of 69, Mons Graupius, Dacia, Parthia, Bar Kokhba, the Marcomannic wars…) with 27 new cards; promotion from legionary to first spear, decorations, plunder and the discharge bonus.
+- **The arena**: sell yourself to a gladiator school as a murmillo, thraex, retiarius, secutor or hoplomachus; bouts are played in three moments (10 new cards) with the crowd’s mood shown; prize money, fame, and when you lose the crowd decides whether you live. Win enough and you may leave with the wooden sword.
+- **The city’s news** (Historical Mode): 36 dated events from Nero’s accession to the fall of Commodus — the Great Fire of 64 (your building may burn), the Pisonian conspiracy, the Year of the Four Emperors, Vesuvius, the Colosseum’s opening games, Trajan’s conquests, the Antonine plague — plus tenement fires and collapses, street robbery, the Roman fever, legacies and the emperor’s cash gifts. Alternate History rolls its own wars and plagues.
+- Family: arranged marriages with dowries, easy divorce, children and heirs who carry the family on.
+- New screens: **the Forum** (this year’s choices) and **People**, with Roman talk in conversations; Roman Life on the title screen. Four Roman achievements.
+
+### Fixed
+- Historical lives no longer pay modern death duties on their estates.
+
 ## 0.12.0 — 2026-12-07 — The king’s war (Medieval Life)
 - **Campaigns of the Hundred Years’ War** (src/engine/medieval/war.ts, src/content/realm.ts): 21 historical English campaigns from Sluys (1340) to the siege of Rouen (1418) — Crécy, Calais, Poitiers, Nájera, Gaunt’s march, Otterburn, Shrewsbury, Agincourt and more — and generic campaigns for Alternate History lives. Each is played as five situations from new decks (the march, raids, camp life, the decisive day, the aftermath; a separate sutler’s campaign for women) with 47 new cards. Valour, plunder, prisoners for ransom, wounds and death on the field; real wages (2d–24d a day), plunder as real items or coin, and ransoms.
 - **The commission of array**: in a campaign year the lot may fall on you (more likely if the lord dislikes you). Answer, pay a substitute (13s 4d), or hide and risk a fine — or being marched off in chains. Captains recruit volunteers in Kingsford; women can follow the army as sutlers.

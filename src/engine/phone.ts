@@ -1027,7 +1027,7 @@ function firstPhone(s: GameState, p: Person): void {
 }
 
 export function phoneYearTick(s: GameState, p: Person): void {
-  if (s.era === 'medieval' || !p.alive) return;
+  if (s.era !== 'modern' || !p.alive) return;
   // phones of earlier generations are not needed any more
   for (const id of Object.keys(s.phone ?? {})) if (id !== p.id && !s.people[id]?.alive) delete s.phone![id];
   const ph = s.phone?.[p.id];

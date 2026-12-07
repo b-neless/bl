@@ -204,7 +204,7 @@ function recentLoss(s: GameState, p: Person): boolean {
 
 // ------------------------------------------------------------ the year
 export function habitsYearTick(s: GameState, p: Person): void {
-  if (s.era === 'medieval' || !p.alive) return;
+  if (s.era !== 'modern' || !p.alive) return;
   const rng = R(s);
   const age = ageOf(s, p);
   if (cheatOn(s, 'noAddiction')) { delete p.habits; syncFlags(p); }

@@ -1,5 +1,6 @@
 import type { Era, World, Cheats, Chrono } from './itypes.js';
 import type { MedState } from './medieval/mtypes.js';
+import type { RomeState } from './rome/rtypes.js';
 export type { Era };
 
 // Core data model. Everything here is plain JSON so the whole world can be
@@ -408,6 +409,7 @@ export interface GameState {
   /** total ledger entries ever written (the ledger itself is capped) */
   ledgerCount: number;
   med?: MedState;
+  rome?: RomeState;
   /** each person's phone, by person id (messages, feed, channel, dating) */
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
@@ -425,7 +427,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena';
   /** job track id, or the sport */
   track: string;
   decks: string[];
@@ -452,9 +454,11 @@ export interface ActiveShift {
 }
 export interface CampaignRun {
   id: string; name: string; where: string; days: number; kind: string; won: boolean;
-  role: 'archer' | 'billman' | 'sutler' | 'knight';
+  role: 'archer' | 'billman' | 'sutler' | 'knight' | 'legionary' | 'gladiator';
   how: 'levy' | 'volunteer' | 'forced';
   valour: number; plunder: number; ransom: number; fell?: boolean;
+  /** Roman Life: the arena — your opponent and his fighting style */
+  opp?: string;
 }
 /** Something from work that is decided later: a lawsuit, an inquiry, a review… */
 export interface WorkCase { kind: 'suit' | 'inquiry' | 'ethics' | 'inspection' | 'complaint' | 'commendation' | 'review'; y: number; sev: number; track: string; text: string }

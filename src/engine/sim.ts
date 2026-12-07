@@ -270,10 +270,13 @@ function legacyOf(s: GameState, p: Person, worthUsd: number): { legacy: string; 
   return { legacy, medals };
 }
 
+/** Era modules register what happens when a life continues through an heir (avoids import cycles). */
+export const ERA_HOOKS: { romeHeir?: (s: GameState, h: Person) => void } = {};
+
 export function playerDies(s: GameState, cause: string): void {
   const p = player(s);
   const worth = netWorth(s, p);
-  const usd = toUsd(s, p.country, worth);
+  const usd = s.era === 'modern' ? toUsd(s, p.country, worth) : 0;
   const { legacy, medals } = legacyOf(s, p, usd);
   const lastJob = jobTitle(p) || p.jobs[p.jobs.length - 1]?.title || 'None';
   killPerson(s, p, cause);
@@ -286,7 +289,7 @@ export function playerDies(s: GameState, cause: string): void {
   let estate = Math.max(0, worth - bizWorth);
   if (p.flags.charityBequest) estate = Math.round(estate * 0.75);
   const taxFree = price(s, p.country, 500000);
-  if (estate > taxFree) estate = Math.round(taxFree + (estate - taxFree) * 0.7);
+  if (s.era === 'modern' && estate > taxFree) estate = Math.round(taxFree + (estate - taxFree) * 0.7); // no modern death duties in historical lives
   const share = heirs.length ? Math.floor(estate / heirs.length) : 0;
   for (const h of heirs) { h.cash += share; h.flags.inherited = (h.flags.inherited ?? 0) + share; }
   // shares/holdings dissolve into the estate value already
@@ -319,6 +322,12 @@ export function continueAs(s: GameState, heirId: string): string {
   s.pending = [];
   delete s.death;
   const age = ageOf(s, h);
+  if (s.era === 'roman') {
+    ERA_HOOKS.romeHeir?.(s, h);
+    log(s, `I am ${fullName(h)}, age ${age}. I am the head of the family now.`, 'big');
+    checkAchievements(s);
+    return `Now playing as ${fullName(h)}.`;
+  }
   if (s.era === 'medieval') {
     if (prev) s.world.homeOf[h.id] = s.world.homeOf[prev.id] ?? s.world.homeOf[h.id]!;
     h.needs ??= { food: 70, drink: 70, energy: 80, warmth: 70, clean: 60 };

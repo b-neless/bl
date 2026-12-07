@@ -19,7 +19,7 @@ const CHARGE_AT = 65;
 /** You got away with it — for now. */
 export function openInvestigation(s: GameState, p: Person, crimeIdx: number): Incident | undefined {
   const c = CRIMES[crimeIdx];
-  if (!c || s.era === 'medieval') return undefined;
+  if (!c || s.era !== 'modern') return undefined;
   const rng = R(s);
   if (rng.chance(c.id === 'shoplift' || c.id === 'vandalism' ? 0.5 : 0.15)) return undefined; // nobody even noticed
   const inc: Incident = { id: newId(s, 'inc'), kind: c.id, y: s.year, perp: p.id, items: [], witnesses: [], evidence: rng.int(5, 25) + (c.id === 'heist' ? 15 : 0), suspicion: rng.int(10, 40), state: 'open', pub: false };
@@ -118,7 +118,7 @@ function mug(s: GameState, p: Person): void {
 
 // ------------------------------------------------------------ the year
 export function investigationsYearTick(s: GameState, p: Person): void {
-  if (s.era === 'medieval' || !p.alive) return;
+  if (s.era !== 'modern' || !p.alive) return;
   const rng = R(s);
   const age = ageOf(s, p);
   // cases against you

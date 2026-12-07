@@ -148,7 +148,7 @@ function loot(s: GameState, p: Person, camp: NonNullable<ActiveShift['camp']>): 
 }
 
 function finishCampaign(s: GameState, p: Person, sh: ActiveShift): string {
-  const camp = sh.camp!;
+  const camp = sh.camp! as NonNullable<ActiveShift['camp']> & { role: WarRole };
   const rng = R(s);
   const w = war(s);
   const m = M(s);

@@ -30,6 +30,7 @@ export function occupationOf(p: Person): string {
   const age = ageOf(s, p);
   if (!p.alive) return `Died aged ${age}`;
   if (s.era === 'medieval') return p.trade ?? (age < 14 ? 'Child' : 'Villager');
+  if (s.era === 'roman') return p.trade ?? (age < 16 ? 'Child' : 'Citizen');
   if (p.home.kind === 'prison') return 'Inmate';
   if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   const j = jobTitle(p);
@@ -46,7 +47,7 @@ export function charRow(): HTMLElement {
   return h('div', { class: 'ph-who' },
     h('button', { class: 'ph-face', 'aria-label': 'Open character sheet', onclick: () => go('character'), html: avatarSvg(p, age, { size: 64, dead: !p.alive, expr: exprFor(p.stats.happiness, !p.alive) }) }),
     h('div', { class: 'ph-who-t' }, h('b', null, fullName(p)), h('small', null, `💼 ${occupationOf(p)} · ${age} ${age === 1 ? 'year' : 'years'} old`)),
-    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : 'Bank Balance')));
+    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : s.era === 'roman' ? 'Strongbox' : 'Bank Balance')));
 }
 
 export function statCard(rows: [string, string, number][]): HTMLElement {
@@ -82,6 +83,15 @@ export function phoneLife(): HTMLElement {
   const s = S(); const p = P();
   const n = ACHIEVEMENTS.length;
   const got = Object.keys(s.achievements).length;
+  if (s.era === 'roman') return h('div', { class: 'screen ph-home' },
+    h('div', { class: 'ph-top' }, charRow(),
+      statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),
+    lifeLog(),
+    h('div', { class: 'ph-list' },
+      cardRow('🏛️', 'The Forum', 'Work, patrons, the city, the legions and the arena', () => go('forum')),
+      cardRow('❤️', 'People', 'Family, your patron and friends', () => go('people')),
+      cardRow('🏆', 'Achievements', `${got} of ${n} earned`, () => go('achievements')),
+      cardRow('⏳', 'Time Machine', 'Rewind to any year', () => go('time'))));
   const el = h('div', { class: 'screen ph-home' },
     h('div', { class: 'ph-top' }, charRow(),
       statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),
@@ -104,6 +114,10 @@ export function phoneLife(): HTMLElement {
 }
 
 /** Medieval home: the same header pieces above the Today screen. */
+export function phoneRomeHeader(): HTMLElement[] {
+  const p = P();
+  return [charRow(), statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])];
+}
 export function phoneMedHeader(): HTMLElement[] {
   const p = P();
   const n = p.needs ?? { food: 0, drink: 0, energy: 0, warmth: 0, clean: 0 };

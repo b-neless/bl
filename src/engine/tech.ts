@@ -74,6 +74,6 @@ export function featureLock(s: GameState, techId: string): string | undefined {
   if (techAvailable(s, techId)) return undefined;
   const t = TECH[techId];
   if (!t) return 'Not available.';
-  if (s.era !== t.era && t.era !== 'any') return `${t.name} does not exist in ${s.era === 'medieval' ? 'the fourteenth century' : 'this world'}.`;
+  if (s.era !== t.era && t.era !== 'any') return `${t.name} does not exist in ${s.era === 'medieval' ? 'the fourteenth century' : s.era === 'roman' ? 'the Roman world' : 'this world'}.`;
   return `${t.name} will not exist until about ${t.from}.`;
 }
