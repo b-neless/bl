@@ -56,7 +56,7 @@ export function fameLock(s: GameState, p: Person, kind: Kind): string | undefine
   if (age < d.minAge) return `Available from age ${d.minAge}.`;
   if (age > d.maxStart) return 'You are too old to start this career.';
   if (p.fameCareer) return p.fameCareer.kind === kind ? 'You are already pursuing this career.' : `Leave your ${FAME[p.fameCareer.kind].name.toLowerCase()} career first.`;
-  if (p.job && !track(p.job.trackId).partTime) return 'Quit your full-time job first.';
+  if (kind !== 'creator' && p.job && !track(p.job.trackId).partTime) return 'Quit your full-time job first.'; // a channel can be a side hustle
   if (kind === 'athlete' && p.ext.fitness < 45) return 'You need fitness of at least 45 to join an academy.';
   if (kind === 'politician' && p.justice.prison) return 'Not possible.';
   return undefined;
@@ -325,7 +325,7 @@ export function fameTick(s: GameState, p: Person): void {
   if (!fc) return;
   const rng = R(s);
   const age = ageOf(s, p);
-  if (fc.kind !== 'politician') fc.fans = Math.max(0, Math.round(fc.fans * (s.yearUse[`fame:${fc.kind === 'creator' ? 'post' : fc.kind === 'athlete' ? 'train' : fc.kind === 'actor' ? 'aud' : 'single'}`] ? 0.97 : 0.85)));
+  if (fc.kind !== 'politician') fc.fans = Math.max(0, Math.round(fc.fans * ((s.prevUse ?? s.yearUse)[`fame:${fc.kind === 'creator' ? 'post' : fc.kind === 'athlete' ? 'train' : fc.kind === 'actor' ? 'aud' : 'single'}`] ? 0.97 : 0.85)));
   // royalties from past works
   const recent = fc.works.filter((w) => s.year - w.y <= 6 && w.y < s.year);
   const roy = recent.reduce((a, w) => a + Math.round(w.earned * 0.08 * Math.pow(0.6, s.year - w.y)), 0);

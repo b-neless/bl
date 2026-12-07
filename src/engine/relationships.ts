@@ -80,7 +80,7 @@ export function interactionsFor(s: GameState, p: Person, o: Person): Interaction
   return out;
 }
 
-function romanceLock(s: GameState, p: Person, o: Person): string | undefined {
+export function romanceLock(s: GameState, p: Person, o: Person): string | undefined {
   const a = ageOf(s, p), b = ageOf(s, o);
   if (a < 13 || b < 13) return 'Too young for dating.';
   if ((a < 18) !== (b < 18)) return 'Dating is only possible between people of similar age.';
@@ -460,7 +460,7 @@ export function pursueCandidate(s: GameState, p: Person, o: Person): string {
 
 export function cleanupCandidates(s: GameState): void {
   for (const o of Object.values(s.people)) {
-    if (o.flags.candidate !== undefined && Object.keys(o.rels).length === 0) delete s.people[o.id];
+    if (o.flags.candidate !== undefined && Object.keys(o.rels).length === 0 && !(o.flags.app !== undefined && o.flags.app >= s.year - 1)) delete s.people[o.id];
   }
 }
 

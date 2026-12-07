@@ -388,6 +388,29 @@ export interface GameState {
   /** total ledger entries ever written (the ledger itself is capped) */
   ledgerCount: number;
   med?: MedState;
+  /** each person's phone, by person id (messages, feed, channel, dating) */
+  phone?: Record<string, PhoneState>;
+  /** last year's yearUse counters (yearUse is cleared when the year turns) */
+  prevUse?: Record<string, number>;
+}
+
+export interface PhoneAsk { kind: 'visit' | 'love' | 'invite' | 'neglect' | 'lend' | 'ex' | 'boss' | 'scam'; amt?: number; open: boolean; opts: string[]; chosen?: number; expired?: boolean }
+export interface PhoneMsg { y: number; from: 'me' | 'them' | 'sys'; t: string; read?: boolean; ask?: PhoneAsk }
+export interface PhonePost { id: string; y: number; who: string; kind: string; t: string; emoji: string; likes: number; liked?: boolean; mine?: boolean; comments: { who: string; t: string }[] }
+export interface PhoneVideo { id: string; y: number; title: string; topic: string; q: number; views: number; likes: number; earned: number; viral?: boolean; comments?: { who: string; t: string }[] }
+export interface PhoneMatch { y: number; spark: number; msgs: { from: 'me' | 'them' | 'sys'; t: string }[]; ghosted?: boolean; asked?: number }
+export interface PhoneState {
+  threads: Record<string, PhoneMsg[]>;
+  /** display names for unknown numbers (thread ids starting with "x:") */
+  names: Record<string, string>;
+  unread: number;
+  feed: PhonePost[];
+  /** last seen life-state of each contact, so the feed only reports real changes */
+  seen: Record<string, string>;
+  followers: number;
+  calls: number;
+  channel?: { videos: PhoneVideo[]; lifetime: number; strikes: number; monetised?: number; terminated?: number };
+  dating?: { pref: 'male' | 'female' | 'any'; deck: string[]; matches: Record<string, PhoneMatch>; swipes: number };
 }
 
 export interface Outcome {

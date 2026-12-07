@@ -14,6 +14,7 @@ import { prisonAction } from '../src/engine/justice.js';
 import { petAction, myPets } from '../src/engine/pets.js';
 import { autoResolve } from '../src/engine/events.js';
 import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
+import { phoneLock, phoneOf, contacts, textOptions, sendText, phoneCall, answerAsk, appLock, postOptions, makePost, likePost, commentPost, channelLock, startChannel, CHANNEL_NICHES, videoLock, makeVideo, channelTopics, datingLock, datingSetup, swipe, sendScamMoney, askOutLock, appDate, matchChat, OPENERS } from '../src/engine/phone.js';
 import { ownedBusinesses, bizActions, bizAction, foundBusiness, foundLock, INDUSTRIES } from '../src/engine/business.js';
 
 export function playYear(s: GameState, seed: number): void {
@@ -91,6 +92,43 @@ export function playYear(s: GameState, seed: number): void {
       }
     } catch (e) {
       throw new Error(`autoplayer action failed at age ${age}, roll ${roll.toFixed(2)}: ${(e as Error).stack}`);
+    }
+  }
+  // the phone: texts, calls, answers, posts, videos and the dating app
+  if (p.alive && !phoneLock(s, p) && rng.chance(0.6)) {
+    try {
+      const ph = phoneOf(s, p);
+      const cs = contacts(s, p);
+      if (cs.length) {
+        const o = rng.pick(cs);
+        const opts = textOptions(s, p, o).filter((x) => !x.locked);
+        if (opts.length) sendText(s, p, o, rng.pick(opts).id);
+        if (rng.chance(0.4)) phoneCall(s, p, o);
+      }
+      for (const [id, t] of Object.entries(ph.threads)) t.forEach((m, i) => { if (m.ask?.open && rng.chance(0.7)) answerAsk(s, p, id, i, rng.int(0, 1)); });
+      if (!appLock(s, p, 'feed')) {
+        const po = postOptions(s, p).filter((x) => !x.locked);
+        if (po.length && rng.chance(0.5)) makePost(s, p, rng.pick(po).id);
+        const fp = ph.feed.find((x) => x.who !== p.id && !x.liked);
+        if (fp) { likePost(s, p, fp.id); if (rng.chance(0.3)) commentPost(s, p, fp.id, rng.pick(['nice', 'funny', 'mean'] as const)); }
+      }
+      if (!channelLock(s, p) && age >= 15 && rng.chance(0.15)) {
+        if (!p.fameCareer) startChannel(s, p, rng.pick(CHANNEL_NICHES));
+        else if (p.fameCareer.kind === 'creator') { const e = rng.int(0, 2); if (!videoLock(s, p, e)) makeVideo(s, p, rng.pick(channelTopics(s, p)), e); }
+      }
+      if (!datingLock(s, p) && rng.chance(0.25)) {
+        if (!ph.dating) datingSetup(s, p, rng.pick(['male', 'female', 'any'] as const));
+        const d = ph.dating!;
+        for (let k = 0; k < 3 && d.deck.length; k++) swipe(s, p, rng.pick(d.deck), rng.chance(0.6));
+        for (const id of Object.keys(d.matches)) {
+          const mt = d.matches[id]!;
+          if (mt.asked) sendScamMoney(s, p, id, rng.chance(0.3));
+          else if (!askOutLock(s, p, id)) appDate(s, p, id);
+          else matchChat(s, p, id, rng.pick(OPENERS).id);
+        }
+      }
+    } catch (e) {
+      throw new Error(`autoplayer phone action failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   autoResolve(s, true);

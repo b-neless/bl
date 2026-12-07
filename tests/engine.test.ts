@@ -300,17 +300,25 @@ test('mass simulation in supernatural and royal worlds', () => {
 
 test('children at home never pay pet upkeep, and jobless adults at home owe no household contribution', async () => {
   const { adoptPet } = await import('../src/engine/pets.js');
-  const s = newGame({ seed: 4242, country: 'gb' });
+  // a childhood that survives to 14 (children can die young in this game)
+  let s = newGame({ seed: 4242, country: 'gb' });
+  let before = 0;
+  for (let seed = 4242; seed < 4262; seed++) {
+    s = newGame({ seed, country: 'gb' });
+    for (let y = 0; y < 6 && player(s).alive; y++) advanceYear(s), (s.pending = []);
+    if (!player(s).alive) continue;
+    adoptPet(s, player(s), 'Dog', 'free');
+    before = s.ledger.length;
+    for (let y = 0; y < 8 && player(s).alive; y++) { advanceYear(s); s.pending = []; }
+    if (player(s).alive) break;
+  }
   const p = player(s);
-  for (let y = 0; y < 6; y++) advanceYear(s), (s.pending = []);
-  adoptPet(s, p, 'Dog', 'free');
-  const before = s.ledger.length;
-  for (let y = 0; y < 8; y++) { advanceYear(s); s.pending = []; }
-  assert.ok(ageOf(s, p) < 18);
+  assert.ok(p.alive && ageOf(s, p) < 18);
   assert.equal(s.ledger.slice(before).filter((x) => x.cat === 'Pets' && x.amt < 0).length, 0, 'a child was charged for pet care');
   assert.ok(!p.loans.some((l) => l.kind === 'debt'), 'a child fell into debt');
   // adult with no income living at home
-  const s2 = newGame({ seed: 777, startAge: 18 });
+  let s2 = newGame({ seed: 777, startAge: 18 });
+  for (let seed = 778; !player(s2).alive && seed < 800; seed++) s2 = newGame({ seed, startAge: 18 });
   const q = player(s2);
   q.home = { kind: 'parents', rent: 0, label: 'Family home' };
   delete q.job; delete q.edu.current;
@@ -354,4 +362,8 @@ test('an NPC business owner’s death passes the business to family', () => {
   killPerson(s, mum, 'Old age');
   assert.equal(b.ownerId, p.id);
   for (const e of checkInvariants(s)) assert.fail(e);
+});
+
+test('a life that starts at a chosen age always starts alive', () => {
+  for (let seed = 1; seed <= 150; seed++) assert.ok(player(newGame({ seed, startAge: 30 })).alive, `seed ${seed}`);
 });

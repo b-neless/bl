@@ -28,7 +28,7 @@ for (let i = 0; i < 2; i++) { await page.locator('.ph-notch .age-fab').click({ t
 await snap('03-home');
 for (const [id, n] of [['work', '05-job'], ['assets', '06-assets'], ['people', '07-people'], ['activities', '08-activities']]) { await page.locator(`.ph-bar [data-nav="${id}"]`).click(); await snap(n); }
 // play a little: run an activity, apply for a job, talk to family, skip ahead
-const step = async (name, fn) => { try { await fn(); } catch (e) { errors.push(`${name}: ${String(e).split('\n')[0]}`); } };
+const step = async (name, fn) => { try { await fn(); } catch (e) { errors.push(`${name}: ${String(e).split('\n').slice(0, 3).join(' ')}`); } };
 await step('activity', async () => {
   await page.locator('.ph-bar [data-nav="activities"]').click();
   await page.locator('.cat-card').first().click();
@@ -53,6 +53,36 @@ await step('skip', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
   await page.getByRole('button', { name: '10 years' }).click(); await page.waitForTimeout(500); await closeModals();
   await snap('08e-after-skip');
+});
+await step('phone', async () => {
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
+  await page.locator('.ph-row', { hasText: 'Phone' }).first().click(); await page.waitForTimeout(200);
+  await snap('30-phone-home');
+  await page.locator('.pa-app[data-app="messages"]').click();
+  await page.locator('.pa-thread', { has: page.locator('.pa-face svg') }).first().click(); await page.waitForTimeout(150);
+  const hey = page.getByRole('button', { name: 'Check in' }); if (await hey.count()) await hey.click();
+  await page.waitForTimeout(150);
+  const callBtn = page.getByRole('button', { name: /Call/ }).first(); if (await callBtn.count()) await callBtn.click();
+  await page.waitForTimeout(200); await closeModals();
+  await snap('31-phone-thread');
+  if ((await page.locator('.bub').count()) < 1) errors.push('phone: no message bubbles after texting');
+  await page.locator('.pa-back').click(); await page.locator('.pa-back').click();
+  await page.locator('.pa-app[data-app="feed"]').click();
+  await page.getByRole('button', { name: /Post a selfie/ }).click(); await page.waitForTimeout(200); await closeModals();
+  await snap('32-phone-feed');
+  if (!(await page.locator('.post.mine').count())) errors.push('phone: my post is missing from the feed');
+  await page.locator('.pa-back').click();
+  await page.locator('.pa-app[data-app="channel"]').click();
+  const g = page.getByRole('button', { name: 'Gaming' }); if (await g.count()) { await g.click(); await page.waitForTimeout(200); await snap('33a-channel-start'); await closeModals(); }
+  await page.getByRole('button', { name: /Film, edit & upload/ }).click(); await page.waitForTimeout(200); await closeModals();
+  await snap('33-phone-channel');
+  if (!(await page.locator('.pa-video').count())) errors.push('phone: uploaded video missing');
+  await page.locator('.pa-back').click();
+  await page.locator('.pa-app[data-app="dating"]').click();
+  const ev = page.getByRole('button', { name: 'Everyone' }); if (await ev.count()) { await ev.click(); await closeModals(); }
+  for (let i = 0; i < 4; i++) { const like = page.locator('.pa-swipe .yes'); if (await like.count()) { await like.click(); await page.waitForTimeout(120); } }
+  await snap('34-phone-dating');
+  await page.locator('.pa-back').click();
 });
 await page.locator('.ph-logo').click(); await snap('09-menu'); await page.keyboard.press('Escape'); await page.locator('.sheet-wrap').click({ position: { x: 5, y: 5 } }).catch(() => {});
 await page.evaluate(() => { const a = window.__bl; if (a) { a.screen = 'settings'; a.render(); } });

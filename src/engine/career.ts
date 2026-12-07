@@ -21,7 +21,7 @@ export interface Listing {
 }
 
 export function jobTitle(p: Person): string {
-  if (p.fameCareer) return p.fameCareer.title;
+  if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   if (!p.job) return '';
   const tr = track(p.job.trackId);
   return tr.levels[p.job.level]?.title ?? tr.name;
@@ -50,7 +50,7 @@ export function whyLocked(s: GameState, p: Person, tr: Track, level = 0): string
   if (p.stats.looks < tr.looks) return `Requires looks of at least ${tr.looks}.`;
   if (p.ext.fitness < tr.fitness) return `Requires fitness of at least ${tr.fitness}.`;
   if (p.job && p.job.trackId === tr.id) return 'You already work in this role.';
-  if (p.fameCareer) return 'You are pursuing a special career. Leave it first.';
+  if (p.fameCareer && p.fameCareer.kind !== 'creator') return 'You are pursuing a special career. Leave it first.';
   if (level > 0 && experienceIn(p, tr.id) < level * tr.promoYears) return 'Not enough experience for this level.';
   if (p.job && !track(p.job.trackId).partTime && !tr.partTime) return 'Quit your current full-time job first.';
   return undefined;

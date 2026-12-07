@@ -26,6 +26,7 @@ const MODERN_NAV: NavItem[] = [
   { id: 'money', label: 'Money', title: 'Finances', icon: I.wallet, c: 'var(--sun-d)', group: 1, desc: 'Cash, investments, loans' },
   { id: 'assets', label: 'Assets', title: 'Assets', icon: I.home, c: 'var(--teal-d)', group: 1, desc: 'Homes, cars and stuff' },
   { id: 'business', label: 'Business', title: 'Business', icon: I.store, c: '#2E9E62', group: 1, desc: 'Found and run companies' },
+  { id: 'phone', label: 'Phone', title: 'Phone', icon: I.phone, c: 'var(--coral)', group: 1, desc: 'Messages, feed, channel and dating' },
   { id: 'bag', label: 'Stuff', title: 'Possessions & Home', icon: I.bag, c: 'var(--slate-d)', group: 1, desc: 'What you carry and what is in each room' },
   { id: 'town', label: 'Shops', title: 'Shops in Town', icon: I.building, c: 'var(--amber-d)', group: 2, desc: 'Real shops with limited stock' },
   { id: 'tree', label: 'Family', title: 'Family Tree', icon: I.tree, c: '#D9763A', group: 2, desc: 'Your family line' },
@@ -246,7 +247,7 @@ function occupation(s: GameState, p: Person, age: number): string {
   if (!p.alive) return `Died aged ${age}`;
   if (s.era === 'medieval') return p.trade ?? (age < 14 ? 'Child' : 'Villager');
   if (p.home.kind === 'prison') return 'Inmate';
-  if (p.fameCareer) return p.fameCareer.title;
+  if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   const j = jobTitle(p);
   if (j) return j;
   if (age < 5) return age < 1 ? 'Newborn' : 'Toddler';

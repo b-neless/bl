@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 — 2026-12-07 — The phone
+- **Phone** (from 2007, once you own one): Messages & calls, Feed, Channel and Dating apps. All of it works on real people, real relationships and real money.
+- **Messages & calls**: eight kinds of text (check in, make plans, meme, share news, flirt, apologise, ask for money, tell them off) and calls, answered in character; people who dislike you leave you on read or decline. Contact counts as staying in touch. People message you on their own (parents, partners, friends' invitations, loans, a neglected friend, your ex, your boss) with answers that matter, and unanswered messages have consequences. Scam texts cost real money if you fall for them. Friends you lend money to may pay it back — or not.
+- **Feed**: built from what actually changed in the lives of people you know (jobs, promotions, weddings, babies, moves, retirements, deaths, birthdays) plus everyday posts matching their personalities. Your own posts get likes and comments from real contacts; rants about work can reach your boss; thirst traps can upset your partner; posts can go viral.
+- **Channel**: topics per niche plus a yearly trend, three effort levels, gear from your possessions, quality, views, subscribers, the 1,000-subscriber partner threshold, ad revenue from new and old videos, comments, strikes and termination. A channel can now be a side hustle next to a job (with fewer filming days).
+- **Dating app** (from 2012, 18+): a deck of nearby profiles with bios from their real traits, swipes, matches, openers that suit (or don't suit) the person, a spark meter, first dates that can turn into a relationship, catfish, romance scammers, and partners who find out.
+- Children usually get their first phone from their parents between 11 and 17.
+
+### Fixed
+- Creators lost 15% of their followers every year even when they had posted, because last year's activity was checked after it had been cleared.
+- A life started at a chosen age could, rarely (about 1 in 200), begin already dead; the skipped years are now re-rolled.
+
 ## 0.5.0 — 2026-12-07 — Phone Life look, harsh by default
 - **New look**: the whole game now sits in a phone-shaped card on a coral gradient — a bank-balance header, a character row and stat card on top of your life story, list cards with big emoji and a chevron, a round back button on every sub-screen, and a bottom bar with a raised round **+ Age** button (it becomes **+ Day** in Medieval Life and **Event**/**Legacy** when it needs you). Events and results are dark cards with a coral border and full-width coral answers. Every screen and dialog follows it, at every window size, down to a full-screen phone layout. The old dashboard is still in Settings → Look & feel.
 - Emoji icons everywhere in the new look, including per-shop and per-item icons (a knife looks like a knife).

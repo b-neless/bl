@@ -11,10 +11,14 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
 const NAVMAP = { Life: 'life', Character: 'character', Occupation: 'work', Relationships: 'people', Activities: 'activities', Health: 'health', Finances: 'money', Assets: 'assets', Business: 'business', 'Family Tree': 'tree', World: 'world', Challenges: 'challenges', Achievements: 'achievements', Settings: 'settings' };
+async function tap(loc) {
+  for (let i = 0; i < 12; i++) { try { await loc.click({ timeout: 2500 }); return; } catch (e) { if (i === 11) throw e; await clear(); } }
+}
 async function nav(name) {
   const id = NAVMAP[name];
   const direct = page.locator(`.rail [data-nav="${id}"]`);
-  if (await direct.count()) { await direct.click(); return; }
+  await clear();
+  if (await direct.count()) { await tap(direct); return; }
   await page.locator('.rail [data-nav="more"]').click();
   await page.locator('.flyout .tile-btn', { hasText: ({ tree: 'Family', achievements: 'Awards' })[id] ?? name }).click();
 }
@@ -61,7 +65,7 @@ await page.locator('.market .btn', { hasText: 'Trade' }).first().click();
 await page.locator('.modal .btn', { hasText: /^Buy/ }).first().click();
 await page.waitForTimeout(200); await clear();
 await page.screenshot({ path: `${shots}/04-invest.png` });
-for (let i = 0; i < 6; i++) { await clear(); await page.locator('.age-btn').click(); await page.waitForTimeout(350); }
+for (let i = 0; i < 6; i++) { await clear(); await tap(page.locator('.age-btn')); await page.waitForTimeout(350); }
 await clear();
 await nav('Finances');
 await page.locator('.tab', { hasText: 'Overview' }).click();
@@ -70,7 +74,7 @@ await nav('Occupation');
 await page.screenshot({ path: `${shots}/06-occupation.png` });
 // make sure there is an heir, then die
 await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.pregnancy = { due: a.s.year + 1 }; a.render(); });
-await clear(); await page.locator('.age-btn').click(); await page.waitForTimeout(400); await clear();
+await clear(); await tap(page.locator('.age-btn')); await page.waitForTimeout(400); await clear();
 await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.birthYear -= 70; p.conditions.push({ id: 'cancer_lung', since: a.s.year, severity: 100, diagnosed: true }); p.stats.health = 1; a.s.pending = []; a.render(); });
 for (let i = 0; i < 15; i++) { await clear(); if (await page.locator('.death').count()) break; const b = page.locator('.age-btn', { hasText: 'Age' }); if (await b.count()) await b.click(); await page.waitForTimeout(500); }
 await page.waitForTimeout(1800); await clear();

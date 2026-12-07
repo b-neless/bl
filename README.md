@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-2f81f7">
+<img alt="Version 0.6.0" src="https://img.shields.io/badge/version-0.6.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,20 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.6.0 — your phone
+
+Once you own a smartphone (most kids get one from their parents; otherwise buy one at a phone shop), the **Phone** opens four apps:
+
+* **Messages & calls** — text or call anyone you know: check in, make plans, send memes, share your news, flirt, apologise, ask for money or tell someone off. People answer in character — or leave you on read. They message you too: parents checking in, friends inviting you out, siblings asking for a loan, your boss wanting a Saturday, a 1 a.m. text from your ex… and scam texts that empty your account if you tap the link. Ignored messages have consequences; staying in touch stops friendships fading.
+* **Feed** — posts from the people you know, made from what really happened to them: new jobs, weddings, babies, moves, retirements, deaths — plus everyday posts that fit their personality. Post your own (selfies, your real news, a couple photo, a thirst trap, a rant about work your boss might see), like and comment, gain followers, go viral.
+* **Channel** — a video channel with a real production loop: pick a topic (or the year's trend), choose how much effort to put in, and your gear (camera, microphone, ring light, editing computer) and skill decide the quality. No money until 1,000 subscribers; after that every video — and your back catalogue — earns ad revenue. Risky videos get more views and can get you strikes. It can be a side hustle next to a job, with fewer filming days.
+* **Dating** — swipe on people near you, match, chat (your opener matters), and ask them out. Some profiles are catfish and some are romance scammers. Using it while you're with someone is a risk.
+
+| | | |
+|---|---|---|
+| ![Phone apps](docs/screenshots/phone-apps.png) | ![Messages](docs/screenshots/phone-messages.png) | ![Feed](docs/screenshots/phone-feed.png) |
+| ![Channel](docs/screenshots/phone-channel.png) | ![Dating](docs/screenshots/phone-dating.png) | |
 
 ## New in 0.5.0 — a new look, and harsh by default
 

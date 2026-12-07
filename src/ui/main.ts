@@ -10,6 +10,7 @@ import { storage } from './storage.js';
 import { playMinigame } from './minigames.js';
 import { validateMod, applyMod, type ModFile, type ModReport } from '../engine/mods.js';
 import { journalScreen } from './screens/life.js';
+import { phoneScreen } from './screens/phoneapp.js';
 import { characterScreen } from './screens/character.js';
 import { occupationScreen } from './screens/occupation.js';
 import { peopleScreen, treeScreen } from './screens/people.js';
@@ -45,6 +46,7 @@ function screen(): HTMLElement {
     case 'infinity': return infinityScreen();
     case 'time': return timeScreen();
     case 'bag': return bagScreen();
+    case 'phone': return phoneScreen();
     case 'town': return townScreen();
     case 'day': return dayScreen();
     case 'farm': return farmScreen();

@@ -8,6 +8,10 @@ import { avatarSvg, exprFor } from '../avatar.js';
 import { classifyLine, CAT } from '../classify.js';
 import { STAT_EMOJI, emojiOf } from '../emoji.js';
 import { ACHIEVEMENTS } from '../../content/achievements.js';
+import { phoneBadge } from './phoneapp.js';
+import { phoneLock } from '../../engine/phone.js';
+
+function phoneSub(): string { const l = phoneLock(S(), P()); return l ?? 'Messages, feed, channel and dating'; }
 
 /** A tappable list card: emoji, bold title, subtitle, chevron (or a value on the right). */
 export function cardRow(emoji: string, title: string, sub: string, onclick: () => void, right?: string, locked?: string): HTMLElement {
@@ -23,7 +27,7 @@ export function occupationOf(p: Person): string {
   if (!p.alive) return `Died aged ${age}`;
   if (s.era === 'medieval') return p.trade ?? (age < 14 ? 'Child' : 'Villager');
   if (p.home.kind === 'prison') return 'Inmate';
-  if (p.fameCareer) return p.fameCareer.title;
+  if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   const j = jobTitle(p);
   if (j) return j;
   if (age < 5) return age < 1 ? 'Newborn' : 'Toddler';
@@ -80,6 +84,7 @@ export function phoneLife(): HTMLElement {
     lifeLog(),
     p.alive ? h('div', { class: 'ph-skip' }, h('span', null, 'Skip ahead'), [3, 5, 10].map((y) => h('button', { onclick: () => skipAhead(y) }, `${y} years`))) : null,
     h('div', { class: 'ph-list' },
+      s.era !== 'medieval' ? cardRow('📱', 'Phone', phoneSub(), () => { app.tab.phone = 'home'; go('phone'); }, phoneBadge() ? `${phoneBadge()} new` : undefined) : null,
       cardRow('🎒', 'Possessions & Home', 'What you carry, your rooms and cupboards', () => go('bag')),
       cardRow('🏙️', 'Shops in Town', 'Real shops with limited stock', () => go('town')),
       cardRow('🩺', 'Health', 'Doctors, conditions and treatment', () => go('health')),

@@ -5,7 +5,7 @@ import { I, STAT_ICON } from './icons.js';
 export const EMOJI: Record<string, string> = {
   life: '📖', user: '👤', school: '🏫', work: '💼', heart: '❤️', spark: '✨', health: '🩺', wallet: '👛', home: '🏠', store: '🏪', tree: '🌳', globe: '🌍',
   target: '🎯', trophy: '🏆', gear: '⚙️', more: '➕', grid: '📂', smile: '😊', frown: '☹️', pulse: '💓', bulb: '💡', mirror: '🪞', dumbbell: '🏋️', storm: '⛅',
-  flame: '🔥', shield: '🛡️', halo: '😇', megaphone: '📣', search: '🔍', plus: '➕', minus: '➖', close: '✖️', check: '✅', back: '◀️', next: '▶️', forward: '⏩',
+  flame: '🔥', shield: '🛡️', halo: '😇', megaphone: '📣', phone: '📱', search: '🔍', plus: '➕', minus: '➖', close: '✖️', check: '✅', back: '◀️', next: '▶️', forward: '⏩',
   play: '▶️', up: '🔼', down: '🔽', clock: '🕒', hourglass: '⏳', calendar: '📅', lock: '🔒', star: '⭐', info: 'ℹ️', warning: '⚠️', save: '💾', download: '📥',
   upload: '📤', copy: '📋', trash: '🗑️', sound: '🔊', menu: '📱', undo: '↩️', eye: '👁️', coin: '🪙', piggy: '🐷', chart: '📊', trendUp: '📈', trendDown: '📉',
   link: '🔗', building: '🏙️', car: '🚗', plane: '✈️', suitcase: '🧳', paw: '🐾', baby: '👶', cake: '🎂', rings: '💍', cap: '🎓', pill: '💊', badge: '🪪',

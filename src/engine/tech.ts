@@ -22,6 +22,7 @@ export const TECH: Record<string, TechDef> = {
   social_media: { id: 'social_media', name: 'Social media', from: 2004, era: 'modern' },
   online_video: { id: 'online_video', name: 'Online video sharing', from: 2005, era: 'modern' },
   smartphone: { id: 'smartphone', name: 'Smartphone', from: 2007, era: 'modern' },
+  dating_app: { id: 'dating_app', name: 'Dating apps', from: 2012, era: 'modern' },
   e_reader: { id: 'e_reader', name: 'E-reader', from: 2007, era: 'modern' },
   app_store: { id: 'app_store', name: 'App stores', from: 2008, era: 'modern' },
   tablet: { id: 'tablet', name: 'Tablet computer', from: 2010, era: 'modern' },

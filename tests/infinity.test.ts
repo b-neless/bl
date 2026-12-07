@@ -15,7 +15,7 @@ import { checkInvariants } from './invariants.js';
 import type { GameState } from '../src/engine/types.js';
 
 function age(s: GameState, years: number): void {
-  for (let i = 0; i < years; i++) { autoResolve(s, true); advanceYear(s); }
+  for (let i = 0; i < years && player(s).alive; i++) { autoResolve(s, true); advanceYear(s); }
   autoResolve(s, true);
 }
 const strip = (s: GameState) => { const { chrono: _c, ...rest } = s; void _c; return JSON.stringify(rest); };

@@ -11,6 +11,7 @@ import { relationsTick, npcLifeTick, birth, setChildSchoolHook, cleanupCandidate
 import { prisonTick } from './justice.js';
 import { fameTick, startRoyal, nextInLine, royalTitle } from './fame.js';
 import { businessesTick, inheritBusinesses } from './business.js';
+import { phoneYearTick } from './phone.js';
 import { businessWorth } from './core.js';
 import { petsTick } from './pets.js';
 import { rollEvents, registerEvents, allEvents, queueById, resolveEvent, type EventDef } from './events.js';
@@ -70,6 +71,14 @@ export function emptyState(seed: number, year: number): GameState {
 
 export function newGame(o: NewLifeOpts = {}): GameState {
   const seed = (o.seed ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
+  // a life that starts at a chosen age must start alive: the skipped years are re-rolled if they would have killed you
+  let s = newGameOnce({ ...o, seed });
+  for (let i = 1; i <= 25 && !player(s).alive; i++) s = newGameOnce({ ...o, seed: (seed + i * 7919) >>> 0 });
+  return s;
+}
+
+function newGameOnce(o: NewLifeOpts): GameState {
+  const seed = o.seed! >>> 0;
   const birthYear = o.birthYear ?? 2026;
   const s = emptyState(seed, birthYear);
   Object.assign(s.opts, o.opts ?? {});
@@ -149,6 +158,7 @@ export function advanceYear(s: GameState): void {
   const p = player(s);
   autoYearSnapshot(s);
   s.year += 1;
+  s.prevUse = s.yearUse;
   s.yearUse = {};
   const rng = R(s);
   const age = ageOf(s, p);
@@ -184,6 +194,7 @@ export function advanceYear(s: GameState): void {
     financeTick(s, o, sal);
     if (o.job && oa >= country(o.country).retireAge + rng.int(-2, 4)) { o.flags.retired = 1; o.job = undefined; }
   }
+  phoneYearTick(s, p);
   applyYearCheats(s, p);
   // ---- player death check (Infinity Mode can protect against every cause)
   if (survivesAll(s, p)) { if (p.stats.health <= 0) p.stats.health = 1; }
@@ -341,6 +352,8 @@ export function cleanupWorld(s: GameState): void {
   for (const sh of Object.values(s.world.shops)) if (!sh.closed) stack.push(sh.ownerId);
   for (const it of Object.values(s.world.items)) if (s.people[it.owner]) stack.push(it.owner);
   for (const pl of s.world.pledges) if (pl.state === 'open') stack.push(pl.from, pl.to);
+  const dating = s.phone?.[s.playerId]?.dating; // people you are swiping on or talking to in the dating app
+  if (dating) stack.push(...dating.deck, ...Object.keys(dating.matches));
   while (stack.length) {
     const id = stack.pop()!;
     if (keep.has(id)) continue;
