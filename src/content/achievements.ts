@@ -6,7 +6,8 @@ import { track } from './careers.js';
 export interface AchDef { id: string; name: string; desc: string; cat: string; hidden?: boolean; check: (s: GameState, p: Person) => boolean }
 
 const f = (p: Person, k: string) => p.flags[k] ?? 0;
-const usdWorth = (s: GameState, p: Person) => toUsd(s, p.country, netWorth(s, p));
+// Money is counted in modern USD terms; a medieval purse (farthings) has no sensible conversion.
+const usdWorth = (s: GameState, p: Person) => (s.era === 'medieval' ? 0 : toUsd(s, p.country, netWorth(s, p)));
 const kids = (s: GameState, p: Person) => p.children.filter((id) => s.people[id]).length;
 const relCount = (p: Person, kinds: string[]) => Object.values(p.rels).filter((r) => kinds.includes(r.kind)).length;
 const a = (id: string, name: string, desc: string, cat: string, check: AchDef['check'], hidden = false): AchDef => ({ id, name, desc, cat, check, ...(hidden ? { hidden } : {}) });
@@ -144,6 +145,11 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('reformed', 'Reformed', 'Reach age 60 with a criminal record and 80+ karma.', 'Crime', (s, p) => p.justice.record.length > 0 && p.ext.karma >= 80 && ageOf(s, p) >= 60, true),
   // games
   a('blackjack', 'Card Sharp', 'Win a hand of blackjack.', 'Minigames', (_s, p) => f(p, 'bjWins') >= 1),
+  // Medieval Life
+  a('veteran', 'For King and Country', 'Come home from one of the king’s campaigns in Medieval Life.', 'Medieval', (_s, p) => f(p, 'campaigns') >= 1),
+  a('reeve', 'Tally Sticks', 'Serve a year as reeve of your manor in Medieval Life.', 'Medieval', (_s, p) => f(p, 'reeve') >= 1),
+  a('knighted', 'Arise, Sir Knight', 'Be knighted on the field of battle in Medieval Life.', 'Medieval', (_s, p) => f(p, 'knight') >= 1, true),
+  a('rebel1381', 'When Adam Delved', 'March with the commons in the rising of 1381.', 'Medieval', (_s, p) => f(p, 'rebel1381') >= 1, true),
   a('memory', 'Photographic', 'Score perfectly in the memory challenge.', 'Minigames', (_s, p) => f(p, 'memoryPerfect') >= 1),
   a('quiz', 'Quiz Champion', 'Score full marks in an exam challenge.', 'Minigames', (_s, p) => f(p, 'examPerfect') >= 1),
 ];

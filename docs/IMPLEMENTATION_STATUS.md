@@ -1,5 +1,9 @@
 # BL — Implementation status
 
+> Version 0.12.0 adds the king’s war to Medieval Life (src/engine/medieval/war.ts, src/content/realm.ts, the war decks in src/content/shifts.ts, tests/war.test.ts): historical and Alternate History campaigns played as cards, the commission of array, sutlers, time away from the holding, field knighthoods, news of the realm with the poll taxes and the rising of 1381, the office of reeve and archery practice. Not built yet: playing as a lord or king, commanding armies, conquest or changing borders.
+
+> Version 0.11.0 adds travel (src/engine/travel.ts, src/content/geo.ts, tests/travel.test.ts): real distances between all cities, a world map, trips by land and air, passports, leave and borders.
+
 > Version 0.10.0 adds investigations, trials in court, prison days and crimes against you (src/engine/investigations.ts, the court and prison decks in src/content/shifts.ts, tests/justice.test.ts). Murder storylines are deliberately not part of the game.
 
 > Version 0.9.0 adds auctions, storage units, appraisals and consignment (src/engine/auctions.ts, tests/auctions.test.ts). Not built yet: live round-by-round bidding (bids are maximums, resolved at once), auctions for vehicles and houses, and selling your storage-unit finds to dealers directly from the unit.
@@ -63,7 +67,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 122 achievements (22 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 126 achievements (23 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

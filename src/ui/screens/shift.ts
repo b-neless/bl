@@ -9,10 +9,10 @@ import { shiftLock, matchLock, startShift, startMatch, startPrisonDay, shiftView
 function oddsClass(c: number): string { return c >= 0.75 ? 'good' : c >= 0.5 ? 'mid' : c >= 0.3 ? 'risk' : 'bad'; }
 
 /** Start (or resume) a shift and walk through it. */
-export function playShift(kind: 'job' | 'match' | 'trial' | 'prison' = 'job'): void {
+export function playShift(kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' = 'job'): void {
   const s = S(); const p = P();
   if (!s.shift) {
-    if (kind === 'trial') return;
+    if (kind === 'trial' || kind === 'campaign') return;
     let msg = '';
     act(() => { msg = kind === 'match' ? startMatch(s, p) : kind === 'prison' ? startPrisonDay(s, p) : startShift(s, p); return msg; }, { quiet: true });
     if (!s.shift) { modal({ title: kind === 'match' ? 'Match day' : kind === 'prison' ? 'A day inside' : 'Work a shift', body: msg, actions: [{ label: 'OK', cls: 'primary' }] }); return; }
@@ -53,7 +53,7 @@ function choose(i: number): void {
     tone: r.ok ? 'good' : 'bad',
     body: h('div', { class: 'shift-result' }, h('p', { class: 'event-text' }, r.text), r.fx.length ? h('div', { class: 'shift-fx' }, r.fx.map((f) => h('span', { class: `chip ${/−|-\d|Injury|consequences/.test(f) ? 'neg' : 'pos'}` }, f))) : null),
     dismissible: false,
-    actions: [{ label: r.done ? ({ match: 'Final whistle', trial: 'Hear the verdict', prison: 'Lights out', job: 'Finish shift' } as Record<string, string>)[s.shift?.kind ?? 'job'] ?? 'Done' : 'Next', cls: 'primary', onClick: () => step() }],
+    actions: [{ label: r.done ? ({ match: 'Final whistle', trial: 'Hear the verdict', prison: 'Lights out', job: 'Finish shift', campaign: 'March home' } as Record<string, string>)[s.shift?.kind ?? 'job'] ?? 'Done' : 'Next', cls: 'primary', onClick: () => step() }],
   });
 }
 
@@ -69,7 +69,7 @@ function finish(walked = false): void {
   let out = '';
   const kind = s.shift?.kind ?? 'job';
   act(() => { out = finishShift(s, p, walked); return out; }, { quiet: true });
-  modal({ title: walked ? 'You left' : ({ trial: 'The verdict', prison: 'Lights out', match: 'Full time', job: 'Shift over' } as Record<string, string>)[kind] ?? 'Done', emoji: kind === 'trial' ? (/NOT GUILTY/.test(out) ? '🕊️' : '⚖️') : undefined, body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
+  modal({ title: walked ? 'You left' : (kind === 'campaign' ? (p.alive ? 'Home from the war' : 'Fallen') : ({ trial: 'The verdict', prison: 'Lights out', match: 'Full time', job: 'Shift over' } as Record<string, string>)[kind] ?? 'Done'), emoji: kind === 'trial' ? (/NOT GUILTY/.test(out) ? '🕊️' : '⚖️') : kind === 'campaign' ? (p.alive ? '🛡️' : '🕯️') : undefined, body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
 }
 
 /** The card shown on the job screen. */

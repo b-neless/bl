@@ -20,6 +20,8 @@ export interface Fx {
   beh?: number; resp?: number; gang?: 'join' | 'leave'; years?: number;
   /** court: you showed remorse */
   remorse?: boolean;
+  /** Medieval war: deeds noticed, loot taken, a prisoner for ransom, a chance of being killed outright */
+  valour?: number; plunder?: number; ransom?: boolean; slain?: number;
 }
 export interface ShiftChoice { label: string; use: StatUse; dc: number; ok: [string, Fx]; fail?: [string, Fx] }
 export interface ShiftCard { id: string; deck: string; title: string; text: string; minLevel?: number; choices: ShiftChoice[] }
@@ -815,6 +817,222 @@ c('prison', 'gym', 'The Weights', 'The gym is the one place you feel in control.
   ch('Train hard', 'fitness', 40, 'Stronger every week. People notice.', { resp: 4, hp: 2 }, 'You pulled something.', { hp: -4 }),
 ]);
 
+// ---------------------------------------------------------------- Medieval Life: the king’s war
+// Cash on these cards is in pence; {boss} is your captain, {co} a comrade from the village.
+c('war_march', 'muster', 'Muster at the Shire Town', 'The commissioners of array inspect every man before the march. Captain {boss} walks down the line looking at bows, bills and boots.', [
+  ch('String your bow and loose a shaft at the mark', 'skill', 40, 'The arrow thumped into the mark. {boss} nodded and put you with the archers at the front.', { hap: 3, valour: 1 }, 'The string slipped and the arrow skittered along the grass. Laughter all down the line.', { hap: -4 }),
+  safe('Stand in line and say nothing', 'You were counted, given a white tunic with the red cross, and told to be ready at dawn.', {}),
+]);
+c('war_march', 'crossing', 'The Crossing', 'The army is packed into cogs with the horses, hundreds of men to a ship. The sea is getting up.', [
+  ch('Stay on deck and help calm the horses', 'fitness', 45, 'You held a terrified destrier through the worst of it. The knight who owned it remembered your face.', { valour: 1, hap: 2 }, 'A hoof caught you in the ribs.', { hp: -6 }),
+  safe('Lie in the hold and pray', 'Three days of misery and vomit. You kissed the sand when you landed.', { st: 5, hp: -2 }),
+]);
+c('war_march', 'ordinance', 'The Captain’s Ordinances', 'The ordinances are cried through the camp: any man who robs a church or harms a woman will hang. That night {co} comes back with a stolen hen.', [
+  ch('Cover for {co}', 'confidence', 50, 'You swore {co} bought it. Nobody asked twice.', { co: 6 }, 'The provost didn’t believe you. You were both flogged.', { hp: -6, co: 4, karma: -2 }),
+  safe('Make {co} take it back', 'Grumbling, {co} returned the hen to the old woman. She gave you both an egg.', { karma: 4, co: -3 }),
+  safe('Eat your share and say nothing', 'It was a very good hen.', { hp: 2, karma: -2 }),
+]);
+c('war_march', 'road', 'The Long March', 'Twenty miles a day under a summer sun. Your shoes are worn through and men are falling out of the column.', [
+  ch('Keep the pace at the front', 'fitness', 50, 'You never fell back once. {boss} noticed.', { valour: 1 }, 'Your feet bled into your shoes. You limped for a week.', { hp: -5, st: 4 }),
+  safe('Pay the carter twopence to ride in the baggage', 'A day on the carts saved your feet.', { cash: -2 }),
+]);
+
+c('war_raid', 'village', 'A Village in Flames', 'The order is to burn everything the French might eat. An old woman kneels in front of her cottage, begging you to spare it.', [
+  safe('Spare it and move on', 'You walked past. Behind you the rest of the village burned.', { karma: 6, hap: 1 }),
+  ch('Search it for coin before it burns', 'smarts', 40, 'Under the hearthstone: a purse and a silver spoon.', { plunder: 1, karma: -5 }, 'Nothing but onions. She cursed you in French.', { karma: -4 }),
+  safe('Burn it as ordered', 'The thatch went up in a moment. You will remember her face.', { karma: -6, hap: -3 }),
+]);
+c('war_raid', 'church', 'Silver in the Church', 'The villagers have hidden their valuables in the church. The ordinances forbid sacrilege on pain of hanging — but nobody is watching.', [
+  ch('Take the chalice from the altar', 'discipline', 55, 'It went under your jack and nobody saw.', { plunder: 2, karma: -12 }, 'The provost caught you at the door. Flogged within an inch of your life, and the chalice put back.', { hp: -12, karma: -8 }),
+  safe('Leave the church alone', 'You crossed yourself and left. Some of the others did not.', { karma: 4 }),
+]);
+c('war_raid', 'grain', 'The Hidden Grain', 'The army is hungry. A farmer has buried his grain in a pit behind his barn.', [
+  ch('Dig it out', 'fitness', 40, 'Two sacks of good wheat. Your company ate well that night.', { hp: 4, hap: 2, co: 3 }, 'The farmer came at you with a pitchfork.', { hp: -8 }),
+  safe('Take half and leave him the rest', 'He wept, but he and his children will live.', { karma: 4, hp: 2 }),
+]);
+c('war_raid', 'castle', 'The Little Castle', 'A small castle refuses to surrender. {boss} calls for volunteers to carry the scaling ladders.', [
+  ch('Climb the first ladder', 'fitness', 60, 'You were first over the wall. The garrison threw down their arms, and the castle’s strongroom was opened.', { valour: 2, plunder: 1 }, 'A stone from the wall knocked you off the ladder.', { hp: -20, slain: 0.12 }),
+  ch('Shoot to keep their heads down', 'skill', 45, 'Your arrows kept the walls clear while others climbed.', { valour: 1 }, 'A crossbow bolt grazed your arm.', { hp: -5 }),
+  safe('Hang back with the carts', 'Others took the risk and the praise.', { hap: -2 }),
+]);
+c('war_raid', 'ambush', 'Ambush in the Wood', 'French men-at-arms burst out of the trees onto the foragers.', [
+  ch('Stand and fight', 'skill', 55, 'You held them until the column came up. A dead Frenchman’s purse was yours.', { valour: 2, plunder: 1 }, 'A lance took you in the side.', { hp: -18, slain: 0.08 }),
+  ch('Run for the main column', 'fitness', 45, 'You got away and raised the alarm.', {}, 'You were ridden down and left for dead.', { hp: -12 }),
+]);
+
+c('war_camp', 'flux', 'The Bloody Flux', 'Dysentery is running through the camp. Men are dying in their own filth.', [
+  ch('Drink only ale and keep yourself clean', 'discipline', 45, 'You stayed well while others sickened.', {}, 'It found you anyway. A week of agony.', { hp: -15 }),
+  ch('Trust in God', 'confidence', 70, 'You were spared. You lit a candle at the next church.', { hap: 2 }, 'You were not spared. You nearly died in the camp.', { hp: -22 }),
+]);
+c('war_camp', 'dice', 'Dice in the Tents', 'Dice and stolen wine by the fire. {co} seems to win every throw.', [
+  ch('Play for a penny a throw', 'confidence', 50, 'Luck was with you tonight.', { cash: 8, hap: 2 }, 'You lost a fortnight’s wages.', { cash: -12, hap: -3 }),
+  ch('Accuse {co} of loaded dice', 'confidence', 60, 'The dice were loaded. {co} paid everyone back, red-faced.', { cash: 4, co: -8 }, 'It came to blows.', { hp: -6, co: -10 }),
+  safe('Go to sleep', 'You slept. Some of the others were flogged in the morning.', {}),
+]);
+c('war_camp', 'pay', 'Wages in Arrears', 'The paymaster is weeks late. The men are muttering about going home.', [
+  safe('Wait patiently', 'Eventually some of it came.', { hap: -3 }),
+  ch('Speak for the men to {boss}', 'confidence', 55, '{boss} paid the arrears out of his own chest — and remembered who asked.', { cash: 20, valour: 1 }, '{boss} had you put in the stocks for insolence.', { hap: -6, hp: -2 }),
+]);
+c('war_camp', 'letter', 'A Letter Home', 'A friar is writing letters home for the men at a penny each.', [
+  safe('Send word to your family', 'You told them you were alive and would be home by harvest, God willing.', { cash: -1, hap: 5 }),
+  safe('Save the penny', 'They will hear soon enough.', {}),
+]);
+c('war_camp', 'cow', 'The Disputed Cow', 'Welsh spearmen and your company are about to fight over a captured cow.', [
+  ch('Make peace and share the beef', 'smarts', 50, 'Both sides ate. The Welsh sang half the night.', { co: 4, hap: 3 }, 'Nobody listened, and you got a black eye for trying.', { hp: -4 }),
+  ch('Take the cow and sell it to the cooks', 'fitness', 55, 'Sixpence from the cooks.', { cash: 6 }, 'The Welsh took it back, with interest.', { hp: -8 }),
+]);
+
+c('war_after', 'prisoner', 'A Prisoner', 'After the fighting a wounded French knight holds out his gauntlet to you — he wants to surrender to someone who will keep him alive for ransom.', [
+  ch('Take him prisoner and guard him', 'skill', 50, 'You kept him alive and kept him yours. His family will pay a ransom.', { ransom: true, valour: 1 }, 'A man-at-arms knocked you aside and claimed him.', { hap: -4 }),
+  safe('Strip him of his rings and go', 'Two gold rings. He cursed you through his visor.', { plunder: 1, karma: -4 }),
+  safe('Help him to the surgeons and let him go', 'He gave you his name and blessed you.', { karma: 8 }),
+]);
+c('war_after', 'spoils', 'Sharing the Spoils', 'The spoils are shared out: the captain takes a third, the king a third of his third.', [
+  safe('Take your fair share', 'A bundle of cloth and a few coins.', { plunder: 1 }),
+  ch('Hide some of your takings first', 'discipline', 50, 'Nobody checked your pack.', { plunder: 2, karma: -2 }, 'Found out. Flogged, and your share forfeit.', { hp: -6, karma: -3 }),
+]);
+c('war_after', 'wounded', 'The Field After', 'The wounded lie among the dead. {co}, from your own village, is calling for help.', [
+  ch('Carry {co} to the surgeons', 'fitness', 45, 'You carried {co} a mile on your back. {co} lived.', { co: 15, karma: 6, hap: 4 }, '{co} died on the way. You buried him yourself.', { hap: -8 }),
+  safe('Search the dead for coin', 'You came away with a purse — and something you can’t unsee.', { plunder: 1, karma: -5, hap: -3 }),
+]);
+
+c('war_sutler', 'ale', 'Thirsty Archers', 'A crowd of thirsty archers is round your cart. Ale is scarce; you could charge double.', [
+  ch('Charge double', 'confidence', 45, 'They paid, grumbling.', { cash: 24 }, 'They overturned your cart and drank it for free.', { cash: -10 }),
+  safe('Sell at a fair price', 'Steady trade and no trouble.', { cash: 10, karma: 2 }),
+]);
+c('war_sutler', 'thief', 'A Thief Among the Carts', 'You wake to find a boy rummaging in your stores.', [
+  ch('Chase him', 'fitness', 50, 'You caught him and got your goods back.', { cash: 4 }, 'You tripped on a guy rope. He got away with your purse.', { hp: -4, cash: -15 }),
+  safe('Let him go — he looks starved', 'He took a loaf and a cheese. You hope he lived.', { cash: -6, karma: 4 }),
+]);
+c('war_sutler', 'wounded', 'A Wounded Archer', 'A wounded archer stumbles to your fire with an arrowhead in his shoulder.', [
+  ch('Cut it out and bind it', 'smarts', 40, 'You cut the head out and bound it with moss and linen. He paid you from his wages.', { karma: 6, hap: 4, cash: 6 }, 'He died by your fire.', { hap: -6 }),
+  safe('Send him to the surgeons', 'He staggered off towards the surgeons’ tent.', {}),
+]);
+c('war_sutler', 'sergeant', 'A Sergeant’s Offer', '{name}, a sergeant with a heavy purse, offers you a share of his loot if you will be his woman for the campaign.', [
+  ch('Take the loot, not the man', 'looks', 55, 'You charmed a silver brooch out of him and kept him at arm’s length.', { plunder: 1 }, 'He took it badly and told the provost your prices were robbery.', { cash: -10, hap: -3 }),
+  safe('Refuse him', 'He shrugged and went off to try his luck elsewhere.', {}),
+]);
+c('war_sutler', 'market', 'A Captured Town', 'The army has taken a town. Its market is chaos: soldiers selling plunder for a song.', [
+  ch('Buy plunder cheap to sell at home', 'smarts', 50, 'A cart-load of good cloth and plate for a few shillings.', { plunder: 2, cash: -20 }, 'Half of it was brass painted to look like silver.', { cash: -20 }),
+  safe('Sell everything you carry', 'Every loaf and barrel gone by noon.', { cash: 30 }),
+]);
+c('war_baggage', 'raid', 'Battle Day at the Baggage', 'While the armies fight, French riders fall on the baggage train where you are waiting.', [
+  ch('Hide under the carts', 'discipline', 40, 'They rode past.', {}, 'They dragged you out.', { hp: -12, cash: -10 }),
+  ch('Fight with a cooking knife', 'confidence', 60, 'You and the cooks drove them off. The captain heard about it.', { valour: 1 }, 'A rider cut you down.', { hp: -20, slain: 0.12 }),
+  ch('Run for the woods', 'fitness', 45, 'You escaped with your life, if not your stock.', { cash: -15 }, 'You were caught in the open.', { hp: -8, cash: -15 }),
+]);
+
+// the decisive day of each campaign
+const named = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('war_named', id, title, text, choices);
+const back = safe('Keep your head down in the rear ranks', 'You lived through it. Others did the fighting.', { hap: -2 });
+named('sluys', 'Sluys, 24 June 1340', 'The French fleet is chained together in the harbour mouth. Your cog grapples a French ship and the archers climb into the castles fore and aft.', [
+  ch('Shoot from the fore-castle', 'skill', 45, 'Your arrows swept their decks clear.', { valour: 2 }, 'A crossbow bolt found you.', { hp: -10 }),
+  ch('Board the French ship', 'fitness', 55, 'Over the side and onto their deck. The French jumped into the sea.', { valour: 2, plunder: 1 }, 'You fell between the hulls.', { hp: -18, slain: 0.15 }),
+  back,
+]);
+named('morlaix', 'Morlaix, 30 September 1342', 'The English have dug pits across the field and covered them with grass. The French cavalry is forming up.', [
+  ch('Dig the pits through the night', 'fitness', 40, 'The French horses plunged into your pits.', { valour: 1 }, 'You were worn out before the battle began.', { hp: -4 }),
+  ch('Shoot from behind the pits', 'skill', 45, 'The charge broke on the pits and your arrows.', { valour: 2 }, 'You were too slow to fall back.', { hp: -10 }),
+  back,
+]);
+named('auberoche', 'Auberoche, October 1345', 'The Earl of Derby has crept up on the French camp at suppertime. They are eating, unarmoured.', [
+  ch('Charge into the camp', 'fitness', 50, 'The French fled from their suppers. You came away with a silver dish.', { valour: 2, plunder: 1 }, 'A Frenchman with a spit got you first.', { hp: -12, slain: 0.06 }),
+  ch('Shoot from the woods', 'skill', 45, 'Arrows rained into the camp from nowhere.', { valour: 1 }, 'You wasted your arrows on shadows.', { hap: -2 }),
+  back,
+]);
+named('crecy', 'Crécy, 26 August 1346', 'You stand on a slope behind pits and stakes. The Genoese crossbowmen come on in a thunderstorm, and behind them wave after wave of French knights.', [
+  ch('Loose volley after volley into the knights', 'skill', 45, 'The French charged sixteen times and broke every time.', { valour: 2 }, 'Your hands were torn bloody on the string.', { hp: -8 }),
+  ch('Go forward with a knife among the fallen knights', 'confidence', 50, 'Brutal work. A dead count’s rings and purse were yours.', { valour: 1, plunder: 2, karma: -4 }, 'A knight on the ground was not as hurt as he looked.', { hp: -15, slain: 0.08 }),
+  back,
+]);
+named('calais', 'Before Calais', 'Months in the siege lines in the marsh. The town is starving, and a French army has come to relieve it.', [
+  ch('Guard the dunes against the relief army', 'discipline', 50, 'The French looked at the lines and went away without a fight.', { valour: 1 }, 'The marsh fever took you.', { hp: -12 }),
+  ch('Work on the blockade ships', 'fitness', 50, 'Hard, wet work, paid extra.', { cash: 12 }, 'You were washed overboard and fished out half-drowned.', { hp: -8 }),
+  ch('Trade with the Flemish merchants in the camp town', 'smarts', 45, 'You bought cheap and sold dear to the men.', { cash: 20 }, 'You were cheated.', { cash: -10 }),
+]);
+named('espagnols', 'The Spaniards on the Sea, 1350', 'Castilian ships tower over the English cogs off Winchelsea. The king’s own ship is sinking under him.', [
+  ch('Shoot up at the Castilian decks', 'skill', 50, 'You cleared their rigging of crossbowmen.', { valour: 2 }, 'Stones rained down from their tops.', { hp: -12 }),
+  ch('Climb aboard the Castilian ship', 'fitness', 60, 'Up the side and onto their deck. The ship was taken.', { valour: 3, plunder: 1 }, 'You fell into the sea in your jack.', { hp: -20, slain: 0.15 }),
+  back,
+]);
+named('grande', 'The Great Chevauchée, 1355', 'Six hundred miles through Languedoc, burning as you go. The lower town of Carcassonne is full of rich houses.', [
+  safe('Load a cart with plunder', 'Silver, cloth, spices. The carts groaned all the way back to Bordeaux.', { plunder: 2, karma: -5 }),
+  ch('Keep watch for the Count of Armagnac’s army', 'discipline', 45, 'You saw them first. They never dared attack.', { valour: 1 }, 'You fell asleep on watch and were flogged.', { hp: -5 }),
+]);
+named('poitiers', 'Poitiers, 19 September 1356', 'The Prince’s army is trapped and outnumbered. The French come on foot through the vineyards towards your hedge.', [
+  ch('Hold the hedge', 'skill', 50, 'Line after line of French men-at-arms died at the hedge.', { valour: 2 }, 'A French axe came over the hedge.', { hp: -15, slain: 0.08 }),
+  ch('Ride round the flank with the Captal de Buch', 'fitness', 60, 'You fell on the French rear. The French king himself was taken.', { valour: 3, plunder: 1 }, 'Your horse was killed under you.', { hp: -20, slain: 0.12 }),
+  back,
+]);
+named('reims', 'Before Reims, Winter 1359', 'Reims will not open its gates. It is winter, the forage is gone, and on the road to Chartres a storm of hail breaks over the army.', [
+  ch('Huddle with the horses through the storm', 'fitness', 55, 'You lived through Black Monday. Many did not.', {}, 'Hailstones the size of eggs. You were badly hurt.', { hp: -15, slain: 0.05 }),
+  ch('Forage in the frozen countryside', 'fitness', 45, 'You found a hidden store of salt pork.', { hp: 3, plunder: 1 }, 'Peasants ambushed the foragers.', { hp: -8 }),
+]);
+named('najera', 'Nájera, 3 April 1367', 'The Black Prince has crossed the mountains into Castile. The Castilian army is drawn up with slingers in front.', [
+  ch('Shoot down the slingers', 'skill', 45, 'The slingers broke and ran.', { valour: 2 }, 'A sling stone cracked your helmet.', { hp: -10 }),
+  ch('Pursue the fleeing army to the river', 'fitness', 55, 'Hundreds were taken at the river. So was their baggage.', { valour: 1, plunder: 2 }, 'You were swept off your feet in the river.', { hp: -12 }),
+  back,
+]);
+named('knolles', 'Knolles’s Chevauchée, 1370', 'The French shadow the army and refuse battle. The captains are quarrelling and talk of splitting up.', [
+  ch('Stay with the main army', 'discipline', 50, 'You stayed together and got home.', {}, 'The rearguard was cut to pieces at Pontvallain.', { hp: -12, slain: 0.06 }),
+  ch('Join a free company raiding on its own', 'confidence', 55, 'Rich pickings — and nobody to share with.', { plunder: 2, karma: -4 }, 'Du Guesclin’s men caught the company.', { hp: -18, slain: 0.1 }),
+]);
+named('gaunt', 'Gaunt’s March, Winter 1373', 'A thousand miles from Calais to Bordeaux. The horses are dead, the men are starving in the mountains of the Auvergne.', [
+  ch('Eat the horses and keep marching', 'discipline', 50, 'You reached Bordeaux alive. Half the army did not.', {}, 'You arrived a skeleton.', { hp: -15 }),
+  ch('Trade your kit for bread in a village', 'smarts', 45, 'You ate, and you lived.', { hp: 3 }, 'The villagers took your kit and gave you nothing.', { hp: -10 }),
+]);
+named('buckingham', 'Before Nantes, 1380', 'Buckingham’s army has marched through Champagne to Brittany. Now it sits before Nantes in the winter rain.', [
+  ch('Dig the siege works', 'fitness', 45, 'Your trench reached the walls before anyone else’s.', { valour: 1 }, 'The cold and wet laid you low.', { hp: -10 }),
+  ch('Forage for the company', 'skill', 45, 'You came back with a pig and a purse.', { plunder: 1, hp: 2 }, 'Breton peasants drove you off with flails.', { hp: -6 }),
+]);
+named('ypres', 'The Siege of Ypres, 1383', 'The Bishop of Norwich’s “crusade” has stalled before the walls of Ypres. Disease is spreading in the camp.', [
+  ch('Storm the walls', 'fitness', 60, 'You were on the wall before you were thrown back. The Bishop knew your name.', { valour: 2 }, 'Boiling pitch.', { hp: -18, slain: 0.1 }),
+  safe('Sack the suburbs instead', 'Easy pickings in the suburbs.', { plunder: 1, karma: -6 }),
+]);
+named('scotland', 'Into Scotland, August 1385', 'The Scots burn their own land and vanish into the hills. The king orders the abbeys burned.', [
+  safe('Fire Melrose Abbey as ordered', 'The monks fled. You took a silver candlestick on the way out.', { plunder: 1, karma: -8 }),
+  ch('Guard the column against border raiders', 'skill', 45, 'You beat off a night raid on the horse lines.', { valour: 1 }, 'A raider’s spear in the dark.', { hp: -8 }),
+]);
+named('otterburn', 'Otterburn, 19 August 1388', 'Harry Hotspur attacks the Scots camp at dusk. The battle goes on by moonlight.', [
+  ch('Fight on in the moonlight', 'skill', 55, 'You held your ground in the dark. The Earl of Douglas died that night.', { valour: 2 }, 'You were struck down in the dark.', { hp: -18, slain: 0.1 }),
+  ch('Fall back to guard the baggage', 'fitness', 40, 'You saved the carts while the English were beaten.', {}, 'Scottish riders overran the baggage.', { hp: -8 }),
+]);
+named('shrewsbury', 'Shrewsbury, 21 July 1403', 'Hotspur’s Cheshire archers face the king’s. The arrows come down like snow.', [
+  ch('Shoot back into the Cheshire bowmen', 'skill', 55, 'The duel of archers turned your way.', { valour: 2 }, 'An arrow through the shoulder.', { hp: -15, slain: 0.1 }),
+  ch('Shelter behind your pavise and advance', 'discipline', 50, 'Step by step to the rebel line. Hotspur fell.', { valour: 1 }, 'The pavise split.', { hp: -12 }),
+]);
+named('wales', 'In the Welsh Hills, 1405', 'Glyn Dŵr’s men vanish into the mist and fall on the supply carts.', [
+  ch('Hunt the rebels in the hills', 'fitness', 55, 'You caught a band of them in a valley.', { valour: 1, plunder: 1 }, 'An ambush in the mist.', { hp: -12 }),
+  ch('Guard the supply carts', 'discipline', 45, 'Not a cart lost on your watch.', {}, 'The carts were taken and you were blamed.', { hp: -8 }),
+]);
+named('agincourt', 'Agincourt, 25 October 1415', 'A ploughed field turned to mud. Your stake is driven in before you. The French men-at-arms come on, slithering in their heavy armour.', [
+  ch('Plant your stake and shoot', 'skill', 45, 'They never reached the stakes alive.', { valour: 2 }, 'A wave of them reached your line.', { hp: -10 }),
+  ch('Go in with mallet and knife among the fallen', 'confidence', 50, 'You took a prisoner worth a fortune — if the king does not order the prisoners killed.', { valour: 2, ransom: true, karma: -3 }, 'A knight rose from the mud with his sword.', { hp: -15, slain: 0.06 }),
+  back,
+]);
+named('caen', 'Storming Caen, 4 September 1417', 'The guns have breached the walls of Caen. The assault goes in at dawn.', [
+  ch('Through the breach', 'fitness', 60, 'You were among the first into the town. The houses were rich.', { valour: 3, plunder: 2 }, 'The breach was a killing ground.', { hp: -20, slain: 0.12 }),
+  ch('Shoot down the defenders on the walls', 'skill', 50, 'You cleared the walls for the assault.', { valour: 1 }, 'A gunstone burst near you.', { hp: -8 }),
+]);
+named('rouen', 'Before Rouen, Winter 1418', 'Rouen is starving. The town has driven twelve thousand of its poor out into the ditch, and the king will not let them through.', [
+  safe('Share your bread with the starving in the ditch', 'A few lived because of you. It was not enough.', { karma: 10, hp: -3, hap: -5 }),
+  ch('Do your duty on the siege lines', 'discipline', 45, 'Rouen surrendered in January.', { valour: 1 }, 'The flux took you in the lines.', { hp: -10 }),
+]);
+named('skirmish', 'A Fight at a River Crossing', 'The enemy are trying to force the ford. You are posted on the bank.', [
+  ch('Hold the ford', 'skill', 50, 'They never got across.', { valour: 2 }, 'They got across, and over you.', { hp: -15, slain: 0.08 }),
+  ch('Shoot from the bank', 'skill', 40, 'Your arrows thinned them in the water.', { valour: 1 }, 'You ran out of arrows.', { hap: -2 }),
+  back,
+]);
+named('pitched', 'A Pitched Battle', 'Two armies drawn up on open ground. The banners are unfurled.', [
+  ch('Stand firm in the line', 'discipline', 50, 'The line held and the enemy broke.', { valour: 2, plunder: 1 }, 'The line bent and you were caught in the press.', { hp: -15, slain: 0.08 }),
+  ch('Charge with the men-at-arms', 'fitness', 60, 'You broke into their ranks. Their standard fell.', { valour: 3, plunder: 1 }, 'You were caught alone.', { hp: -20, slain: 0.12 }),
+  back,
+]);
+named('mine', 'Under the Walls', 'The miners are digging under the walls of the town. They need men to carry the spoil and guard the tunnel.', [
+  ch('Dig in the mine', 'fitness', 55, 'The mine was fired and the wall came down. The town surrendered.', { valour: 2, plunder: 1 }, 'The tunnel collapsed.', { hp: -15, slain: 0.1 }),
+  ch('Guard the mouth of the tunnel', 'discipline', 45, 'You beat off a sally from the town.', { valour: 1 }, 'The sally caught you unready.', { hp: -8 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -844,7 +1062,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

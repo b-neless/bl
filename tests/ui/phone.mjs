@@ -194,6 +194,26 @@ await page.getByRole('button', { name: 'Begin' }).click();
 await page.waitForTimeout(600); await closeModals();
 await snap(`${k++}-medieval-day`);
 for (const id of ['farm', 'village', 'people', 'bag']) { const b = page.locator(`.ph-bar [data-nav="${id}"]`); if (await b.count()) { await b.click(); await closeModals(); await snap(`${k++}-med-${id}`); } }
+// the king's war: a summons, the campaign as a run of situations, home again
+await step('war', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; const m = a.s.med; m.war = { seen: [], served: [], summons: { id: 'sluys', y: a.s.year, by: 9e9 } }; a.screen = 'day'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.realm-banner').count())) throw new Error('no summons banner');
+  await snap(`${k++}-med-summons`);
+  await page.locator('.realm-banner .btn', { hasText: /Answer the summons/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 30; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-med-campaign`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    if (/Home from the war|Fallen/i.test(await m.innerText())) await snap(`${k++}-med-home`);
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the campaign never opened');
+  await page.evaluate(() => { const a = window.__bl; if (a.s.people[a.s.playerId].alive) { a.screen = 'village'; a.render(); } });
+  await page.waitForTimeout(150); await snap(`${k++}-med-realm`);
+});
 await browser.close(); srv.kill();
 console.log(JSON.stringify({ errors }, null, 1));
 if (errors.length) process.exit(1);

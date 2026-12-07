@@ -72,6 +72,7 @@ point is in `docs/baseline.json`.
 
 ## Done since 0.4.0 (honest list)
 
+- **0.12.0 — War in Medieval Life, first part**: 21 historical campaigns (1340–1418) and generic ones for Alternate History, played as situation cards with wages, plunder, ransoms, wounds and death; the commission of array (answer, substitute, hide), volunteering, sutlers; months away with the household running the holding; field knighthoods with a manor and rents; dated news of the realm, the poll taxes, the Statute of Labourers, the second pestilence and the rising of 1381; the office of reeve; archery practice. *Not built*: playing as a lord or king, armies you command, sieges you direct, dynamic borders, a royal court, factions, usurpation, the Scottish and Welsh wars beyond single campaigns, other European realms.
 - **0.6.0 — Phone & internet, first part**: messages and calls with every contact (NPCs answer in character and message you first), a social feed built from real changes in contacts' lives, a video channel with a production loop and ad revenue, a dating app with matches, dates, catfish and scammers, scam texts. *Not built*: an app store, a browser, online shops, food delivery, ride booking, streaming, NPC app developers.
 - **0.7.0 — Careers as playable loops**: shifts for all 163 jobs from 167 situation cards in 25 decks (deep decks for medicine, police, law, kitchens, shops and offices), consequences settled yearly (lawsuits, inquiries, bans), matches for athletes and three-round fights for boxing and MMA. *Not built*: a creator studio beyond the phone's Channel app, a courtroom trial simulator, a mechanic's garage.
 - **0.8.0 — Finer time steps in modern life**: an optional day-by-day mode with needs and weather. Also habits & addiction, mental health and reputation.
@@ -82,7 +83,7 @@ point is in `docs/baseline.json`.
 ## Not started yet (honest list)
 
 - **Other historical periods**: Classical Greece, Rome (republic & empire, gladiators, arena management, Roman politics), Late Antiquity, Viking Age, Abbasid, West African, South Asian and East Asian eras, and later periods. Only Medieval England (1340) exists besides modern life.
-- **Kingdom, nobility & war**: royal court, councils, taxes as a ruler, armies, campaigns, conquest, dynamic borders, usurpation, factions, dynastic claims. (Modern royalty from 0.2 still exists.)
+- **Kingdom & nobility as a ruler**: royal court, councils, taxes as a ruler, commanding armies, conquest, dynamic borders, usurpation, factions, dynastic claims. (Modern royalty from 0.2 still exists; a medieval villager can serve in the king’s campaigns and be knighted since 0.12.0.)
 - **Museums, zoos, construction/floor-plan editor, hotel/airline/etc. businesses, fame dimensions & fan simulation.**
 - **Hierarchical locations below city level outside your home** (travel uses real distances between cities since 0.11.0).
 - **Content volume**: the 10× targets (5,000 items, 1,000 occupations, 10,000 events…) are not met. See docs/content-counts.json for the real numbers.

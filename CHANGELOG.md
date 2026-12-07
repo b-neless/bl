@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.12.0 — 2026-12-07 — The king’s war (Medieval Life)
+- **Campaigns of the Hundred Years’ War** (src/engine/medieval/war.ts, src/content/realm.ts): 21 historical English campaigns from Sluys (1340) to the siege of Rouen (1418) — Crécy, Calais, Poitiers, Nájera, Gaunt’s march, Otterburn, Shrewsbury, Agincourt and more — and generic campaigns for Alternate History lives. Each is played as five situations from new decks (the march, raids, camp life, the decisive day, the aftermath; a separate sutler’s campaign for women) with 47 new cards. Valour, plunder, prisoners for ransom, wounds and death on the field; real wages (2d–24d a day), plunder as real items or coin, and ransoms.
+- **The commission of array**: in a campaign year the lot may fall on you (more likely if the lord dislikes you). Answer, pay a substitute (13s 4d), or hide and risk a fine — or being marched off in chains. Captains recruit volunteers in Kingsford; women can follow the army as sutlers.
+- **Time away is real**: a campaign takes you away for 30–165 days. The household eats from the stores (and scrapes by on casual work when they run out), brings in ripe crops, feeds the beasts and pays the manor from your purse; you are excused week-work.
+- **Knighthood**: rare, for valour seen on a winning field. A knight is free, holds a small manor with rents at Michaelmas, and is summoned to every campaign (or pays scutage).
+- **News of the realm** (Historical Mode): 27 dated events from Sluys to the death of Henry V reach the village; the Statute of Labourers (fines for taking high wages), the second pestilence of 1361, the poll taxes of 1377, 1379 and 1381 as real obligations, and **the rising of 1381** — join it (the court rolls burn, then the justices come), keep your head down, or inform on your neighbours.
+- **Reeve**: the villagers may choose you at Michaelmas. Take the oath (no week-work, no rent, weekly rounds, a fee — and the temptation to keep some dues back) or pay to be excused; the steward audits your account at the end of the year.
+- **Archery at the butts** on Sundays and holy days; skill makes you an archer rather than a bill-man. Longbows, arrows and padded jacks are sold in Kingsford.
+- New **The realm** panel on the Village screen and a banner on Today for decisions that can’t wait. Four Medieval achievements.
+
+### Fixed
+- Modern money achievements (“Comfortable”, “Multi-Millionaire”…) could fire at the end of a medieval life because a purse of farthings was converted as if it were modern currency.
+
 ## 0.11.0 — 2026-12-07 — See the world
 - **Travel** (src/engine/travel.ts, src/content/geo.ts): coordinates for all 260 cities; great-circle distances; five ways to travel with land-only rules for road and rail; three trip lengths, three kinds of stay and four kinds of company; quotes with journey time, time difference and costs at destination prices converted to your currency.
 - **Passports** (ten years), a **25-day holiday allowance** for full-time jobs (unpaid leave hurts your performance), and **border refusals** for prison records in some countries.

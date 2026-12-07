@@ -11,6 +11,8 @@ import { talkDialog } from './world2.js';
 import { avatarSvg } from '../avatar.js';
 import { startGame } from './meta.js';
 import { phoneMedHeader } from './phone.js';
+import { playShift } from './shift.js';
+import { realmView, campaignFor } from '../../engine/medieval/war.js';
 
 const PLACE_ICON: Record<string, [string, string]> = {
   home: [I.home, 'var(--teal-d)'], fields: [I.leaf, '#5E8C31'], green: [I.store, 'var(--amber-d)'], church: [I.halo, 'var(--violet-d)'], mill: [I.gear, 'var(--sky-d)'],
@@ -24,6 +26,7 @@ function doAct(a: MedAction): void {
   if (r === 'BEASTS') return beastsDialog();
   if (r === 'SMITH') return marketDialog(true);
   if (r === 'CHAT') return chatDialog();
+  if (r === 'CAMPAIGN') { app.render(); playShift('campaign'); return; }
   act(() => ({ text: r, tone: /died|caught|fined|hungry|empty/i.test(r) ? 'bad' : 'neutral' }), { title: a.label });
 }
 
@@ -55,6 +58,7 @@ export function dayScreen(): HTMLElement {
   const news = m.events.slice(-4).reverse();
   return h('div', { class: 'screen stack' },
     ...(app.settings.ui === 'phone' ? phoneMedHeader() : []),
+    realmBanner(),
     h('div', { class: 'panel', style: `--c:${c}` },
       h('div', { class: 'panel-head' }, ti(ic, c), h('div', { style: 'flex:1' }, h('h3', null, pl.name), h('div', { class: 'muted small' }, `${d.label}${d.feast ? ' · ' + d.feast : ''} · ${hourLabel(m.hour)}`)), h('span', { class: 'chip' }, svg(m.weather.kind === 'rain' || m.weather.kind === 'storm' ? I.umbrella : m.weather.kind === 'snow' || m.weather.kind === 'frost' ? I.moon : m.weather.kind === 'cloud' || m.weather.kind === 'fog' ? I.storm : I.sun), weatherText(m.weather))),
       h('p', { class: 'muted' }, pl.desc),
@@ -71,10 +75,43 @@ export function dayScreen(): HTMLElement {
       h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.calendar, 'var(--violet-d)'), h('h3', null, 'Lately')),
         news.length ? news.map((e) => h('p', { class: 'small' }, e.t)) : h('p', { class: 'muted small' }, 'Nothing out of the ordinary.'),
         h('p', { class: 'muted small' }, `Coming up: ${feast.map((f) => `${f.name} (${dateOfDoy(f.doy)})`).join(' · ') || 'Christmas is past.'}`))),
-    actionGrid(medActions(s, p)),
+    actionGrid(medActions(s, p).filter((a) => !URGENT.has(a.id))),
     h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.forward, 'var(--slate-d)'), h('h3', null, 'Let the days pass')),
       h('p', { class: 'muted small' }, 'Your household follows a sensible routine: meals, water, the beasts, Mass on Sundays, week-work, the season’s fieldwork, threshing and firewood. It stops early if something needs you.'),
       h('div', { class: 'row wrap' }, [[1, 'Sleep (end the day)'], [7, 'A week'], [30, 'A month'], [90, 'A season']].map(([n, l]) => btn(String(l), () => medSkipUI(Number(n)), { cls: n === 1 ? 'primary small' : 'small' })))));
+}
+
+/** Decisions that can’t wait: a summons, a campaign under way, the reeve’s oath, the rising. */
+const URGENT = new Set(['w_continue', 'w_answer', 'w_substitute', 'w_scutage', 'w_hide', 'w_reeve_yes', 'w_reeve_no', 'w_rise_join', 'w_rise_stay', 'w_rise_warn']);
+function realmBanner(): HTMLElement | null {
+  const s = S(); const p = P();
+  const acts = medActions(s, p).filter((a) => URGENT.has(a.id));
+  if (!acts.length) return null;
+  const v = realmView(s);
+  const sh = s.shift?.kind === 'campaign' ? s.shift.camp : undefined;
+  const text = sh ? `You are away with the army — ${sh.name}. Play out the campaign to come home.`
+    : v.summons ? `The commission of array has chosen you for ${v.summons}. Decide before the levy marches — answer, pay, or hide.`
+    : acts.some((a) => a.id.startsWith('w_reeve')) ? 'The villagers have chosen you as reeve for the coming year.'
+    : 'The commons have risen against the poll tax. What will you do?';
+  return h('div', { class: 'panel realm-banner', 'data-act': 'realm' },
+    h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, sh || v.summons ? '⚔️' : acts.some((a) => a.id.startsWith('w_reeve')) ? '📜' : '🔥'), h('h3', null, sh ? 'On campaign' : v.summons ? 'Summoned to the war' : acts.some((a) => a.id.startsWith('w_reeve')) ? 'Chosen as reeve' : 'The rising')),
+    h('p', null, text),
+    h('div', { class: 'act-grid' }, acts.map((a) => h('div', { class: `act-row ${a.locked ? 'locked' : ''}` },
+      btn(a.label, () => doAct(a), { cls: `small block ${a.id === 'w_continue' || a.id === 'w_answer' ? 'primary' : ''}`, disabled: a.locked ?? false, title: a.locked ?? a.hint }),
+      a.locked ? h('small', { class: 'muted' }, a.locked) : a.hint ? h('small', { class: 'muted' }, a.hint) : null))));
+}
+
+function realmPanel(): HTMLElement {
+  const s = S();
+  const v = realmView(s);
+  const c = campaignFor(s);
+  return h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.crown, 'var(--sun-d)'), h('h3', null, 'The realm'), h('span', { class: `chip ${v.war ? 'bad' : 'good'}` }, v.war ? 'At war with France' : 'At peace')),
+    h('p', { class: 'small' }, `King ${v.king} reigns.${c ? ` This year the king is raising an army for ${c.name}.` : ' No army is being raised this year.'}${v.recruiting ? ' Captains are recruiting in Kingsford now.' : ''}`),
+    v.knight ? h('p', { class: 'small' }, h('b', null, `Sir ${P().first} ${P().last}`), ` — knighted in ${v.knight.y}, lord of the manor of ${v.knight.manor} (${money(s, v.knight.rent)} a year at Michaelmas).`) : null,
+    v.reeve ? h('p', { class: 'small' }, h('b', null, 'You are the reeve this year.'), ' Excused week-work and rent; do your rounds at the manor. The steward audits your account at Michaelmas.') : null,
+    v.served.length ? h('div', { class: 'list' }, v.served.slice(-6).reverse().map((q) => h('div', { class: 'li' }, h('span', { class: 'rb-emo' }, q.result === 'paid' ? '🪙' : q.result === 'fell' ? '🕯️' : '🛡️'), h('div', { style: 'flex:1;min-width:0' }, h('b', null, q.name), h('div', { class: 'muted small' }, `${q.y} · ${q.result === 'paid' ? 'paid instead of serving' : `${q.role}${q.result === 'victory' ? ' · victory' : ''}`}`)))))
+      : h('p', { class: 'muted small' }, 'You have never been to the wars. Archery at the butts on Sundays would make you an archer if the levy ever takes you.'),
+    v.news.length ? h('div', { class: 'stack' }, h('h4', null, 'News of the realm'), ...v.news.map((n) => h('p', { class: 'muted small' }, n))) : null);
 }
 
 export function medSkipUI(days: number): void {
@@ -115,6 +152,7 @@ export function villageScreen(): HTMLElement {
       meter('With the lord', Math.round(m.rep.lord), I.crown, 'var(--sun-d)'), meter('In the village', Math.round(m.rep.village), I.people, 'var(--teal-d)'), meter('With the Church', Math.round(m.rep.church), I.halo, 'var(--violet-d)'),
       h('div', { class: 'list' }, m.obligations.filter((o) => o.state !== 'paid').map((o) => h('div', { class: 'li' }, ti(I.coin, o.state === 'late' ? 'var(--tomato-d)' : 'var(--amber-d)'), h('span', { style: 'flex:1' }, o.label), h('b', null, money(s, o.amount - o.done)), h('small', { class: 'muted' }, o.state === 'late' ? 'LATE' : '')))),
       m.obligations.some((o) => o.state !== 'paid') ? h('p', { class: 'muted small' }, 'Pay at the manor house.') : h('p', { class: 'muted small' }, 'You owe the manor nothing right now.')),
+    realmPanel(),
     h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.people, 'var(--rose-d)'), h('h3', null, 'Who’s who')),
       h('div', { class: 'list' }, roles.map(([id, role]) => { const o = person(S(), id); if (!o) return null; return personRow(o, role); }))));
 }

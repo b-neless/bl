@@ -32,7 +32,7 @@ function statValue(s: GameState, p: Person, use: StatUse): number {
 
 /** Job skill (0-100): grows with shifts and experience. For athletes it is their sporting skill. */
 export function skillOf(s: GameState, p: Person): number {
-  if (s.shift?.kind === 'trial') return s.shift.tier ?? 35;
+  if (s.shift?.kind === 'trial' || s.shift?.kind === 'campaign') return s.shift.tier ?? 35;
   if (s.shift?.kind === 'prison') return p.justice.prison?.respect ?? 30;
   if (s.shift?.kind === 'match' || (!p.job && p.fameCareer?.kind === 'athlete')) return p.fameCareer?.skill ?? 0;
   const j = p.job;
@@ -81,6 +81,10 @@ export function matchLock(s: GameState, p: Person): string | undefined {
 }
 
 // ------------------------------------------------------------ starting
+/** Hooks for shift kinds that live outside this module (Medieval Life’s campaigns). */
+export const SHIFT_HOOKS: { campaign?: (s: GameState, p: Person, sh: ActiveShift) => string } = {};
+
+export function shiftNames(s: GameState, p: Person): Record<string, string> { return names(s, p); }
 function names(s: GameState, p: Person): Record<string, string> {
   const rng = R(s);
   const stranger = `${pickName(s, p.country, rng.chance(0.5) ? 'male' : 'female')} ${pickSurname(s, p.country)}`;
@@ -151,7 +155,7 @@ export function startMatch(s: GameState, p: Person): string {
 const fill = (t: string, nm: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => nm[k] ?? k);
 
 export interface ShiftView {
-  kind: 'job' | 'match' | 'trial' | 'prison';
+  kind: ActiveShift['kind'];
   title: string;
   emoji: string;
   step: number;
@@ -167,7 +171,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
   const sh = s.shift;
   if (!sh) return undefined;
   const card = shiftCard(sh.cards[sh.step] ?? '');
-  const title = sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
+  const title = sh.kind === 'campaign' ? sh.camp?.name ?? 'The king’s war' : sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
   return {
     kind: sh.kind,
     title,
@@ -178,7 +182,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
     choices: card ? card.choices.map((c) => { const ch = chanceOf(s, p, c.use, c.dc); return { label: fill(c.label, sh.names), stat: STAT_LABEL[c.use], odds: oddsLabel(ch), chance: ch }; }) : [],
     ...(sh.last ? { last: sh.last } : {}),
     done: sh.step >= sh.cards.length,
-    ...(sh.kind === 'match' ? { scoreLine: `You ${sh.score >= 0 ? '+' : ''}${sh.score}` } : sh.kind === 'trial' ? { scoreLine: sh.score >= 3 ? 'The jury looks doubtful' : sh.score <= -3 ? 'It’s going badly' : 'It could go either way' } : {}),
+    ...(sh.kind === 'campaign' && sh.camp ? { scoreLine: `Valour ${sh.camp.valour} · plunder ${sh.camp.plunder}${sh.camp.ransom ? ` · ${sh.camp.ransom} prisoner${sh.camp.ransom > 1 ? 's' : ''}` : ''} · health ${Math.round(p.stats.health)}` } : sh.kind === 'match' ? { scoreLine: `You ${sh.score >= 0 ? '+' : ''}${sh.score}` } : sh.kind === 'trial' ? { scoreLine: sh.score >= 3 ? 'The jury looks doubtful' : sh.score <= -3 ? 'It’s going badly' : 'It could go either way' } : {}),
   };
 }
 
@@ -204,15 +208,25 @@ function applyFx(s: GameState, p: Person, sh: ActiveShift, fx: Fx, ok: boolean):
   if (fx.hp) { stat(p, 'health', fx.hp); out.push(`Health ${sign(fx.hp)}`); }
   if (fx.karma) ext(p, 'karma', fx.karma);
   if (fx.fame) { ext(p, 'fame', fx.fame); out.push('Fame ↑'); }
+  const camp = sh.kind === 'campaign' ? sh.camp : undefined;
   if (fx.cash) {
-    const amt = price(s, p.country, Math.abs(fx.cash));
-    if (fx.cash > 0) { pay(s, p, amt, 'Job', sh.kind === 'match' ? 'Match bonus' : /kitchen|service/.test(sh.decks.join()) ? 'Tips' : 'Bonus & commission'); sh.earned += amt; out.push(`+${money(s, amt)}`); }
+    // campaign cards are priced in pence; the medieval purse counts farthings
+    const amt = camp ? Math.abs(fx.cash) * 4 : price(s, p.country, Math.abs(fx.cash));
+    if (fx.cash > 0) { pay(s, p, amt, camp ? 'War' : 'Job', camp ? 'Earned on campaign' : sh.kind === 'match' ? 'Match bonus' : /kitchen|service/.test(sh.decks.join()) ? 'Tips' : 'Bonus & commission'); sh.earned += amt; out.push(`+${money(s, amt)}`); }
     else { const take = Math.min(amt, Math.max(0, p.cash)); if (take) pay(s, p, -take, 'Job', 'Out of my own pocket at work'); sh.earned -= take; out.push(`−${money(s, take)}`); }
   }
   const sk = fx.skill ?? (ok ? 1 : 0);
   if (sk) {
     if (sh.kind === 'job' && j) j.skill = Math.round(clamp(skillOf(s, p) + sk));
     if (sh.kind === 'match' && fc) fc.skill = Math.round(clamp(fc.skill + (sk > 0 ? 1 : 0)));
+    if (camp && sk > 0 && camp.role !== 'sutler') { const k = camp.role === 'archer' ? 'archery' : 'arms'; p.skills[k] = Math.min(100, Math.round(((p.skills[k] ?? 0) + 0.8) * 10) / 10); }
+  }
+  if (camp) {
+    if (fx.valour) { camp.valour += fx.valour; out.push(`Valour +${fx.valour}`); }
+    if (fx.plunder) { camp.plunder += fx.plunder; out.push(`Plunder +${fx.plunder}`); }
+    if (fx.ransom) { camp.ransom += 1; out.push('A prisoner for ransom'); }
+    if (fx.slain && R(s).chance(fx.slain)) { camp.fell = true; sh.ko = 'loss'; out.push('Struck down'); }
+    if (p.stats.health <= 0) { camp.fell = true; sh.ko = 'loss'; }
   }
   const rel = (id: string | undefined, d: number | undefined) => { if (!id || !d) return; const o = s.people[id]; if (o?.alive) feel(s, o, p, d); };
   rel(sh.names.bossId, fx.boss);
@@ -268,6 +282,7 @@ export function finishShift(s: GameState, p: Person, walkedOut = false): string 
   if (sh.kind === 'match') return finishMatch(s, p, sh, walkedOut);
   if (sh.kind === 'trial') return finishTrial(s, p, sh);
   if (sh.kind === 'prison') return finishPrisonDay(s, p, sh);
+  if (sh.kind === 'campaign') return SHIFT_HOOKS.campaign ? SHIFT_HOOKS.campaign(s, p, sh) : 'The campaign is over.';
   const j = p.job;
   if (!j) return 'The shift ended.';
   if (walkedOut) {

@@ -417,6 +417,16 @@ export const MEDIEVAL_ITEMS: ItemDef[] = [
   D('silver_cup', 'Silver Cup', 'jewellery', 120, 0.3, { rarity: 2 }),
   D('rusty_knife', 'Rusty Knife', 'tool', 0.5, 0.2, { tags: ['cut'] }),
   D('old_coin', 'Worn Old Penny (Henry III)', 'coin', 1, 0.0014, { stack: 999 }),
+  // ---- the king’s war: arms, and what soldiers brought home
+  D('longbow', 'Yew Longbow', 'sport', 18, 0.9, { desc: 'A six-foot stave of yew, strung with hemp. Every Englishman should have one, says the king.' }),
+  D('arrows', 'Sheaf of Arrows (24)', 'sport', 12, 1.2, { desc: 'Ash shafts, goose fletchings, bodkin heads.' }),
+  D('jack', 'Padded Jack', 'clothing', 40, 3, { ...wear('body', 7, 2, 'quilted linen'), desc: 'Twenty layers of linen stitched together. It will stop a glancing arrow.' }),
+  D('fine_cloth', 'Bolt of Flemish Cloth', 'material', 60, 4, { desc: 'Brought back from the war.' }),
+  D('silver_spoon', 'Silver Spoon', 'jewellery', 10, 0.03),
+  D('gold_ring', 'Gold Ring', 'jewellery', 40, 0.01, { slot: 'acc', style: 6 }),
+  D('gilt_chalice', 'Gilt Chalice', 'jewellery', 200, 0.5, { rarity: 2, desc: 'Taken from a French church. Better not to say where.' }),
+  D('captured_sword', 'Captured Sword', 'collectible', 60, 1.4, { desc: 'Taken from a French man-at-arms.' }),
+  D('livery_badge', 'Livery Badge', 'keepsake', 0.5, 0.02, { desc: 'The badge of the retinue you served in.' }),
   D('herbal_salve', 'Herbal Salve', 'medicine', 1, 0.2, { use: { verb: 'Apply', text: 'The salve eased the soreness.', hours: 0.2, consume: true, fx: { health: 2 } } }),
 ];
 

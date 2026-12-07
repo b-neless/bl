@@ -1578,3 +1578,10 @@ button.status-chip:hover { background: var(--bg3); }
 .tr-quote small { color: var(--text3); font-size: .7rem; text-transform: uppercase; font-weight: 700; }
 .tr-quote .tot b { color: #E8574C; font-size: 1.1rem; }
 .ui-phone .ph-card .tr-stats span { background: #fff; border-color: #DCDCDC; }
+
+/* ---------- Medieval Life: the realm, the war, village office ---------- */
+.realm-banner { border: 2px solid var(--tomato-d, #c0392b); background: linear-gradient(180deg, rgba(192, 57, 43, .08), transparent 70%); }
+.realm-banner p { margin: 4px 0 10px; }
+.rb-emo { font-size: 22px; line-height: 1; width: 30px; text-align: center; flex: none; }
+.ui-phone .realm-banner { border-radius: 18px; }
+.ui-phone .realm-banner p { color: inherit; }

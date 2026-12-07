@@ -1,15 +1,15 @@
 {
- "version": "0.11.0",
+ "version": "0.12.0",
  "counts": {
   "Persistent item definitions (modern)": 228,
-  "Persistent item definitions (medieval)": 156,
+  "Persistent item definitions (medieval)": 165,
   "Shop types (each a business with owner, till and stock)": 23,
   "Infinity Mode switches and actions": 43,
   "Technologies in the era registry": 29,
   "Medieval crops": 9,
   "Medieval livestock species": 8,
   "Medieval recipes (cooking, brewing, dairy, textiles, crafts)": 30,
-  "Medieval market goods": 122,
+  "Medieval market goods": 125,
   "Medieval places": 11,
   "Countries": 35,
   "Cities": 261,
@@ -35,7 +35,7 @@
   "Shop items": 32,
   "Pet species / breeds": 10,
   "Tradable securities": 16,
-  "Achievements": 122,
+  "Achievements": 126,
   "Mini-games": 23
  }
 }

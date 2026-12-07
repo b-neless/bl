@@ -18,6 +18,7 @@ import { cheatOn } from '../cheatflags.js';
 import { snapshot } from '../chrono.js';
 import { addFact } from '../worldtick.js';
 import { playerDies } from '../sim.js';
+import { warDayTick, warActions, warAct, autoCampaign, reeveInOffice, type MedWar } from './war.js';
 
 export const VILLAGE = 'Ashby Parva';
 const MONTHS: [string, number][] = [['January', 31], ['February', 28], ['March', 31], ['April', 30], ['May', 31], ['June', 30], ['July', 31], ['August', 31], ['September', 30], ['October', 31], ['November', 30], ['December', 31]];
@@ -186,7 +187,7 @@ export function newMedievalGame(o: MedStart = {}): GameState {
 }
 
 /** Fields that aren't in the shared MedState type (kept here so the type stays readable). */
-interface MedExt { skipping?: boolean; hwarned?: number; at: string; hay?: number; bin?: number; work?: boolean; warned?: number; water: number; house: number; owed: number; fines: number; town: MedState['market']; eggBank: number; history: 'historical' | 'alternate'; lastCourt: number; pregnancy?: { due: number; father: string }; tax: number; offer?: Offer; plague?: number; leased?: number }
+interface MedExt { skipping?: boolean; hwarned?: number; at: string; hay?: number; bin?: number; work?: boolean; warned?: number; water: number; house: number; owed: number; fines: number; town: MedState['market']; eggBank: number; history: 'historical' | 'alternate'; lastCourt: number; pregnancy?: { due: number; father: string }; tax: number; offer?: Offer; plague?: number; leased?: number; war?: MedWar; away?: boolean }
 export interface Offer { id: string; from: string; text: string; give: [string, number]; get: [string, number]; }
 export function ext_(s: GameState): MedExt { return M(s) as unknown as MedExt; }
 
@@ -284,9 +285,9 @@ function useUp(s: GameState, p: Person, defId: string, n: number): boolean {
 
 // ------------------------------------------------------------ time & needs
 const INTENSITY = { rest: -4, light: 1.5, medium: 3.5, heavy: 6 } as const;
-type Intensity = keyof typeof INTENSITY;
+export type Intensity = keyof typeof INTENSITY;
 
-function passHours(s: GameState, p: Person, h: number, intensity: Intensity, outdoors: boolean): void {
+export function passHours(s: GameState, p: Person, h: number, intensity: Intensity, outdoors: boolean): void {
   const m = M(s);
   const n = p.needs!;
   const noNeeds = cheatOn(s, 'noNeeds');
@@ -336,6 +337,7 @@ export function medActions(s: GameState, p: Person): MedAction[] {
   try { return buildActions(s, p); } finally { INV = null; }
 }
 function buildActions(s: GameState, p: Person): MedAction[] {
+  if (s.shift?.kind === 'campaign') return warActions(s, p);
   const m = M(s);
   const x = ext_(s);
   const at = x.at;
@@ -419,6 +421,7 @@ function buildActions(s: GameState, p: Person): MedAction[] {
     add('market', 'Browse Kingsford market', 'Market', 0.5, isSunday(s) ? 'No market on the Sabbath.' : m.hour > 17 ? 'The market has closed for the day.' : undefined);
     add('buy_beast', 'Buy or sell livestock', 'Market', 0.5, isSunday(s) ? 'No market on the Sabbath.' : undefined);
   }
+  out.push(...warActions(s, p));
   return out;
 }
 
@@ -485,6 +488,7 @@ export function medAct(s: GameState, p: Person, id: string, arg?: string): strin
   const a = medActions(s, p).find((x) => x.id === id && (arg === undefined || x.arg === arg));
   if (!a) return 'You can’t do that here.';
   if (a.locked) return a.locked;
+  if (a.id.startsWith('w_')) return warAct(s, p, a.id);
   const m = M(s);
   const x = ext_(s);
   const rng = R(s);
@@ -617,6 +621,11 @@ export function medAct(s: GameState, p: Person, id: string, arg?: string): strin
       x.work = false;
       n.food = clamp(n.food + 30);
       skillUp('farming', 0.5);
+      // after the pestilence, wages above the old rates break the Statute of Labourers
+      if (x.war?.wageLaw && x.plague && rng.chance(0.03)) {
+        m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: 'Fine under the Statute of Labourers for taking excess wages', due: dayStamp(s) + 21, amount: 12 * 4, done: 0, state: 'open' });
+        return `A long day’s work for ${money(s, w)} — and the justices of labourers heard about it. You are fined ${money(s, 48)} for taking more than the old wage.`;
+      }
       return `A long day’s work for ${money(s, w)} and your dinner.`;
     }
     case 'market': return 'MARKET';
@@ -955,7 +964,8 @@ function advanceDay(s: GameState, lines: string[]): void {
   // obligations: rent on quarter days, week-work every Monday
   const date = medDate(s);
   const q = CALENDAR.find((c) => c.doy === m.doy && c.kind === 'quarter');
-  if (q) {
+  if (q && reeveInOffice(s)) lines.push(`${q.name.replace(' (rent due)', '')}: as reeve, your rent is remitted this quarter.`);
+  else if (q) {
     const due = Math.round(m.status === 'free' ? 8 * 6 * 4 / 4 : 12 * 4) + Math.round(m.plots.filter((pl) => pl.tenure === 'leased').reduce((t, pl) => t + pl.rent, 0) / 4);
     m.obligations.push({ id: newId(s, 'ob'), kind: 'rent', label: `Quarter rent — ${q.name.replace(/ \(rent due\)/, '')} ${s.year}`, due: dayStamp(s) + 14, amount: due, done: 0, state: 'open' });
     lines.push(`${q.name.replace(' (rent due)', '')}: ${money(s, due)} rent is due at the manor within a fortnight.`);
@@ -979,7 +989,8 @@ function advanceDay(s: GameState, lines: string[]): void {
     else { const grain = ['m_wheat', 'm_barley', 'm_oats', 'm_peas', 'm_rye'].find((id) => stock(s, p, id) >= 8); if (grain) { useUp(s, p, grain, 8); if (lord) gain(s, lord, grain, 8, 'Taken in distraint'); arrears.done += Math.round(GOODS[grain]!.base * 4 * 8); lines.push('The bailiff carried off grain against your arrears.'); } }
     if (arrears.done >= arrears.amount) arrears.state = 'paid';
   }
-  if (date.wd === 1 && m.status === 'villein') {
+  if (date.wd === 1 && m.status === 'villein' && (x.away || reeveInOffice(s))) x.owed = 0; // away at the war, or the reeve: excused
+  else if (date.wd === 1 && m.status === 'villein') {
     if (x.owed > 1) { m.rep.lord = clamp(m.rep.lord - 3 * (x.owed - 1)); m.obligations.push({ id: newId(s, 'ob'), kind: 'fine', label: `Fine for ${x.owed - 1} day${x.owed > 2 ? 's' : ''} of week-work not done`, due: dayStamp(s) + 21, amount: (x.owed - 1) * 4, done: 0, state: 'open' }); lines.push('The reeve noted the week-work you did not do. You will be fined at court.'); }
     x.owed = 1 + (m.doy >= 210 && m.doy <= 245 ? 1 : 0);
   }
@@ -1000,6 +1011,7 @@ function advanceDay(s: GameState, lines: string[]): void {
   }
   // historical events (Historical Mode follows the record; Alternate History may not)
   historyTick(s, lines);
+  warDayTick(s, lines);
   // health & mortality for the player — daily share of a medieval annual hazard
   const age = bioAgeOf(s, p);
   const q2 = (age < 1 ? 0.2 : age < 5 ? 0.04 : age < 15 ? 0.01 : 0.012 * Math.exp(0.055 * (age - 20))) * clamp(Math.exp((60 - p.stats.health) / 25), 0.4, 6) * (x.plague && s.year >= 1348 && s.year <= 1349 && m.doy > 100 ? 25 : 1);
@@ -1108,6 +1120,7 @@ export function autoDay(s: GameState): string[] {
   const m = M(s);
   const x = ext_(s);
   const done: string[] = [];
+  if (s.shift?.kind === 'campaign') { const r = autoCampaign(s); if (r) done.push(r); if (!p.alive) return done; }
   const tryAct = (id: string, arg?: string) => { const a = medActions(s, p).find((q) => q.id === id && (arg === undefined || q.arg === arg)); if (a && !a.locked) { const r = medAct(s, p, id, arg); done.push(r); return true; } return false; };
   if (ageOf(s, p) >= 7) {
     if (x.at !== 'home') travelTo(s, p, 'home');
@@ -1193,6 +1206,61 @@ function skipLoop(s: GameState, p: Person, days: number, notes: string[]): { day
     if (M(s).plots.some((pl) => pl.stage === 'ripe') && !medActions(s, p).length) return { days: i + 1, notes };
   }
   return { days, notes };
+}
+
+/**
+ * Time passing while you are away from the village (at the war, or marching on London).
+ * The household eats from the stores, brings in any ripe crop, feeds the beasts and pays
+ * the manor from your purse; you are excused week-work. Returns the notable news.
+ */
+export function awayDays(s: GameState, days: number): string[] {
+  const p = player(s);
+  const m = M(s);
+  const x = ext_(s);
+  const notes: string[] = [];
+  x.away = true;
+  const wasSkipping = x.skipping;
+  x.skipping = true;
+  try {
+    for (let i = 0; i < days && p.alive; i++) {
+      const lines: string[] = [];
+      const hh = household(s, p);
+      const helpers = hh.filter((h) => h.id !== p.id && ageOf(s, h) >= 12);
+      if (hh.length > 1) {
+        // the family eats from the stores; when they run short, casual work and gleaning keep them on half rations
+        const need = hh.filter((h) => h.id !== p.id).reduce((t, h) => t + mealNeed(s, h), 0);
+        if (helpers.length && medSummary(s).food < need) x.bin = (x.bin ?? 0) + Math.round(need * 0.5);
+        const hp = p.stats.health;
+        feedHousehold(s, p);
+        p.stats.health = hp; // you eat from the army’s carts
+      }
+      const before = s.journal.reduce((t, y) => t + y.lines.length, 0);
+      advanceDay(s, lines);
+      if (!p.alive) break;
+      notes.push(...s.journal.flatMap((y) => y.lines).slice(before).filter((l) => l.tone === 'big' || l.tone === 'bad').map((l) => l.t));
+      // you eat from the army’s carts
+      p.needs = { food: 70, drink: 75, energy: 70, warmth: 65, clean: 25 };
+      m.hour = 5.5;
+      x.at = 'home';
+      if (!helpers.length) continue;
+      for (const pl of m.plots) if (pl.stage === 'ripe') { harvest(s, p, pl.id); notes.push(`Your family brought in the ${pl.name}.`); }
+      for (const b of Object.values(m.beasts)) if (b.owner === p.id && b.fed < 45 && SPECIES_BY_ID[b.sp]!.winterFeed > 0 && useUp(s, p, 'm_hay', 1)) b.fed = clamp(b.fed + 40);
+      x.water = Math.max(x.water, 60);
+      for (const o of m.obligations.filter((q) => q.state !== 'paid' && q.kind !== 'labour' && q.due - dayStamp(s) <= 3)) {
+        const give = Math.min(o.amount - o.done, p.cash);
+        if (give <= 0) break;
+        pay(s, p, -give, o.kind === 'fine' ? 'Fines' : 'Rent', `${o.label} (paid by the household)`);
+        o.done += give;
+        if (o.done >= o.amount) o.state = 'paid';
+      }
+      p.needs = { food: 70, drink: 75, energy: 70, warmth: 65, clean: 25 };
+      m.hour = 5.5;
+    }
+  } finally {
+    x.away = false;
+    x.skipping = wasSkipping;
+  }
+  return notes;
 }
 
 export function medSummary(s: GameState): { food: number; days: number } {

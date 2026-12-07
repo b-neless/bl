@@ -425,7 +425,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign';
   /** job track id, or the sport */
   track: string;
   decks: string[];
@@ -447,6 +447,14 @@ export interface ActiveShift {
   crime?: number;
   remorse?: boolean;
   deal?: boolean;
+  /** Medieval Life: a campaign in the king’s war */
+  camp?: CampaignRun;
+}
+export interface CampaignRun {
+  id: string; name: string; where: string; days: number; kind: string; won: boolean;
+  role: 'archer' | 'billman' | 'sutler' | 'knight';
+  how: 'levy' | 'volunteer' | 'forced';
+  valour: number; plunder: number; ransom: number; fell?: boolean;
 }
 /** Something from work that is decided later: a lawsuit, an inquiry, a review… */
 export interface WorkCase { kind: 'suit' | 'inquiry' | 'ethics' | 'inspection' | 'complaint' | 'commendation' | 'review'; y: number; sev: number; track: string; text: string }
