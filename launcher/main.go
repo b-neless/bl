@@ -242,6 +242,42 @@ func apiHandler(w http.ResponseWriter, r *http.Request) {
 		default:
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		}
+	case strings.HasPrefix(path, "timeline/"):
+		// Time Machine snapshots: one file per save slot, no rolling backups (they can be large)
+		slot := strings.TrimPrefix(path, "timeline/")
+		if !slotRe.MatchString(slot) {
+			http.Error(w, "bad slot", http.StatusBadRequest)
+			return
+		}
+		dir := filepath.Join(dataDir, "timelines")
+		file := filepath.Join(dir, slot+".json")
+		switch r.Method {
+		case http.MethodGet:
+			data, err := os.ReadFile(file)
+			if err != nil || !json.Valid(data) {
+				http.Error(w, "not found", http.StatusNotFound)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write(data)
+		case http.MethodPut:
+			body, err := readBody(r, 400<<20)
+			if err != nil || !json.Valid(body) {
+				http.Error(w, "invalid timeline", http.StatusBadRequest)
+				return
+			}
+			_ = os.MkdirAll(dir, 0o755)
+			if err := atomicWrite(file, body); err != nil {
+				http.Error(w, err.Error(), http.StatusInternalServerError)
+				return
+			}
+			w.WriteHeader(http.StatusNoContent)
+		case http.MethodDelete:
+			_ = os.Remove(file)
+			w.WriteHeader(http.StatusNoContent)
+		default:
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		}
 	case strings.HasPrefix(path, "saves/"):
 		slot := strings.TrimPrefix(path, "saves/")
 		if !slotRe.MatchString(slot) {

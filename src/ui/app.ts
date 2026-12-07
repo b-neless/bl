@@ -52,6 +52,7 @@ export const app = {
   profileId: '' as string,
   lastDiff: {} as Record<string, number>,
   dirty: false,
+  tmKey: '',
   busy: false,
   quick: false,
   render: () => {},
@@ -179,8 +180,11 @@ export function saveMeta(s: GameState) {
 export async function saveNow(silent = false): Promise<void> {
   if (!app.s || !app.slot) return;
   try {
-    const file: SaveFile = { meta: saveMeta(app.s), state: app.s };
+    const s = app.s;
+    const file: SaveFile = { meta: saveMeta(s), state: { ...s, chrono: { ...s.chrono, snaps: [] } } };
     await storage.save(file);
+    const tmKey = `${app.slot}:${s.chrono.seq}:${s.chrono.snaps.length}`;
+    if (tmKey !== app.tmKey) { await storage.saveTimeline(app.slot, s.chrono); app.tmKey = tmKey; }
     app.dirty = false;
     if (!silent) toast('Game saved', 'good', I.save);
   } catch (e) {

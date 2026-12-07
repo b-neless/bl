@@ -72,7 +72,36 @@ export const storage = {
     }
   },
 
+  /** The Time Machine's snapshots live in their own file so ordinary saves stay small. */
+  async saveTimeline(slot: string, chrono: unknown): Promise<void> {
+    const body = JSON.stringify(chrono);
+    if (API) {
+      const r = await api('PUT', '/api/timeline/' + encodeURIComponent(slot), chrono);
+      if (!r.ok) throw new Error('Time Machine save failed');
+      return;
+    }
+    const c = chrono as { snaps: { kind: string }[] };
+    for (let i = 0; i < 40; i++) {
+      try { localStorage.setItem('bl.tm.' + slot, i ? JSON.stringify(c) : body); return; } catch {
+        const idx = c.snaps.findIndex((x) => x.kind !== 'named');
+        if (idx < 0) return;
+        c.snaps.splice(idx, 1);
+      }
+    }
+  },
+
+  async loadTimeline(slot: string): Promise<unknown | null> {
+    if (API) {
+      const r = await api('GET', '/api/timeline/' + encodeURIComponent(slot));
+      if (!r.ok) return null;
+      return (await r.json()) as unknown;
+    }
+    const raw = localStorage.getItem('bl.tm.' + slot);
+    return raw ? (JSON.parse(raw) as unknown) : null;
+  },
+
   async remove(slot: string): Promise<void> {
+    try { if (API) await api('DELETE', '/api/timeline/' + encodeURIComponent(slot)); else localStorage.removeItem('bl.tm.' + slot); } catch { /* best effort */ }
     if (API) { await api('DELETE', '/api/saves/' + encodeURIComponent(slot)); return; }
     for (const k of ['bl.save.' + slot, 'bl.save.' + slot + '.bak', 'bl.meta.' + slot]) localStorage.removeItem(k);
   },

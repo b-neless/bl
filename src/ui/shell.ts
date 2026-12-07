@@ -1,3 +1,4 @@
+import { medSkipUI, medHudMeters, medHeader } from './screens/medieval.js';
 // The persistent game shell: navigation, HUD, Age Up dock and mobile bars.
 // It is built once per loaded life and then updated in place, so values can
 // animate from their previous state instead of being redrawn from scratch.
@@ -14,7 +15,7 @@ import { countUp, floatDelta } from './fx.js';
 import { stageFor } from './classify.js';
 
 export interface NavItem { id: string; label: string; title: string; icon: string; c: string; group: number; desc: string }
-export const NAV: NavItem[] = [
+const MODERN_NAV: NavItem[] = [
   { id: 'life', label: 'Life', title: 'Your Story', icon: I.life, c: 'var(--coral)', group: 0, desc: 'Your life, year by year' },
   { id: 'character', label: 'Me', title: 'Character', icon: I.user, c: 'var(--sky-d)', group: 0, desc: 'Stats, traits and skills' },
   { id: 'work', label: 'Work', title: 'Occupation', icon: I.work, c: 'var(--amber-d)', group: 0, desc: 'School, jobs and careers' },
@@ -24,12 +25,36 @@ export const NAV: NavItem[] = [
   { id: 'money', label: 'Money', title: 'Finances', icon: I.wallet, c: 'var(--sun-d)', group: 1, desc: 'Cash, investments, loans' },
   { id: 'assets', label: 'Assets', title: 'Assets', icon: I.home, c: 'var(--teal-d)', group: 1, desc: 'Homes, cars and stuff' },
   { id: 'business', label: 'Business', title: 'Business', icon: I.store, c: '#2E9E62', group: 1, desc: 'Found and run companies' },
+  { id: 'bag', label: 'Stuff', title: 'Possessions & Home', icon: I.bag, c: 'var(--slate-d)', group: 1, desc: 'What you carry and what is in each room' },
+  { id: 'town', label: 'Shops', title: 'Shops in Town', icon: I.building, c: 'var(--amber-d)', group: 2, desc: 'Real shops with limited stock' },
   { id: 'tree', label: 'Family', title: 'Family Tree', icon: I.tree, c: '#D9763A', group: 2, desc: 'Your family line' },
   { id: 'world', label: 'World', title: 'World', icon: I.globe, c: 'var(--sky-d)', group: 2, desc: 'Country and economy' },
   { id: 'challenges', label: 'Challenges', title: 'Challenges', icon: I.target, c: '#D94E8F', group: 2, desc: 'Daily and weekly goals' },
   { id: 'achievements', label: 'Awards', title: 'Achievements', icon: I.trophy, c: 'var(--sun-d)', group: 2, desc: 'Medals you have earned' },
+  { id: 'infinity', label: 'Infinity', title: 'Infinity Mode', icon: I.bolt, c: 'var(--violet-d)', group: 2, desc: 'Optional sandbox: cheats, editors, presets' },
+  { id: 'time', label: 'Time', title: 'Time Machine', icon: I.hourglass, c: 'var(--sky-d)', group: 2, desc: 'Rewind, checkpoints, timelines' },
   { id: 'settings', label: 'Settings', title: 'Settings', icon: I.gear, c: 'var(--slate-d)', group: 2, desc: 'Sound, look and data' },
 ];
+const MED_NAV: NavItem[] = [
+  { id: 'day', label: 'Today', title: 'Today', icon: I.sun, c: 'var(--coral)', group: 0, desc: 'Where you are, what to do' },
+  { id: 'farm', label: 'Farm', title: 'Fields & Beasts', icon: I.leaf, c: '#5E8C31', group: 0, desc: 'Your strips, crops and animals' },
+  { id: 'village', label: 'Village', title: 'The Village', icon: I.store, c: 'var(--amber-d)', group: 0, desc: 'Market, manor and standing' },
+  { id: 'people', label: 'People', title: 'People', icon: I.heart, c: 'var(--rose-d)', group: 0, desc: 'Household and neighbours' },
+  { id: 'bag', label: 'Stuff', title: 'Possessions & Cottage', icon: I.bag, c: 'var(--slate-d)', group: 0, desc: 'Stores, tools, clothes' },
+  { id: 'life', label: 'Story', title: 'Your Story', icon: I.book, c: 'var(--violet-d)', group: 1, desc: 'Your life, year by year' },
+  { id: 'character', label: 'Me', title: 'Character', icon: I.user, c: 'var(--sky-d)', group: 1, desc: 'Stats, traits and skills' },
+  { id: 'tree', label: 'Family', title: 'Family Tree', icon: I.tree, c: '#D9763A', group: 2, desc: 'Your family line' },
+  { id: 'achievements', label: 'Awards', title: 'Achievements', icon: I.trophy, c: 'var(--sun-d)', group: 2, desc: 'Medals you have earned' },
+  { id: 'infinity', label: 'Infinity', title: 'Infinity Mode', icon: I.bolt, c: 'var(--violet-d)', group: 2, desc: 'Optional sandbox: cheats, editors, presets' },
+  { id: 'time', label: 'Time', title: 'Time Machine', icon: I.hourglass, c: 'var(--sky-d)', group: 2, desc: 'Rewind days and years' },
+  { id: 'settings', label: 'Settings', title: 'Settings', icon: I.gear, c: 'var(--slate-d)', group: 2, desc: 'Sound, look and data' },
+];
+/** The live navigation list (switched in place when the era changes). */
+export const NAV: NavItem[] = [...MODERN_NAV];
+let navEra = 'modern';
+export function setNavEra(era: string): void { if (era === navEra) return; navEra = era; NAV.splice(0, NAV.length, ...(era === 'medieval' ? MED_NAV : MODERN_NAV)); }
+export function shellEra(): string { return shellMountedEra; }
+let shellMountedEra = '';
 export const navOf = (id: string): NavItem => NAV.find((n) => n.id === id) ?? (id === 'death' ? { id, label: 'Legacy', title: 'Legacy', icon: I.tomb, c: 'var(--violet-d)', group: 9, desc: '' } : NAV[0]!);
 
 // ------------------------------------------------------------ gauges
@@ -94,7 +119,7 @@ function tileButton(label: string, icon: string, c: string, on: () => void, acti
 }
 
 function moreTiles(all: boolean): HTMLElement[] {
-  const items = NAV.filter((n) => all ? n.id !== 'life' && n.id !== 'work' && n.id !== 'people' : n.group === 2);
+  const items = NAV.filter((n) => all ? !['life', 'work', 'people', 'day', 'farm'].includes(n.id) || (navEra === 'medieval' && n.id === 'life') : n.group === 2);
   return [
     ...items.map((n) => tileButton(n.label === 'Me' ? 'Character' : n.label, n.icon, n.c, () => { app.profileId = ''; go(n.id); }, app.screen === n.id)),
     tileButton('Search', I.search, 'var(--slate-d)', () => openSearchHook()),
@@ -127,6 +152,7 @@ export { closeMenus };
 function ageAction(): void {
   const s = S();
   if (!P().alive) { go('death'); return; }
+  if (s.era === 'medieval') { medSkipUI(1); return; }
   if (s.pending.length) showPending(); else ageUp();
 }
 
@@ -147,9 +173,12 @@ export function mountShell(root: HTMLElement): void {
   const headSub = h('div', { class: 'sh-sub' });
   const main = h('main', { id: 'main', class: 'main', tabindex: '-1' });
   const ageBtn = h('button', { class: 'age-btn', type: 'button', 'aria-label': 'Age up one year (Space)', onclick: ageAction }) as HTMLButtonElement;
-  const ff = h('div', { class: 'ff' }, h('span', { class: 'ff-label' }, 'Skip'), [3, 5, 10].map((n) => h('button', { class: 'ff-btn', title: `Advance up to ${n} years — stops at anything that needs you`, onclick: () => skipAhead(n) }, svg(I.forward), String(n))));
+  const med = navEra === 'medieval';
+  const ff = med
+    ? h('div', { class: 'ff' }, h('span', { class: 'ff-label' }, 'Days'), ([[7, '7'], [30, '30'], [90, '90']] as const).map(([n, l]) => h('button', { class: 'ff-btn', title: `Let ${n} days pass on your routine — stops at anything that needs you`, onclick: () => medSkipUI(n) }, svg(I.forward), l)))
+    : h('div', { class: 'ff' }, h('span', { class: 'ff-label' }, 'Skip'), [3, 5, 10].map((n) => h('button', { class: 'ff-btn', title: `Advance up to ${n} years — stops at anything that needs you`, onclick: () => skipAhead(n) }, svg(I.forward), String(n))));
   const dock = h('div', { class: 'dock' }, ff, ageBtn,
-    h('div', { class: 'quick' }, [['activities', I.spark, 'var(--violet)', 'Activities'], ['people', I.heart, 'var(--rose)', 'Relationships'], ['work', I.work, 'var(--amber)', 'Occupation']].map(([id, ic, c, t]) => h('button', { class: 'qa', style: `--c:${c}`, title: t!, 'aria-label': t!, onclick: () => { app.profileId = ''; go(id!); } }, svg(ic!)))));
+    h('div', { class: 'quick' }, (med ? [['farm', I.leaf, '#5E8C31', 'Fields & beasts'], ['people', I.heart, 'var(--rose)', 'People'], ['village', I.store, 'var(--amber)', 'Village']] : [['activities', I.spark, 'var(--violet)', 'Activities'], ['people', I.heart, 'var(--rose)', 'Relationships'], ['work', I.work, 'var(--amber)', 'Occupation']]).map(([id, ic, c, t]) => h('button', { class: 'qa', style: `--c:${c}`, title: t!, 'aria-label': t!, onclick: () => { app.profileId = ''; go(id!); } }, svg(ic!)))));
   const stage = h('section', { class: 'stage' },
     h('header', { class: 'stage-head' }, headIcon, h('div', { class: 'sh-text' }, headTitle, headSub),
       h('button', { class: 'search-btn', onclick: () => openSearchHook(), 'aria-label': 'Search (Ctrl+K)' }, svg(I.search), h('span', null, 'Search'), h('kbd', null, 'Ctrl K')),
@@ -185,10 +214,11 @@ export function mountShell(root: HTMLElement): void {
   // mobile tab bar
   const fab = h('button', { class: 'age-fab', 'aria-label': 'Age up one year', onclick: ageAction }) as HTMLButtonElement;
   const mob = (id: string) => { const n = navOf(id); return h('button', { class: 'nav-item', 'data-nav': n.id, style: `--c:${n.c}`, onclick: () => { app.profileId = ''; go(n.id); } }, h('span', { class: 'nav-ic' }, svg(n.icon)), h('span', null, n.label)); };
-  const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Main navigation' }, mob('life'), mob('work'), fab, mob('people'),
+  const tabbar = h('nav', { class: 'tabbar', 'aria-label': 'Main navigation' }, mob(med ? 'day' : 'life'), mob(med ? 'farm' : 'work'), fab, mob('people'),
     h('button', { class: 'nav-item', 'data-nav': 'more-m', style: '--c:var(--slate-d)', onclick: openSheet }, h('span', { class: 'nav-ic' }, svg(I.grid)), h('span', null, 'More')));
   const game = h('div', { class: 'game' }, rail, hudM, stage, hud, tabbar);
   root.appendChild(game);
+  shellMountedEra = navEra;
   shell = {
     game, main, rail, hud, hudM, dock, tabbar, head: { icon: headIcon, title: headTitle, sub: headSub },
     portrait, portraitM, ageOdo, ageM, name, nameM, sub, subM, gauges, gaugesM, cash, cashBox, worth, worthBox, cashM, meters, status, ageBtn, fab, ff,
@@ -198,6 +228,7 @@ export function mountShell(root: HTMLElement): void {
 
 function occupation(s: GameState, p: Person, age: number): string {
   if (!p.alive) return `Died aged ${age}`;
+  if (s.era === 'medieval') return p.trade ?? (age < 14 ? 'Child' : 'Villager');
   if (p.home.kind === 'prison') return 'Inmate';
   if (p.fameCareer) return p.fameCareer.title;
   const j = jobTitle(p);
@@ -231,7 +262,8 @@ export function updateShell(): void {
   sh.head.icon.replaceChildren(svg(nav.icon));
   sh.head.title.textContent = app.screen === 'life' ? (p.alive ? `Age ${age}` : 'Rest in peace') : nav.title;
   const stg = stageFor(age);
-  sh.head.sub.replaceChildren(h('span', { html: flagSvg(p.country, 18) }), h('span', null, app.screen === 'life' ? `${stg.name} · ${p.city}, ${c.name} · ${s.year}` : `${fullName(p)} · age ${age} · ${s.year}`));
+  if (s.era === 'medieval') sh.head.sub.replaceChildren(h('span', null, `${fullName(p)} · ${age} · ${medHeader()}`));
+  else sh.head.sub.replaceChildren(h('span', { html: flagSvg(p.country, 18) }), h('span', null, app.screen === 'life' ? `${stg.name} · ${p.city}, ${c.name} · ${s.year}` : `${fullName(p)} · age ${age} · ${s.year}`));
   // portrait
   const mood = exprFor(p.stats.happiness, !p.alive);
   const av = avatarSvg(p, age, { size: 160, dead: !p.alive });
@@ -252,7 +284,7 @@ export function updateShell(): void {
   sh.name.textContent = fullName(p);
   sh.nameM.textContent = fullName(p);
   const occ = occupation(s, p, age);
-  sh.sub.replaceChildren(svg(p.alive ? (p.job ? I.work : p.edu.current ? I.cap : I.user) : I.tomb), h('span', null, occ), h('span', null, '·'), h('span', { html: flagSvg(p.country, 16) }), h('span', null, p.city));
+  sh.sub.replaceChildren(svg(p.alive ? (p.job ? I.work : p.edu.current ? I.cap : I.user) : I.tomb), h('span', null, occ), h('span', null, '·'), s.era === 'medieval' ? null : h('span', { html: flagSvg(p.country, 16) }), h('span', null, p.city));
   sh.subM.textContent = `${occ} · ${p.city}`;
   // gauges
   const fresh = sh.last.id !== p.id;
@@ -271,15 +303,18 @@ export function updateShell(): void {
   sh.worthBox.classList.toggle('neg', worth < 0);
   const dc = app.lastDiff.cash;
   if (dc && !fresh) floatDelta(sh.cashBox, `${dc > 0 ? '+' : '−'}${money(s, Math.abs(dc))}`, dc > 0);
+  const chipsExtra: HTMLElement[] = [];
   // meters
   const meter = (k: 'fitness' | 'stress', c2: string, invert = false) => {
     const v = p.ext[k];
     const good = invert ? 100 - v : v;
     return h('div', { class: 'meter', title: k === 'stress' ? 'Stress — high stress harms health' : 'Fitness — fades without exercise' }, ti(STAT_ICON[k]!, c2), h('span', { class: 'm-name' }, k), h('div', { class: `bar ${good >= 60 ? 'good' : good >= 30 ? 'mid' : 'low'}` }, h('div', { class: 'bar-fill', style: `width:${v}%` })), h('span', { class: 'm-val' }, String(v)));
   };
-  sh.meters.replaceChildren(meter('fitness', 'var(--mint-d)'), meter('stress', 'var(--violet-d)', true));
+  if (s.era === 'medieval') sh.meters.replaceChildren(...medHudMeters());
+  else sh.meters.replaceChildren(meter('fitness', 'var(--mint-d)'), meter('stress', 'var(--violet-d)', true));
+  if (Object.keys(s.cheats.on).length) chipsExtra.push(h('button', { class: 'status-chip', onclick: () => go('infinity') }, ti(I.bolt, 'var(--violet-d)'), h('span', null, `Infinity Mode: ${Object.keys(s.cheats.on).length} on`)));
   // status chips
-  const chips: HTMLElement[] = [];
+  const chips: HTMLElement[] = [...chipsExtra];
   if (p.pregnancy) chips.push(h('div', { class: 'status-chip' }, ti(I.baby, 'var(--rose)'), h('span', null, p.pregnancy.adopted ? 'An adoption is on its way' : 'A baby is on the way!')));
   if (p.justice.prison) chips.push(h('button', { class: 'status-chip', onclick: () => go('work', 'prison') }, ti(I.gavel, '#3B5174'), h('div', { style: 'flex:1' }, h('span', null, `Prison: ${p.justice.prison.served}/${p.justice.prison.sentence} years`), h('div', { class: 'pbar' }, h('i', { style: `width:${(p.justice.prison.served / Math.max(1, p.justice.prison.sentence)) * 100}%` })))));
   if (s.challenge && !s.challenge.completed) chips.push(h('button', { class: 'status-chip', onclick: () => go('challenges') }, ti(I.target, '#D94E8F'), h('div', { style: 'flex:1' }, h('span', null, `${s.challenge.title}: ${s.challenge.done.length}/${s.challenge.goals.length}`), h('div', { class: 'pbar' }, h('i', { style: `width:${(s.challenge.done.length / Math.max(1, s.challenge.goals.length)) * 100}%` })))));
@@ -291,7 +326,7 @@ export function updateShell(): void {
   sh.ageBtn.className = `age-btn ${dead ? 'legacy' : pend ? 'respond' : ''}`;
   sh.ageBtn.replaceChildren(
     h('span', { class: 'age-plus' }, dead ? svg(I.star) : pend ? svg(I.chat) : ['+1', h('i', { class: 'flame' })]),
-    h('span', { class: 'age-txt' }, h('span', { class: 'age-label' }, dead ? 'Legacy' : pend ? 'Respond' : 'Age up'), h('span', { class: 'age-sub' }, dead ? 'See how you are remembered' : pend ? `${pend} ${pend > 1 ? 'events need' : 'event needs'} you` : `Turn ${age + 1} · ${s.year + 1}`)),
+    h('span', { class: 'age-txt' }, h('span', { class: 'age-label' }, dead ? 'Legacy' : pend ? 'Respond' : s.era === 'medieval' ? 'Sleep' : 'Age up'), h('span', { class: 'age-sub' }, dead ? 'See how you are remembered' : pend ? `${pend} ${pend > 1 ? 'events need' : 'event needs'} you` : s.era === 'medieval' ? 'End the day' : `Turn ${age + 1} · ${s.year + 1}`)),
     ...[!dead && !pend ? h('kbd', null, 'Space') : null, h('span', { class: 'ring' }), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   sh.ageBtn.setAttribute('aria-label', dead ? 'View life summary' : pend ? `Respond to ${pend} events` : `Age up to ${age + 1}`);
   sh.fab.className = `age-fab ${dead ? 'legacy' : pend ? 'respond' : ''}`;

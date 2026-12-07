@@ -18,6 +18,10 @@ import { financeScreen, assetsScreen } from './screens/money.js';
 import { titleScreen, deathScreen, achievementsScreen, worldScreen, settingsScreen } from './screens/meta.js';
 import { businessScreen } from './screens/business.js';
 import { challengesScreen } from './screens/challenges.js';
+import { infinityScreen, timeScreen } from './screens/infinity.js';
+import { bagScreen, townScreen } from './screens/world2.js';
+import { dayScreen, farmScreen, villageScreen, medPeopleScreen } from './screens/medieval.js';
+import { setNavEra, shellEra } from './shell.js';
 import { NAV, mountShell, shellMounted, updateShell, mainEl, lastScreen, setLastScreen, setSearchHook, menusOpen, closeMenus } from './shell.js';
 import { pressFx } from './fx.js';
 
@@ -25,7 +29,7 @@ function screen(): HTMLElement {
   switch (app.screen) {
     case 'character': return characterScreen();
     case 'work': return occupationScreen();
-    case 'people': return peopleScreen();
+    case 'people': return app.s?.era === 'medieval' ? medPeopleScreen() : peopleScreen();
     case 'tree': return treeScreen();
     case 'activities': return activitiesScreen();
     case 'health': return healthScreen();
@@ -37,6 +41,13 @@ function screen(): HTMLElement {
     case 'achievements': return achievementsScreen();
     case 'settings': return settingsScreen();
     case 'death': return deathScreen();
+    case 'infinity': return infinityScreen();
+    case 'time': return timeScreen();
+    case 'bag': return bagScreen();
+    case 'town': return townScreen();
+    case 'day': return dayScreen();
+    case 'farm': return farmScreen();
+    case 'village': return villageScreen();
     default: return journalScreen();
   }
 }
@@ -45,7 +56,10 @@ let renderKey = '';
 function render(): void {
   const root = document.getElementById('app')!;
   if (!app.s) { renderKey = ''; void titleScreen(root); return; }
-  if (!shellMounted(root)) mountShell(root);
+  setNavEra(app.s.era);
+  if (!shellMounted(root) || shellEra() !== app.s.era) mountShell(root);
+  if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town'].includes(app.screen)) app.screen = 'day';
+  if (app.s.era === 'modern' && ['day', 'farm', 'village'].includes(app.screen)) app.screen = 'life';
   const main = mainEl()!;
   const changed = lastScreen() !== app.screen || renderKey !== app.s.seed + ':' + P().id;
   const scroll = main.scrollTop;

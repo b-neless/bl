@@ -296,6 +296,18 @@ export function continueAs(s: GameState, heirId: string): string {
   s.pending = [];
   delete s.death;
   const age = ageOf(s, h);
+  if (s.era === 'medieval') {
+    if (prev) s.world.homeOf[h.id] = s.world.homeOf[prev.id] ?? s.world.homeOf[h.id]!;
+    h.needs ??= { food: 70, drink: 70, energy: 80, warmth: 70, clean: 60 };
+    h.trade = age >= 14 ? 'Husbandman' : 'Child';
+    for (const b of Object.values(s.med?.beasts ?? {})) if (prev && b.owner === prev.id) b.owner = h.id;
+    const best = Object.values(s.med?.beasts ?? {}).filter((b) => b.owner === h.id && b.sp !== 'hen').sort((a, b) => b.prod - a.prod)[0];
+    if (best && s.med?.status === 'villein') { delete s.med.beasts[best.id]; log(s, `The lord took ${best.name} as heriot when the holding passed to me.`); }
+    (s.med as unknown as { at: string }).at = 'home';
+    log(s, `I am ${fullName(h)}, age ${age}. The holding is mine now.`, 'big');
+    checkAchievements(s);
+    return `Now playing as ${fullName(h)}.`;
+  }
   ensureSchoolForChild(s, h);
   if (age < 18) {
     const guardians = h.parents.map((id) => person(s, id)).filter((x): x is Person => !!x && x.alive);

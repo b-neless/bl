@@ -3,6 +3,7 @@ import type { Gender, GameState, ActiveChallenge, Person } from '../../engine/ty
 import { ageOf, fullName, money, netWorth, relLabel, player } from '../../engine/core.js';
 import { newGame, eligibleHeirs, continueAs, lifeSummaryLines, type NewLifeOpts } from '../../engine/sim.js';
 import { migrate } from '../../engine/migrate.js';
+import { medNewLifeDialog } from './medieval.js';
 import { jobTitle } from '../../engine/career.js';
 import { COUNTRIES, country } from '../../content/world.js';
 import { TRAITS } from '../../content/catalog.js';
@@ -52,6 +53,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           h('span', null, h('small', null, 'Continue'), h('b', null, latest.player), h('span', null, `Age ${latest.age} · ${latest.year} · generation ${latest.generation}${latest.alive ? '' : ' · deceased'}`))) : null,
         btn('New life', () => newLifeDialog(), { cls: latest ? 'big gold block' : 'big primary block', icon: svg(I.plus) }),
         btn(`Load a saved life${saves.length ? ` (${saves.length})` : ''}`, () => savesDialog(saves), { cls: 'big block', icon: svg(I.save), disabled: saves.length ? false : 'No saved lives yet.' }),
+        btn('Medieval Life — England, 1340', () => medNewLifeDialog(), { cls: 'big block', icon: svg(I.crown) }),
         btn('Challenges', () => challengesDialog(), { cls: 'big block', icon: svg(I.target) }),
         h('div', { class: 'row' }, btn('Import save', () => importSave(), { cls: 'ghost small', icon: svg(I.upload) }), h('span', { class: 'spacer' }), btn('Settings', () => settingsDialog(), { cls: 'ghost small', icon: svg(I.gear) })),
         h('button', { class: 'daily-teaser', onclick: () => challengesDialog() }, ti(I.target, 'var(--sky-d)'), h('span', null, h('small', null, 'Today’s challenge'), h('b', null, day.title))),
@@ -63,9 +65,11 @@ export async function loadSlot(slot: string): Promise<void> {
     const f = await storage.load(slot);
     if (!f || !validateSave(f)) throw new Error('This save file is missing or corrupted.');
     app.s = migrate(f.state);
+    try { const tm = await storage.loadTimeline(slot) as GameState['chrono'] | null; if (tm && Array.isArray(tm.snaps) && !app.s.chrono.snaps.length) app.s.chrono = { ...app.s.chrono, ...tm }; } catch { /* the save still loads without its timeline */ }
+    app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -176,7 +180,8 @@ export function startGame(s: GameState): void {
   app.s = s;
   app.slot = newSlot();
   app.saveName = fullName(player(s));
-  app.screen = 'life';
+  app.tmKey = '';
+  app.screen = s.era === 'medieval' ? 'day' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();

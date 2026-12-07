@@ -138,3 +138,21 @@ func setup0() http.Handler {
 	mux.HandleFunc("/api/", apiHandler)
 	return hostGuard(mux)
 }
+
+func TestTimelineRoundTrip(t *testing.T) {
+	h := setup0()
+	if rr := do(h, "PUT", "/api/timeline/a", `{"snaps":[{"id":"t1"}],"seq":1}`, "secret"); rr.Code != 204 {
+		t.Fatalf("put timeline: %d", rr.Code)
+	}
+	rr := do(h, "GET", "/api/timeline/a", "", "secret")
+	if rr.Code != 200 || !strings.Contains(rr.Body.String(), "t1") {
+		t.Fatalf("get timeline: %d %s", rr.Code, rr.Body.String())
+	}
+	if rr := do(h, "PUT", "/api/timeline/..%2fx", `{}`, "secret"); rr.Code == 204 {
+		t.Fatal("path traversal accepted")
+	}
+	do(h, "DELETE", "/api/timeline/a", "", "secret")
+	if rr := do(h, "GET", "/api/timeline/a", "", "secret"); rr.Code != 404 {
+		t.Fatalf("deleted timeline still there: %d", rr.Code)
+	}
+}

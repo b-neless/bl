@@ -1,6 +1,7 @@
 // Relationships, person profiles, pets, dating and the family tree.
 import type { Person } from '../../engine/types.js';
 import { ageOf, fullName, relLabel, money, price, memoryWeight, decayed, mod } from '../../engine/core.js';
+import { talkDialog } from './world2.js';
 import { interactionsFor, interact, relGroups, pursueCandidate, compatibility } from '../../engine/relationships.js';
 import { jobTitle } from '../../engine/career.js';
 import { myPets, petAction, petBreed } from '../../engine/pets.js';
@@ -96,6 +97,7 @@ function profile(o: Person): HTMLElement {
 
 function doInteraction(o: Person, id: string): void {
   const s = S(); const p = P();
+  if (id === 'talk') { talkDialog(o.id); return; }
   const amounts = (usd: number[]) => usd.map((u) => price(s, p.country, u));
   if (id === 'gift' || id === 'lend') {
     const opts = amounts(id === 'gift' ? [20, 100, 500, 2500] : [100, 1000, 10000, 100000]);

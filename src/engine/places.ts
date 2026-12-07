@@ -137,6 +137,7 @@ function furnish(s: GameState, p: Person, pl: Place): void {
   };
   const wl = wardrobe ? 'c:' + wardrobe.id : 'r:' + bed.id;
   if (p.home.kind === 'prison') { give('tshirt', 2, wl); return; }
+  if (age < 6) { give('teddy', 1, 'r:' + bed.id); return; }
   give('tshirt', 3, wl); give('jeans', 1, wl); give('trainers', 1, wl); give(age >= 18 && p.wealthClass >= 2 ? 'coat_winter' : 'hoodie', 1, wl);
   if (age >= 18 && p.home.kind !== 'parents') {
     give(p.wealthClass >= 3 ? 'bed_double' : 'bed_single', 1, 'r:' + bed.id);
@@ -152,9 +153,12 @@ function furnish(s: GameState, p: Person, pl: Place): void {
 }
 
 /** Search a room: may reveal hidden things already placed there. Never invents new ones. */
+export function roomRef(name: string): string { return /^my /i.test(name) ? name.toLowerCase() : 'the ' + name.toLowerCase(); }
+
 export function searchRoom(s: GameState, p: Person, roomId: string): { text: string; found: Item[] } {
   const room = s.world.rooms[roomId];
   if (!room) return { text: 'There is no such room.', found: [] };
+  if (ageOf(s, p) < 4) return { text: 'You are too little to go rummaging through cupboards.', found: [] };
   const rng = R(s);
   room.searched += 1;
   const hidden = itemsAt(s, 'h:' + roomId);
@@ -164,17 +168,17 @@ export function searchRoom(s: GameState, p: Person, roomId: string): { text: str
     if (!rng.chance(skill)) continue;
     const owner = s.world.places[room.place]?.ownerId ?? 'world';
     const mine = owner === p.id || owner === 'world';
-    const moved = move(s, it.id, it.qty, 'r:' + roomId, mine ? p.id : owner, mine ? `Found by ${fullName(p)} in the ${room.name.toLowerCase()}` : `Found by ${fullName(p)} in the ${room.name.toLowerCase()} (belongs to the household)`);
+    const moved = move(s, it.id, it.qty, 'r:' + roomId, mine ? p.id : owner, mine ? `Found by ${fullName(p)} in ${roomRef(room.name)}` : `Found by ${fullName(p)} in ${roomRef(room.name)} (belongs to the household)`);
     found.push(moved);
     room.found += 1;
   }
   if (!found.length) {
     const left = itemsAt(s, 'h:' + roomId).length;
-    return { text: left ? `I searched the ${room.name.toLowerCase()} but found nothing new. I have a feeling I missed something.` : `I searched the ${room.name.toLowerCase()} thoroughly. There is nothing else hidden here.`, found };
+    return { text: left ? `I searched ${roomRef(room.name)} but found nothing new. I have a feeling I missed something.` : `I searched ${roomRef(room.name)} thoroughly. There is nothing else hidden here.`, found };
   }
   const names = found.map((f) => def(f).name.toLowerCase()).join(', ');
-  if (p.id === s.playerId) log(s, `Searching the ${room.name.toLowerCase()}, I found: ${names}.`, 'good');
-  return { text: `Tucked away in the ${room.name.toLowerCase()} I found: ${names}.`, found };
+  if (p.id === s.playerId) log(s, `Searching ${roomRef(room.name)}, I found: ${names}.`, 'good');
+  return { text: `Tucked away in ${roomRef(room.name)} I found: ${names}.`, found };
 }
 
 export function roomContents(s: GameState, roomId: string): { floor: Item[]; containers: { c: Container; items: Item[] }[] } {
