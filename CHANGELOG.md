@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 — 2026-12-07 — Crime that follows you
+- **Persistent investigations** (src/engine/investigations.ts): crimes you get away with can open a police case whose evidence grows each year with the crime's seriousness, witnesses and your notoriety; at 65 you're charged (even years later), and cases go cold after a crime-specific number of years. Covering your tracks (lying low, destroying evidence, paying off a witness) can help or backfire.
+- **Trials played in court**: a not-guilty plea starts a six-stage trial (bail, evidence, two of witness/character/plea-deal, testimony, closing) with odds set by your lawyer (public defender, solid lawyer, elite team) against the strength of the evidence. Verdicts weigh evidence, your lawyer, your performance and your notoriety; remorse and a plea deal reduce sentences. Unplayed trials are settled when the year turns.
+- **Prison days**: 12 situations (yard, gangs, favours, contraband, classes, visits, crooked guards, riots, work, letters, cellmates, the gym) with respect, gang membership, behaviour and extra years.
+- **Crimes against you**: burglaries (real items taken from your home) and muggings (cash and phones); reporting them lets the police investigate, convict the culprit and return what they recover — unreported cases go cold and the goods are gone.
+- New **Police & Courts** screen; *Live a day inside* on the prison tab.
+
 ## 0.9.0 — 2026-12-07 — Auctions & storage units
 - **Auction Rooms** in every modern city (src/engine/auctions.ts): a yearly sale of four lots and two storage units, generated once a year from real items with hidden true values (some are fakes). Proxy bidding against named rival bidders (dealers, collectors, bargain hunters) with a room narration; 20% buyer's premium; won lots and units are moved into your home. Lots you don't win go to rivals when the year turns.
 - **Storage units** are sold unseen with a glimpse of what's by the door; most hold junk, some hold collectibles.

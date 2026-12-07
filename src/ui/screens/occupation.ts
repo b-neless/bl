@@ -2,7 +2,8 @@
 import type { Person } from '../../engine/types.js';
 import { ageOf, money, fullName, relLabel, diminish } from '../../engine/core.js';
 import { enrollmentName, gradeLabel, degreeText, universityOptions, tradeOptions, gradOptions, enroll, dropOut, studyHarder, reqText, type EnrolOption } from '../../engine/education.js';
-import { shiftPanel, matchPanel } from './shift.js';
+import { shiftPanel, matchPanel, playShift } from './shift.js';
+import { prisonDayLock } from '../../engine/shifts.js';
 import { listings, applyForJob, jobTitle, workHarder, askRaise, askPromotion, quitJob, retire, hireChance, investigateCase, type Listing } from '../../engine/career.js';
 import { fameActions, fameAction, FAME, POLICIES } from '../../engine/fame.js';
 import { prisonAction, attemptEscape } from '../../engine/justice.js';
@@ -240,6 +241,7 @@ function prisonTab(): HTMLElement {
         h('div', { class: 'big-stat' }, `${pr.served}/${pr.sentence}`, h('small', null, 'years served')),
         h('div', { class: 'row' }, bar((pr.served / Math.max(1, pr.sentence)) * 100, { label: 'Sentence served', tone: 'mid' })),
         meter('Behaviour', pr.behaviour, I.halo, 'var(--mint-d)'))),
+    h('button', { type: 'button', class: 'shift-panel', 'data-act': 'prisonday', onclick: () => playShift('prison') }, h('span', { class: 'sp-emo' }, '🔒'), h('span', { class: 'sp-body' }, h('b', null, s.shift?.kind === 'prison' ? 'Continue the day' : 'Live a day inside'), h('small', null, prisonDayLock(s, p) ?? `Respect ${pr.respect ?? 30}/100${pr.gang ? ' · in a gang' : ''}`)), h('span', { class: 'sp-go' }, '›')),
     h('div', { class: 'act-grid' }, items.map(([id, label, ic, c]) => tile(label, null, ic, c, () => act(() => prisonAction(s, p, id)), { danger: id === 'riot' })),
       tile('Attempt an escape', 'Maze mini-game — adds years if caught', I.forward, 'var(--tomato-d)', () => confirmRisky('Escape attempts add years if they fail. Try anyway?', () => playMinigame('maze', (score) => act(() => attemptEscape(s, p, score)))), { danger: true, locked: s.yearUse['escape'] ? 'Security is too tight this year.' : false })));
 }

@@ -16,6 +16,10 @@ export interface Fx {
   pts?: number;
   /** ends a fight on the spot */
   ko?: 'win' | 'loss';
+  /** prison: behaviour, respect, gang, years added */
+  beh?: number; resp?: number; gang?: 'join' | 'leave'; years?: number;
+  /** court: you showed remorse */
+  remorse?: boolean;
 }
 export interface ShiftChoice { label: string; use: StatUse; dc: number; ok: [string, Fx]; fail?: [string, Fx] }
 export interface ShiftCard { id: string; deck: string; title: string; text: string; minLevel?: number; choices: ShiftChoice[] }
@@ -728,6 +732,89 @@ c('esports', 'tilt', 'Tilted', 'You lost the first map badly and chat is roastin
   ch('Reset your head', 'confidence', 50, 'You came back and carried map two.', { pts: 2 }, 'Still tilted.', { pts: -2 }),
 ]);
 
+// ============================================================ COURT (your own trial)
+c('court', 'bail', 'The Bail Hearing', 'The prosecution says you’re a flight risk and should be held until trial.', [
+  ch('Let your lawyer argue for bail', 'skill', 45, 'Bail granted. You go home to prepare — and to see your family.', { pts: 1, hap: 4 }, 'Bail refused. You wait for trial in a cell.', { pts: 0, hap: -8, st: 8 }),
+  ch('Speak for yourself', 'confidence', 60, 'The judge was moved by your ties to the community. Bail granted.', { pts: 1 }, 'You interrupted the judge. Remanded in custody.', { pts: -1, st: 10 }),
+]);
+c('court', 'evidence', 'The Evidence', 'The prosecution lays out its case against you, piece by piece.', [
+  ch('Challenge how it was gathered', 'skill', 55, 'Your lawyer showed the search was unlawful. Key evidence was thrown out!', { pts: 3 }, 'The judge ruled the evidence admissible.', { pts: -1 }),
+  ch('Offer an alternative explanation', 'smarts', 55, 'Your account fits the facts better than theirs. The jury looks doubtful.', { pts: 2 }, 'Your story has holes. The prosecutor pounced.', { pts: -2 }),
+  safe('Say nothing, let your lawyer handle it', 'Your lawyer did what they could.', { pts: 0 }),
+]);
+c('court', 'witness', 'The Witness', 'A witness, {name}, swears they saw you there.', [
+  ch('Have your lawyer cross-examine', 'skill', 50, 'Under cross-examination the witness admitted the lighting was poor and they’d been drinking.', { pts: 3 }, 'The witness held firm. The jury believed them.', { pts: -2 }),
+  ch('Glare at them across the court', 'none', 0, 'The judge warned you about intimidation. The jury noticed.', { pts: -2 }),
+]);
+c('court', 'testify', 'Take the Stand?', 'Your lawyer asks whether you want to give evidence yourself.', [
+  ch('Testify — tell your side', 'confidence', 55, 'You were calm and credible. Two jurors nodded along.', { pts: 3 }, 'The prosecutor tied you in knots on cross-examination.', { pts: -3, st: 8 }),
+  ch('Testify and show remorse', 'confidence', 45, 'You admitted mistakes and showed real remorse. Even if convicted, the judge will remember it.', { pts: 1, remorse: true }, 'It came across as rehearsed.', { pts: -1, remorse: true }),
+  safe('Stay silent', 'You exercised your right to silence. The jury can’t hold it against you — officially.', { pts: 0 }),
+]);
+c('court', 'character', 'Character Witnesses', 'Your lawyer asks if anyone will speak for your character.', [
+  ch('Ask family and friends to speak', 'skill', 40, 'Your old teacher and a neighbour described someone the jury didn’t recognise from the charges.', { pts: 2 }, 'Your character witness got the dates wrong. Awkward.', { pts: -1 }),
+  safe('Don’t drag anyone into it', 'You kept your family out of it.', { pts: 0 }),
+]);
+c('court', 'deal', 'The Plea Deal', 'Mid-trial, the prosecutor offers a deal: plead guilty to a lesser charge for a lighter sentence.', [
+  safe('Take the deal', 'You pleaded guilty to the lesser charge. Certainty, at a price.', { pts: -10, remorse: true }),
+  ch('Refuse and fight on', 'confidence', 50, 'You held your nerve. The prosecutor looked rattled.', { pts: 1 }, 'You turned it down — and the next witness was devastating.', { pts: -2 }),
+], 0);
+c('court', 'closing', 'Closing Speeches', 'Everything comes down to the closing arguments.', [
+  ch('Your lawyer goes for reasonable doubt', 'skill', 50, 'A masterful closing. “If you have any doubt, you must acquit.”', { pts: 3 }, 'Your lawyer’s closing fell flat.', { pts: -1 }),
+  ch('Appeal to the jury’s sympathy', 'looks', 55, 'Several jurors looked moved.', { pts: 2 }, 'The jury looked unmoved.', { pts: -1 }),
+]);
+
+// ============================================================ PRISON (a day inside)
+c('prison', 'yard', 'The Yard', 'In the yard, a big inmate called {name} knocks your tray out of your hands. Everyone is watching.', [
+  ch('Stand your ground', 'fitness', 55, 'You stood up to him. Nobody tries it again.', { resp: 12, beh: -4 }, 'You lost the fight, badly — in front of everyone.', { resp: -6, hp: -12, beh: -6 }),
+  ch('Talk your way out', 'confidence', 50, 'You made him laugh. Crisis over — and he even nods at you now.', { resp: 4 }, 'He took it as weakness.', { resp: -8 }),
+  safe('Walk away', 'You let it go. Some respect lost, but no trouble.', { resp: -4, beh: 3 }),
+]);
+c('prison', 'gang', 'Recruitment', 'A gang leader offers you protection. Joining means doing favours.', [
+  safe('Join', 'You’re in. Nobody touches you now — but you owe them.', { gang: 'join', resp: 10, beh: -6 }),
+  safe('Politely decline', 'He shrugged. You’re on your own.', { resp: -2 }),
+]);
+c('prison', 'favour', 'A Favour', 'Your gang needs you to hold a package in your cell during the next search.', [
+  ch('Do it', 'smarts', 60, 'The guards missed it. The gang won’t forget it.', { resp: 8 }, 'Found. Six months added and a stretch in solitary.', { years: 1, beh: -20, hap: -8 }),
+  safe('Refuse', 'They were furious. You’ll need to watch your back.', { resp: -10, gang: 'leave', hp: -5 }),
+]);
+c('prison', 'contraband', 'Contraband', 'Someone offers to sell you a smuggled phone so you can call home.', [
+  ch('Buy it', 'smarts', 55, 'You call home every night under your blanket. Worth every penny.', { cash: -150, hap: 8 }, 'Confiscated in a cell search. Disciplinary.', { cash: -150, beh: -15 }),
+  safe('No thanks', 'Not worth the risk.', { beh: 2 }),
+]);
+c('prison', 'class', 'Education Class', 'There’s a place on a course — maths, English or a trade.', [
+  ch('Sign up and work hard', 'discipline', 40, 'You passed the course. A certificate and a better parole report.', { beh: 8, skill: 2 }, 'You struggled to concentrate in here.', { beh: 2 }),
+  safe('Skip it', 'Another day staring at the wall.', { hap: -2 }),
+]);
+c('prison', 'visit', 'Visiting Day', 'Your name is called for a visit.', [
+  safe('Go to the visit', 'Seeing a familiar face across the table made you feel human again.', { hap: 8, st: -6, beh: 2 }),
+  safe('Refuse — you can’t face them', 'You lay on your bunk wondering who it was.', { hap: -5 }),
+]);
+c('prison', 'guard', 'The Guard', 'A guard hints that for the right price, your paperwork could look better before the parole board.', [
+  ch('Pay', 'smarts', 60, 'Your file got a glowing note.', { cash: -500, beh: 15 }, 'It was a sting. Corruption charges added.', { cash: -500, years: 1, beh: -25 }),
+  safe('Report him', 'He was moved on. Some inmates respect it; others call you a grass.', { beh: 8, resp: -8 }),
+  safe('Ignore it', 'Nothing changes.', {}),
+]);
+c('prison', 'riot', 'Trouble Brewing', 'The wing is tense. Someone is planning a riot tonight.', [
+  safe('Stay in your cell', 'The riot was put down. You stayed out of it.', { beh: 6 }),
+  ch('Join in', 'fitness', 60, 'Chaos. You got away with it — and earned some respect.', { resp: 10, beh: -15 }, 'Caught on camera. Extra time.', { years: 2, beh: -30, hp: -8 }),
+  safe('Warn the guards', 'Lives were probably saved. Some people know it was you.', { beh: 12, resp: -12 }),
+]);
+c('prison', 'work', 'Prison Work', 'There’s a job going in the laundry, kitchen or workshop.', [
+  ch('Take it and work hard', 'discipline', 35, 'A good worker. It’s noticed.', { beh: 6, cash: 40 }, 'You burned your hand in the kitchen.', { hp: -4, beh: 2 }),
+]);
+c('prison', 'letter', 'A Letter', 'A letter arrives. It’s from someone you hurt.', [
+  ch('Write back and apologise', 'smarts', 35, 'Writing it was the hardest thing you’ve done. Their reply, weeks later, was kind.', { karma: 6, hap: 4, beh: 4 }, 'You couldn’t find the words.', { hap: -3 }),
+  safe('Tear it up', 'You threw it away. It stays with you.', { hap: -4 }),
+]);
+c('prison', 'cellmate', 'The New Cellmate', 'Your new cellmate is a scared kid on his first sentence.', [
+  safe('Look out for him', 'You showed him the ropes. He’ll survive.', { karma: 5, resp: 3 }),
+  safe('Keep to yourself', 'Not your problem.', {}),
+]);
+c('prison', 'gym', 'The Weights', 'The gym is the one place you feel in control.', [
+  ch('Train hard', 'fitness', 40, 'Stronger every week. People notice.', { resp: 4, hp: 2 }, 'You pulled something.', { hp: -4 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -757,7 +844,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

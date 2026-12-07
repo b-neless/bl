@@ -169,6 +169,10 @@ export interface Prison {
   behaviour: number;
   escapeTries: number;
   appealed: boolean;
+  /** standing among other inmates (0-100) */
+  respect?: number;
+  /** in a prison gang */
+  gang?: boolean;
 }
 
 export interface Justice {
@@ -176,6 +180,8 @@ export interface Justice {
   prison?: Prison;
   heat: number;
   probation: number;
+  /** the case against you when you're charged: how strong the evidence is */
+  case?: { crime: number; evidence: number; incident?: string };
 }
 
 export interface FameCareer {
@@ -417,7 +423,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match';
+  kind: 'job' | 'match' | 'trial' | 'prison';
   /** job track id, or the sport */
   track: string;
   decks: string[];
@@ -434,6 +440,11 @@ export interface ActiveShift {
   last?: { text: string; ok: boolean; fx: string[] };
   opp?: { name: string; rating: number };
   ko?: 'win' | 'loss';
+  /** trial: how good your lawyer is (0-100), the charge, remorse shown, a plea deal taken */
+  tier?: number;
+  crime?: number;
+  remorse?: boolean;
+  deal?: boolean;
 }
 /** Something from work that is decided later: a lawsuit, an inquiry, a review… */
 export interface WorkCase { kind: 'suit' | 'inquiry' | 'ethics' | 'inspection' | 'complaint' | 'commendation' | 'review'; y: number; sev: number; track: string; text: string }

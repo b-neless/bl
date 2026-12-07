@@ -371,12 +371,16 @@ export function showPending(): void {
         if (r) {
           const tone = (r as { tone?: string }).tone ?? 'neutral';
           sfx(tone === 'good' ? 'good' : tone === 'bad' ? 'bad' : tone === 'big' ? 'big' : 'neutral');
-          modal({ title: r.title, body: resultBody(r.text, changes), cls: 'result', tone, hero: heroFor(r.title, r.text, tone, { c: t.c, icon: t.icon, art: eventArt(t.art), tag: t.tag }), actions: [{ label: 'Continue', cls: 'primary', onClick: () => setTimeout(showPending, 60) }], dismissible: false });
+          modal({ title: r.title, body: resultBody(r.text, changes), cls: 'result', tone, hero: heroFor(r.title, r.text, tone, { c: t.c, icon: t.icon, art: eventArt(t.art), tag: t.tag }), actions: [{ label: 'Continue', cls: 'primary', onClick: () => setTimeout(() => { if (!afterEventHook?.()) showPending(); }, 60) }], dismissible: false });
         } else setTimeout(showPending, 60);
       },
     })),
   });
 }
+
+/** Something to run after an event's result is closed (e.g. a trial that just started). Returns true if it took over. */
+let afterEventHook: (() => boolean) | undefined;
+export function setAfterEventHook(fn: () => boolean): void { afterEventHook = fn; }
 
 export function go(screen: string, tab?: string): void {
   app.screen = screen;

@@ -126,6 +126,31 @@ await step('phone', async () => {
   await snap('34-phone-dating');
   await page.locator('.pa-back').click();
 });
+await step('court', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.flags.pendingTrial = 4; p.justice.case = { crime: 3, evidence: 60 }; a.s.pending = []; a.screen = 'life'; a.render(); });
+  await tapFab(); await page.waitForTimeout(300);
+  for (let i = 0; i < 16; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) { if (!(await page.evaluate(() => window.__bl.s.pending.length))) break; await tapFab(); await page.waitForTimeout(250); continue; }
+    const plea = m.locator('.modal-actions .btn', { hasText: 'public defender' });
+    if (await plea.count()) { await plea.click(); await page.waitForTimeout(250); break; }
+    await m.locator('.modal-actions .btn:not(.locked)').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  // the result card, then the courtroom
+  let saw = false;
+  for (let i = 0; i < 30; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap('41-court'); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    if (/verdict/i.test(await m.innerText())) await snap('42-verdict');
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) errors.push('court: the trial never opened');
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'justice'; a.render(); });
+  await page.waitForTimeout(150); await snap('43-justice');
+});
+await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; if (p.justice.prison) { delete p.justice.prison; p.home = { kind: 'rent', rent: 0, label: 'Flat' }; } a.render(); });
 await page.locator('.ph-logo').click(); await snap('09-menu'); await page.keyboard.press('Escape'); await page.locator('.sheet-wrap').click({ position: { x: 5, y: 5 } }).catch(() => {});
 await page.evaluate(() => { const a = window.__bl; if (a) { a.screen = 'settings'; a.render(); } });
 await snap('10-settings');

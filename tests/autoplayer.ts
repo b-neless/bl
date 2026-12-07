@@ -16,7 +16,8 @@ import { autoResolve } from '../src/engine/events.js';
 import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
 import { dayLock, dayView, dayAction } from '../src/engine/day.js';
 import { auctionLock, cityAuctions, appraise, placeBid, sellables, consign } from '../src/engine/auctions.js';
-import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift } from '../src/engine/shifts.js';
+import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift, prisonDayLock, startPrisonDay } from '../src/engine/shifts.js';
+import { casesAgainst, crimesAgainst, coverLock, coverTracks, reportLock, reportCrime } from '../src/engine/investigations.js';
 import { phoneLock, phoneOf, contacts, textOptions, sendText, phoneCall, answerAsk, appLock, postOptions, makePost, likePost, commentPost, channelLock, startChannel, CHANNEL_NICHES, videoLock, makeVideo, channelTopics, datingLock, datingSetup, swipe, sendScamMoney, askOutLock, appDate, matchChat, OPENERS } from '../src/engine/phone.js';
 import { ownedBusinesses, bizActions, bizAction, foundBusiness, foundLock, INDUSTRIES } from '../src/engine/business.js';
 
@@ -95,6 +96,17 @@ export function playYear(s: GameState, seed: number): void {
       }
     } catch (e) {
       throw new Error(`autoplayer action failed at age ${age}, roll ${roll.toFixed(2)}: ${(e as Error).stack}`);
+    }
+  }
+  // court, prison days, investigations and crimes against you
+  if (p.alive) {
+    try {
+      if (s.shift && (s.shift.kind === 'trial' || s.shift.kind === 'prison')) { for (let i = 0; i < 8 && s.shift && s.shift.step < s.shift.cards.length; i++) shiftChoose(s, p, rng.int(0, shiftView(s, p)!.choices.length - 1)); finishShift(s, p); }
+      if (p.justice.prison && rng.chance(0.5) && !prisonDayLock(s, p)) { startPrisonDay(s, p); for (let i = 0; i < 4 && s.shift && s.shift.step < s.shift.cards.length; i++) shiftChoose(s, p, rng.int(0, shiftView(s, p)!.choices.length - 1)); if (s.shift) finishShift(s, p); }
+      for (const inc of casesAgainst(s, p)) { const w = rng.pick(['laylow', 'destroy', 'witness'] as const); if (!coverLock(s, p, inc.id, w) && rng.chance(0.4)) coverTracks(s, p, inc.id, w); }
+      for (const inc of crimesAgainst(s, p)) if (!reportLock(s, p, inc) && rng.chance(0.7)) reportCrime(s, p, inc.id);
+    } catch (e) {
+      throw new Error(`autoplayer justice failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   // the auction rooms

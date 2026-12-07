@@ -7,6 +7,8 @@ import type { GameState, Person } from './types.js';
 import { R, ageOf, log, stat, ext, mod, price, pay, money, relate, fullName } from './core.js';
 import { makeNPC } from './people.js';
 import { endJob } from './career.js';
+import { startTrial } from './shifts.js';
+import { openInvestigation } from './investigations.js';
 import { country } from '../content/world.js';
 
 export interface CrimeDef { id: string; name: string; minAge: number; base: number; heat: number; reward: [number, number]; sentence: [number, number]; karma: number; needsJob?: boolean; desc: string }
@@ -47,6 +49,7 @@ export function commitCrime(s: GameState, p: Person, id: string): { text: string
     stat(p, 'happiness', 2);
     if (id === 'embezzle' && p.job) p.flags.embezzled = (p.flags.embezzled ?? 0) + loot;
     addFact(s, p.id, 'crime', `got away with ${c.name.toLowerCase()}`, false, [], 8);
+    openInvestigation(s, p, CRIMES.indexOf(c));
     return { text: `${c.name}: I got away with it${loot ? ` and came away with ${money(s, loot)}` : ''}. My conscience is a little heavier.`, arrested: false };
   }
   p.justice.heat = Math.round(clamp(p.justice.heat + c.heat));
@@ -61,6 +64,7 @@ export function commitCrime(s: GameState, p: Person, id: string): { text: string
 function arrest(s: GameState, p: Person, c: CrimeDef): string {
   p.flags.arrests = (p.flags.arrests ?? 0) + 1;
   p.flags.pendingTrial = CRIMES.indexOf(c) + 1;
+  p.justice.case = { crime: CRIMES.indexOf(c), evidence: R(s).int(70, 92) }; // caught in the act
   stat(p, 'happiness', -10);
   for (const [id, r] of Object.entries(p.rels)) {
     if (['parent', 'spouse', 'partner', 'fiance', 'child'].includes(r.kind)) {
@@ -88,30 +92,36 @@ export function trial(s: GameState, p: Person, choice: string): string {
   const idx = (p.flags.pendingTrial ?? 0) - 1;
   const c = CRIMES[idx];
   if (!c) return 'You have no pending trial.';
-  delete p.flags.pendingTrial;
   const rng = R(s);
   const opt = trialOptions(s, p).find((x) => x.id === choice) ?? trialOptions(s, p)[1]!;
   if (opt.locked) return opt.locked;
+  delete p.flags.pendingTrial;
   if (opt.cost) pay(s, p, -opt.cost, 'Legal', `Defence — ${opt.label}`);
-  const age = ageOf(s, p);
-  let years = rng.int(c.sentence[0], c.sentence[1]) + Math.min(4, p.justice.record.length);
-  let acquitChance = { guilty: 0, public: 0.18, lawyer: 0.38, elite: 0.6 }[choice] ?? 0.18;
-  acquitChance -= p.justice.heat / 400;
-  if (choice !== 'guilty' && rng.chance(clamp(acquitChance, 0.02, 0.8))) {
-    p.justice.heat = Math.round(p.justice.heat * 0.5);
-    p.flags.acquittals = (p.flags.acquittals ?? 0) + 1;
-    return `The jury found me NOT GUILTY of ${c.name.toLowerCase()}. I walked out of court a free person.`;
+  if (choice === 'guilty') {
+    delete p.justice.case;
+    const years = Math.max(0, Math.round((rng.int(c.sentence[0], c.sentence[1]) + Math.min(4, p.justice.record.length)) * 0.6));
+    return convict(s, p, c, years, 'I pleaded guilty');
   }
-  if (choice === 'guilty') years = Math.max(0, Math.round(years * 0.6));
+  // a not-guilty plea goes to trial: played out in court (src/engine/shifts.ts)
+  const tier = { public: 35, lawyer: 62, elite: 85 }[choice] ?? 35;
+  startTrial(s, p, idx, tier);
+  return `I pleaded not guilty to ${c.name.toLowerCase()}. ${choice === 'public' ? 'A public defender took my case.' : choice === 'lawyer' ? 'I hired a solid defence lawyer.' : 'I hired the best defence team money can buy.'} The trial begins.`;
+}
+
+/** Sentence someone who was found (or pleaded) guilty. */
+export function convict(s: GameState, p: Person, c: CrimeDef, years: number, lead: string): string {
+  const rng = R(s);
+  const age = ageOf(s, p);
   p.justice.record.push({ crime: c.name, year: s.year, outcome: years ? `${years} year${years > 1 ? 's' : ''} in custody` : 'Community sentence' });
+  addFact(s, p.id, 'crime', `was convicted of ${c.name.toLowerCase()}`, true, [], 9);
   if (years === 0 || (age < 18 && rng.chance(0.5))) {
     p.justice.probation = 2;
     const fine = price(s, p.country, rng.int(200, 3000));
     if (age >= 18) pay(s, p, -fine, 'Legal', 'Court fine');
-    return `I was convicted of ${c.name.toLowerCase()} and sentenced to probation${age >= 18 ? ` and a fine of ${money(s, fine)}` : ''}.`;
+    return `${lead}. Convicted of ${c.name.toLowerCase()} and sentenced to probation${age >= 18 ? ` and a fine of ${money(s, fine)}` : ''}.`;
   }
   imprison(s, p, c.name, years);
-  return `I was convicted of ${c.name.toLowerCase()} and sentenced to ${years} year${years > 1 ? 's' : ''} ${age < 18 ? 'in juvenile detention' : 'in prison'}.`;
+  return `${lead}. Convicted of ${c.name.toLowerCase()} and sentenced to ${years} year${years > 1 ? 's' : ''} ${age < 18 ? 'in juvenile detention' : 'in prison'}.`;
 }
 
 export function imprison(s: GameState, p: Person, crime: string, years: number): void {

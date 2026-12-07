@@ -1549,3 +1549,8 @@ button.status-chip:hover { background: var(--bg3); }
 .au-custom input { width: 140px; }
 .ui-phone .ph-card .au-grid { grid-template-columns: 1fr; }
 .ui-phone .ph-card .au-card, .ui-phone .ph-card .au-row { background: #fff; border-color: #DCDCDC; }
+
+/* ------------------------------------------------------------ police & courts */
+.justice { display: flex; flex-direction: column; gap: 14px; }
+.ju-banner { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border-radius: 22px; background: #EEF2FA; border: 3px solid #C8D3EA; color: #2B3A55; }
+.ju-banner small { color: #4A5874; }

@@ -4,17 +4,18 @@ import { h } from '../dom.js';
 import { app, S, P, act, modal } from '../app.js';
 import { useCount } from '../../engine/core.js';
 import { track } from '../../content/careers.js';
-import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift, skillOf, SHIFTS_PER_YEAR, MATCHES_PER_YEAR } from '../../engine/shifts.js';
+import { shiftLock, matchLock, startShift, startMatch, startPrisonDay, shiftView, shiftChoose, finishShift, skillOf, SHIFTS_PER_YEAR, MATCHES_PER_YEAR } from '../../engine/shifts.js';
 
 function oddsClass(c: number): string { return c >= 0.75 ? 'good' : c >= 0.5 ? 'mid' : c >= 0.3 ? 'risk' : 'bad'; }
 
 /** Start (or resume) a shift and walk through it. */
-export function playShift(kind: 'job' | 'match' = 'job'): void {
+export function playShift(kind: 'job' | 'match' | 'trial' | 'prison' = 'job'): void {
   const s = S(); const p = P();
   if (!s.shift) {
+    if (kind === 'trial') return;
     let msg = '';
-    act(() => { msg = kind === 'match' ? startMatch(s, p) : startShift(s, p); return msg; }, { quiet: true });
-    if (!s.shift) { modal({ title: kind === 'match' ? 'Match day' : 'Work a shift', body: msg, actions: [{ label: 'OK', cls: 'primary' }] }); return; }
+    act(() => { msg = kind === 'match' ? startMatch(s, p) : kind === 'prison' ? startPrisonDay(s, p) : startShift(s, p); return msg; }, { quiet: true });
+    if (!s.shift) { modal({ title: kind === 'match' ? 'Match day' : kind === 'prison' ? 'A day inside' : 'Work a shift', body: msg, actions: [{ label: 'OK', cls: 'primary' }] }); return; }
   }
   step();
 }
@@ -37,7 +38,7 @@ function step(): void {
     emoji: v.emoji,
     actions: [
       ...v.choices.map((c, i) => ({ label: c.stat ? `${c.label} · ${c.stat}: ${c.odds}` : c.label, cls: `shift-choice odds-${oddsClass(c.chance)}`, onClick: () => choose(i) })),
-      { label: v.kind === 'match' ? 'Forfeit' : 'Walk out', cls: 'ghost small', onClick: () => walkOut() },
+      ...(v.kind === 'job' || v.kind === 'match' ? [{ label: v.kind === 'match' ? 'Forfeit' : 'Walk out', cls: 'ghost small', onClick: () => walkOut() }] : []),
     ],
   });
 }
@@ -52,7 +53,7 @@ function choose(i: number): void {
     tone: r.ok ? 'good' : 'bad',
     body: h('div', { class: 'shift-result' }, h('p', { class: 'event-text' }, r.text), r.fx.length ? h('div', { class: 'shift-fx' }, r.fx.map((f) => h('span', { class: `chip ${/−|-\d|Injury|consequences/.test(f) ? 'neg' : 'pos'}` }, f))) : null),
     dismissible: false,
-    actions: [{ label: r.done ? (s.shift?.kind === 'match' ? 'Final whistle' : 'Finish shift') : 'Next', cls: 'primary', onClick: () => step() }],
+    actions: [{ label: r.done ? ({ match: 'Final whistle', trial: 'Hear the verdict', prison: 'Lights out', job: 'Finish shift' } as Record<string, string>)[s.shift?.kind ?? 'job'] ?? 'Done' : 'Next', cls: 'primary', onClick: () => step() }],
   });
 }
 
@@ -66,8 +67,9 @@ function walkOut(): void {
 function finish(walked = false): void {
   const s = S(); const p = P();
   let out = '';
+  const kind = s.shift?.kind ?? 'job';
   act(() => { out = finishShift(s, p, walked); return out; }, { quiet: true });
-  modal({ title: walked ? 'You left' : 'Shift over', body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
+  modal({ title: walked ? 'You left' : ({ trial: 'The verdict', prison: 'Lights out', match: 'Full time', job: 'Shift over' } as Record<string, string>)[kind] ?? 'Done', emoji: kind === 'trial' ? (/NOT GUILTY/.test(out) ? '🕊️' : '⚖️') : undefined, body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
 }
 
 /** The card shown on the job screen. */

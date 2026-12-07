@@ -13,6 +13,7 @@ import { fameTick, startRoyal, nextInLine, royalTitle } from './fame.js';
 import { businessesTick, inheritBusinesses } from './business.js';
 import { phoneYearTick } from './phone.js';
 import { shiftYearTick } from './shifts.js';
+import { investigationsYearTick } from './investigations.js';
 import { habitsYearTick } from './habits.js';
 import { auctionsYearTick } from './auctions.js';
 import { weatherYearTick } from './weather.js';
@@ -200,6 +201,7 @@ export function advanceYear(s: GameState): void {
     if (o.job && oa >= country(o.country).retireAge + rng.int(-2, 4)) { o.flags.retired = 1; o.job = undefined; }
   }
   shiftYearTick(s, p);
+  investigationsYearTick(s, p);
   auctionsYearTick(s);
   habitsYearTick(s, p);
   weatherYearTick(s, p);

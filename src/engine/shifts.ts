@@ -10,6 +10,7 @@ import { pickName, pickSurname } from './people.js';
 import { track } from '../content/careers.js';
 import { SHIFT_CARDS, shiftCard, decksFor, sportDeck, DECK_EMOJI, type Fx, type ShiftCard, type StatUse } from '../content/shifts.js';
 import { endJob, jobTitle } from './career.js';
+import { CRIMES, convict } from './justice.js';
 import { addFact } from './worldtick.js';
 
 export const SHIFTS_PER_YEAR = 6;
@@ -31,6 +32,8 @@ function statValue(s: GameState, p: Person, use: StatUse): number {
 
 /** Job skill (0-100): grows with shifts and experience. For athletes it is their sporting skill. */
 export function skillOf(s: GameState, p: Person): number {
+  if (s.shift?.kind === 'trial') return s.shift.tier ?? 35;
+  if (s.shift?.kind === 'prison') return p.justice.prison?.respect ?? 30;
   if (s.shift?.kind === 'match' || (!p.job && p.fameCareer?.kind === 'athlete')) return p.fameCareer?.skill ?? 0;
   const j = p.job;
   if (!j) return 0;
@@ -58,6 +61,7 @@ export function shiftLock(s: GameState, p: Person): string | undefined {
   if (!p.job) return 'You don’t have a job.';
   if (s.shift && s.shift.kind === 'job') return undefined; // resume
   if (s.shift) return 'Finish what you are doing first.';
+  if (p.flags.pendingTrial) return 'You have a court case to deal with first.';
   if (useCount(s, 'shift') >= (track(p.job.trackId).partTime ? SHIFTS_PER_YEAR + 2 : SHIFTS_PER_YEAR)) return 'You have worked all the shifts you can play this year.';
   if (p.ext.stress >= 95) return 'You are too burnt out to face a shift. Rest first.';
   if (p.conditions.some((c) => (c.id === 'brokenleg' || c.id === 'concussion') && c.since >= s.year)) return 'You are signed off sick with an injury.';
@@ -147,7 +151,7 @@ export function startMatch(s: GameState, p: Person): string {
 const fill = (t: string, nm: Record<string, string>) => t.replace(/\{(\w+)\}/g, (_, k: string) => nm[k] ?? k);
 
 export interface ShiftView {
-  kind: 'job' | 'match';
+  kind: 'job' | 'match' | 'trial' | 'prison';
   title: string;
   emoji: string;
   step: number;
@@ -163,7 +167,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
   const sh = s.shift;
   if (!sh) return undefined;
   const card = shiftCard(sh.cards[sh.step] ?? '');
-  const title = sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
+  const title = sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
   return {
     kind: sh.kind,
     title,
@@ -174,7 +178,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
     choices: card ? card.choices.map((c) => { const ch = chanceOf(s, p, c.use, c.dc); return { label: fill(c.label, sh.names), stat: STAT_LABEL[c.use], odds: oddsLabel(ch), chance: ch }; }) : [],
     ...(sh.last ? { last: sh.last } : {}),
     done: sh.step >= sh.cards.length,
-    ...(sh.kind === 'match' ? { scoreLine: `You ${sh.score >= 0 ? '+' : ''}${sh.score}` } : {}),
+    ...(sh.kind === 'match' ? { scoreLine: `You ${sh.score >= 0 ? '+' : ''}${sh.score}` } : sh.kind === 'trial' ? { scoreLine: sh.score >= 3 ? 'The jury looks doubtful' : sh.score <= -3 ? 'It’s going badly' : 'It could go either way' } : {}),
   };
 }
 
@@ -222,6 +226,16 @@ function applyFx(s: GameState, p: Person, sh: ActiveShift, fx: Fx, ok: boolean):
     out.push(fx.case === 'commendation' ? 'Commendation pending' : fx.case === 'review' ? 'Review coming' : 'This will have consequences');
   }
   if (fx.pts) sh.score += fx.pts;
+  if (fx.remorse) sh.remorse = true;
+  if (fx.pts !== undefined && fx.pts <= -10) sh.deal = true;
+  const pr = p.justice.prison;
+  if (pr) {
+    if (fx.beh) { pr.behaviour = Math.round(clamp(pr.behaviour + fx.beh)); out.push(`Behaviour ${sign(fx.beh)}`); }
+    if (fx.resp) { pr.respect = Math.round(clamp((pr.respect ?? 30) + fx.resp)); out.push(`Respect ${sign(fx.resp)}`); }
+    if (fx.gang === 'join') { pr.gang = true; out.push('Joined a gang'); }
+    if (fx.gang === 'leave') { pr.gang = false; out.push('Out of the gang'); }
+    if (fx.years) { pr.sentence += fx.years; out.push(`+${fx.years} year${fx.years > 1 ? 's' : ''} on your sentence`); }
+  }
   return out;
 }
 
@@ -252,6 +266,8 @@ export function finishShift(s: GameState, p: Person, walkedOut = false): string 
   delete s.shift;
   const rng = R(s);
   if (sh.kind === 'match') return finishMatch(s, p, sh, walkedOut);
+  if (sh.kind === 'trial') return finishTrial(s, p, sh);
+  if (sh.kind === 'prison') return finishPrisonDay(s, p, sh);
   const j = p.job;
   if (!j) return 'The shift ended.';
   if (walkedOut) {
@@ -306,7 +322,7 @@ function finishMatch(s: GameState, p: Person, sh: ActiveShift, walkedOut: boolea
 // ------------------------------------------------------------ consequences, settled when the year turns
 export function shiftYearTick(s: GameState, p: Person): void {
   if (s.era === 'medieval' || !p.alive) return;
-  if (s.shift) { const out = finishShift(s, p, true); void out; }
+  if (s.shift) { const out = finishShift(s, p, s.shift.kind === 'job' || s.shift.kind === 'match'); void out; }
   const cases = p.cases;
   if (!cases?.length) return;
   const rng = R(s);
@@ -397,4 +413,76 @@ export function shiftYearTick(s: GameState, p: Person): void {
     }
   }
   p.cases = keep;
+}
+
+// ------------------------------------------------------------ your own trial
+/** Start the trial itself (after you've chosen your lawyer). tier: how good your lawyer is. */
+export function startTrial(s: GameState, p: Person, crimeIdx: number, tier: number): string {
+  const rng = R(s);
+  const ev = p.justice.case?.evidence ?? 70;
+  const all = SHIFT_CARDS.filter((c) => c.deck === 'court');
+  const pick = (id: string) => all.find((c) => c.id === `court.${id}`)!.id;
+  const middle = rng.shuffle(['witness', 'character', 'deal']).slice(0, 2);
+  const cards = [pick('bail'), pick('evidence'), ...middle.map(pick), pick('testify'), pick('closing')];
+  s.shift = { kind: 'trial', track: 'court', decks: ['court'], cards, step: 0, score: 0, ok: 0, perf: 0, earned: 0, names: names(s, p), notes: [], opp: { name: 'the Crown', rating: ev }, tier, crime: crimeIdx };
+  return 'My trial began.';
+}
+
+function finishTrial(s: GameState, p: Person, sh: ActiveShift): string {
+  const rng = R(s);
+  const c = CRIMES[sh.crime ?? 0] ?? CRIMES[0]!;
+  const ev = sh.opp?.rating ?? 70;
+  delete p.justice.case;
+  if (sh.deal) {
+    const years = Math.max(0, Math.round(rng.int(c.sentence[0], c.sentence[1]) * 0.45));
+    const out = convict(s, p, c, years, 'I took the plea deal');
+    log(s, out, 'bad');
+    return out;
+  }
+  const lawyer = sh.tier ?? 35;
+  const z = (lawyer * 0.45 + sh.score * 7 - ev * 0.85 - p.justice.heat * 0.15 + 8) / 12;
+  const acquit = clamp(1 / (1 + Math.exp(-z)), 0.02, 0.92);
+  if (rng.chance(acquit)) {
+    p.justice.heat = Math.round(p.justice.heat * 0.5);
+    p.flags.acquittals = (p.flags.acquittals ?? 0) + 1;
+    stat(p, 'happiness', 12);
+    log(s, `The jury found me NOT GUILTY of ${c.name.toLowerCase()}.`, 'big');
+    return `NOT GUILTY. I walked out of court a free person.`;
+  }
+  let years = rng.int(c.sentence[0], c.sentence[1]) + Math.min(4, p.justice.record.length);
+  if (sh.remorse) years = Math.round(years * 0.8);
+  if (sh.score <= -4) years += 1;
+  const out = convict(s, p, c, years, 'GUILTY');
+  log(s, out, 'bad');
+  return out;
+}
+
+// ------------------------------------------------------------ a day inside
+export const PRISON_DAYS_PER_YEAR = 6;
+export function prisonDayLock(s: GameState, p: Person): string | undefined {
+  if (!p.justice.prison) return 'You are not in prison.';
+  if (s.shift && s.shift.kind === 'prison') return undefined;
+  if (s.shift) return 'Finish what you are doing first.';
+  if (useCount(s, 'prisonday') >= PRISON_DAYS_PER_YEAR) return 'The days blur together. Wait for next year.';
+  return undefined;
+}
+export function startPrisonDay(s: GameState, p: Person): string {
+  const lock = prisonDayLock(s, p);
+  if (lock) return lock;
+  if (s.shift?.kind === 'prison') return 'Back to it.';
+  use(s, 'prisonday');
+  const pr = p.justice.prison!;
+  pr.respect ??= 30;
+  s.shift = { kind: 'prison', track: 'prison', decks: ['prison'], cards: draw(s, ['prison'], 0, 3), step: 0, score: 0, ok: 0, perf: 0, earned: 0, names: names(s, p), notes: [] };
+  return 'Another day inside.';
+}
+function finishPrisonDay(s: GameState, p: Person, sh: ActiveShift): string {
+  const pr = p.justice.prison;
+  if (!pr) return 'The day ended.';
+  // standing matters: low respect invites trouble, a gang brings both protection and heat
+  const rng = R(s);
+  if ((pr.respect ?? 30) < 15 && rng.chance(0.3)) { stat(p, 'health', -rng.int(4, 10)); log(s, 'With no one watching my back, I was jumped in the showers.', 'bad'); }
+  if (pr.gang && rng.chance(0.15)) { pr.behaviour = Math.round(clamp(pr.behaviour - 8)); log(s, 'My gang dragged me into trouble with the guards.', 'bad'); }
+  log(s, `A day in ${pr.facility}: ${sh.ok}/${sh.cards.length} went my way.`, sh.ok >= 2 ? 'neutral' : 'bad');
+  return `Day done. Behaviour ${pr.behaviour}/100 · respect ${pr.respect ?? 30}/100${pr.gang ? ' · in a gang' : ''}.`;
 }
