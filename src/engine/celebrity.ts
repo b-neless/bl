@@ -8,6 +8,7 @@ import type { GameState, Person } from './types.js';
 import { R, log, stat, ext, price, pay, money, use, useCount, ageOf, counter } from './core.js';
 import { COUNTRIES, COUNTRY_BY_ID } from '../content/world.js';
 import { pickName, pickSurname } from './people.js';
+import { substancesOn } from './content.js';
 
 export interface Celeb {
   /** how widely known at home (mirrors fame) and abroad, 0-100 */
@@ -185,7 +186,7 @@ export function celebYear(s: GameState, p: Person): void {
   c.image = Math.round(clamp(c.image + ((p.ext.karma - 50) * 0.6 - c.image) * 0.08 - c.notoriety * 0.04, -100, 100));
   c.reach.home = Math.round(p.ext.fame);
   // scandals: the tabloids find out
-  const vices = Object.values(p.habits ?? {}).filter((h) => (h?.dep ?? 0) >= 40).length;
+  const vices = substancesOn(s) ? Object.entries(p.habits ?? {}).filter(([k, h]) => k !== 'screens' && (h?.dep ?? 0) >= 40).length : 0;
   const newRecord = p.justice.record.some((r) => r.year >= s.year - 1);
   if (p.ext.fame >= 30 && (newRecord || rng.chance(0.02 + vices * 0.06 + (p.ext.karma < 30 ? 0.04 : 0)))) {
     const what = newRecord ? 'my arrest' : vices ? rng.pick(['my drinking', 'my drug use', 'my gambling']) : rng.pick(['a leaked voice note', 'old tweets', 'a row with a waiter caught on camera', 'my tax affairs', 'an affair (which I denied)']);

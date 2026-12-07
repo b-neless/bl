@@ -15,6 +15,7 @@ import { itemAllowed } from './tech.js';
 import { isRomantic } from './relationships.js';
 import { quote, abroad, companions, leaveLeft, STAYS, type TripPlan } from './travel.js';
 import { guideFor, KIND, type Sight, type CityGuide, type District } from '../content/cityguides.js';
+import { substancesOn } from './content.js';
 
 const doyOf = (s: GameState) => Math.max(1, Math.min(365, s.doy ?? 180));
 export const tripDoy = (s: GameState, t: ActiveTrip) => ((doyOf(s) + t.day - 2) % 365) + 1;
@@ -174,7 +175,7 @@ export function visitSight(s: GameState, p: Person, sightId: string): string {
     feel(s, o, p, 0, 0, 0, { t: `we met at ${inline(x.name)} in ${t.plan.city}`, w: 4 });
     lines.push(`I got talking to ${o.first}, a local, and we swapped numbers.`);
     joy += 2;
-  } else if (x.kind === 'nightlife' && roll < 0.42) {
+  } else if (x.kind === 'nightlife' && roll < 0.42 && substancesOn(s)) {
     t.hangover = true; stat(p, 'health', -1);
     lines.push('I drank far too much.');
   } else if (x.kind === 'food' && x.fee <= 10 && roll < 0.06) {

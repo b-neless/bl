@@ -11,6 +11,7 @@ import { useHabit, HABITS, HABIT_KEYS } from './habits.js';
 import { myPhone } from './phone.js';
 import { track } from '../content/careers.js';
 import { country } from '../content/world.js';
+import { SUBSTANCE_HABITS, substancesOn } from './content.js';
 
 export const SLOTS = ['Morning', 'Afternoon', 'Evening', 'Night'] as const;
 const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -125,12 +126,12 @@ export function dayOptions(s: GameState, p: Person): DayOption[] {
     if (adultCash) add({ id: 'dinnerout', label: 'Dinner out', emoji: '🍽️', desc: 'A proper evening.' });
     const pt = partnerOf(s, p);
     if (pt) add({ id: 'partner', label: `Evening with ${pt.first}`, emoji: '❤️', desc: 'Just the two of you.' });
-    if (age >= Math.max(16, country(p.country).drinkAge)) add({ id: 'pub', label: 'Drinks with friends', emoji: '🍻', desc: 'A few drinks, a lot of laughs.', ...(friendToSee(s, p) ? {} : { locked: 'You don’t have friends to go with.' }) });
+    if (age >= Math.max(16, country(p.country).drinkAge) || !substancesOn(s)) add({ id: 'pub', label: substancesOn(s) ? 'Drinks with friends' : 'Coffee with friends', emoji: substancesOn(s) ? '🍻' : '☕', desc: substancesOn(s) ? 'A few drinks, a lot of laughs.' : 'Cake, gossip and a lot of laughs.', ...(friendToSee(s, p) ? {} : { locked: 'You don’t have friends to go with.' }) });
     add({ id: 'tv', label: 'TV or games', emoji: '🎮', desc: 'Switch off.' });
     if (ed) add({ id: 'study', label: 'Study', emoji: '📚', desc: 'Homework, revision, coursework.' });
     if (myPhone(s, p)) add({ id: 'scroll', label: 'Scroll your phone', emoji: '📱', desc: 'Just five minutes…' });
     const k = cravingOf(s, p);
-    if (k) add({ id: `crave:${k}`, label: `Give in to the craving`, emoji: '🫠', desc: `You really want to ${HABITS[k].verb}.` });
+    if (k && (!SUBSTANCE_HABITS.has(k) || substancesOn(s))) add({ id: `crave:${k}`, label: `Give in to the craving`, emoji: '🫠', desc: `You really want to ${HABITS[k].verb}.` });
   } else {
     add({ id: 'bedearly', label: 'Go to bed early', emoji: '🛌', desc: 'Nine hours. Bliss.' });
     add({ id: 'bed', label: 'Go to bed', emoji: '🌙', desc: 'A normal night.' });
@@ -201,10 +202,9 @@ export function dayAction(s: GameState, p: Person, id: string): { text: string; 
       if (!cost(s, p, 25, 'Drinks')) return { text: 'You can’t afford a round.', dayOver: false, yearOver: false };
       const f = friendToSee(s, p);
       if (f) { feel(s, f, p, 2); p.rels[f.id]!.last = s.year; }
-      useHabit(s, p, 'alcohol', 0.5, true);
-      s.today.push('#alcohol');
+      if (substancesOn(s)) { useHabit(s, p, 'alcohol', 0.5, true); s.today.push('#alcohol'); }
       bump(n, { social: 35, fun: 22, energy: -10 });
-      t = `Drinks${f ? ` with ${f.first}` : ''}. ${rng.pick(['Good times.', 'One became five.', 'We closed the place.'])}`;
+      t = substancesOn(s) ? `Drinks${f ? ` with ${f.first}` : ''}. ${rng.pick(['Good times.', 'One became five.', 'We closed the place.'])}` : `Coffee${f ? ` with ${f.first}` : ''}. ${rng.pick(['Good times.', 'Two hours of gossip.', 'We stayed until they stacked the chairs.'])}`;
       break;
     }
     case 'tv': bump(n, { fun: 25, energy: 4 }); useHabit(s, p, 'screens', 0.1, true); t = rng.pick(['A whole season in one evening.', 'Gaming till late.', 'A good film.']); break;
@@ -213,7 +213,7 @@ export function dayAction(s: GameState, p: Person, id: string): { text: string; 
     case 'bedearly': sleep = 9; break;
     case 'bed': sleep = 7.5; break;
     case 'late': bump(n, { fun: 15 }); sleep = 5; t = 'One more episode. Then another.'; break;
-    case 'party': if (!cost(s, p, 40, 'A night out')) return { text: 'You can’t afford a night out.', dayOver: false, yearOver: false }; useHabit(s, p, 'alcohol', 1, true); s.today.push('#alcohol'); bump(n, { social: 35, fun: 40, energy: -15 }); sleep = 4; t = 'A massive night out.'; break;
+    case 'party': if (!cost(s, p, 40, 'A night out')) return { text: 'You can’t afford a night out.', dayOver: false, yearOver: false }; if (substancesOn(s)) { useHabit(s, p, 'alcohol', 1, true); s.today.push('#alcohol'); } bump(n, { social: 35, fun: 40, energy: -15 }); sleep = 4; t = substancesOn(s) ? 'A massive night out.' : 'We danced until the lights came on.'; break;
     default: {
       if (id.startsWith('crave:')) {
         const k = id.slice(6) as HabitKey;

@@ -7,11 +7,11 @@ import type { GameState, Person, Business, ActiveShift, ZooState, MuseumState, Z
 import { R, log, stat, ext, price, pay, money, newId, use, useCount, ageOf } from './core.js';
 import { move, ownedBy, def, resaleValue, itemName } from './items.js';
 import { homePlace } from './places.js';
-import { SHIFT_CARDS } from '../content/shifts.js';
 import { shiftNames, SHIFT_HOOKS, SHIFT_FX } from './shifts.js';
 import { SPECIES, SPECIES_BY_ID, LEGACY_ANIMALS, EXHIBITIONS, EXHIBITION_BY_ID, MARKET_PIECES } from '../content/venues.js';
 import { INDUSTRY_BY_ID } from '../content/business.js';
 import { opsActions, opsAct, opsYear, hotelOf, airlineOf } from './operations.js';
+import { deckCards } from './content.js';
 
 const COLD = new Set(['gb', 'ie', 'ca', 'ru', 'se', 'no', 'fi', 'dk', 'de', 'nl', 'be', 'pl', 'ch', 'at', 'is', 'cz', 'us', 'kr', 'jp', 'cn']);
 const DISPLAYABLE = new Set(['collectible', 'art', 'jewellery', 'coin', 'book']);
@@ -296,7 +296,7 @@ export function startVenueDay(s: GameState, p: Person, b: Business): string {
   use(s, `venueday:${b.id}`);
   hotelOf(s, b); airlineOf(s, b);
   const deck = b.zoo ? 'zoo_day' : b.museum ? 'museum_day' : b.hotel ? 'hotel_day' : 'airline_day';
-  const pool = SHIFT_CARDS.filter((c) => c.deck === deck);
+  const pool = deckCards(s, deck);
   const cards = rng.shuffle(pool.map((c) => c.id)).slice(0, 3);
   const names = shiftNames(s, p);
   names.opp = b.zoo ? (SPECIES_BY_ID[rng.pick(b.zoo.animals)?.sp ?? 'meerkat']?.name.toLowerCase() ?? 'animals') : b.museum ? (rng.pick(b.museum.pieces.filter((x) => !x.exposed))?.name ?? 'your finest piece') : b.airline ? (rng.pick(b.airline.routes)?.city ?? 'the hub') : 'Room 214';

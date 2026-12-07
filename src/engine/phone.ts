@@ -14,6 +14,7 @@ import { makeNPC } from './people.js';
 import { startFame, fameLock } from './fame.js';
 import { track } from '../content/careers.js';
 import { reputationOf } from './reputation.js';
+import { affairsOn, OFF } from './content.js';
 
 // ------------------------------------------------------------ access
 export const PHONE_DEFS = ['phone_basic', 'phone_mid', 'phone_flagship'] as const;
@@ -110,7 +111,7 @@ export function textOptions(s: GameState, p: Person, o: Person): PhoneOption[] {
   add('plans', 'Make plans to meet up', spent('plans', 3) ?? (p.home.kind === 'prison' ? 'You are in prison.' : undefined));
   if (!['parent', 'grandparent', 'boss'].includes(r.kind)) add('meme', 'Send a meme', spent('meme', 3));
   add('news', 'Share your news', spent('news', 1) ?? (recentNews(s, p).length ? undefined : 'Nothing new to share.'));
-  if (isRomantic(r.kind) || ['friend', 'bestfriend', 'ex', 'coworker', 'classmate'].includes(r.kind)) add('flirt', isRomantic(r.kind) ? 'Send something sweet' : 'Flirt', spent('flirt', 2) ?? (ageOf(s, p) < 13 ? 'You are too young.' : !isRomantic(r.kind) && Math.abs(ageOf(s, o) - ageOf(s, p)) > 15 ? 'That would be strange.' : undefined));
+  if (isRomantic(r.kind) || ['friend', 'bestfriend', 'ex', 'coworker', 'classmate'].includes(r.kind)) add('flirt', isRomantic(r.kind) ? 'Send something sweet' : 'Flirt', spent('flirt', 2) ?? (ageOf(s, p) < 13 ? 'You are too young.' : !isRomantic(r.kind) && Math.abs(ageOf(s, o) - ageOf(s, p)) > 15 ? 'That would be strange.' : !isRomantic(r.kind) && !affairsOn(s) && Object.entries(p.rels).some(([pid, rr]) => isRomantic(rr.kind) && pid !== o.id && s.people[pid]?.alive) ? OFF.affairs : undefined));
   if (r.mem.some((m) => m.w < 0) || r.aff < 40) add('sorry', 'Apologise', spent('sorry', 1));
   if (['parent', 'grandparent', 'sibling', 'spouse', 'child', 'bestfriend', 'friend'].includes(r.kind)) add('money', 'Ask for money', spent('money', 1) ?? (ageOf(s, o) < 16 ? `${cap(heShe(o))} is too young to have money.` : undefined));
   add('angry', 'Tell them off', spent('angry', 1));

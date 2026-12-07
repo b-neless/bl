@@ -10,6 +10,7 @@ import { country } from '../content/world.js';
 import { endJob } from './career.js';
 import { addFact } from './worldtick.js';
 import { cheatOn } from './cheatflags.js';
+import { SUBSTANCE_HABITS, substancesOn, hardOn } from './content.js';
 
 export const HABITS: Record<HabitKey, { name: string; noun: string; verb: string; illegal: boolean; minAge: number; gain: number; usd: number }> = {
   alcohol: { name: 'Alcohol', noun: 'drinking', verb: 'have a drink', illegal: false, minAge: 16, gain: 5, usd: 900 },
@@ -43,6 +44,7 @@ function syncFlags(p: Person): void {
 /** One use. Returns a short sentence; may have consequences on the spot. */
 export function useHabit(s: GameState, p: Person, k: HabitKey, n = 1, quiet = false): string {
   const d = HABITS[k];
+  if (SUBSTANCE_HABITS.has(k) && !substancesOn(s)) return '';
   const h = habit(s, p, k);
   const rng = R(s);
   const before = habitLevel(h);
@@ -60,7 +62,7 @@ export function useHabit(s: GameState, p: Person, k: HabitKey, n = 1, quiet = fa
     case 'cannabis': ext(p, 'stress', -4); stat(p, 'happiness', 2); break;
     case 'stimulants': {
       stat(p, 'happiness', 5); stat(p, 'health', -3);
-      if (rng.chance(0.012 + h.dep / 1800)) {
+      if (hardOn(s) && rng.chance(0.012 + h.dep / 1800)) {
         stat(p, 'health', -28); ext(p, 'stress', 15);
         pay(s, p, -price(s, p.country, country(p.country).universalHealth ? 0 : 3500), 'Health', 'Emergency treatment');
         counter(s, 'overdoses');
@@ -213,6 +215,7 @@ export function habitsYearTick(s: GameState, p: Person): void {
   for (const k of HABIT_KEYS) {
     const h = p.habits?.[k];
     if (!h) continue;
+    if (SUBSTANCE_HABITS.has(k) && !substancesOn(s)) continue; // switched off: no cravings, bills or withdrawal
     const d = HABITS[k];
     const used = h.uses > 0;
     // cravings: skipping a year when you're hooked is hard

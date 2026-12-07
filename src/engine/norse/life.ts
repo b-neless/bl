@@ -14,8 +14,8 @@ import { snapshot } from '../chrono.js';
 import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
 import { cheatOn } from '../cheatflags.js';
-import { SHIFT_CARDS } from '../../content/shifts.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
+import { deckCards } from '../content.js';
 import {
   NORSE_START, MARK, norseKingIn, NORSE_CHRONICLE, NORSE_RAIDS, ALT_RAID_CARDS, MARKETS, CRAFTS, CRAFT_BY_ID, PRICES, REGIONS, SHIP_NAMES, type NorseRaid,
 } from '../../content/norse.js';
@@ -381,7 +381,7 @@ function startVoyage(s: GameState, p: Person, role: 'viking' | 'trader' | 'varan
   const raid = raidFor(s);
   if (role === 'viking' && !special) use(s, 'n_raid');
   if (role === 'trader') use(s, 'n_trade');
-  const pick = (deck: string, taken: string[]) => { const pool = SHIFT_CARDS.filter((c) => c.deck === deck && !taken.includes(c.id)); return pool.length ? rng.pick(pool).id : undefined; };
+  const pick = (deck: string, taken: string[]) => { const pool = deckCards(s, deck).filter((c) => !taken.includes(c.id)); return pool.length ? rng.pick(pool).id : undefined; };
   let decks: string[];
   let name: string;
   let where: string;

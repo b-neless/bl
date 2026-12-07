@@ -12,11 +12,11 @@ import { cheatOn } from '../cheatflags.js';
 import { survivesAll } from '../cheats.js';
 import { addFact } from '../worldtick.js';
 import { pickName, pickSurname } from '../people.js';
-import { SHIFT_CARDS } from '../../content/shifts.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
 import { CAMPAIGNS, ALT_CAMPAIGNS, CHRONICLE, kingIn, atWar, type Campaign, type ChronEffect } from '../../content/realm.js';
 import { CALENDAR } from '../../content/medieval.js';
 import { M, ext_, gain, household, awayDays, medDate, here, canSpend, passHours, type MedAction } from './life.js';
+import { deckCards } from '../content.js';
 
 export type WarRole = 'archer' | 'billman' | 'sutler' | 'knight';
 export interface MedWar {
@@ -92,7 +92,7 @@ function servedIn(s: GameState, id: string): boolean { return war(s).served.some
 
 // ------------------------------------------------------------ the campaign itself
 function pickCard(s: GameState, deck: string, taken: string[]): string | undefined {
-  const pool = SHIFT_CARDS.filter((c) => c.deck === deck && !taken.includes(c.id));
+  const pool = deckCards(s, deck).filter((c) => !taken.includes(c.id));
   return pool.length ? R(s).pick(pool).id : undefined;
 }
 

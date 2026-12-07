@@ -12,6 +12,7 @@ import { CRIMES, commitCrime, crimeLock } from './justice.js';
 import { FAME, fameLock, startFame, SPORTS, PARTIES } from './fame.js';
 import { country, COUNTRIES } from '../content/world.js';
 import { PETS } from '../content/catalog.js';
+import { SUBSTANCE_HABITS, substancesOn, OFF } from './content.js';
 
 export interface SubOption { id: string; label: string; detail?: string; locked?: string }
 export interface Activity {
@@ -31,6 +32,7 @@ const ok = (text: string, tone: Outcome['tone'] = 'good'): Outcome => ({ text, t
 /** Age and legality gates for vices. */
 const vice = (s: GameState, p: Person, k: HabitKey): string | undefined => {
   const d = HABITS[k];
+  if (SUBSTANCE_HABITS.has(k) && !substancesOn(s)) return OFF.substances;
   const age = ageOf(s, p);
   if (age < d.minAge) return 'You are too young.';
   if (k === 'alcohol' && age < Math.min(16, country(p.country).drinkAge) ) return 'You are too young.';

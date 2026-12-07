@@ -1625,6 +1625,13 @@ button.status-chip:hover { background: var(--bg3); }
 .fp-draft { position: absolute; pointer-events: none; border: 3px solid var(--mint-d); background: rgba(46, 158, 98, .18); }
 .fp-draft.bad { border-color: var(--tomato-d); background: rgba(217, 78, 60, .18); }
 .fp-check.bad { border: 2px solid var(--tomato-d); }
+/* content & maturity settings */
+.content-panel { display: flex; flex-direction: column; gap: 10px; grid-column: 1 / -1; }
+.content-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.content-block { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 16px; background: var(--bg3); }
+.content-block h4 { margin: 0; }
+.content-block .seg { flex-wrap: wrap; }
+.content-block .check { align-items: flex-start; }
 .ui-phone .ph-card .tr-stats span { background: #fff; border-color: #DCDCDC; }
 
 /* ---------- Medieval Life: the realm, the war, village office ---------- */

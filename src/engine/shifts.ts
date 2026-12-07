@@ -12,6 +12,7 @@ import { SHIFT_CARDS, shiftCard, decksFor, sportDeck, DECK_EMOJI, type Fx, type 
 import { endJob, jobTitle } from './career.js';
 import { CRIMES, convict } from './justice.js';
 import { addFact } from './worldtick.js';
+import { deckCards } from './content.js';
 
 export const SHIFTS_PER_YEAR = 6;
 export const MATCHES_PER_YEAR = 8;
@@ -105,7 +106,7 @@ function names(s: GameState, p: Person): Record<string, string> {
 function draw(s: GameState, decks: string[], level: number, n: number, ordered = false): string[] {
   const rng = R(s);
   const recent = new Set(s.shiftSeen ?? []);
-  const pool = (d: string) => SHIFT_CARDS.filter((c) => c.deck === d && (c.minLevel ?? 0) <= level);
+  const pool = (d: string) => deckCards(s, d).filter((c) => (c.minLevel ?? 0) <= level);
   if (ordered) return pool(decks[0]!).filter((c) => /^r\d/.test(c.id.split('.')[1]!)).map((c) => c.id);
   const main = pool(decks[0]!);
   const extra = decks.slice(1).flatMap(pool);

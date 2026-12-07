@@ -13,8 +13,8 @@ import { snapshot } from '../chrono.js';
 import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
 import { cheatOn } from '../cheatflags.js';
-import { SHIFT_CARDS } from '../../content/shifts.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
+import { deckCards } from '../content.js';
 import {
   HS, ROME_START, emperorIn, terrorYear, ROME_CHRONICLE, ROME_WARS, ALT_WAR_CARDS, LEGIONS, RANKS, RANK_PAY,
   TRADES, TRADE_BY_ID, HOMES, OFFICES, OFFICE_BY_ID, EQUES_CENSUS, SENATOR_CENSUS, GLADIATOR_STYLES, LUDI, type RomeWar,
@@ -402,7 +402,7 @@ function startLegionCampaign(s: GameState, p: Person): string {
   const w = warFor(s, r.legion!.province)!;
   const rng = R(s);
   use(s, 'r_campaign');
-  const pick = (deck: string, taken: string[]) => { const pool = SHIFT_CARDS.filter((c) => c.deck === deck && !taken.includes(c.id)); return pool.length ? rng.pick(pool).id : undefined; };
+  const pick = (deck: string, taken: string[]) => { const pool = deckCards(s, deck).filter((c) => !taken.includes(c.id)); return pool.length ? rng.pick(pool).id : undefined; };
   const cards: string[] = [];
   for (const d of ['leg_march', 'leg_camp', 'leg_named', 'leg_after']) { const id = d === 'leg_named' ? `leg_named.${w.card}` : pick(d, cards); if (id) cards.push(id); }
   const names = shiftNames(s, p);
@@ -468,7 +468,7 @@ function startBout(s: GameState, p: Person): string {
   names.opp = opp.name.toLowerCase();
   names.boss = 'your lanista';
   const cards: string[] = [];
-  for (const d of ['arena_r1', 'arena_r2', 'arena_r3']) { const pool = SHIFT_CARDS.filter((c) => c.deck === d); cards.push(rng.pick(pool).id); }
+  for (const d of ['arena_r1', 'arena_r2', 'arena_r3']) { const pool = deckCards(s, d); cards.push(rng.pick(pool).id); }
   s.shift = {
     kind: 'arena', track: 'arena', decks: ['arena_r1', 'arena_r2', 'arena_r3'], cards, step: 0, score: 0, ok: 0, perf: 0, earned: 0, names, notes: [],
     tier: Math.round(clamp((p.skills.gladiator ?? 15) + lu.wins * 3)),

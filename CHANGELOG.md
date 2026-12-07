@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.0 — 2026-12-07 — Content & maturity settings
+- **Content & maturity** in Settings (src/engine/content.ts): Family, Teen and Mature presets, and seven switches — gambling, crime, alcohol smoking & drugs, graphic violence, affairs & infidelity, hard life events, and the supernatural — for the life you’re playing (straight away) and for every new life in any era. The new-life dialog says which rating a life will start with.
+- **Every switch removes real content**: with alcohol, smoking and drugs off, those vices are locked, habits don’t form, old habits stop costing money and craving, “drinks with friends” becomes coffee, trips have no hangovers and the tabloids have no drink-or-drug scandals; with graphic violence off, the bloodiest war, arena, raid, combat and police scenes are found from their own wording and left out of the decks (no deck is ever emptied); with affairs off, there’s no affair storyline and no flirting with someone else behind your partner’s back; with hard life events off, there’s no playground bullying and no overdoses.
+- Illegal drugs now need both crime and drugs switched on. A test plays a Family life for seventy years and checks it never meets any of it.
+
 ## 0.19.0 — 2026-12-07 — Floor plans and building work
 - **Every home you own has a floor plan** (src/engine/build.ts, src/content/rooms.ts): a one-metre grid per floor, laid out from its rooms the first time you open it — hall, living room and kitchen downstairs, bedrooms and bathroom upstairs, a landing at the top of the stairs, the cellar in the basement. Flats can only change inside their walls; caravans and houseboats can’t be built on.
 - **The editor** (Build in the menu, or “Floor plan & building work” from Stuff): pick one of 26 room types, tap two corners to draw it, and see the size, the cost and whether the council has a say. Extensions into the garden, a new storey, digging a basement and anything on a listed castle need planning permission — which can be refused (neighbours object; the conservation officer says no). Rooms upstairs need something underneath; pools and conservatories go downstairs, wine cellars in the basement.

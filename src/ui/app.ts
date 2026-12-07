@@ -14,6 +14,7 @@ import { eventArt, medalSvg } from './art.js';
 import { eventTheme, classifyLine, MILESTONE_BIRTHDAYS } from './classify.js';
 import { rarityOf, rarityHex, rarityPct, RARITY_NAME, ACH_ICON } from './rarity.js';
 import { banner, celebrate, confettiFrom, haptic, pressFx } from './fx.js';
+import type { ContentPrefs } from '../engine/content.js';
 
 export type Theme = 'pine' | 'day' | 'oled' | 'contrast';
 export interface Settings {
@@ -33,6 +34,8 @@ export interface Settings {
   /** 'phone' = the phone-style interface (default since 0.5); 'dashboard' = the 0.3 layout */
   ui: 'phone' | 'dashboard';
   uiVersion: number;
+  /** Content settings that new lives start with (src/engine/content.ts). Unset: everything on. */
+  content?: ContentPrefs;
 }
 
 export const ACCENTS: [string, string, string][] = [ // name, colour, deep colour

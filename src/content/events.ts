@@ -7,6 +7,7 @@ import { makeNPC } from '../engine/people.js';
 import { adoptPet, myPets } from '../engine/pets.js';
 import { startDating, isRomantic } from '../engine/relationships.js';
 import { track } from './careers.js';
+import { affairsOn, hardOn } from '../engine/content.js';
 
 // ---------------------------------------------------------------- helpers
 type Fx = Partial<Record<StatKey | ExtKey, number>>;
@@ -63,7 +64,7 @@ export const EVENTS: EventDef[] = [
     ] },
 
   // ================================================================ childhood
-  { id: 'bully', title: 'Playground Bully', cat: 'school', min: 6, max: 14, cooldown: 4, weight: 4, when: inSchool,
+  { id: 'bully', title: 'Playground Bully', cat: 'school', min: 6, max: 14, cooldown: 4, weight: 4, when: (c) => hardOn(c.s) && inSchool(c),
     who: (c) => fresh(c, Math.max(5, c.age - 1), c.age + 1, 'classmate', 'classmate', 20),
     text: (c) => `${fullName(O(c))} has been picking on you at school and just snatched your lunch.`,
     choices: [
@@ -435,7 +436,7 @@ export const EVENTS: EventDef[] = [
       { label: 'I need more time', run: (c) => { delete c.p.flags.npcProposal; feel(c.s, O(c), c.p, -12, 0, 0, { t: 'turned down my proposal', w: -8 }); return `I told ${O(c).first} I needed more time. ${cap(heShe(O(c)))} was heartbroken.`; } },
       { label: 'No — and end it', run: (c) => { delete c.p.flags.npcProposal; c.p.rels[O(c).id]!.kind = 'ex'; if (O(c).rels[c.p.id]) O(c).rels[c.p.id]!.kind = 'ex'; delete c.p.partnerId; delete O(c).partnerId; return `I said no and ended the relationship with ${O(c).first}.`; } },
     ] },
-  { id: 'affair_suspicion', title: 'Late Nights', cat: 'love', min: 22, cooldown: 6, weight: 2, when: hasRel(['spouse', 'partner'], (c, o) => (o.rels[c.p.id]?.aff ?? 60) < 45),
+  { id: 'affair_suspicion', title: 'Late Nights', cat: 'love', min: 22, cooldown: 6, weight: 2, when: (c) => affairsOn(c.s) && hasRel(['spouse', 'partner'], (c2, o) => (o.rels[c2.p.id]?.aff ?? 60) < 45)(c),
     who: (c) => rel(c, ['spouse', 'partner'], (o) => (o.rels[c.p.id]?.aff ?? 60) < 45),
     text: (c) => `${O(c).first} has been coming home late and guarding ${hisHer(O(c))} phone.`,
     choices: [

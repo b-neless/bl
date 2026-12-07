@@ -330,8 +330,11 @@ export interface GameOptions {
   supernatural?: boolean;
   /** 'stable' disables general price inflation */
   economy?: 'realistic' | 'stable';
-  /** mature-content preference for crime storylines */
-  crimeDetail?: 'brief' | 'full';
+  /** Content settings (src/engine/content.ts). Undefined means on, as in earlier versions. */
+  substances?: boolean;
+  violence?: 'full' | 'mild';
+  affairs?: boolean;
+  hard?: boolean;
 }
 
 export interface DeathSummary {

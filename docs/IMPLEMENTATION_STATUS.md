@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.20.0 adds content & maturity settings (src/engine/content.ts, the Content & maturity panel in Settings, tests/content.test.ts, tests/ui/content.mjs): Family / Teen / Mature presets and seven switches, per life and for new lives, each gating real engine content. Not built yet: a PIN lock, rewritten (rather than removed) graphic text.
+
 > Version 0.19.0 adds floor plans and building work (src/engine/build.ts, src/content/rooms.ts, src/ui/screens/build.ts, tests/build.test.ts, tests/ui/build.mjs): a grid plan for every owned home, drawing rooms, planning permission, builders, conversions, demolition, basements, value and perks, and self-built houses on empty plots. Not built yet: furniture placement, doors and windows, property development for others.
 
 > Version 0.18.0 adds places below city level abroad (src/content/cityguides.ts, src/engine/trip.ts, src/ui/screens/trip.ts, tests/trip.test.ts, tests/ui/trip.mjs): every city has districts and sights (53 written guides, 482 real places), sights open and close in their real years, and trips are played day and evening, with market goods coming home as items. Not built yet: explorable rooms abroad, district-level emigration, transport within cities.
@@ -104,7 +106,7 @@ means it does not exist in this build.
 | Visual QA | Partial | Screenshot-checked at 1440×900, 1024×768, 390×844 and 2560×1080 in Chromium on Linux; not yet seen on a real Windows desktop or on physical phones |
 | Synthesised sound effects with 5 volume channels, optional ambient music | Done |
 | Save slots, autosave, duplicate, export/import, rolling backups, corruption recovery, versioned migration | Done |
-| Content toggles (gambling, crime) | Done |
+| Content settings (Family / Teen / Mature; gambling, crime, alcohol & drugs, graphic violence, affairs, hard life events, supernatural) | Done |
 | Localisation / multiple languages | Not yet |
 
 ## Content scale vs specification targets

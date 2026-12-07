@@ -23,6 +23,7 @@ import { challengesDialog } from './challenges.js';
 import { validateMod, EXAMPLE_MOD } from '../../engine/mods.js';
 import { rarityOf, rarityPct, RARITY_NAME, ACH_ICON } from '../rarity.js';
 import { confetti } from '../fx.js';
+import { RATINGS, CONTENT_LABELS, prefsOf, applyPrefs, ratingOf, type ContentPrefs, type Rating } from '../../engine/content.js';
 
 declare const BL_VERSION: string;
 const VERSION = typeof BL_VERSION === 'string' ? BL_VERSION : 'dev';
@@ -186,6 +187,7 @@ export function newLifeDialog(challenge?: ActiveChallenge): void {
       select('Start at age', [['0', 'Birth'], ['5', '5 — starting school'], ['18', '18 — adulthood'], ['30', '30']], (v) => { f.startAge = Number(v); }, '0')),
     h('div', { class: 'grid2' }, select('Mode', [['classic', 'Classic'], ['realistic', 'Realistic'], ['sandbox', 'Sandbox (editor on, no achievements)']], (v) => { f.mode = v; }, 'classic'),
       select('Difficulty', [['hard', 'Harsh — realistic (recommended)'], ['normal', 'Normal'], ['easy', 'Gentle']], (v) => { f.difficulty = v; }, 'hard')),
+    (() => { const r = ratingOf(app.settings.content ?? RATINGS.mature.prefs); return h('p', { class: 'muted small nl-content' }, `🛡️ Content: ${r === 'custom' ? 'Custom' : RATINGS[r].name} — ${r === 'custom' ? 'your own mix' : RATINGS[r].desc.charAt(0).toLowerCase() + RATINGS[r].desc.slice(1)} Change it in Settings → Content & maturity.`); })(),
     h('label', { class: 'field' }, 'Personality (up to 3, or leave blank for random)', traitBox),
     input('Seed (optional — same seed, same world)', 'seed', 'Random'),
     h('label', { class: 'check', title: 'Adds an optional vampire storyline. Realistic lives are unaffected when this is off.' }, h('input', { type: 'checkbox', onchange: (e: Event) => { f.supernatural = (e.target as HTMLInputElement).checked; refresh(); } }), 'Supernatural world (optional vampire storyline)'),
@@ -202,6 +204,8 @@ function hashSeed(t: string): number { let x = 7; for (const ch of t) x = (x * 3
 
 export function startGame(s: GameState): void {
   s.mods = [...app.activeMods];
+  // new lives start with the content settings chosen in Settings (the supernatural mode is chosen per life)
+  if (app.settings.content) { const keepGambling = s.opts.gambling; applyPrefs(s.opts, { ...app.settings.content, supernatural: undefined }); if (s.era === 'medieval') s.opts.gambling = keepGambling; }
   app.s = s;
   app.slot = newSlot();
   app.saveName = fullName(player(s));
@@ -332,12 +336,11 @@ function settingsBody(inGame: boolean): HTMLElement {
         range('Ambient music', st.volumes.music, (v) => { st.volumes.music = v; set('volumes', st.volumes); }),
         btn('Test sound', () => sfx('achievement'), { cls: 'small', icon: svg(I.sound) }))),
     h('div', { class: 'grid2', style: 'margin-top:14px' },
-      h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.gear, 'var(--teal-d)'), h('h3', null, 'Gameplay & content')),
+      h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.gear, 'var(--teal-d)'), h('h3', null, 'Gameplay')),
         check('Autosave after every change', st.autosave, (v) => set('autosave', v)),
-        s ? check('Gambling content (lottery, casino)', s.opts.gambling, (v) => { s.opts.gambling = v; app.render(); }) : h('p', { class: 'muted small' }, 'Content toggles are per-life — open them in game.'),
-        s ? check('Crime content', s.opts.crime, (v) => { s.opts.crime = v; app.render(); }) : null,
         s ? h('p', { class: 'muted small' }, `Mode: ${s.opts.mode} · Difficulty: ${s.opts.difficulty} · Seed: ${s.seed}`) : null,
         h('h4', null, 'Keyboard shortcuts'), h('table', { class: 'table keys' }, h('tbody', null, [['Space / Enter', 'Age up one year'], ['1–9', 'Pick a choice in a dialog'], ['Esc', 'Close dialog / go back'], ['Ctrl + S', 'Save'], ['Ctrl + K or /', 'Search everything'], ['Alt + 1…0', 'Jump between screens'], ['F1', 'Settings']].map(([k, v]) => h('tr', null, h('td', null, h('kbd', null, k!)), h('td', null, v!)))))),
+      contentPanel(),
       h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.save, 'var(--mint-d)'), h('h3', null, 'Data')),
         s ? h('div', { class: 'actions' }, btn('Save now', () => void saveNow(), { icon: svg(I.save), cls: 'small good' }), btn('Export this life', () => exportFile({ meta: { slot: app.slot, name: app.saveName, player: fullName(P()), age: ageOf(S(), P()), year: S().year, generation: S().generation, savedAt: Date.now(), version: S().v, alive: P().alive }, state: S() }), { icon: svg(I.download), cls: 'small' })) : null,
         btn('Reset preferences', () => confirmRisky('Reset all settings to their defaults?', () => { app.settings = structuredClone(DEFAULT_SETTINGS); applySettings(); persistSettings(); rerender(); }), { cls: 'small' }),
@@ -376,3 +379,24 @@ function modsPanel(): HTMLElement {
 }
 
 void eventArt;
+
+// ------------------------------------------------------------ content & maturity
+function contentPanel(): HTMLElement {
+  const s = app.s;
+  const rerender = () => app.render();
+  const block = (title: string, cur: ContentPrefs, set: (c: Partial<ContentPrefs>) => void, note: string) => {
+    const r = ratingOf(cur);
+    return h('div', { class: 'content-block' },
+      h('h4', null, title), h('p', { class: 'muted small' }, note),
+      h('div', { class: 'seg pa-seg' }, (Object.keys(RATINGS) as Rating[]).map((k) => h('button', { type: 'button', class: r === k ? 'on' : '', title: RATINGS[k].desc, onclick: () => { set({ ...RATINGS[k].prefs, supernatural: cur.supernatural }); rerender(); } }, RATINGS[k].name)), r === 'custom' ? h('button', { type: 'button', class: 'on', disabled: true }, 'Custom') : null),
+      h('p', { class: 'muted small' }, r === 'custom' ? 'Your own mix.' : RATINGS[r].desc),
+      (Object.keys(CONTENT_LABELS) as (keyof ContentPrefs)[]).filter((k) => k !== 'supernatural').map((k) => h('label', { class: 'check', title: CONTENT_LABELS[k][1] },
+        h('input', { type: 'checkbox', checked: k === 'violence' ? cur.violence === 'full' : !!cur[k], onchange: (e: Event) => { const v = (e.target as HTMLInputElement).checked; set(k === 'violence' ? { violence: v ? 'full' : 'mild' } : { [k]: v } as Partial<ContentPrefs>); rerender(); } }),
+        h('span', null, h('b', null, CONTENT_LABELS[k][0]), h('small', { class: 'muted', style: 'display:block' }, CONTENT_LABELS[k][1])))));
+  };
+  const defaults: ContentPrefs = app.settings.content ?? { ...RATINGS.mature.prefs };
+  return h('div', { class: 'panel content-panel' }, h('div', { class: 'panel-head' }, ti(I.shield, 'var(--teal-d)'), h('h3', null, 'Content & maturity')),
+    h('div', { class: 'content-wrap' },
+      s ? block('This life', prefsOf(s.opts), (c) => applyPrefs(s.opts, c), 'Changes take effect straight away.') : null,
+      block('New lives', defaults, (c) => { app.settings.content = { ...defaults, ...c }; persistSettings(); }, 'What every new life starts with, in any era.')));
+}
