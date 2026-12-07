@@ -1,0 +1,17 @@
+# Work plan agreed with the player (7 Dec 2026)
+
+Answers to the design questions:
+- UI: BitLife-style layout (life log in the middle, Occupation / Assets / [Age] / Relationships / Activities along the bottom, stat bars under it, money top right), original art and branding, centred phone-shaped column on PC. Keep every existing feature.
+- Difficulty: harsh and realistic by default.
+- Big systems wanted: phone & social media, playable jobs, days (not just years), and more eras later.
+- Phone apps: messages & calls, social feed (NPCs post about their real lives), video channel, dating app.
+- Playable jobs: doctor/nurse, lawyer/police, chef/shop/office, fighter/athlete — and "most of all jobs in game".
+- Time: Age Up stays; any year can optionally be lived day by day.
+- Daily realism: food/sleep/energy, weather & seasons, addiction & mental health, reputation that follows you.
+- Realism priorities: money pressure, body & health, consequences, relationships.
+
+Stages (each ends with tests, a build and delivery):
+1. BitLife-style redesign + polish pass + harsh default.            
+2. Phone: messages & calls, social feed, video channel, dating app.
+3. Playable jobs: shift framework for every career family + deep decks for the four named families.
+4. Live-a-day for modern life + needs, weather, addiction/mental health, reputation.
