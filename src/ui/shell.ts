@@ -284,7 +284,7 @@ export function updateShell(): void {
   sh.name.textContent = fullName(p);
   sh.nameM.textContent = fullName(p);
   const occ = occupation(s, p, age);
-  sh.sub.replaceChildren(svg(p.alive ? (p.job ? I.work : p.edu.current ? I.cap : I.user) : I.tomb), h('span', null, occ), h('span', null, '·'), s.era === 'medieval' ? null : h('span', { html: flagSvg(p.country, 16) }), h('span', null, p.city));
+  sh.sub.replaceChildren(svg(p.alive ? (p.job ? I.work : p.edu.current ? I.cap : I.user) : I.tomb), h('span', null, occ), h('span', null, '·'), h('span', { html: s.era === 'medieval' ? '' : flagSvg(p.country, 16) }), h('span', null, p.city));
   sh.subM.textContent = `${occ} · ${p.city}`;
   // gauges
   const fresh = sh.last.id !== p.id;
