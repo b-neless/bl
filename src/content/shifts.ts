@@ -1,0 +1,771 @@
+// Shift cards: the situations you handle when you do the job yourself.
+// {name} is a stranger (patient, customer, client, suspect), {co} a coworker,
+// {boss} your manager, {city} where you work. Effects are applied by
+// src/engine/shifts.ts; cash is in US dollars at US price levels.
+
+export type StatUse = 'smarts' | 'fitness' | 'looks' | 'confidence' | 'discipline' | 'skill' | 'none';
+export type CaseKind = 'suit' | 'inquiry' | 'ethics' | 'inspection' | 'complaint' | 'commendation' | 'review';
+export interface Fx {
+  perf?: number; st?: number; hap?: number; hp?: number; cash?: number; boss?: number; co?: number; karma?: number; skill?: number; fame?: number;
+  /** a counter on your record: saved, lost, arrests, wins, losses, sales, complaints… */
+  n?: string;
+  /** something that will be decided later (a lawsuit, an inquiry, a review) */
+  case?: CaseKind; sev?: number;
+  injury?: 'brokenarm' | 'brokenleg' | 'concussion' | 'sprain' | 'backpain';
+  /** match points (sport) */
+  pts?: number;
+  /** ends a fight on the spot */
+  ko?: 'win' | 'loss';
+}
+export interface ShiftChoice { label: string; use: StatUse; dc: number; ok: [string, Fx]; fail?: [string, Fx] }
+export interface ShiftCard { id: string; deck: string; title: string; text: string; minLevel?: number; choices: ShiftChoice[] }
+
+const ALL: ShiftCard[] = [];
+function c(deck: string, id: string, title: string, text: string, choices: ShiftChoice[], minLevel?: number): void {
+  ALL.push({ id: `${deck}.${id}`, deck, title, text, choices, ...(minLevel ? { minLevel } : {}) });
+}
+function ch(label: string, use: StatUse, dc: number, okT: string, ok: Fx, failT?: string, fail?: Fx): ShiftChoice {
+  return { label, use, dc, ok: [okT, ok], ...(failT ? { fail: [failT, fail ?? { perf: -3 }] as [string, Fx] } : {}) };
+}
+const safe = (label: string, t: string, fx: Fx) => ch(label, 'none', 0, t, fx);
+
+// ============================================================ MEDICINE (doctors, nurses, paramedics, midwives)
+c('med', 'triage', 'Triage', 'Three patients arrive at once: a feverish child, a man clutching his chest, and a woman with a deep cut on her arm.', [
+  ch('Chest pain first', 'smarts', 40, 'The ECG showed a heart attack in progress. Getting to him first saved his life.', { perf: 7, n: 'saved', hap: 4 }, 'You were right to prioritise him, but you misread the ECG and lost precious minutes.', { perf: -5, st: 6 }),
+  ch('The child first', 'smarts', 60, 'The fever was meningitis. Catching it early saved the child — and the man’s heart attack was caught just in time by a colleague.', { perf: 6, n: 'saved' }, 'The child just had a virus. Meanwhile the man in bay 3 deteriorated badly.', { perf: -8, st: 8, case: 'suit', sev: 0.4 }),
+  safe('Ask a senior to help triage', 'It took longer, but everyone was seen safely. Your senior noted you were cautious.', { perf: 1, boss: 1 }),
+]);
+c('med', 'dose', 'The Prescription', '{name}’s chart says 50 mg, but the handwriting is a mess — it could be 5 mg. The ward is slammed.', [
+  ch('Check with the prescriber', 'discipline', 30, 'It was 5 mg. A tenfold overdose avoided. The prescriber thanked you, a little embarrassed.', { perf: 6, karma: 2, skill: 2 }, 'You couldn’t get hold of anyone for an hour. {name} missed a dose.', { perf: -2, st: 4 }),
+  ch('Give 50 mg — it’s probably right', 'skill', 85, 'It really was 50 mg. You saved time, this once.', { perf: 1 }, 'It was 5 mg. {name} crashed and needed resuscitation. There will be an investigation.', { perf: -18, st: 15, hap: -10, case: 'suit', sev: 0.8, n: 'errors' }),
+]);
+c('med', 'abusive', 'Aggressive Patient', '{name} is drunk, bleeding from a head wound and screaming at the staff. He just threw a cup at {co}.', [
+  ch('Calm him down', 'confidence', 50, 'You got down to his level and talked him round. He let you stitch him up and even apologised.', { perf: 5, co: 4 }, 'He lashed out. You took a fist to the face before security arrived.', { hp: -6, st: 8, perf: 1 }),
+  safe('Call security first', 'Security restrained him and you treated him safely. Slower, but no one else got hurt.', { perf: 2 }),
+]);
+c('med', 'diagnose', 'The Puzzle', '{name}, 34, has had headaches, blurred vision and fatigue for weeks. Two doctors have already sent her home.', [
+  ch('Order a scan', 'smarts', 55, 'The scan showed a tumour pressing on the optic nerve. Caught early, it’s operable. She cried and hugged you.', { perf: 8, n: 'saved', hap: 6, skill: 3 }, 'The scan was clear and expensive. Your consultant asked why you wasted the budget.', { perf: -3, boss: -2 }),
+  ch('Bloods and observation', 'skill', 50, 'Her sodium was dangerously low — a rare hormone problem. A brilliant catch.', { perf: 7, skill: 3 }, 'Normal bloods. She was sent home again… and came back a week later much worse.', { perf: -6, case: 'suit', sev: 0.3 }),
+  safe('Send her home with painkillers', 'She left unhappy. You’ll never know what it was.', { perf: -2, karma: -2 }),
+]);
+c('med', 'arrest', 'Cardiac Arrest', 'Alarms blare in bay 6. {name} has gone into cardiac arrest and you are first on the scene.', [
+  ch('Lead the resuscitation', 'skill', 55, 'Twenty minutes of CPR and two shocks — and a pulse came back. The team looked at you differently afterwards.', { perf: 9, n: 'saved', hap: 8, skill: 3 }, 'You did everything right, but after forty minutes the team called it. It still stays with you.', { perf: 0, hap: -8, st: 10, n: 'lost' }),
+  ch('Start CPR and wait for the crash team', 'fitness', 35, 'You kept the blood flowing until the crash team took over. He made it.', { perf: 5, n: 'saved' }, 'Your arms gave out before the team arrived. He didn’t make it.', { perf: -3, hap: -10, st: 8, n: 'lost' }),
+]);
+c('med', 'family', 'Bad News', 'You have to tell {name}’s family that she won’t survive the night.', [
+  ch('Sit with them and explain gently', 'confidence', 40, 'They thanked you for your honesty and kindness. Her daughter wrote to the hospital about you.', { perf: 4, karma: 4, st: 4, case: 'commendation', sev: 0.2 }, 'You stumbled over the words. Her son shouted at you. You went home shaking.', { st: 10, hap: -5 }),
+  safe('Ask a nurse to do it', 'The nurse did it beautifully. You felt like a coward.', { hap: -3, co: -2 }),
+]);
+c('med', 'double', 'Double Shift', 'Two colleagues called in sick. {boss} asks if you can stay for another twelve hours.', [
+  ch('Stay', 'fitness', 45, 'You got through it on coffee and adrenaline. {boss} won’t forget it.', { perf: 6, boss: 5, st: 10, hp: -3, cash: 300 }, 'By hour twenty you made a careless mistake — caught by a colleague, thankfully. You were sent home.', { perf: -2, st: 14, hp: -5 }),
+  safe('Say no — you’re exhausted', '{boss} sighed but understood. You slept for eleven hours.', { boss: -3, st: -4 }),
+]);
+c('med', 'vip', 'The VIP', 'A local celebrity has come in with a minor injury and demands to skip the queue of thirty people.', [
+  ch('Treat him in turn', 'confidence', 35, 'He fumed, then waited like everyone else. The nurses gave you a round of applause.', { perf: 3, co: 4, karma: 2 }, 'He complained to management and posted about it online.', { perf: -4, case: 'complaint', sev: 0.3 }),
+  safe('See him first', 'He was charming and gave you a signed photo. The waiting room was not impressed.', { perf: 1, karma: -3, co: -3 }),
+]);
+c('med', 'needle', 'Needlestick', 'Rushing between patients, you jab yourself with a used needle.', [
+  ch('Report it and get tested', 'discipline', 20, 'You reported it immediately. Preventive treatment for a month — and the tests came back clear.', { st: 6, perf: 1 }, 'Weeks of anxiety waiting for results. Clear in the end, thank God.', { st: 14, hap: -6 }),
+  safe('Ignore it, you’re too busy', 'You never found out if it mattered. It keeps you awake sometimes.', { st: 8, hp: -2 }),
+]);
+c('med', 'student', 'The Student', 'A nervous medical student is shadowing you today and keeps getting in the way.', [
+  ch('Teach as you go', 'smarts', 35, 'By the end of the day she placed her first cannula. She said you were the best teacher she’d had.', { perf: 3, karma: 3, skill: 1 }, 'Teaching slowed you down and you fell behind all day.', { st: 6, perf: -1 }),
+  safe('Send her to the canteen', 'Peace and quiet. Her supervisor heard about it.', { perf: -1 }),
+]);
+c('med', 'surgery', 'Complication', 'Halfway through an operation, {name} starts bleeding heavily from somewhere you can’t see.', [
+  ch('Stay calm and find it', 'skill', 60, 'Steady hands. You found the bleeder and tied it off. The anaesthetist exhaled for the first time in ten minutes.', { perf: 10, n: 'saved', skill: 4 }, 'You found it, but too late. {name} needed six units of blood and a week in intensive care.', { perf: -8, st: 12, case: 'suit', sev: 0.5 }),
+  safe('Call for the consultant', 'The consultant scrubbed in and fixed it. Safe — though your confidence took a knock.', { perf: 2, boss: 1 }),
+], 2);
+c('med', 'lead', 'Running the Ward', 'You’re in charge tonight. A junior colleague asks you to sign off notes she clearly hasn’t written properly.', [
+  ch('Make her redo them', 'confidence', 40, 'She grumbled, then did them properly. A month later those notes protected her in a complaint.', { perf: 5, co: 2 }, 'She burst into tears and went home. You covered her patients alone.', { st: 10, co: -4 }),
+  safe('Sign them — it’s late', 'Nothing happened. This time.', { karma: -2, case: 'suit', sev: 0.15 }),
+], 2);
+c('med', 'home', 'House Call', 'You’re sent to an elderly man, {name}, who lives alone. His house is freezing and the fridge is empty.', [
+  ch('Arrange social care', 'discipline', 35, 'Three phone calls and a lot of persistence later, he has daily visits and meals. His neighbour called you a saint.', { perf: 3, karma: 5 }, 'The system bounced you between departments for hours. Nothing changed today.', { st: 6, hap: -3 }),
+  safe('Treat him and move on', 'You patched him up. You couldn’t stop thinking about the empty fridge.', { hap: -2 }),
+]);
+
+// ============================================================ POLICE (police, detectives, corrections, security)
+c('police', 'pursuit', 'Foot Pursuit', 'A man snatches a bag from {name} and sprints into an alley.', [
+  ch('Chase him', 'fitness', 50, 'You caught him over a fence and cuffed him. {name} got her bag back and cried with relief.', { perf: 6, n: 'arrests', hap: 4 }, 'He was faster. You twisted your ankle on the kerb.', { perf: -1, injury: 'sprain', hp: -4 }),
+  ch('Radio ahead and cut him off', 'smarts', 45, 'You knew the streets. He ran straight into your colleague’s arms.', { perf: 6, n: 'arrests', co: 3 }, 'He doubled back. Gone.', { perf: -2 }),
+]);
+c('police', 'domestic', 'Domestic Call', 'Screaming from a flat. A woman answers with a split lip and says everything is fine. A man looms behind her.', [
+  ch('Separate them and talk to her alone', 'confidence', 45, 'Away from him, she told you everything. He was arrested and she went to a refuge that night.', { perf: 7, n: 'arrests', karma: 5 }, 'She was too frightened to talk. You had to leave. You put in a safeguarding report.', { st: 8, hap: -5 }),
+  safe('Take her word and leave', 'Two weeks later you were called back to the same flat. It was much worse.', { karma: -6, hap: -8, st: 10, case: 'inquiry', sev: 0.3 }),
+]);
+c('police', 'force', 'Resisting Arrest', '{name} refuses to get in the car and shoves you hard. A crowd is filming on their phones.', [
+  ch('De-escalate', 'confidence', 50, 'You kept your voice low and your hands visible. He got in the car. The video online praised you.', { perf: 6, fame: 1, case: 'commendation', sev: 0.2 }, 'He kept fighting. You and your partner had to restrain him — by the book, but it looks ugly on video.', { perf: 0, st: 8 }),
+  ch('Take him down hard', 'fitness', 40, 'He hit the ground and stopped struggling. The video went viral — and not in a good way.', { perf: -4, n: 'arrests', case: 'inquiry', sev: 0.6, karma: -4 }, 'He was stronger than he looked. You both went down — you landed badly.', { injury: 'brokenarm', hp: -10, case: 'inquiry', sev: 0.4 }),
+]);
+c('police', 'bribe', 'The Envelope', 'You pull over a sports car doing 70 in a 30. The driver slides an envelope of cash across with his licence.', [
+  safe('Arrest him for bribery', 'He went white. Bribing an officer is a lot worse than speeding.', { perf: 6, n: 'arrests', karma: 6 }),
+  ch('Take it and let him go', 'smarts', 70, 'Nobody saw. The cash is in your pocket. So is the guilt.', { cash: 800, karma: -10 }, 'His dashcam recorded everything. Professional Standards want a word.', { cash: 800, karma: -10, case: 'inquiry', sev: 0.9 }),
+  safe('Hand it back and write the ticket', 'He took his ticket and his envelope and drove off, sulking.', { perf: 2, karma: 2 }),
+]);
+c('police', 'missing', 'Missing Child', 'A seven-year-old has gone missing from a park. The mother is hysterical.', [
+  ch('Organise a search grid', 'smarts', 45, 'Your grid found her in forty minutes, asleep in a play tunnel. The mother wouldn’t let go of you.', { perf: 8, karma: 4, hap: 8, case: 'commendation', sev: 0.3 }, 'Hours of searching. She was found at a friend’s house — she’d wandered off. Your grid hadn’t helped.', { perf: 1, st: 10 }),
+  ch('Check the CCTV', 'skill', 45, 'The cameras showed her following a dog towards the river. You got there just in time.', { perf: 9, n: 'saved', hap: 8 }, 'The footage was useless. Precious time lost.', { st: 8, perf: -1 }),
+]);
+c('police', 'interview', 'The Interview', 'Your suspect, {name}, sits back with folded arms. You have circumstantial evidence and twelve hours left to charge or release.', [
+  ch('Build rapport', 'confidence', 55, 'You talked football for an hour, then he talked. A full confession.', { perf: 9, n: 'arrests', skill: 3 }, '“No comment.” Twelve hours of it. He walked.', { perf: -4 }),
+  ch('Confront him with the evidence', 'smarts', 55, 'One detail he didn’t know you had broke his story wide open.', { perf: 8, n: 'arrests', skill: 2 }, 'His lawyer picked your evidence apart. Released without charge.', { perf: -4, boss: -2 }),
+  ch('Lean on him hard', 'none', 0, 'He confessed — but his lawyer is already talking about oppressive questioning.', { perf: 3, n: 'arrests', case: 'inquiry', sev: 0.4, karma: -3 }),
+], 1);
+c('police', 'crash', 'Road Traffic Collision', 'A car has hit a motorcyclist on a busy road. Traffic is backing up and the rider isn’t moving.', [
+  ch('First aid and close the road', 'skill', 40, 'You kept his airway clear until the paramedics arrived. They said you saved his life.', { perf: 6, n: 'saved', hap: 5 }, 'You did your best. He died before the ambulance came.', { hap: -10, st: 12, n: 'lost' }),
+]);
+c('police', 'protest', 'Protest Line', 'A protest outside the town hall is turning tense. Someone throws a bottle that smashes at your feet.', [
+  ch('Hold the line calmly', 'discipline', 45, 'You kept your nerve. The crowd cooled and dispersed peacefully.', { perf: 5, st: 6 }, 'You flinched and the line broke. It took an hour to restore order.', { perf: -3, st: 10, hp: -3 }),
+  ch('Grab the bottle thrower', 'fitness', 55, 'You pulled him out of the crowd cleanly. Arrested.', { perf: 4, n: 'arrests' }, 'The crowd surged. You took a beating before backup arrived.', { hp: -14, injury: 'concussion', st: 12 }),
+]);
+c('police', 'informant', 'The Informant', 'A small-time dealer, {name}, offers you the name of a major supplier — if you let him keep his own stash.', [
+  ch('Register him as an informant properly', 'discipline', 40, 'By the book. His tip led to the biggest drugs seizure in the city this year.', { perf: 10, n: 'arrests', boss: 4 }, 'The paperwork took weeks and he got cold feet.', { perf: 0 }),
+  safe('Do the deal off the books', 'The tip was gold — but now he has something on you.', { perf: 6, karma: -6, case: 'inquiry', sev: 0.5 }),
+  safe('Arrest him', 'One more small-timer off the streets. The supplier carries on.', { perf: 2, n: 'arrests' }),
+], 1);
+c('police', 'night', 'Night Patrol', 'A quiet night shift. Your partner {co} suggests parking up behind the supermarket for a nap.', [
+  safe('Keep patrolling', 'You spotted a break-in at a jeweller’s at 3 a.m. and caught them in the act.', { perf: 5, n: 'arrests', co: -1 }),
+  ch('Grab forty winks', 'smarts', 60, 'Nothing happened. You both felt human again.', { st: -6, co: 3 }, 'You missed a call. Control noticed you didn’t respond for half an hour.', { perf: -8, boss: -4, case: 'complaint', sev: 0.3 }),
+]);
+c('police', 'cover', 'Code of Silence', 'You saw {co} kick a handcuffed suspect. Now {co} wants you to back up the report that says the suspect fell.', [
+  safe('Report what you saw', 'Professional Standards took it seriously. Half the station stopped talking to you.', { karma: 8, co: -25, st: 12, perf: -2 }),
+  safe('Back up the story', 'The report went through. You know what you did.', { karma: -10, co: 8, case: 'inquiry', sev: 0.5 }),
+], 1);
+c('police', 'cell', 'Custody Suite', '{name} in cell 4 says he has diabetes and needs food, but he looks fine and has been abusive all night.', [
+  ch('Call the custody nurse', 'discipline', 20, 'His blood sugar was dangerously low. The nurse got to him just in time.', { perf: 6, n: 'saved' }, 'The nurse was busy for an hour, but he was all right.', { perf: 1 }),
+  safe('Ignore him till morning', 'He collapsed at 4 a.m. He survived — but there will be an inquiry.', { perf: -10, case: 'inquiry', sev: 0.7, karma: -5 }),
+]);
+c('police', 'raid', 'Dawn Raid', 'You’re first through the door on a drugs raid. A man inside is reaching for something under the sofa.', [
+  ch('Shout a clear warning', 'confidence', 45, 'He froze and raised his hands. It was a phone. Everyone went home safe.', { perf: 6, n: 'arrests' }, 'He kept reaching. You tackled him — it was a knife. A cut to your arm, but you got him.', { hp: -8, n: 'arrests', perf: 4 }),
+  ch('Tackle him', 'fitness', 50, 'You pinned him before he got to it. A loaded gun.', { perf: 8, n: 'arrests', case: 'commendation', sev: 0.3 }, 'You crashed into the coffee table. Broken ribs and a lot of embarrassment.', { hp: -12, injury: 'backpain', perf: -1 }),
+], 1);
+
+// ============================================================ LAW (lawyers, prosecutors, defenders, judges, paralegals)
+c('law', 'witness', 'Cross-Examination', 'The prosecution’s key witness, {name}, swears she saw your client at the scene. Her story is a little too rehearsed.', [
+  ch('Pick apart the timeline', 'smarts', 55, 'She couldn’t explain how she saw him at 9:15 when her own receipts put her across town. The jury noticed.', { perf: 9, n: 'wins', skill: 3 }, 'Her timeline held up. You looked like you were bullying an honest witness.', { perf: -5 }),
+  ch('Go after her credibility', 'confidence', 50, 'Her grudge against your client came tumbling out. Reasonable doubt.', { perf: 7, n: 'wins' }, 'The judge stopped you for badgering the witness. The jury was not impressed.', { perf: -6, boss: -2 }),
+  safe('No questions', 'Safe, but her testimony stands unchallenged.', { perf: -1 }),
+]);
+c('law', 'evidence', 'The Document', 'Late at night you find an email in discovery that would destroy your own client’s case. The other side hasn’t noticed it.', [
+  safe('Disclose it as required', 'Your client was furious. Your reputation for integrity grew.', { perf: -2, karma: 6, boss: 1 }),
+  ch('Bury it', 'smarts', 75, 'Nobody noticed. You won. You feel sick about it.', { perf: 6, n: 'wins', karma: -10 }, 'The other side found it. The judge referred you to the bar regulator.', { perf: -15, karma: -10, case: 'ethics', sev: 0.9 }),
+]);
+c('law', 'client', 'The Difficult Client', '{name}, your client, insists on testifying even though it will almost certainly sink his case.', [
+  ch('Talk him out of it', 'confidence', 45, 'After an hour he agreed. Your closing argument carried the day.', { perf: 6, n: 'wins' }, 'He testified anyway and fell apart under cross. You lost.', { perf: -3, n: 'losses' }),
+  ch('Prepare him properly', 'skill', 55, 'Two nights of preparation. He was calm, credible and convincing.', { perf: 8, n: 'wins', st: 6 }, 'He lost his temper on the stand.', { perf: -4, n: 'losses' }),
+]);
+c('law', 'settle', 'Settlement Offer', 'Opposing counsel offers a settlement worth about half what you think the case is worth. Trial is risky.', [
+  ch('Push for more', 'confidence', 55, 'They folded and doubled the offer. Your client called you a genius.', { perf: 8, cash: 400, n: 'wins' }, 'They withdrew the offer. Now you’re going to trial with a weak hand.', { perf: -5, st: 8 }),
+  safe('Advise your client to accept', 'A sensible result. Not glamorous, but your client sleeps at night.', { perf: 3 }),
+  ch('Go to trial', 'skill', 65, 'A full verdict in your client’s favour — triple the offer.', { perf: 12, n: 'wins', fame: 1, cash: 800 }, 'The jury found against you. Your client got nothing.', { perf: -8, n: 'losses', hap: -6 }),
+]);
+c('law', 'billing', 'Billable Hours', 'You’re 40 hours short of your billing target. {co} suggests “rounding up” a few timesheets.', [
+  safe('Bill honestly', 'You missed your target. The partners noticed. So did your conscience.', { perf: -3, karma: 3 }),
+  ch('Pad the hours', 'smarts', 60, 'Target met. Nobody checks. Yet.', { perf: 4, karma: -6 }, 'A client audit caught it. Disciplinary hearing.', { perf: -12, case: 'ethics', sev: 0.6 }),
+  ch('Work all weekend', 'fitness', 35, 'You hit the target honestly. You also missed your friend’s birthday.', { perf: 4, st: 8, hap: -3 }, 'You hit the target and then got ill for a week.', { perf: 2, st: 10, hp: -5 }),
+]);
+c('law', 'jury', 'Closing Argument', 'Everything comes down to your closing speech. The jury looks tired.', [
+  ch('Tell them a story', 'confidence', 50, 'You had two jurors in tears. Not guilty.', { perf: 10, n: 'wins', skill: 3 }, 'You rambled. You could see them glazing over.', { perf: -4, n: 'losses' }),
+  ch('Stick to the facts', 'smarts', 50, 'Clear, logical, devastating. They were out for under an hour.', { perf: 9, n: 'wins' }, 'Dry and forgettable. The prosecution’s emotion won.', { perf: -3, n: 'losses' }),
+]);
+c('law', 'pro_bono', 'Pro Bono', 'A family facing eviction can’t afford a lawyer. It would eat a week of your time.', [
+  ch('Take the case for free', 'skill', 45, 'You found a defect in the landlord’s notice. The family kept their home.', { karma: 8, hap: 6, perf: 1, st: 5 }, 'You lost. The family was evicted. You did everything you could.', { karma: 4, hap: -6 }),
+  safe('Refer them to legal aid', 'The waiting list was six months. You heard they lost the house.', { hap: -2 }),
+]);
+c('law', 'leak', 'The Journalist', 'A journalist calls asking about your high-profile client. A juicy quote would make your name.', [
+  safe('No comment', 'Professional and dull. Your client appreciated your discretion.', { perf: 2, boss: 1 }),
+  ch('Give a carefully worded statement', 'smarts', 60, 'Your statement led the evening news. Clients started calling.', { perf: 5, fame: 3 }, 'They twisted your words. The judge warned you about prejudicing the trial.', { perf: -8, case: 'ethics', sev: 0.4 }),
+]);
+c('law', 'judge', 'The Bench', 'As the judge, you must sentence {name}, a young first offender, for a serious burglary. The guidelines say prison.', [
+  ch('Follow the guidelines', 'none', 0, 'Prison. The victims’ family nodded. {name}’s mother sobbed in the gallery.', { perf: 3 }),
+  ch('Suspended sentence and rehabilitation', 'smarts', 50, 'Your reasoning was airtight. Two years later he wrote to thank you from his apprenticeship.', { perf: 4, karma: 5 }, 'The prosecution appealed and the newspapers called you soft on crime.', { perf: -6, fame: 1 }),
+]);
+c('law', 'research', 'Precedent Hunt', 'Your argument needs a precedent. It’s 11 p.m. and the brief is due at 9.', [
+  ch('Dig through old case law', 'smarts', 45, 'At 2 a.m. you found it: a 1974 ruling that fits perfectly. The partner was delighted.', { perf: 7, skill: 3, st: 6 }, 'Nothing. You filed a weaker brief at 8:59.', { perf: -3, st: 8 }),
+  safe('Ask {co} for help', '{co} knew exactly where to look. You owe them one.', { perf: 4, co: 3 }),
+]);
+c('law', 'conflict', 'Conflict of Interest', 'A lucrative new client turns out to be suing a company your firm already represents.', [
+  safe('Declare the conflict', 'The firm turned the client away. The partners respected your honesty.', { perf: 2, karma: 3 }),
+  safe('Keep quiet and take the case', 'The fees were great — until the other client found out.', { perf: 4, cash: 500, case: 'ethics', sev: 0.7 }),
+], 1);
+c('law', 'partner', 'Making Partner', 'The partners ask you to lead a bet-the-firm case for their biggest client.', [
+  ch('Lead from the front', 'skill', 60, 'You won. They’re talking about your name on the door.', { perf: 14, fame: 2, cash: 1500, n: 'wins' }, 'You lost, narrowly. The client moved to another firm.', { perf: -10, boss: -5, n: 'losses' }),
+  safe('Ask a senior partner to co-lead', 'A shared win. Safe, sensible, less glory.', { perf: 6, n: 'wins' }),
+], 2);
+
+// ============================================================ KITCHEN (chefs, bakers, line cooks)
+c('kitchen', 'rush', 'Dinner Rush', 'Eighty covers, two cooks down and a printer spitting out tickets faster than you can read them.', [
+  ch('Run the pass yourself', 'discipline', 50, 'You called every ticket like a conductor. Not one dish sent back.', { perf: 8, skill: 3, st: 8 }, 'Tickets got lost. Tables waited ninety minutes. The manager comped half the room.', { perf: -6, st: 12, boss: -3 }),
+  ch('Simplify the menu on the fly', 'smarts', 45, 'You cut it to the six dishes you could do perfectly. Smooth service.', { perf: 6 }, 'Customers were annoyed their dishes were “off”. Complaints piled up.', { perf: -3, case: 'complaint', sev: 0.3 }),
+]);
+c('kitchen', 'burn', 'Hot Pan', 'Rushing, you grab a pan handle that’s been in the oven.', [
+  ch('Keep cooking through it', 'fitness', 50, 'You ran your hand under cold water for ten seconds and finished the service. Kitchen legend.', { perf: 3, hp: -4 }, 'The burn blistered badly. You had to go to A&E mid-service.', { hp: -10, perf: -2 }),
+  safe('Stop and treat it properly', 'Twenty minutes under cold water. It hurt, but it healed.', { hp: -2, perf: -1 }),
+]);
+c('kitchen', 'critic', 'The Critic', 'Word from the front: the city’s most feared food critic is at table 9.', [
+  ch('Cook her something special', 'skill', 60, 'Off-menu, from the heart. Her review called it “the best plate in {city}.”', { perf: 10, fame: 3, case: 'review', sev: 0.9 }, 'Trying too hard. She called it “fussy and confused.”', { perf: -6, case: 'review', sev: 0.2 }),
+  ch('Stick to the menu, perfectly', 'discipline', 45, 'Flawless execution of the classics. A solid four stars.', { perf: 7, case: 'review', sev: 0.7 }, 'A tiny slip — overcooked fish. Three stars and a sharp line about it.', { perf: -3, case: 'review', sev: 0.4 }),
+]);
+c('kitchen', 'hygiene', 'The Walk-In', 'The walk-in fridge is reading 9°C. It’s been like that since the morning. There’s £2,000 of meat and dairy inside.', [
+  safe('Bin anything at risk', 'Expensive, but right. {boss} grumbled about the cost.', { perf: 1, boss: -2, karma: 3 }),
+  ch('Use it today — it’s probably fine', 'skill', 75, 'Nobody got sick. You got away with it.', { perf: 2 }, 'Six customers came down with food poisoning. The council is sending an inspector.', { perf: -14, case: 'inspection', sev: 0.8, karma: -5 }),
+]);
+c('kitchen', 'allergy', 'Allergy Ticket', 'A ticket says “severe nut allergy” — but the dish’s sauce is made with almond butter.', [
+  ch('Make a separate nut-free sauce', 'skill', 35, 'You made a new sauce from scratch in eight minutes. The guest never knew how close it was.', { perf: 5, karma: 2 }, 'It took twenty minutes. The table was furious about the wait, but safe.', { perf: -1 }),
+  safe('Tell the waiter to warn them', 'The guest ordered something else. Sensible.', { perf: 2 }),
+  ch('Scrape off the sauce and send it', 'none', 0, 'The guest went into anaphylactic shock. An ambulance came. Lawyers will follow.', { perf: -20, st: 16, case: 'suit', sev: 0.9, karma: -8 }),
+]);
+c('kitchen', 'newdish', 'Special of the Day', '{boss} wants a new special on tonight’s menu.', [
+  ch('Try something bold', 'skill', 55, 'It sold out by 8 p.m. It’s on the permanent menu now.', { perf: 8, skill: 4, hap: 5 }, 'Three plates came back. One customer asked what it was meant to be.', { perf: -4, hap: -3 }),
+  safe('Do a safe classic', 'It sold fine. Nobody mentioned it.', { perf: 2 }),
+]);
+c('kitchen', 'fight', 'Kitchen Brawl', 'Two cooks start screaming at each other over a missing knife. One picks up a cleaver.', [
+  ch('Step between them', 'confidence', 50, 'One word from you and they backed off. Respect.', { perf: 5, co: 4 }, 'You got shoved into the fryer station. A nasty burn.', { hp: -8, st: 10 }),
+  safe('Call {boss}', 'The manager sent one home. Service carried on, a cook down.', { perf: 1 }),
+]);
+c('kitchen', 'inspector', 'Surprise Inspection', 'A health inspector walks in unannounced at the start of lunch service.', [
+  ch('Show her round confidently', 'discipline', 45, 'Clean, labelled and logged. Five stars on the door.', { perf: 8, boss: 3 }, 'She found an unlabelled tub and grime behind the oven. A lower rating.', { perf: -6, case: 'inspection', sev: 0.4 }),
+]);
+c('kitchen', 'waste', 'Leftovers', 'At closing there are trays of perfectly good food going in the bin. A homeless shelter is two streets away.', [
+  safe('Take it to the shelter', 'They were overjoyed. You do it every week now.', { karma: 6, hap: 4, st: -2 }),
+  safe('Take some home', 'Dinner sorted for three days.', { cash: 30, karma: -1 }),
+  safe('Bin it — rules are rules', 'Rules are rules.', {}),
+]);
+c('kitchen', 'grill', 'The Steak', 'A customer sends back a steak for the third time: “It’s still not medium-rare.” It is.', [
+  ch('Go out and talk to him', 'confidence', 50, 'You explained the cut and cooked one at his table side. He left a huge tip and a glowing review.', { perf: 5, cash: 60 }, 'He shouted at you in front of the whole restaurant.', { st: 8, hap: -4, case: 'complaint', sev: 0.3 }),
+  safe('Cook another one, well done', 'He ate it happily. Your soul died a little.', { perf: 1 }),
+]);
+c('kitchen', 'headchef', 'Running the Kitchen', 'As head chef, your food costs are 8% over budget. The owner wants them down by next month.', [
+  ch('Renegotiate with suppliers', 'smarts', 50, 'Better prices and better produce. Margins up, quality up.', { perf: 9, boss: 4 }, 'Your main supplier walked away. You had to scramble.', { perf: -5, st: 10 }),
+  safe('Shrink the portions', 'Margins up. Reviews mention “stingy portions”.', { perf: 3, case: 'review', sev: 0.35 }),
+], 2);
+c('kitchen', 'bake', 'Wedding Cake', 'A five-tier wedding cake has to be delivered across town in an hour. It’s 30°C outside.', [
+  ch('Drive it yourself, carefully', 'discipline', 50, 'Not a crumb out of place. The bride cried. Five-star review.', { perf: 7, cash: 80 }, 'A speed bump. Tier four slid. You patched it in the car park with a palette knife.', { perf: -3, st: 10 }),
+]);
+
+// ============================================================ SHOP (retail, grocers, cashiers, cinema)
+c('shop', 'thief', 'Shoplifter', 'You see a teenager slip a bottle of perfume into his jacket.', [
+  ch('Stop him at the door', 'confidence', 45, 'He handed it over without a fuss. {boss} was pleased.', { perf: 5, n: 'stops' }, 'He shoved past you and ran. You fell into a display.', { hp: -3, perf: -1 }),
+  safe('Tell security', 'Security caught him outside. Procedure followed.', { perf: 3 }),
+  safe('Pretend you didn’t see', 'Stock check is going to be short. Again.', { perf: -2, karma: -1 }),
+]);
+c('shop', 'angry', 'The Angry Customer', '{name} wants a refund on a clearly used blender with no receipt. She’s getting louder.', [
+  ch('Stay calm and explain the policy', 'confidence', 45, 'She calmed down and took store credit. The queue behind her applauded quietly.', { perf: 5 }, 'She demanded your manager and wrote a complaint.', { perf: -3, case: 'complaint', sev: 0.3 }),
+  safe('Just give her the refund', 'She left happy. Your till will be short at cashing up.', { perf: -1, boss: -2 }),
+  ch('Call {boss}', 'none', 0, '{boss} handled it — and asked why you couldn’t.', { perf: -1 }),
+]);
+c('shop', 'till', 'Cashing Up', 'Your till is £40 short at the end of the day. You have no idea why.', [
+  ch('Recount everything', 'discipline', 40, 'A £50 note stuck to the back of the drawer. Balanced.', { perf: 3 }, 'Still short. It goes on your record.', { perf: -4, boss: -2 }),
+  safe('Cover it from your own pocket', 'Problem gone. Your wallet is lighter.', { cash: -40 }),
+]);
+c('shop', 'sale', 'The Big Sale', 'A couple is browsing the most expensive item in the shop but can’t decide.', [
+  ch('Make the pitch', 'confidence', 50, 'They bought it — plus the extended warranty. Commission!', { perf: 6, cash: 70, n: 'sales' }, 'You pushed too hard. They left.', { perf: -1 }),
+  ch('Know your product inside out', 'smarts', 45, 'Your knowledge won them over. Sold.', { perf: 6, cash: 70, n: 'sales', skill: 2 }, 'They asked a question you couldn’t answer.', { perf: -1 }),
+  safe('Leave them to it', 'They said they’d think about it.', {}),
+]);
+c('shop', 'blackfriday', 'Black Friday', 'The doors open in two minutes. Three hundred people are pressed against the glass.', [
+  ch('Manage the queue', 'confidence', 50, 'Orderly, safe and a record day of sales.', { perf: 8, st: 8, n: 'sales' }, 'A stampede. Someone got hurt. Chaos.', { perf: -6, st: 14, hp: -4 }),
+  ch('Work the tills flat out', 'fitness', 45, 'Twelve hours on your feet. You sold a mountain.', { perf: 6, st: 10, hp: -2 }, 'You were dead on your feet by noon and kept making mistakes.', { perf: -2, st: 12 }),
+]);
+c('shop', 'stock', 'Stock Room', '{boss} wants the whole delivery unpacked and on the shelves before opening.', [
+  ch('Graft hard', 'fitness', 40, 'Done with ten minutes to spare.', { perf: 5, boss: 3 }, 'You pulled your back lifting a box.', { injury: 'backpain', hp: -6 }),
+  safe('Do what you can', 'Half done. {boss} wasn’t thrilled.', { perf: -1, boss: -1 }),
+]);
+c('shop', 'mystery', 'Mystery Shopper', 'A customer is asking unusually specific questions and keeps glancing at a notebook.', [
+  ch('Give perfect service', 'discipline', 40, 'It was a mystery shopper — you scored 100%. Employee of the month.', { perf: 8, case: 'commendation', sev: 0.15 }, 'You forgot to offer the loyalty card. 70%.', { perf: -2 }),
+]);
+c('shop', 'elderly', 'Lost Customer', 'An elderly man, {name}, is confused and can’t remember where he lives.', [
+  ch('Look after him', 'smarts', 30, 'You found an address in his wallet and called his daughter. She came and thanked you in tears.', { karma: 6, hap: 4, perf: 1 }, 'It took two hours and the police, but he got home safely.', { karma: 4, perf: -1 }),
+  safe('Call the police', 'The police took him home. Good outcome.', { karma: 2 }),
+]);
+c('shop', 'discount', 'Staff Discount', '{co} keeps giving their mates the staff discount at the till.', [
+  safe('Report it', '{co} got a final warning and won’t look at you.', { perf: 2, co: -12, karma: 1 }),
+  safe('Have a quiet word', '{co} stopped. Mostly.', { co: -2 }),
+  safe('Ignore it', 'An audit caught it a month later. Your name came up too.', { perf: -4 }),
+]);
+c('shop', 'opening', 'Opening Up', 'You’ve been trusted with the keys. You arrive and the shutter has been forced open.', [
+  ch('Check inside carefully', 'confidence', 40, 'They were gone. You called the police and preserved the scene. {boss} was impressed.', { perf: 5, boss: 3 }, 'Someone was still inside. They pushed past you and ran.', { st: 12, hp: -4 }),
+  safe('Wait outside for the police', 'Sensible. The police praised you for not going in.', { perf: 3 }),
+]);
+c('shop', 'manager', 'Rota Trouble', 'As manager, you have to cut 20 staff hours this week. Everyone needs the money.', [
+  ch('Spread the cuts fairly', 'smarts', 40, 'Nobody was happy, but nobody felt singled out.', { perf: 4, co: 1 }, 'Your spreadsheet was a mess. Two people were left with no shifts at all.', { perf: -3, co: -6 }),
+  safe('Cut the newest staff', 'Quick and simple. Morale dipped.', { perf: 2, co: -3, karma: -2 }),
+], 2);
+c('shop', 'phone', 'Phone Scam', 'A caller claiming to be head office asks you to buy £500 of gift cards from the till “for an audit”.', [
+  ch('Verify it first', 'smarts', 30, 'Head office had never heard of it. You avoided a classic scam.', { perf: 5 }, 'You couldn’t get through to anyone, so you refused. Correctly, as it turned out.', { perf: 2 }),
+  safe('Do as they say', 'It was a scam. £500 gone from the till.', { perf: -12, boss: -8, case: 'complaint', sev: 0.5 }),
+]);
+
+// ============================================================ OFFICE (business, finance, government, desk jobs)
+c('office', 'deadline', 'The Deadline', 'A major report is due at 5 p.m. It’s 1 p.m. and it’s half written.', [
+  ch('Focus mode — phone off', 'discipline', 50, 'Finished at 4:52. It was good, too.', { perf: 6, skill: 2 }, 'You missed it by an hour. {boss} was not happy.', { perf: -5, boss: -3, st: 8 }),
+  ch('Ask for an extension', 'confidence', 40, '{boss} gave you until tomorrow. You nailed it.', { perf: 3 }, '{boss} said no — and asked why you’d left it so late.', { perf: -3, st: 6 }),
+]);
+c('office', 'replyall', 'Reply All', 'You just sent a sarcastic comment about {boss} to {co}… except you hit Reply All. To 200 people.', [
+  ch('Own it with a graceful apology', 'confidence', 50, 'Your apology was so funny and humble that {boss} laughed it off.', { perf: 1, boss: -1 }, 'The apology made it worse. HR wants a meeting.', { perf: -8, boss: -12, st: 10 }),
+  ch('Try to recall the email', 'smarts', 75, 'It recalled before most people opened it. Lucky.', { st: 6 }, 'The recall notice just made everyone open it.', { perf: -6, boss: -10, st: 10 }),
+]);
+c('office', 'meeting', 'The Pitch Meeting', 'You’re presenting your idea to the directors. {co} has been quietly taking credit for your work.', [
+  ch('Present with confidence', 'confidence', 50, 'The directors loved it. Your name is on it now — clearly.', { perf: 8, co: -2, skill: 2 }, 'You froze on slide four. {co} jumped in and “saved” it.', { perf: -4, hap: -4 }),
+  ch('Win them with data', 'smarts', 50, 'Every question answered. Approved on the spot.', { perf: 8 }, 'A director found a hole in your numbers.', { perf: -4 }),
+]);
+c('office', 'expenses', 'Expenses', 'You could claim last weekend’s family dinner as a “client meeting”. Everyone does it.', [
+  safe('Don’t', 'Honest. Slightly poorer.', { karma: 2 }),
+  ch('Claim it', 'smarts', 65, 'Approved. Nobody checks.', { cash: 150, karma: -4 }, 'Finance flagged it. A formal warning on your file.', { cash: 0, perf: -10, karma: -4, boss: -4 }),
+]);
+c('office', 'mistake', 'The Spreadsheet', 'You spot an error in last month’s figures — your error. It overstated profit by a lot.', [
+  safe('Flag it immediately', 'Painful conversation. {boss} respected the honesty and the fix.', { perf: -2, boss: 2, karma: 4 }),
+  ch('Quietly fix it in this month’s numbers', 'smarts', 70, 'It washed through. Nobody noticed.', { karma: -4 }, 'The auditors noticed. Serious questions were asked.', { perf: -14, boss: -8, case: 'complaint', sev: 0.6 }),
+]);
+c('office', 'newbie', 'The New Starter', 'A nervous new graduate has been put next to you and has no idea what they’re doing.', [
+  ch('Take them under your wing', 'smarts', 30, 'A month later they’re flying — and they tell everyone you’re why.', { perf: 3, co: 6, karma: 3 }, 'Training them put you behind on your own work.', { st: 6 }),
+  safe('Leave them to sink or swim', 'They sank. {boss} asked why nobody helped.', { perf: -1 }),
+]);
+c('office', 'politics', 'Office Politics', '{co} is spreading rumours that you’re after {boss}’s job.', [
+  ch('Confront {co} privately', 'confidence', 50, 'They backed down, embarrassed. Rumours stopped.', { co: -4, perf: 1 }, 'It turned into a shouting match. Now HR is involved.', { co: -10, perf: -4, st: 8 }),
+  ch('Win {boss} over directly', 'smarts', 45, 'You talked to {boss} first. Your loyalty was never in doubt.', { boss: 6, perf: 2 }, '{boss} started treating you with suspicion.', { boss: -6 }),
+  safe('Rise above it', 'It blew over eventually.', { st: 4 }),
+]);
+c('office', 'client', 'Client Call', 'A major client is threatening to leave over a billing mistake that wasn’t your fault.', [
+  ch('Turn it around', 'confidence', 55, 'By the end of the call they were signing a bigger contract.', { perf: 9, cash: 300, n: 'sales' }, 'They left. {boss} wants to know what happened.', { perf: -6 }),
+  ch('Dig into the numbers', 'smarts', 45, 'You found the mistake and fixed it within the hour. Client saved.', { perf: 6 }, 'You couldn’t untangle it in time.', { perf: -3 }),
+]);
+c('office', 'overtime', 'Friday at Six', '{boss} drops a “quick task” on your desk at 5:55 on a Friday.', [
+  ch('Do it tonight', 'discipline', 30, 'Done by eight. {boss} noticed on Monday.', { perf: 4, boss: 3, st: 4, hap: -2 }, 'Done by eleven. It wasn’t that quick.', { perf: 3, st: 8, hap: -4 }),
+  safe('Leave it till Monday', 'Your weekend was yours. {boss}’s face on Monday was not.', { boss: -3, st: -3 }),
+]);
+c('office', 'leak', 'Confidential', 'You find a confidential document on the printer: layoffs, and {co}’s name is on the list.', [
+  safe('Put it in {boss}’s tray', 'Professional. {co} found out the hard way a week later.', { perf: 1 }),
+  safe('Warn {co} quietly', '{co} started job-hunting early and left on their own terms. If anyone finds out…', { co: 15, karma: 3, case: 'complaint', sev: 0.3 }),
+]);
+c('office', 'interview', 'Hiring Panel', 'You’re on an interview panel. Your friend’s child is one of the candidates — and not the best one.', [
+  safe('Score fairly', 'The best candidate got the job. Your friend is a bit cool with you now.', { karma: 4, perf: 2 }),
+  safe('Give them a boost', 'They got the job. They’re struggling.', { karma: -4, perf: -3 }),
+], 1);
+c('office', 'budget', 'Budget Cuts', 'You manage a team and must cut 15% of your budget.', [
+  ch('Find savings without layoffs', 'smarts', 55, 'You renegotiated contracts and cut waste. Nobody lost their job.', { perf: 10, co: 5 }, 'You couldn’t make the numbers work. Two people had to go.', { perf: -2, co: -6, hap: -5 }),
+  safe('Lay off the weakest performers', 'Numbers met. The team is quieter now.', { perf: 4, co: -4, karma: -2 }),
+], 2);
+
+// ============================================================ TECH
+c('tech', 'outage', 'Production Is Down', 'At 2 a.m. your phone explodes: the site is down and every minute costs thousands.', [
+  ch('Debug it live', 'skill', 55, 'A bad config push. Rolled back in 14 minutes. The CTO sent you a thank-you.', { perf: 9, skill: 3, st: 8 }, 'Three hours of panic. Someone else found it.', { perf: -4, st: 12 }),
+  safe('Wake up the senior engineer', 'Fixed in an hour. You learned a lot watching.', { perf: 1, skill: 2 }),
+]);
+c('tech', 'review', 'Code Review', '{co} submitted code with an obvious security hole. They’re senior to you.', [
+  ch('Flag it diplomatically', 'confidence', 40, 'They thanked you and fixed it. Respect earned.', { perf: 5, co: 3 }, 'They took it personally.', { co: -6, perf: 2 }),
+  safe('Approve it', 'It shipped. Six months later it was exploited.', { perf: -8, karma: -3 }),
+]);
+c('tech', 'estimate', 'How Long Will It Take?', '{boss} wants a feature by Friday. It’s at least two weeks of work.', [
+  ch('Push back with a realistic plan', 'confidence', 45, '{boss} agreed to cut scope. Shipped on time.', { perf: 6 }, '{boss} insisted. You worked nights and still missed it.', { perf: -3, st: 12 }),
+  ch('Crunch and make it happen', 'fitness', 55, 'You did it. Barely. With bugs.', { perf: 4, st: 14, hp: -3 }, 'Burnt out and late.', { perf: -4, st: 16, hp: -4 }),
+]);
+c('tech', 'ai', 'Shortcut', 'You could paste the company’s private code into an online tool to finish faster.', [
+  safe('Don’t', 'Slower, but safe.', { perf: 1 }),
+  ch('Do it', 'smarts', 70, 'Done in an hour. Nobody knows.', { perf: 3, karma: -2 }, 'Security flagged the data leak. Disciplinary.', { perf: -12, boss: -6 }),
+]);
+c('tech', 'hack', 'Hackathon', 'There’s a 24-hour company hackathon. The prize is a trip and a lot of visibility.', [
+  ch('Build something ambitious', 'skill', 60, 'Your team won. The CEO wants it in the product.', { perf: 10, fame: 1, skill: 4, cash: 500 }, 'It didn’t work in the demo. Fun though.', { st: 6, skill: 2 }),
+  safe('Skip it', 'A quiet weekend.', { st: -4 }),
+]);
+c('tech', 'user', 'The Angry User', 'A user emails your personal address, furious that the update deleted their files.', [
+  ch('Help them recover the files', 'skill', 45, 'You found the backup. They wrote a glowing review.', { perf: 4, karma: 3 }, 'The files were gone for good.', { perf: -1, hap: -3 }),
+  safe('Forward it to support', 'Support handled it. Eventually.', {}),
+]);
+
+// ============================================================ TRADES
+c('trades', 'quote', 'The Quote', 'A homeowner wants a quote for a job that’s bigger than it looks.', [
+  ch('Quote honestly, with contingency', 'smarts', 40, 'They accepted. When the hidden damage turned up, you were covered.', { perf: 5, cash: 200 }, 'You under-quoted. You lost money on the job.', { cash: -150, st: 6 }),
+  safe('Quote low to win it', 'You won the job and lost your shirt on it.', { cash: -250, st: 8 }),
+]);
+c('trades', 'ladder', 'High Work', 'The job is two storeys up. The scaffolding hasn’t arrived; there’s only an old ladder.', [
+  safe('Wait for the scaffolding', 'Lost half a day. Kept both legs.', { perf: -1 }),
+  ch('Use the ladder', 'fitness', 55, 'Done by lunch.', { perf: 4 }, 'The ladder slipped. You fell.', { injury: 'brokenleg', hp: -20, perf: -4, st: 10 }),
+]);
+c('trades', 'customer', 'Cash in Hand', 'The customer offers you 20% extra if you’ll take cash and skip the invoice.', [
+  safe('Invoice it properly', 'Legit. The tax office will never bother you.', { karma: 2 }),
+  ch('Take the cash', 'smarts', 60, 'Extra in your pocket.', { cash: 250, karma: -3 }, 'Tax inspection. Fine plus back tax.', { cash: -600, karma: -3, st: 10 }),
+]);
+c('trades', 'fault', 'Hidden Fault', 'Halfway through, you find dangerous old wiring that isn’t part of the job.', [
+  safe('Tell the customer and make it safe', 'They were grateful. Paid extra, too.', { perf: 4, cash: 150, karma: 3 }),
+  safe('Not my job — carry on', 'Six months later there was a fire. Your name was on the paperwork.', { karma: -5, case: 'suit', sev: 0.5 }),
+]);
+c('trades', 'apprentice', 'The Apprentice', 'Your apprentice, {co}, keeps cutting corners when you’re not looking.', [
+  ch('Teach them properly', 'discipline', 40, 'Two months of patience. They’re turning into a proper tradesperson.', { perf: 3, co: 6 }, 'They didn’t listen. You redid half their work.', { st: 6 }),
+  safe('Let them go', 'Quicker on your own.', { co: -10 }),
+]);
+c('trades', 'tough', 'The Tough Job', 'A job that should take a day turns into a nightmare of seized bolts and rotten timber.', [
+  ch('Graft through it', 'fitness', 50, 'Twelve hours later, it’s done and it’s good.', { perf: 5, skill: 3, st: 6 }, 'You put your back out.', { injury: 'backpain', hp: -6 }),
+  ch('Think it through', 'skill', 45, 'A clever workaround saved hours.', { perf: 6, skill: 3 }, 'Your workaround didn’t work.', { perf: -2, st: 6 }),
+]);
+
+// ============================================================ TRANSPORT
+c('transport', 'weather', 'Bad Weather', 'Heavy fog rolls in halfway through your route.', [
+  ch('Carry on carefully', 'discipline', 45, 'Slow and steady. Everyone arrived safe.', { perf: 4 }, 'A near miss shook you badly.', { st: 12 }),
+  safe('Stop and wait it out', 'An hour late, but safe. Dispatch grumbled.', { perf: -1 }),
+]);
+c('transport', 'passenger', 'The Passenger', 'A drunk passenger is harassing a young woman.', [
+  ch('Intervene', 'confidence', 50, 'He backed down and got off at the next stop. She thanked you.', { karma: 5, perf: 3 }, 'He turned on you.', { hp: -6, st: 10 }),
+  safe('Call the police', 'They met you at the next stop.', { perf: 2, karma: 2 }),
+]);
+c('transport', 'tired', 'Long Haul', 'You’re hours over your safe driving time and you can feel your eyes closing.', [
+  safe('Stop and rest', 'Late delivery. You’re alive.', { perf: -2, st: -2 }),
+  ch('Push on', 'fitness', 65, 'You made it. Barely.', { perf: 3 }, 'You drifted off for a second and clipped a barrier.', { perf: -12, hp: -10, case: 'suit', sev: 0.4 }),
+]);
+c('transport', 'shortcut', 'The Shortcut', 'Traffic is gridlocked. A back road would save forty minutes but it’s not on your approved route.', [
+  ch('Take it', 'smarts', 50, 'Clear road. Back on schedule.', { perf: 4 }, 'Low bridge. You had to reverse half a mile.', { perf: -4, st: 10 }),
+  safe('Sit in traffic', 'Late, by the book.', { perf: -1 }),
+]);
+c('transport', 'lost', 'Lost Property', 'You find a wallet with £300 in it left behind.', [
+  safe('Hand it in', 'The owner left you a reward.', { karma: 4, cash: 50 }),
+  safe('Keep the cash', 'Nobody will know.', { cash: 300, karma: -8 }),
+]);
+c('transport', 'emergency', 'Medical Emergency', 'A passenger collapses mid-journey.', [
+  ch('Give first aid', 'smarts', 45, 'You kept him stable until the paramedics arrived.', { perf: 5, n: 'saved', karma: 4 }, 'You froze. A nurse on board took over.', { st: 8 }),
+  safe('Divert to the nearest hospital', 'He got help fast. The other passengers were understanding.', { perf: 4 }),
+]);
+
+// ============================================================ CREATIVE
+c('creative', 'brief', 'The Brief', 'A client wants something “edgy but safe, bold but subtle”.', [
+  ch('Pitch something brave', 'skill', 55, 'They loved it. It’s going to be everywhere.', { perf: 8, fame: 1, skill: 3 }, 'They hated it. Back to the drawing board.', { perf: -4, hap: -3 }),
+  safe('Give them exactly what they asked for', 'Approved. Forgettable.', { perf: 2 }),
+]);
+c('creative', 'block', 'Creative Block', 'The deadline is tomorrow and you have nothing.', [
+  ch('Pull an all-nighter', 'discipline', 45, 'Inspiration struck at 3 a.m. Some of your best work.', { perf: 6, st: 8 }, 'Nothing came. You handed in something you hate.', { perf: -4, hap: -5 }),
+  safe('Go for a long walk', 'Somewhere on the walk, the idea arrived.', { perf: 4, st: -3 }),
+]);
+c('creative', 'credit', 'Stolen Credit', '{co} presented your idea as theirs.', [
+  ch('Call it out', 'confidence', 50, 'You had the drafts with timestamps. Credit restored.', { perf: 5, co: -8 }, 'It looked petty. Nobody believed you.', { co: -8, hap: -5 }),
+  safe('Let it go', 'It still stings.', { hap: -4 }),
+]);
+c('creative', 'feedback', 'Notes', 'The client sends 47 pages of contradictory feedback.', [
+  ch('Find what they really want', 'smarts', 45, 'You saw the one thing behind all the notes. They signed off.', { perf: 6 }, 'Round six of revisions.', { st: 10, perf: -2 }),
+]);
+c('creative', 'showcase', 'Showcase', 'You’re invited to show your work at an industry event.', [
+  ch('Network hard', 'confidence', 50, 'Three new clients and an agent’s card.', { perf: 5, fame: 2, cash: 300 }, 'You spent the night in a corner.', { hap: -3 }),
+  safe('Just show the work', 'Someone important stopped and looked for a long time.', { fame: 1 }),
+]);
+c('creative', 'free', 'Work for Exposure', 'A big brand offers you “exposure” instead of payment.', [
+  safe('Decline', 'Your bills don’t take exposure.', {}),
+  ch('Do it', 'skill', 60, 'It actually went viral. Paid work followed.', { fame: 3, perf: 3 }, 'Nobody saw it. You worked for free.', { hap: -4, st: 4 }),
+]);
+
+// ============================================================ SCIENCE / ENGINEERING
+c('science', 'experiment', 'The Experiment', 'Your results contradict the theory your boss has built a career on.', [
+  ch('Repeat it carefully', 'discipline', 45, 'Same result. Your paper caused a stir.', { perf: 8, fame: 1, skill: 3 }, 'A contaminated sample. Your boss was relieved.', { perf: -2 }),
+  safe('Bury the result', 'Someone else published the same finding a year later.', { karma: -3, perf: -2 }),
+]);
+c('science', 'safety', 'Safety Margin', 'The design is behind schedule. You could reduce the safety margin to save weeks.', [
+  safe('Keep the margin', 'Late, but safe.', { perf: -1, karma: 2 }),
+  ch('Cut it', 'skill', 75, 'It held up. You shipped on time.', { perf: 4 }, 'It failed in testing. Questions are being asked.', { perf: -12, case: 'suit', sev: 0.5 }),
+]);
+c('science', 'grant', 'Grant Application', 'Funding for your project runs out next year.', [
+  ch('Write a brilliant application', 'smarts', 55, 'Funded for three more years.', { perf: 9, hap: 5 }, 'Rejected. Back to the drawing board.', { perf: -3, hap: -5, st: 6 }),
+]);
+c('science', 'spill', 'Lab Accident', 'A colleague knocks over a beaker of something toxic.', [
+  ch('Follow the emergency procedure', 'discipline', 35, 'Contained in minutes. Nobody hurt.', { perf: 4 }, 'You inhaled some fumes before you got out.', { hp: -8 }),
+]);
+c('science', 'conference', 'Conference Talk', 'You’re presenting at an international conference. A famous professor asks a hostile question.', [
+  ch('Answer with confidence', 'confidence', 50, 'You held your ground. He bought you a drink afterwards.', { perf: 6, fame: 1 }, 'You stumbled. Your answer didn’t hold up.', { perf: -3, hap: -4 }),
+  ch('Answer with data', 'smarts', 50, 'Your backup slides covered it.', { perf: 6 }, 'You didn’t have the data with you.', { perf: -3 }),
+]);
+c('science', 'site', 'Site Visit', 'On a site visit you notice the contractor isn’t following your design.', [
+  ch('Stop the work', 'confidence', 45, 'They fixed it. It would have failed.', { perf: 6, karma: 3 }, 'The contractor complained about the delay to your boss.', { perf: -2, boss: -3 }),
+  safe('Note it for later', 'It got built wrong. Expensive fix.', { perf: -4 }),
+]);
+
+// ============================================================ TEACHING
+c('teach', 'class', 'Rowdy Class', 'Year 9 last period on a Friday. Nobody is listening.', [
+  ch('Win them over', 'confidence', 50, 'A story about your own school days had them hooked. They actually learned something.', { perf: 6, skill: 3 }, 'Chaos. The head walked past and looked in.', { perf: -4, st: 10 }),
+  ch('Lay down the law', 'discipline', 45, 'Silence. Work got done.', { perf: 4 }, 'They pushed back harder.', { st: 10 }),
+]);
+c('teach', 'pupil', 'The Struggling Pupil', 'A quiet pupil, {name}, has stopped handing in homework and looks exhausted.', [
+  ch('Talk to them privately', 'smarts', 40, 'Things were hard at home. You got them support. Their grades recovered.', { karma: 6, perf: 3, hap: 4 }, 'They shut down. You referred them on.', { st: 4 }),
+  safe('Give a detention', 'They stopped coming to school.', { karma: -4, hap: -3 }),
+]);
+c('teach', 'parent', 'Parents’ Evening', 'A parent is furious about their child’s grade and threatens to complain.', [
+  ch('Show the evidence calmly', 'confidence', 45, 'They calmed down and agreed a plan.', { perf: 4 }, 'They complained to the governors.', { perf: -3, case: 'complaint', sev: 0.3 }),
+]);
+c('teach', 'marking', 'Marking Mountain', 'Ninety essays to mark by Monday.', [
+  ch('Mark properly all weekend', 'discipline', 40, 'Detailed feedback. Results improved.', { perf: 5, st: 8, hap: -3 }, 'Sunday night, still forty to go.', { st: 12 }),
+  safe('Skim them', 'Done in an evening. The pupils noticed.', { perf: -2 }),
+]);
+c('teach', 'inspection', 'Inspection', 'The inspectors are coming to watch your lesson.', [
+  ch('Plan an outstanding lesson', 'skill', 50, 'Rated outstanding.', { perf: 9, case: 'commendation', sev: 0.15 }, 'Technology failed. “Requires improvement.”', { perf: -5, st: 10 }),
+]);
+c('teach', 'trip', 'School Trip', 'You’re leading a school trip. Two pupils have gone missing at the museum.', [
+  ch('Organise a calm search', 'smarts', 40, 'Found them in the gift shop in ten minutes.', { perf: 3 }, 'Forty minutes of terror. Found, eventually.', { st: 14 }),
+]);
+
+// ============================================================ MILITARY
+c('military', 'drill', 'Exercise', 'A gruelling 30 km exercise in full kit.', [
+  ch('Push to the front', 'fitness', 55, 'First across the line. Your sergeant noticed.', { perf: 7, skill: 2 }, 'You collapsed with heat exhaustion.', { hp: -8, perf: -2 }),
+  ch('Help a struggling comrade', 'fitness', 45, 'You carried his pack the last 5 km. The unit won’t forget it.', { perf: 4, co: 8, karma: 3 }, 'You both finished last.', { perf: -2, co: 4 }),
+]);
+c('military', 'order', 'The Order', 'Your officer gives an order you think is unsafe for your section.', [
+  ch('Raise it through the chain of command', 'confidence', 50, 'The order was changed. Your section is grateful.', { perf: 4, co: 6 }, 'Overruled — and marked as insubordinate.', { perf: -6, boss: -6 }),
+  safe('Follow the order', 'It went wrong. Someone got hurt.', { hap: -6, st: 10 }),
+]);
+c('military', 'deploy', 'On Patrol', 'On patrol overseas, you spot a wire across the road ahead.', [
+  ch('Stop the patrol and report it', 'smarts', 40, 'An improvised device. You saved lives.', { perf: 10, n: 'saved', case: 'commendation', sev: 0.4 }, 'A false alarm. Better safe than sorry.', { perf: 1 }),
+]);
+c('military', 'mates', 'Barracks', 'Some of your unit are bullying a new recruit.', [
+  safe('Stand up for the recruit', 'It stopped. You lost some friends and gained one.', { karma: 6, co: -4 }),
+  safe('Stay out of it', 'The recruit left the army.', { karma: -4, hap: -3 }),
+]);
+c('military', 'promotion', 'Leadership Course', 'You’re put forward for a leadership course.', [
+  ch('Give it everything', 'discipline', 50, 'Top of the course.', { perf: 9, skill: 3 }, 'You passed, just.', { perf: 2 }),
+]);
+c('military', 'injury', 'Training Accident', 'A live-fire exercise goes wrong.', [
+  ch('Keep your head', 'discipline', 45, 'You got everyone down and out of danger.', { perf: 6, case: 'commendation', sev: 0.3 }, 'Shrapnel in the leg.', { hp: -15, injury: 'brokenleg' }),
+]);
+
+// ============================================================ CARE & COMMUNITY
+c('care', 'client', 'A Hard Visit', '{name}, a client you support, refuses to let you in today.', [
+  ch('Talk through the door patiently', 'confidence', 40, 'Eventually she let you in. She’d had a bad fall and was scared to admit it.', { perf: 6, karma: 4, n: 'saved' }, 'She wouldn’t open up. You raised a concern.', { st: 6 }),
+]);
+c('care', 'burnout', 'Caseload', 'Your caseload is double what it should be.', [
+  ch('Prioritise ruthlessly', 'smarts', 45, 'Everyone safe, nobody missed.', { perf: 5 }, 'Something slipped through the cracks.', { perf: -4, st: 10 }),
+  safe('Tell your manager it’s unsafe', 'They found you some help. For now.', { st: -4, boss: -1 }),
+]);
+c('care', 'gift', 'A Gift', 'A grateful elderly client tries to give you £200 “for being so kind”.', [
+  safe('Politely refuse', 'Rules are there for a reason. She was touched you cared.', { karma: 3 }),
+  safe('Accept it', 'Her son found out and complained.', { cash: 200, karma: -3, case: 'complaint', sev: 0.4 }),
+]);
+c('care', 'crisis', 'Crisis Call', 'Someone you support calls in a terrible state late at night.', [
+  ch('Stay on the line', 'confidence', 45, 'You talked for two hours and got them through the night.', { karma: 8, perf: 4, st: 8, n: 'saved' }, 'You did what you could and called emergency services.', { st: 12 }),
+]);
+c('care', 'fund', 'Fundraiser', 'You’re running a fundraiser. Turnout is poor.', [
+  ch('Rally people on social media', 'looks', 45, 'It took off. Record total.', { perf: 6, fame: 1 }, 'A handful of likes.', { hap: -3 }),
+  ch('Knock on doors', 'fitness', 40, 'Slow, but it worked.', { perf: 4 }, 'Sore feet, little money.', { st: 4 }),
+]);
+c('care', 'session', 'The Session', 'A client says something that suggests someone else may be in danger.', [
+  safe('Follow safeguarding procedure', 'You did the right thing. It mattered.', { perf: 4, karma: 4 }),
+  safe('Keep their confidence', 'You lie awake wondering.', { st: 10, case: 'complaint', sev: 0.3 }),
+]);
+
+// ============================================================ OUTDOORS (farming, rangers, zoos, landscaping)
+c('outdoors', 'storm', 'Storm Coming', 'A storm is forecast tonight and the work isn’t finished.', [
+  ch('Race to finish', 'fitness', 50, 'Done just as the rain hit.', { perf: 6 }, 'Soaked and freezing, and you twisted an ankle in the mud.', { injury: 'sprain', hp: -4 }),
+  safe('Secure everything and go home', 'Safe. Tomorrow will be a long day.', { perf: 1 }),
+]);
+c('outdoors', 'animal', 'Animal in Trouble', 'An animal is injured and frightened.', [
+  ch('Handle it yourself', 'skill', 50, 'Calm hands. It’s going to be fine.', { perf: 5, karma: 3 }, 'It bit you. Hard.', { hp: -6 }),
+  safe('Call the vet', 'The vet took over.', { perf: 2 }),
+]);
+c('outdoors', 'visitor', 'Visitors', 'A group of visitors ignore the signs and go off the path near a cliff edge.', [
+  ch('Call them back firmly', 'confidence', 40, 'They came back, embarrassed.', { perf: 4 }, 'They ignored you. One slipped and broke a wrist.', { st: 10 }),
+]);
+c('outdoors', 'heat', 'Heatwave', 'It’s 35°C and the work is heavy.', [
+  ch('Keep going', 'fitness', 55, 'You got it done, with litres of water.', { perf: 5, hp: -2 }, 'Heatstroke.', { hp: -10, perf: -2 }),
+  safe('Work early and late, rest at midday', 'Smart. Done by evening.', { perf: 3 }),
+]);
+c('outdoors', 'machine', 'Machinery', 'The machine jams. Unjamming it properly means stopping for an hour.', [
+  safe('Shut it down and do it properly', 'An hour lost. All fingers intact.', { perf: -1 }),
+  ch('Clear it while it’s running', 'skill', 70, 'Quick fix.', { perf: 3 }, 'It caught your hand.', { injury: 'brokenarm', hp: -18 }),
+]);
+c('outdoors', 'harvest', 'Big Day', 'Everything depends on getting the job done before the weather turns.', [
+  ch('Work dawn to dusk', 'fitness', 45, 'Done. Exhausted and proud.', { perf: 7, st: 6 }, 'Your body gave out halfway.', { hp: -6, perf: -2 }),
+]);
+
+// ============================================================ EMERGENCY (firefighters, dispatchers, lifeguards)
+c('fire', 'blaze', 'House Fire', 'A house is on fire and a neighbour says a child is still inside.', [
+  ch('Go in', 'fitness', 55, 'You found her under a bed and carried her out. The street cheered.', { perf: 10, n: 'saved', case: 'commendation', sev: 0.5, hp: -4 }, 'The ceiling came down. Your crew pulled you out. The child was rescued by another team.', { hp: -18, injury: 'concussion', st: 14 }),
+  ch('Coordinate the crew', 'smarts', 45, 'Your plan got two teams in from both sides. Found and saved.', { perf: 8, n: 'saved' }, 'Too slow. The child was badly hurt.', { st: 12, hap: -8 }),
+]);
+c('fire', 'call', '999 Call', 'A caller is panicking and can’t say where they are.', [
+  ch('Keep them calm and find clues', 'smarts', 45, 'A church bell in the background. You found them.', { perf: 8, n: 'saved' }, 'The line went dead.', { st: 14, hap: -6 }),
+]);
+c('fire', 'water', 'Rip Current', 'A swimmer is being dragged out by a rip current.', [
+  ch('Swim out', 'fitness', 55, 'You got him back to shore.', { perf: 8, n: 'saved' }, 'You both nearly drowned before the boat arrived.', { hp: -10, st: 14 }),
+  safe('Throw a float and call the boat', 'The boat reached him. Safe.', { perf: 4 }),
+]);
+c('fire', 'false', 'False Alarm', 'The third false alarm at the same building this week.', [
+  safe('Treat it like it’s real', 'This time it was real — a small fire caught early.', { perf: 5 }),
+  safe('Send one crew', 'It was nothing. Again.', {}),
+]);
+c('fire', 'crash', 'Motorway Crash', 'A car is upside down with the driver trapped and fuel leaking.', [
+  ch('Cut them out fast', 'skill', 50, 'Out in eleven minutes. They’ll live.', { perf: 9, n: 'saved' }, 'It took too long. They died in hospital.', { hap: -10, st: 12, n: 'lost' }),
+]);
+c('fire', 'chemical', 'Chemical Leak', 'A warehouse is leaking something you can’t identify.', [
+  ch('Evacuate and contain', 'discipline', 45, 'Everyone out, leak contained.', { perf: 7 }, 'You breathed some in.', { hp: -10 }),
+]);
+
+// ============================================================ SERVICE (waiters, bartenders, baristas, hotels, hair)
+c('service', 'tip', 'The Big Table', 'A table of twelve, celebrating. Get this right and the tip could be huge.', [
+  ch('Charm them', 'looks', 45, 'They loved you. A 25% tip.', { perf: 4, cash: 120 }, 'You got the order wrong twice.', { perf: -2, cash: 10 }),
+  ch('Flawless service', 'discipline', 45, 'Not a single thing out of place.', { perf: 5, cash: 90 }, 'A dropped plate. Ouch.', { perf: -2, cash: 20 }),
+]);
+c('service', 'drunk', 'Last Orders', 'A customer is very drunk and demanding another drink.', [
+  ch('Refuse politely', 'confidence', 45, 'He grumbled and left. Your manager nodded approvingly.', { perf: 4 }, 'He kicked off. Security had to remove him.', { st: 8 }),
+  safe('Serve him', 'He started a fight. The bar could lose its licence.', { perf: -8, case: 'complaint', sev: 0.5 }),
+]);
+c('service', 'rude', 'Rude Customer', 'A customer clicks their fingers at you and calls you “oi”.', [
+  ch('Kill them with kindness', 'confidence', 40, 'They softened. Even said sorry.', { perf: 3 }, 'They complained anyway.', { case: 'complaint', sev: 0.2, st: 4 }),
+  safe('Give it back', 'It felt amazing. Your manager did not agree.', { perf: -6, hap: 3 }),
+]);
+c('service', 'rush', 'Morning Rush', 'The queue is out the door and the machine is playing up.', [
+  ch('Keep it moving', 'discipline', 45, 'Fastest morning on record.', { perf: 5, cash: 30 }, 'Orders mixed up. Complaints.', { perf: -3, st: 8 }),
+]);
+c('service', 'review', 'Online Review', 'A guest threatens a one-star review unless you upgrade their room for free.', [
+  ch('Find a reasonable gesture', 'smarts', 40, 'A free breakfast. Five stars.', { perf: 4 }, 'One star, and a long rant.', { perf: -3 }),
+  safe('Upgrade them', 'Five stars. Your manager wanted to know why there was a free suite.', { perf: -2 }),
+]);
+c('service', 'regular', 'The Regular', 'A lonely regular, {name}, wants to chat during your busiest hour.', [
+  safe('Make time for a minute', 'It made her week. She told everyone about you.', { karma: 4, perf: 1 }),
+  safe('Politely excuse yourself', 'She understood.', {}),
+]);
+c('service', 'disaster', 'Disaster Cut', 'A client’s hair colour has come out bright orange instead of honey blonde.', [
+  ch('Fix it on the spot', 'skill', 55, 'Two hours of careful work. She left delighted.', { perf: 5 }, 'Worse. She left in tears.', { perf: -6, case: 'complaint', sev: 0.4 }),
+  safe('Offer a full refund', 'She took it and never came back.', { perf: -2 }),
+]);
+
+// ============================================================ FIGHT SPORTS (boxing, MMA): three rounds
+c('combat', 'r1', 'Round 1', '{name} comes out fast, throwing heavy hooks.', [
+  ch('Box from range with the jab', 'skill', 50, 'You kept him at the end of your jab and won the round clearly.', { pts: 2 }, 'He walked through your jab and landed a big right.', { pts: -2, hp: -3 }),
+  ch('Weather the storm on the ropes', 'fitness', 45, 'He punched himself out. You took the round on counters.', { pts: 1 }, 'Too many shots got through.', { pts: -2, hp: -5 }),
+  ch('Meet fire with fire', 'fitness', 60, 'You rocked him with a hook. He’s wobbling!', { pts: 3 }, 'You walked onto one. You’re down — up at eight.', { pts: -3, hp: -8, injury: 'concussion' }),
+]);
+c('combat', 'r2', 'Round 2', 'You’re cut above the eye. Your corner says the doctor is watching it.', [
+  ch('Protect the cut and outwork him', 'discipline', 50, 'Busy, clever, and the cut held.', { pts: 2 }, 'He targeted the cut. Blood everywhere.', { pts: -2, hp: -4 }),
+  ch('Go for the body', 'skill', 55, 'Body shots took his legs. He’s slowing badly.', { pts: 2 }, 'He countered over the top.', { pts: -2, hp: -4 }),
+  ch('Go for broke', 'fitness', 70, 'A perfect combination. He’s down and he’s not getting up!', { ko: 'win' }, 'You left yourself open. The lights went out.', { ko: 'loss', hp: -15, injury: 'concussion' }),
+]);
+c('combat', 'r3', 'Final Round', 'Last round. It’s close on the scorecards. Both of you are exhausted.', [
+  ch('Empty the tank', 'fitness', 55, 'You won the last round big. The crowd is on its feet.', { pts: 3 }, 'Nothing left in your legs.', { pts: -2, hp: -4 }),
+  ch('Stick and move', 'skill', 50, 'Clean, smart boxing to close the show.', { pts: 2 }, 'He cut off the ring and finished stronger.', { pts: -2 }),
+  ch('Hunt the knockout', 'fitness', 70, 'With ten seconds left — a crunching uppercut. KO!', { ko: 'win' }, 'You got caught coming in.', { ko: 'loss', hp: -14, injury: 'concussion' }),
+]);
+c('combat', 'clinch', 'In the Clinch', '{name} ties you up and leans his weight on you.', [
+  ch('Dirty boxing on the inside', 'fitness', 50, 'Short shots on the inside. The judges noticed.', { pts: 2 }, 'He was stronger in there.', { pts: -1 }),
+  ch('Spin out and land a combination', 'skill', 55, 'Beautiful footwork — and a three-punch combo.', { pts: 2 }, 'He anticipated it.', { pts: -1 }),
+]);
+
+// ============================================================ TEAM SPORTS: three key moments
+c('football', 'penalty', 'Penalty!', 'You’re fouled in the box. You step up to take the penalty against {name}.', [
+  ch('Power, top corner', 'skill', 55, 'Unstoppable. GOAL!', { pts: 3 }, 'Over the bar.', { pts: -2 }),
+  ch('Place it low and calm', 'discipline', 45, 'Keeper went the wrong way. GOAL!', { pts: 3 }, 'Saved.', { pts: -2 }),
+  ch('Chip it down the middle', 'confidence', 65, 'The cheekiest penalty of the season. GOAL!', { pts: 3, fame: 1 }, 'The keeper stood still and caught it. Humiliating.', { pts: -3, hap: -4 }),
+]);
+c('football', 'counter', 'Counter-Attack', 'You break with the ball at your feet and a teammate running alongside.', [
+  ch('Square it for a tap-in', 'smarts', 40, 'Perfect pass. Assist!', { pts: 2, co: 3 }, 'Intercepted.', { pts: -1 }),
+  ch('Shoot from distance', 'skill', 60, 'An absolute screamer. Goal of the season contender!', { pts: 3, fame: 1 }, 'Row Z.', { pts: -1 }),
+  ch('Take on the defender', 'fitness', 50, 'Skinned him and scored.', { pts: 3 }, 'Tackled cleanly.', { pts: -1 }),
+]);
+c('football', 'defend', 'Last Line', 'Their striker is clean through. You’re the last defender.', [
+  ch('Slide tackle', 'skill', 55, 'Perfectly timed. Ball won.', { pts: 2 }, 'You took the man. Red card and a penalty.', { pts: -3, hap: -5 }),
+  ch('Track back and block', 'fitness', 50, 'A heroic block on the line.', { pts: 2 }, 'He scored.', { pts: -2 }),
+]);
+c('football', 'injury', 'Heavy Challenge', 'An opponent goes in high on your knee.', [
+  ch('Ride the tackle', 'fitness', 45, 'You hurdled it and carried on.', { pts: 1 }, 'You went down hard.', { pts: -1, injury: 'sprain', hp: -6 }),
+]);
+c('basketball', 'clutch', 'Clutch Shot', 'Two seconds left, down by two. The ball comes to you.', [
+  ch('Pull up for three', 'skill', 60, 'Nothing but net. Buzzer-beater!', { pts: 4, fame: 2 }, 'Off the rim.', { pts: -2 }),
+  ch('Drive and draw the foul', 'fitness', 50, 'Fouled. Both free throws in. Overtime — and you won it.', { pts: 3 }, 'Charge called.', { pts: -2 }),
+]);
+c('basketball', 'defence', 'Lockdown', 'You’re guarding their best scorer.', [
+  ch('Stay in front of him', 'fitness', 50, 'He went 2 for 15. Shutdown.', { pts: 2 }, 'He cooked you.', { pts: -2 }),
+  ch('Read the passing lanes', 'smarts', 50, 'Three steals.', { pts: 2 }, 'You gambled and he scored.', { pts: -1 }),
+]);
+c('basketball', 'rebound', 'On the Glass', 'A missed shot is coming off the rim.', [
+  ch('Box out and rebound', 'fitness', 45, 'Fourteen rebounds tonight.', { pts: 2 }, 'Outmuscled.', { pts: -1 }),
+]);
+c('cricket', 'bat', 'At the Crease', 'Fast bowler, short ball, aimed at your body.', [
+  ch('Hook it', 'skill', 60, 'Six!', { pts: 3 }, 'Top edge, caught.', { pts: -3 }),
+  ch('Duck and wait for your ball', 'discipline', 45, 'Patience paid. A gritty fifty.', { pts: 2 }, 'Hit on the helmet.', { pts: -1, injury: 'concussion', hp: -6 }),
+]);
+c('cricket', 'bowl', 'Your Over', 'Their best batter is set and scoring freely.', [
+  ch('Bowl a yorker', 'skill', 55, 'Stumps everywhere!', { pts: 3 }, 'Full toss, smashed for four.', { pts: -2 }),
+  ch('Bowl tight and build pressure', 'discipline', 45, 'Three dot balls, then he slogged and was caught.', { pts: 2 }, 'He picked you off.', { pts: -1 }),
+]);
+c('cricket', 'field', 'In the Field', 'A skied catch heads your way.', [
+  ch('Call it and take it', 'fitness', 45, 'Safe hands. Out!', { pts: 2 }, 'Dropped.', { pts: -2 }),
+]);
+
+// ============================================================ INDIVIDUAL SPORTS
+c('tennis', 'break', 'Break Point', 'Break point down in the deciding set.', [
+  ch('Big first serve', 'skill', 55, 'Ace!', { pts: 3 }, 'Double fault.', { pts: -3 }),
+  ch('Serve and volley', 'fitness', 55, 'A stretched volley winner.', { pts: 2 }, 'Passed.', { pts: -2 }),
+]);
+c('tennis', 'rally', 'The Rally', 'A 30-shot rally. Your legs are burning.', [
+  ch('Grind it out', 'fitness', 50, 'He blinked first.', { pts: 2 }, 'You netted it.', { pts: -2 }),
+  ch('Go for a drop shot', 'skill', 60, 'Perfect touch. Winner.', { pts: 3 }, 'Into the net.', { pts: -2 }),
+]);
+c('tennis', 'nerves', 'Serving for It', 'You’re serving for the match. The crowd goes quiet.', [
+  ch('Breathe and trust it', 'confidence', 50, 'Held to love. Game, set and match.', { pts: 3 }, 'Nerves. Broken.', { pts: -3 }),
+]);
+c('race', 'start', 'The Start', 'On your marks…', [
+  ch('Explosive start', 'fitness', 55, 'Best start of your life.', { pts: 2 }, 'False start warning. You held back.', { pts: -2 }),
+  ch('Steady start, strong finish', 'discipline', 45, 'You paced it perfectly.', { pts: 2 }, 'You left too much to do.', { pts: -1 }),
+]);
+c('race', 'mid', 'Halfway', 'You’re boxed in with the leaders pulling away.', [
+  ch('Make a move now', 'fitness', 55, 'You surged clear.', { pts: 2 }, 'You blew up.', { pts: -2 }),
+  ch('Wait for a gap', 'smarts', 50, 'The gap came. You took it.', { pts: 2 }, 'It never came.', { pts: -2 }),
+]);
+c('race', 'finish', 'The Finish', 'The line is in sight and it’s neck and neck.', [
+  ch('Everything you’ve got', 'fitness', 55, 'You won it by a hair. Photo finish!', { pts: 3 }, 'Pipped on the line.', { pts: -2 }),
+]);
+c('golf', 'drive', 'The 18th Tee', 'One shot behind. A dogleg with water down the left.', [
+  ch('Cut the corner', 'skill', 60, 'Over the water, perfect position.', { pts: 3 }, 'Splash.', { pts: -3 }),
+  ch('Play it safe', 'discipline', 40, 'Fairway. Solid.', { pts: 1 }, 'Into the rough.', { pts: -1 }),
+]);
+c('golf', 'putt', 'The Putt', 'A twelve-footer to win.', [
+  ch('Trust your read', 'confidence', 55, 'In the hole. You win!', { pts: 3 }, 'Lipped out.', { pts: -2 }),
+]);
+c('golf', 'bunker', 'In the Sand', 'Your approach plugs in a deep bunker.', [
+  ch('Splash it out close', 'skill', 55, 'Two feet away.', { pts: 2 }, 'Still in the bunker.', { pts: -2 }),
+]);
+c('esports', 'clutch', '1 versus 3', 'Your team is dead. It’s you against three.', [
+  ch('Play the angles', 'smarts', 55, 'Ace! The crowd erupts.', { pts: 4, fame: 1 }, 'Traded out.', { pts: -2 }),
+  ch('Raw aim', 'skill', 60, 'Three headshots.', { pts: 4 }, 'Missed the first shot.', { pts: -2 }),
+]);
+c('esports', 'call', 'Shotcalling', 'You have to call the strategy for the deciding round.', [
+  ch('Something unexpected', 'smarts', 55, 'They never saw it coming.', { pts: 3 }, 'They read it perfectly.', { pts: -2 }),
+  ch('Default and adapt', 'discipline', 45, 'Solid round won.', { pts: 2 }, 'Lost the round.', { pts: -1 }),
+]);
+c('esports', 'tilt', 'Tilted', 'You lost the first map badly and chat is roasting you.', [
+  ch('Reset your head', 'confidence', 50, 'You came back and carried map two.', { pts: 2 }, 'Still tilted.', { pts: -2 }),
+]);
+
+export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
+const BY_ID = new Map(ALL.map((x) => [x.id, x]));
+export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
+export function deckCards(deck: string): ShiftCard[] { return ALL.filter((x) => x.deck === deck); }
+
+/** Which decks a job draws from (the first deck is the main one). */
+const BY_TRACK: Record<string, string[]> = {
+  physician: ['med'], surgeon: ['med'], nurse: ['med'], midwife: ['med'], paramedic: ['med', 'fire'], careworker: ['med', 'care'], psychiatrist: ['med', 'care'],
+  dentist: ['med', 'service'], vet: ['outdoors', 'med'], pharmacist: ['med', 'shop'], physio: ['med', 'care'], radiographer: ['med', 'office'], optometrist: ['med', 'shop'],
+  hygienist: ['med', 'service'], dietitian: ['care', 'office'], ot: ['care', 'med'], psychologist: ['care', 'office'], medresearch: ['science', 'med'],
+  police: ['police'], detective: ['police'], corrections: ['police'], security: ['police', 'shop'], firefighter: ['fire'], dispatcher: ['fire', 'office'],
+  forensic: ['science', 'police'], intel: ['office', 'police'], spy: ['police', 'office'], lifeguard: ['fire'],
+  lawyer: ['law'], defender: ['law'], prosecutor: ['law'], judge: ['law'], paralegal: ['law', 'office'], civilservant: ['office'], diplomat: ['office'], urbanplanner: ['office', 'science'],
+  chef: ['kitchen'], chefceleb: ['kitchen'], baker: ['kitchen'], fastfood: ['kitchen', 'service'], barista: ['service', 'kitchen'], waiter: ['service', 'kitchen'], bartender: ['service'],
+  sommelier: ['service'], hotel: ['service', 'office'], hairdresser: ['service'], tourguide: ['service', 'outdoors'], eventplanner: ['office', 'service'], cleaner: ['service', 'trades'],
+  retail: ['shop'], grocer: ['shop'], cinema: ['shop', 'service'], carwash: ['trades', 'service'], courier: ['transport'], newspaper: ['transport'], dogwalker: ['outdoors'],
+  babysitter: ['care'], tutor: ['teach'], esports: ['esports'],
+  teacher: ['teach'], ta: ['teach'], nursery: ['teach', 'care'], professor: ['teach', 'science'], librarian: ['office', 'teach'],
+  streamer: ['creative'], model: ['creative'], newsanchor: ['creative', 'office'], journalist: ['creative', 'office'],
+};
+const BY_FAMILY: Record<string, string[]> = {
+  health: ['med'], safety: ['police'], law: ['law', 'office'], hospitality: ['service', 'kitchen'], business: ['office'], tech: ['tech', 'office'], science: ['science', 'office'],
+  trades: ['trades'], transport: ['transport'], creative: ['creative'], outdoors: ['outdoors'], education: ['teach'], military: ['military'], care: ['care'], starter: ['service', 'shop'],
+};
+export function decksFor(trackId: string, family: string): string[] {
+  return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
+}
+export const DECK_EMOJI: Record<string, string> = {
+  med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+};
+export function sportDeck(sport: string): string {
+  if (sport === 'Boxing' || sport === 'MMA') return 'combat';
+  if (sport === 'Football' || sport === 'Rugby') return 'football';
+  if (sport === 'Basketball') return 'basketball';
+  if (sport === 'Cricket') return 'cricket';
+  if (sport === 'Tennis') return 'tennis';
+  if (sport === 'Golf') return 'golf';
+  if (sport === 'Esports') return 'esports';
+  return 'race';
+}

@@ -42,6 +42,8 @@ export function experienceIn(p: Person, trackId: string): number {
 export function whyLocked(s: GameState, p: Person, tr: Track, level = 0): string | undefined {
   const age = ageOf(s, p);
   if (p.home.kind === 'prison') return 'You are in prison.';
+  const ban = professionBan(p, tr.family, tr.id);
+  if (ban) return ban;
   if (age < tr.minAge) return `Minimum age ${tr.minAge}.`;
   if (!tr.partTime && age < 18) return 'Full-time jobs are available from age 18.';
   if (!meetsReq(p, tr.req)) return `Requires: ${reqText(tr.req)}.`;
@@ -319,4 +321,12 @@ export function investigateCase(s: GameState, p: Person, score: number): string 
   j.perf = Math.round(clamp(j.perf + (score >= 1 ? 10 : -4)));
   if (score >= 1) { p.flags.casesSolved = (p.flags.casesSolved ?? 0) + 1; return 'I solved the case. My superiors were impressed.'; }
   return 'I pointed the finger at the wrong person. The case went cold.';
+}
+
+/** Banned from a profession because of what happened at work? */
+export function professionBan(p: Person, family: string, trackId: string): string | undefined {
+  if (family === 'health' && p.flags.struckOff !== undefined) return 'You were struck off the medical register.';
+  if (['lawyer', 'defender', 'prosecutor', 'judge', 'paralegal'].includes(trackId) && p.flags.disbarred !== undefined) return 'You were disbarred.';
+  if (['police', 'detective', 'corrections'].includes(trackId) && p.flags.policeBanned !== undefined) return 'You were dismissed from the police for misconduct.';
+  return undefined;
 }

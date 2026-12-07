@@ -106,7 +106,7 @@ export function buzz(p: number | number[]): void { if (app.settings.haptics) hap
 // ------------------------------------------------------------ modals
 interface ModalAction { label: string; onClick?: () => void; cls?: string; locked?: string; keepOpen?: boolean }
 export interface ModalHero { art: string; c: string; tag?: string; tagIcon?: string; corner?: string; small?: boolean }
-interface ModalOpts { title?: string; body?: Node | string; actions?: ModalAction[]; dismissible?: boolean; wide?: boolean; tone?: string; icon?: string; iconColour?: string; onClose?: () => void; cls?: string; hero?: ModalHero }
+interface ModalOpts { title?: string; body?: Node | string; actions?: ModalAction[]; dismissible?: boolean; wide?: boolean; tone?: string; icon?: string; iconColour?: string; onClose?: () => void; cls?: string; hero?: ModalHero; emoji?: string }
 
 const modalStack: { el: HTMLElement; opts: ModalOpts; prevFocus: Element | null }[] = [];
 
@@ -125,7 +125,7 @@ export function modal(opts: ModalOpts): () => void {
   const actions = (opts.actions ?? [{ label: 'OK', cls: 'primary' }]).map((a, i) =>
     btn(a.label, () => { sfx(a.cls?.includes('primary') ? 'confirm' : 'click'); if (!a.keepOpen) close(); a.onClick?.(); }, { cls: a.cls ?? '', disabled: a.locked ?? false, kbd: many ? String(i + 1) : undefined }));
   const toneCol = opts.tone === 'good' ? 'var(--mint-d)' : opts.tone === 'bad' ? 'var(--tomato-d)' : opts.tone === 'big' ? 'var(--sun-d)' : 'var(--sky-d)';
-  const emo = phoneUI() ? (emojiOf(opts.hero?.tagIcon ?? '') ?? emojiOf(opts.icon ?? '') ?? (opts.tone === 'good' ? '😊' : opts.tone === 'bad' ? '😟' : opts.tone === 'big' ? '🎉' : undefined)) : undefined;
+  const emo = opts.emoji ?? (phoneUI() ? (emojiOf(opts.hero?.tagIcon ?? '') ?? emojiOf(opts.icon ?? '') ?? (opts.tone === 'good' ? '😊' : opts.tone === 'bad' ? '😟' : opts.tone === 'big' ? '🎉' : undefined)) : undefined);
   const hero = emo ? h('div', { class: 'ph-emo', 'aria-hidden': 'true' }, emo) : opts.hero ? h('div', { class: opts.hero.small ? 'res-hero' : 'ev-hero', style: `--c:${opts.hero.c}` },
     art(opts.hero.art, 'round'),
     opts.hero.tag ? h('span', { class: 'ev-tag' }, opts.hero.tagIcon ? svg(opts.hero.tagIcon) : null, opts.hero.tag) : null,

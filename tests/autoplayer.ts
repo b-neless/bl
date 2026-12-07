@@ -14,6 +14,7 @@ import { prisonAction } from '../src/engine/justice.js';
 import { petAction, myPets } from '../src/engine/pets.js';
 import { autoResolve } from '../src/engine/events.js';
 import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
+import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift } from '../src/engine/shifts.js';
 import { phoneLock, phoneOf, contacts, textOptions, sendText, phoneCall, answerAsk, appLock, postOptions, makePost, likePost, commentPost, channelLock, startChannel, CHANNEL_NICHES, videoLock, makeVideo, channelTopics, datingLock, datingSetup, swipe, sendScamMoney, askOutLock, appDate, matchChat, OPENERS } from '../src/engine/phone.js';
 import { ownedBusinesses, bizActions, bizAction, foundBusiness, foundLock, INDUSTRIES } from '../src/engine/business.js';
 
@@ -92,6 +93,20 @@ export function playYear(s: GameState, seed: number): void {
       }
     } catch (e) {
       throw new Error(`autoplayer action failed at age ${age}, roll ${roll.toFixed(2)}: ${(e as Error).stack}`);
+    }
+  }
+  // doing the job yourself: shifts and matches
+  if (p.alive && rng.chance(0.5)) {
+    try {
+      for (let k = 0; k < 2; k++) {
+        const kind = p.fameCareer?.kind === 'athlete' && rng.chance(0.6) ? 'match' : 'job';
+        if (kind === 'job' ? shiftLock(s, p) : matchLock(s, p)) continue;
+        if (kind === 'job') startShift(s, p); else startMatch(s, p);
+        for (let i = 0; i < 6 && s.shift && s.shift.step < s.shift.cards.length; i++) shiftChoose(s, p, rng.int(0, shiftView(s, p)!.choices.length - 1));
+        finishShift(s, p, rng.chance(0.03));
+      }
+    } catch (e) {
+      throw new Error(`autoplayer shift failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   // the phone: texts, calls, answers, posts, videos and the dating app

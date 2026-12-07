@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.7.0 adds playable shifts (src/engine/shifts.ts, src/content/shifts.ts, tests/shifts.test.ts): every job maps to a deck; 167 situation cards; consequences settled yearly; matches and fights for athletes. Not built yet: choosing which shift to work (night/day), shifts in Medieval Life, team-mates as named NPCs inside matches, and per-employer reputations.
+
 > Version 0.6.0 adds the phone (src/engine/phone.ts, tests/phone.test.ts): Messages & calls, Feed, Channel and Dating, all acting on real people, relationships, items and money, exercised by the autoplayer in every mass simulation. Not built yet: group chats, blocking, photos you choose, a separate social network per platform, livestreams or sponsorship deals inside the Channel app (the older Occupation → Special career actions still offer those), dating-app preferences beyond gender.
 
 > Version 0.5.0 is a presentation and balance release: a phone-style interface for every screen (the old dashboard remains as an option), harsh difficulty as the default for new lives with real effects on money, relationships and jobs, and four bug fixes (stale event choices, businesses of dead NPC owners, Infinity stat locks, phone layout). It adds **no** phone apps, playable jobs or day-by-day modern life yet — those are the next stages in [NEXT.md](NEXT.md).

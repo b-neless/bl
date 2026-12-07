@@ -2,6 +2,7 @@
 import type { Person } from '../../engine/types.js';
 import { ageOf, money, fullName, relLabel, diminish } from '../../engine/core.js';
 import { enrollmentName, gradeLabel, degreeText, universityOptions, tradeOptions, gradOptions, enroll, dropOut, studyHarder, reqText, type EnrolOption } from '../../engine/education.js';
+import { shiftPanel, matchPanel } from './shift.js';
 import { listings, applyForJob, jobTitle, workHarder, askRaise, askPromotion, quitJob, retire, hireChance, investigateCase, type Listing } from '../../engine/career.js';
 import { fameActions, fameAction, FAME, POLICIES } from '../../engine/fame.js';
 import { prisonAction, attemptEscape } from '../../engine/justice.js';
@@ -122,6 +123,7 @@ function careerTab(): HTMLElement {
         h('h2', null, jobTitle(p)), h('p', { class: 'muted' }, `${j.employer} · ${j.years} yr in role · ${j.totalYears} yr in field`),
         h('div', { class: 'big-stat' }, money(s, j.salary), h('small', null, '/ year')),
         meter('Performance', j.perf, I.bolt, 'var(--mint-d)'))),
+    shiftPanel(),
     h('div', { class: 'split' },
       h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.spark, fc), h('h3', null, 'At work')),
         h('div', { class: 'act-grid' },
@@ -213,6 +215,7 @@ function specialTab(): HTMLElement {
       h('div', { class: 'f-body' }, h('span', { class: 'row' }, ti(ic, col, 's'), h('span', { class: 'muted small' }, `${d.name}${extra ? ' · ' + extra : ''}`)), h('h2', null, fc.title),
         h('div', { class: 'big-stat' }, approvalCareer ? `${fc.extra.approval ?? 50}%` : fc.fans.toLocaleString(), h('small', null, approvalCareer ? 'approval' : fc.kind === 'creator' ? 'followers' : 'fans')),
         meter(approvalCareer ? 'Approval' : 'Skill', approvalCareer ? Number(fc.extra.approval ?? 50) : fc.skill, approvalCareer ? I.ballot : I.star, col))),
+    fc.kind === 'athlete' ? matchPanel() : null,
     h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.up, col), h('h3', null, 'Rank')), h('ol', { class: 'ladder horizontal' }, d.ranks.map((r, i) => h('li', { class: i === fc.level ? 'here' : i < fc.level ? 'done' : '' }, r)))),
     h('div', { class: 'act-grid' }, acts.map((x) => tile(x.label, x.detail ?? null, x.id === 'quit' || x.id === 'abdicate' ? I.close : ic, x.id === 'quit' || x.id === 'abdicate' ? 'var(--tomato-d)' : col, () => {
       if (x.id === 'quit') return confirmRisky(`Leave your ${d.name.toLowerCase()} career?`, () => act(() => fameAction(s, p, 'quit')));

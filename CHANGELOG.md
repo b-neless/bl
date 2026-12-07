@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 — 2026-12-07 — Do the job yourself
+- **Shifts for every job** (all 163 careers): four situations per shift (three for part-time jobs), drawn from 167 cards in 25 decks, with the odds of each choice shown up front (based on your stats and job skill). Up to six played shifts a year (eight for part-time jobs). A good shift counts as working hard that year.
+- Deep decks for **medicine** (13), **police** (13), **law** (12), **kitchens** (12), **shops** (12) and **offices** (12); six or more situations for tech, trades, transport, creative, science, teaching, military, care, outdoors, emergency services and hospitality service.
+- Outcomes change performance, stress, happiness, health, money (tips, commission, bonuses, out-of-pocket costs), colleagues and your boss, karma and fame, plus counters on your record (lives saved, arrests, cases won…). **Job skill** grows as you play and improves your odds.
+- **Consequences later**: negligence claims (insured professions pay an excess), misconduct inquiries (warning, dismissal, even a conviction), bar complaints (fines, disbarment), hygiene inspections, critics' reviews and commendations are settled at the end of the year. Three lost negligence claims strike off a medic or disbar a lawyer; dismissed police officers can't rejoin.
+- **Matches and fights** for professional athletes: three key moments from your sport (football/rugby, basketball, cricket, tennis, golf, racing sports, esports) or three rounds for boxing and the new **MMA**, with knockouts both ways. Results change your win–loss record, season form (which feeds the season review), prize money or win bonuses, fans and injuries; repeated head knocks add up.
+- Walking out of a shift, or letting the year turn in the middle of one, costs performance.
+
+### Fixed
+- Work damages and fines settled at the end of the year could leave cash negative; they now go onto debt like any other shortfall.
+
 ## 0.6.0 — 2026-12-07 — The phone
 - **Phone** (from 2007, once you own one): Messages & calls, Feed, Channel and Dating apps. All of it works on real people, real relationships and real money.
 - **Messages & calls**: eight kinds of text (check in, make plans, meme, share news, flirt, apologise, ask for money, tell them off) and calls, answered in character; people who dislike you leave you on read or decline. Contact counts as staying in touch. People message you on their own (parents, partners, friends' invitations, loans, a neglected friend, your ex, your boss) with answers that matter, and unanswered messages have consequences. Scam texts cost real money if you fall for them. Friends you lend money to may pay it back — or not.

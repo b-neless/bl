@@ -9,6 +9,8 @@ import { classifyLine, CAT } from '../classify.js';
 import { STAT_EMOJI, emojiOf } from '../emoji.js';
 import { ACHIEVEMENTS } from '../../content/achievements.js';
 import { phoneBadge } from './phoneapp.js';
+import { playShift } from './shift.js';
+import { shiftLock, matchLock } from '../../engine/shifts.js';
 import { phoneLock } from '../../engine/phone.js';
 
 function phoneSub(): string { const l = phoneLock(S(), P()); return l ?? 'Messages, feed, channel and dating'; }
@@ -84,6 +86,8 @@ export function phoneLife(): HTMLElement {
     lifeLog(),
     p.alive ? h('div', { class: 'ph-skip' }, h('span', null, 'Skip ahead'), [3, 5, 10].map((y) => h('button', { onclick: () => skipAhead(y) }, `${y} years`))) : null,
     h('div', { class: 'ph-list' },
+      p.job && s.era !== 'medieval' ? cardRow('⏱️', s.shift?.kind === 'job' ? 'Continue your shift' : 'Work a shift', shiftLock(s, p) ?? `Do the job yourself as ${jobTitle(p)}`, () => playShift('job')) : null,
+      p.fameCareer?.kind === 'athlete' ? cardRow(['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? '🥊' : '🏟️', ['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? 'Take a fight' : 'Play a match', matchLock(s, p) ?? `${p.fameCareer.extra.sport} · record ${p.fameCareer.extra.wins ?? 0}–${p.fameCareer.extra.losses ?? 0}`, () => playShift('match')) : null,
       s.era !== 'medieval' ? cardRow('📱', 'Phone', phoneSub(), () => { app.tab.phone = 'home'; go('phone'); }, phoneBadge() ? `${phoneBadge()} new` : undefined) : null,
       cardRow('🎒', 'Possessions & Home', 'What you carry, your rooms and cupboards', () => go('bag')),
       cardRow('🏙️', 'Shops in Town', 'Real shops with limited stock', () => go('town')),

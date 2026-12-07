@@ -104,6 +104,10 @@ export interface Job {
   bossId?: string;
   started: number;
   hours: number;      // weekly hours
+  /** job-specific expertise (0-100), grows with shifts you play */
+  skill?: number;
+  /** shifts played in this job */
+  shifts?: number;
 }
 
 export interface PastJob {
@@ -216,6 +220,8 @@ export interface Person {
   shares: Record<string, number>;
   conditions: Condition[];
   justice: Justice;
+  /** work consequences waiting to be settled (lawsuits, inquiries, reviews) */
+  cases?: WorkCase[];
   licenses: string[];
   skills: Record<string, number>;
   home: { kind: 'parents' | 'rent' | 'owned' | 'none' | 'prison'; rent: number; label: string; assetId?: string };
@@ -392,7 +398,33 @@ export interface GameState {
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
   prevUse?: Record<string, number>;
+  /** a shift (or match) in progress */
+  shift?: ActiveShift;
+  /** recently seen shift cards, so shifts don't repeat */
+  shiftSeen?: string[];
 }
+
+export interface ActiveShift {
+  kind: 'job' | 'match';
+  /** job track id, or the sport */
+  track: string;
+  decks: string[];
+  cards: string[];
+  step: number;
+  /** match points */
+  score: number;
+  /** choices that went well */
+  ok: number;
+  perf: number;
+  earned: number;
+  names: Record<string, string>;
+  notes: string[];
+  last?: { text: string; ok: boolean; fx: string[] };
+  opp?: { name: string; rating: number };
+  ko?: 'win' | 'loss';
+}
+/** Something from work that is decided later: a lawsuit, an inquiry, a review… */
+export interface WorkCase { kind: 'suit' | 'inquiry' | 'ethics' | 'inspection' | 'complaint' | 'commendation' | 'review'; y: number; sev: number; track: string; text: string }
 
 export interface PhoneAsk { kind: 'visit' | 'love' | 'invite' | 'neglect' | 'lend' | 'ex' | 'boss' | 'scam'; amt?: number; open: boolean; opts: string[]; chosen?: number; expired?: boolean }
 export interface PhoneMsg { y: number; from: 'me' | 'them' | 'sys'; t: string; read?: boolean; ask?: PhoneAsk }

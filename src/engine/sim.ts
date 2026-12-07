@@ -12,6 +12,7 @@ import { prisonTick } from './justice.js';
 import { fameTick, startRoyal, nextInLine, royalTitle } from './fame.js';
 import { businessesTick, inheritBusinesses } from './business.js';
 import { phoneYearTick } from './phone.js';
+import { shiftYearTick } from './shifts.js';
 import { businessWorth } from './core.js';
 import { petsTick } from './pets.js';
 import { rollEvents, registerEvents, allEvents, queueById, resolveEvent, type EventDef } from './events.js';
@@ -194,7 +195,9 @@ export function advanceYear(s: GameState): void {
     financeTick(s, o, sal);
     if (o.job && oa >= country(o.country).retireAge + rng.int(-2, 4)) { o.flags.retired = 1; o.job = undefined; }
   }
+  shiftYearTick(s, p);
   phoneYearTick(s, p);
+  if (p.cash < 0) settleOverdraft(s, p); // damages and fines from work land on debt like any other shortfall
   applyYearCheats(s, p);
   // ---- player death check (Infinity Mode can protect against every cause)
   if (survivesAll(s, p)) { if (p.stats.health <= 0) p.stats.health = 1; }

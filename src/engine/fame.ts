@@ -16,7 +16,7 @@ export const FAME: Record<Kind, FameDef> = {
   creator: { kind: 'creator', name: 'Content Creation', ranks: ['New Creator', 'Rising Creator', 'Partnered Creator', 'Verified Creator', 'Internet Celebrity', 'Creator Mogul'], fansFor: [0, 1000, 10000, 100000, 1000000, 10000000], minAge: 13, maxStart: 80, blurb: 'Post videos and streams, grow an audience, go viral, land sponsorships and avoid burnout.' },
 };
 
-export const SPORTS = ['Football', 'Basketball', 'Tennis', 'Athletics', 'Swimming', 'Cricket', 'Rugby', 'Cycling', 'Boxing', 'Motor Racing', 'Golf', 'Esports'];
+export const SPORTS = ['Football', 'Basketball', 'Tennis', 'Athletics', 'Swimming', 'Cricket', 'Rugby', 'Cycling', 'Boxing', 'MMA', 'Motor Racing', 'Golf', 'Esports'];
 export const PARTIES = ['Progressive Alliance', 'Liberty Party', 'Green Union', 'Civic Centre Party', 'Independent'];
 export const POLICIES = [
   { id: 'tax', name: 'Cut income taxes', approval: 6, econ: 'boost' },
@@ -332,7 +332,8 @@ export function fameTick(s: GameState, p: Person): void {
   if (roy > 0) pay(s, p, roy, 'Royalties', 'Royalties & residuals');
   if (fc.kind === 'athlete') {
     if (fc.level >= 2) {
-      const perf = Math.round(clamp(fc.skill * 0.6 + p.ext.fitness * 0.4 + rng.normal(0, 10)));
+      const perf = Math.round(clamp(fc.skill * 0.6 + p.ext.fitness * 0.4 + Number(fc.extra.form ?? 0) * 0.4 + rng.normal(0, 10)));
+      fc.extra.form = 0; // match form counts for one season
       pay(s, p, Number(fc.extra.salary ?? 0), 'Fame', `${fc.extra.team} contract`);
       fc.fans += Math.round(perf * perf * rng.float(5, 30));
       fc.works.push({ y: s.year, name: `${s.year} season — ${fc.extra.team}`, score: perf, earned: Number(fc.extra.salary ?? 0) });

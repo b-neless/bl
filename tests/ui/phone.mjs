@@ -54,6 +54,22 @@ await step('skip', async () => {
   await page.getByRole('button', { name: '10 years' }).click(); await page.waitForTimeout(500); await closeModals();
   await snap('08e-after-skip');
 });
+await step('shift', async () => {
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; if (!p.job) p.job = { trackId: 'nurse', level: 0, salary: 3000000, perf: 50, years: 0, totalYears: 0, employer: 'City Hospital', started: a.s.year, hours: 37 }; delete p.fameCareer; a.screen = 'life'; a.render(); });
+  await page.locator('.ph-row', { hasText: /Work a shift|Continue your shift/ }).first().click(); await page.waitForTimeout(250);
+  await snap('35-shift-card');
+  let picked = 0;
+  for (let i = 0; i < 24; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    const choice = m.locator('.shift-choice').first();
+    if (await choice.count()) { await choice.click(); picked++; await page.waitForTimeout(200); if (picked === 1) await snap('36-shift-result'); continue; }
+    await m.locator('.modal-actions .btn').first().click(); await page.waitForTimeout(150);
+  }
+  if (picked < 3) errors.push(`shift: only ${picked} choices made`);
+  const logged = await page.evaluate(() => window.__bl.s.journal.at(-1).lines.some((l) => /shift as/.test(l.t)));
+  if (!logged) errors.push('shift: no journal line after the shift');
+});
 await step('phone', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
   await page.locator('.ph-row', { hasText: 'Phone' }).first().click(); await page.waitForTimeout(200);

@@ -1,0 +1,100 @@
+// Playing a shift (or a match): a short run of situations, one dialog at a time.
+// The engine (src/engine/shifts.ts) decides every outcome; this only shows it.
+import { h } from '../dom.js';
+import { app, S, P, act, modal } from '../app.js';
+import { useCount } from '../../engine/core.js';
+import { track } from '../../content/careers.js';
+import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift, skillOf, SHIFTS_PER_YEAR, MATCHES_PER_YEAR } from '../../engine/shifts.js';
+
+function oddsClass(c: number): string { return c >= 0.75 ? 'good' : c >= 0.5 ? 'mid' : c >= 0.3 ? 'risk' : 'bad'; }
+
+/** Start (or resume) a shift and walk through it. */
+export function playShift(kind: 'job' | 'match' = 'job'): void {
+  const s = S(); const p = P();
+  if (!s.shift) {
+    let msg = '';
+    act(() => { msg = kind === 'match' ? startMatch(s, p) : startShift(s, p); return msg; }, { quiet: true });
+    if (!s.shift) { modal({ title: kind === 'match' ? 'Match day' : 'Work a shift', body: msg, actions: [{ label: 'OK', cls: 'primary' }] }); return; }
+  }
+  step();
+}
+
+function step(): void {
+  const s = S(); const p = P();
+  const v = shiftView(s, p);
+  if (!v) return;
+  if (v.done || !v.card) { finish(); return; }
+  const body = h('div', { class: 'shift-card' },
+    h('div', { class: 'shift-meta' }, h('span', null, v.title), h('span', null, `${v.step + 1} / ${v.total}`)),
+    h('div', { class: 'shift-dots' }, Array.from({ length: v.total }, (_, i) => h('i', { class: i < v.step ? 'done' : i === v.step ? 'here' : '' }))),
+    v.scoreLine ? h('div', { class: 'shift-score' }, v.scoreLine) : null,
+    h('p', { class: 'event-text' }, v.card.text));
+  modal({
+    title: v.card.title,
+    body,
+    dismissible: false,
+    cls: 'shift-modal',
+    emoji: v.emoji,
+    actions: [
+      ...v.choices.map((c, i) => ({ label: c.stat ? `${c.label} · ${c.stat}: ${c.odds}` : c.label, cls: `shift-choice odds-${oddsClass(c.chance)}`, onClick: () => choose(i) })),
+      { label: v.kind === 'match' ? 'Forfeit' : 'Walk out', cls: 'ghost small', onClick: () => walkOut() },
+    ],
+  });
+}
+
+function choose(i: number): void {
+  const s = S(); const p = P();
+  let r: ReturnType<typeof shiftChoose> | undefined;
+  act(() => { r = shiftChoose(s, p, i); return ''; }, { quiet: true });
+  if (!r) return;
+  modal({
+    title: r.ok ? 'Nice.' : 'Ouch.',
+    tone: r.ok ? 'good' : 'bad',
+    body: h('div', { class: 'shift-result' }, h('p', { class: 'event-text' }, r.text), r.fx.length ? h('div', { class: 'shift-fx' }, r.fx.map((f) => h('span', { class: `chip ${/−|-\d|Injury|consequences/.test(f) ? 'neg' : 'pos'}` }, f))) : null),
+    dismissible: false,
+    actions: [{ label: r.done ? (s.shift?.kind === 'match' ? 'Final whistle' : 'Finish shift') : 'Next', cls: 'primary', onClick: () => step() }],
+  });
+}
+
+function walkOut(): void {
+  modal({
+    title: 'Walk out?', body: 'Leaving now will be noticed — it hurts your performance (or counts as a loss).', dismissible: false,
+    actions: [{ label: 'Walk out', cls: 'danger', onClick: () => finish(true) }, { label: 'Stay', cls: 'primary', onClick: () => step() }],
+  });
+}
+
+function finish(walked = false): void {
+  const s = S(); const p = P();
+  let out = '';
+  act(() => { out = finishShift(s, p, walked); return out; }, { quiet: true });
+  modal({ title: walked ? 'You left' : 'Shift over', body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
+}
+
+/** The card shown on the job screen. */
+export function shiftPanel(): HTMLElement | null {
+  const s = S(); const p = P();
+  const j = p.job;
+  if (!j) return null;
+  const tr = track(j.trackId);
+  const lock = shiftLock(s, p);
+  const left = Math.max(0, (tr.partTime ? SHIFTS_PER_YEAR + 2 : SHIFTS_PER_YEAR) - useCount(s, 'shift'));
+  const resume = s.shift?.kind === 'job';
+  return h('button', { type: 'button', class: `shift-panel ${lock && !resume ? 'locked' : ''}`, 'data-act': 'shift', onclick: () => (lock && !resume ? modal({ title: 'Work a shift', body: lock, actions: [{ label: 'OK', cls: 'primary' }] }) : playShift('job')) },
+    h('span', { class: 'sp-emo' }, '⏱️'),
+    h('span', { class: 'sp-body' }, h('b', null, resume ? 'Continue your shift' : 'Work a shift'), h('small', null, lock && !resume ? lock : `Do the job yourself · ${left} left this year · skill ${skillOf(s, p)}`)),
+    h('span', { class: 'sp-go' }, '›'));
+}
+
+/** The card shown in an athlete's career. */
+export function matchPanel(): HTMLElement | null {
+  const s = S(); const p = P();
+  if (p.fameCareer?.kind !== 'athlete') return null;
+  const lock = matchLock(s, p);
+  const fc = p.fameCareer;
+  const resume = s.shift?.kind === 'match';
+  const combat = ['Boxing', 'MMA'].includes(String(fc.extra.sport));
+  return h('button', { type: 'button', class: `shift-panel ${lock && !resume ? 'locked' : ''}`, 'data-act': 'match', onclick: () => (lock && !resume ? modal({ title: 'Match day', body: lock, actions: [{ label: 'OK', cls: 'primary' }] }) : playShift('match')) },
+    h('span', { class: 'sp-emo' }, combat ? '🥊' : '🏟️'),
+    h('span', { class: 'sp-body' }, h('b', null, resume ? 'Back to the game' : combat ? 'Take a fight' : 'Play a match'), h('small', null, lock && !resume ? lock : `${MATCHES_PER_YEAR - useCount(s, 'match')} fixtures left · record ${fc.extra.wins ?? 0}–${fc.extra.losses ?? 0} · form ${Number(fc.extra.form ?? 0) >= 0 ? '+' : ''}${fc.extra.form ?? 0}`)),
+    h('span', { class: 'sp-go' }, '›'));
+}
