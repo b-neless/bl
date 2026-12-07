@@ -1528,6 +1528,195 @@ c('airline_day', 'passenger', 'The Unruly Passenger', 'A drunk passenger on the 
   ch('Let the crew restrain him and carry on', 'discipline', 55, 'The crew handled it perfectly.', { rep: 3 }, 'Footage of the struggle was all over the news.', { rep: -6 }),
 ]);
 
+// ============================================================ CLASSICAL ATHENS (from 480 BC)
+// ---- the fleet: 170 rowers to a trireme, three banks of oars
+c('gk_sea', 'stroke', 'The Stroke', 'The flute-player sets the beat and 170 men pull together. The ram needs speed — and you are on the lowest bank, in the dark, with the man above you sweating onto your head.', [
+  ch('Keep perfect time', 'discipline', 45, 'The ship flew. The trierarch praised the whole bank.', { valour: 1 }, 'You caught a crab and the oar hit your ribs.', { hp: -6 }),
+  safe('Pull and pray', 'A long day. Your hands are raw.', { hp: -2 }),
+]);
+c('gk_sea', 'beach', 'Beaching for the Night', 'Triremes have no room to sleep or cook. Every evening the fleet runs up on a beach — and tonight the beach belongs to someone else.', [
+  ch('Go ashore first with the marines', 'fitness', 50, 'You cleared the beach; dinner was stolen goats.', { valour: 1, plunder: 1 }, 'Slingers in the rocks.', { hp: -10 }),
+  safe('Stay with the ship', 'You slept on the shingle under the hull.', {}),
+]);
+c('gk_sea', 'storm', 'A Storm off the Cape', 'The wind has got up off the headland and the steersman cannot hold her. Waves are coming over the outrigger.', [
+  ch('Bail and row for the lee', 'fitness', 55, 'You made the shelter of the bay as the mast went over the side.', { valour: 1 }, 'The ship broached. You clung to the wreckage until morning.', { hp: -14, slain: 0.05 }),
+  safe('Do what the steersman shouts', 'You came through, soaked and sick.', { hp: -3 }),
+]);
+c('gk_sea', 'diekplous', 'The Breakthrough', 'The enemy line is drawn up in front of you. The trierarch wants to dash through a gap, turn, and ram them from behind.', [
+  ch('Give everything on the sprint', 'fitness', 55, 'Through the gap, round, and the ram went into her stern. The enemy ship began to sink.', { valour: 2, plunder: 1 }, 'They closed the gap and sheared your oars.', { hp: -10 }),
+  safe('Hold the stroke steady', 'Your ship held its place in the line.', {}),
+]);
+// ---- the phalanx: bronze, eight deep
+c('gk_land', 'march', 'The March to the Border', 'Three days’ food in your bag, your shield carried by a slave or on your own back, along the road to the frontier forts.', [
+  ch('Carry your own shield all the way', 'fitness', 40, 'Your file-leader noticed.', { valour: 1 }, 'Blisters, and a twisted ankle.', { hp: -4 }),
+  safe('March and grumble with the rest', 'A long dusty road.', {}),
+]);
+c('gk_land', 'omens', 'The Omens', 'The army is drawn up but the seer says the sacrifices are not good. The enemy is in plain sight.', [
+  safe('Wait for good omens', 'The third goat’s liver was perfect. Everyone breathed again.', {}),
+  ch('Grumble that the seer is in the enemy’s pay', 'confidence', 50, 'The men laughed; the general ordered another sacrifice.', {}, 'The general had you flogged for impiety.', { hp: -6 }),
+]);
+c('gk_land', 'othismos', 'The Push', 'The two phalanxes have met shield to shield. It is a shoving match now, eight ranks deep, and the man behind has his shield in your back.', [
+  ch('Drive forward with your shield', 'fitness', 55, 'Their line bent, then broke.', { valour: 2, plunder: 1 }, 'You went down under the feet.', { hp: -14, slain: 0.05 }),
+  ch('Keep your shield over the man on your left', 'discipline', 45, 'Your line held together, and that is what wins.', { valour: 1 }, 'A gap opened beside you.', { hp: -10 }),
+]);
+c('gk_land', 'rout', 'The Rout', 'The line on your right has broken and men are running. Running is how most hoplites die.', [
+  ch('Walk back slowly, shield up, facing them', 'confidence', 55, 'Nobody chased a man who looked that dangerous — Socrates did the same at Delium.', { valour: 2 }, 'Their cavalry caught you in the open.', { hp: -16, slain: 0.08 }),
+  safe('Throw away your shield and run', 'You lived. The comic poets have a word for men who throw away their shields.', { hap: -6 }),
+]);
+// ---- the named battles of Athens
+const gnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('gk_named', id, title, text, choices);
+const holdShield = safe('Hold your place', 'You did your duty and lived.', {});
+gnamed('salamis', 'Salamis, 480 BC', 'Dawn in the narrows. Themistocles tricked the Persian king into attacking here, where his huge fleet has no room. The Persian ships come on in a crowd; Xerxes is watching from a golden throne on the shore.', [
+  ch('Row for the Persian line and ram', 'fitness', 55, 'Their ships fouled each other in the narrows. By evening the sea was covered in wreckage, and Greece was saved.', { valour: 3, plunder: 2 }, 'A Phoenician ram struck your ship amidships.', { hp: -16, slain: 0.06 }),
+  holdShield,
+]);
+gnamed('plataea', 'Plataea, 479 BC', 'The Persian army and its Greek allies, under Mardonius. The Spartans hold the right; you hold the left against the Thebans who went over to Persia.', [
+  ch('Push into the Theban line', 'fitness', 55, 'The Thebans broke; the Spartans killed Mardonius. The Persians will never come back.', { valour: 3, plunder: 3 }, 'Theban spears.', { hp: -14, slain: 0.05 }),
+  holdShield,
+]);
+gnamed('eurymedon', 'The Eurymedon, 466 BC', 'Cimon has caught the Persian fleet at the mouth of a river in Pamphylia. He means to win at sea and on land on the same day.', [
+  ch('Land and charge the Persian camp', 'fitness', 55, 'Two victories in one day. Cimon’s name is everywhere.', { valour: 3, plunder: 3 }, 'You were wounded on the beach.', { hp: -12 }),
+  holdShield,
+]);
+gnamed('egypt', 'Prosopitis, 454 BC', 'Six years in Egypt helping a rebel against Persia. Now the Persians have drained the river channel around your island and your ships are stranded in the mud.', [
+  ch('Break out across the desert to Cyrene', 'fitness', 65, 'A handful of you reached the Greek cities of Libya. Most of the expedition is gone.', { valour: 1 }, 'The desert.', { hp: -24, slain: 0.25 }),
+  safe('Burn the ships and fight on', 'Eighteen months besieged. You were among the few allowed to leave.', { hp: -16, hap: -8 }),
+]);
+gnamed('tanagra', 'Tanagra, 457 BC', 'A Spartan army is on its way home through Boeotia. Athens has marched out to stop it. Cimon, ostracised, asked to fight in the ranks and was refused.', [
+  ch('Stand firm against the Spartans', 'discipline', 55, 'Hard fighting all day. The Spartans won, but only just — and went home.', { valour: 2 }, 'The Thessalian cavalry changed sides in the middle of the battle.', { hp: -14, slain: 0.06 }),
+  holdShield,
+]);
+gnamed('coronea', 'Coronea, 447 BC', 'The army is marching home from Boeotia when the exiles ambush it near Coronea.', [
+  ch('Fight your way out', 'fitness', 55, 'You got away. Many were captured — and Athens gave up Boeotia to get them back.', { valour: 1 }, 'Captured.', { hp: -10, hap: -8 }),
+  holdShield,
+]);
+gnamed('samos', 'Before Samos, 440 BC', 'Pericles himself commands the fleet against rebel Samos. The siege drags on for nine months.', [
+  ch('Board the Samian flagship', 'fitness', 55, 'Samos surrendered, pulled down its walls and paid for the war.', { valour: 2, plunder: 2 }, 'Thrown into the sea.', { hp: -10 }),
+  holdShield,
+]);
+gnamed('potidaea', 'The Siege of Potidaea, 432 BC', 'A cold winter in the siege lines in Thrace. Alcibiades was wounded in the battle; a short, ugly soldier called Socrates stood over him and saved his life.', [
+  ch('Stand guard through the snow', 'discipline', 50, 'Two years later the starving town surrendered.', { valour: 1, plunder: 1 }, 'Frostbite.', { hp: -10 }),
+  holdShield,
+]);
+gnamed('sphacteria', 'Sphacteria, 425 BC', 'Four hundred Spartans trapped on an island off Pylos. Light troops will shower them from the high ground; hoplites will press them from the front.', [
+  ch('Climb to the high ground behind them', 'fitness', 55, 'The Spartans surrendered — 120 of them true Spartiates. All Greece is amazed.', { valour: 3, plunder: 1 }, 'They held the old fort for a whole day.', { hp: -12 }),
+  holdShield,
+]);
+gnamed('delium', 'Delium, 424 BC', 'The Boeotians have caught the army on its way home from the temple it fortified. Their right wing is twenty-five shields deep.', [
+  ch('Retreat in good order, facing them', 'confidence', 55, 'You walked away from the rout the way Socrates did. Nobody touched you.', { valour: 2 }, 'Their cavalry came over the hill.', { hp: -16, slain: 0.08 }),
+  safe('Run for the hills', 'You reached Athens by night, shield and all.', { hap: -4 }),
+]);
+gnamed('amphipolis', 'Amphipolis, 422 BC', 'Cleon is outside Amphipolis, waiting for reinforcements. Brasidas is inside. The army starts to pull back along the road — side-on to the gates.', [
+  ch('Turn and form up when the gates open', 'discipline', 60, 'Your company held. Cleon died running; Brasidas died winning.', { valour: 2 }, 'The sally caught you in column.', { hp: -14, slain: 0.07 }),
+  holdShield,
+]);
+gnamed('mantinea', 'Mantinea, 418 BC', 'Athens and Argos against Sparta, in the plain of Mantinea. The Spartans advance slowly, to the sound of flutes.', [
+  ch('Hold against the Spartan advance', 'discipline', 60, 'You held for a time. The day was lost, but you came home.', { valour: 2 }, 'The Spartan line rolled over yours.', { hp: -16, slain: 0.08 }),
+  holdShield,
+]);
+gnamed('syracuse', 'Syracuse, 413 BC', 'The great harbour is blocked, the last sea battle lost. Forty thousand men are trying to march out overland, hunted by Syracusan cavalry, desperate for water.', [
+  ch('Keep with Demosthenes’s column and fight', 'fitness', 65, 'You were among the few who slipped away to the Greek cities of the coast — and the very few who ever saw Athens again.', { valour: 2 }, 'At the river Assinarus.', { hp: -28, slain: 0.3 }),
+  safe('Surrender with Nicias', 'Months in the stone quarries of Syracuse on half a pint of water a day. Some captives were freed for reciting Euripides. You were one of them.', { hp: -20, hap: -12 }),
+]);
+gnamed('cyzicus', 'Cyzicus, 410 BC', 'Alcibiades, back on the Athenian side, has lured the Spartan fleet out with a few ships while the rest wait behind the headland in the rain.', [
+  ch('Spring the trap', 'fitness', 55, 'The whole Spartan fleet taken or sunk. Their dispatch home read: “Ships lost. Mindarus dead. Men starving. Don’t know what to do.”', { valour: 3, plunder: 3 }, 'Rammed in the confusion.', { hp: -12 }),
+  holdShield,
+]);
+gnamed('arginusae', 'Arginusae, 406 BC', 'Athens melted down the golden statues of Victory and freed slaves to crew this fleet. Now it meets the Spartans off the islands.', [
+  ch('Ram the Spartan admiral’s ship', 'fitness', 55, 'The greatest sea battle of the war — and won. Then the storm came, and the men in the water were left to drown.', { valour: 3, plunder: 2 }, 'Your ship was holed; you were in the water when the storm came.', { hp: -18, slain: 0.12 }),
+  holdShield,
+]);
+gnamed('aegospotami', 'Aegospotami, 405 BC', 'The fleet has beached for its midday meal on an open shore, the men scattered looking for food. Lysander’s ships are coming across the straits at full speed.', [
+  ch('Race back to your ship and launch', 'fitness', 60, 'Yours was one of the nine ships that got away with Konon.', { valour: 1 }, 'Captured on the beach. Lysander had the Athenian prisoners put to death.', { hp: -30, slain: 0.4 }),
+  safe('Run inland', 'You walked for weeks to reach a friendly city.', { hp: -12, hap: -8 }),
+]);
+gnamed('nemea', 'The Nemea River, 394 BC', 'Athens, Thebes, Argos and Corinth against Sparta. As always, the Spartans drift to the right as they advance.', [
+  ch('Wheel to meet their flank', 'discipline', 55, 'The allies won on their wing — and the Spartans won the battle.', { valour: 2 }, 'Caught by the Spartan wheel.', { hp: -14, slain: 0.06 }),
+  holdShield,
+]);
+gnamed('lechaeum', 'Lechaeum, 390 BC', 'Iphicrates’s light troops — javelins and wicker shields — have caught a Spartan regiment marching in the open.', [
+  ch('Throw and fall back, throw and fall back', 'fitness', 50, 'The Spartans could not catch you. Half the regiment fell. Nobody thought light troops could beat Spartans.', { valour: 3, plunder: 1 }, 'They caught you at the run.', { hp: -12 }),
+  holdShield,
+]);
+gnamed('naxos', 'Naxos, 376 BC', 'Chabrias has brought the Spartan fleet to battle off Naxos — the first great Athenian victory at sea since the war.', [
+  ch('Ram and back water, ram again', 'fitness', 55, 'Victory. The grain ships can come home safely.', { valour: 2, plunder: 2 }, 'Your ship was caught between two Spartans.', { hp: -12 }),
+  holdShield,
+]);
+gnamed('mantinea2', 'Mantinea, 362 BC', 'Athens fights beside Sparta now, against the Thebans under Epaminondas. His deep column is coming straight for the line.', [
+  ch('Hold the line against the column', 'discipline', 60, 'Epaminondas fell, and with him Theban greatness. Nobody really won.', { valour: 2 }, 'The column went through.', { hp: -16, slain: 0.07 }),
+  holdShield,
+]);
+gnamed('chaeronea', 'Chaeronea, 338 BC', 'Philip of Macedon’s phalanx of long pikes. The Athenians charge — and the Macedonian right gives way before them. Too easily.', [
+  ch('Stop the pursuit and hold the line', 'discipline', 60, 'You kept your company together when the trap closed. A thousand Athenians fell; you were not among them.', { valour: 2 }, 'The Macedonians turned and the cavalry came in from the flank.', { hp: -22, slain: 0.15 }),
+  safe('Chase the fleeing Macedonians', 'Straight into the trap. You were taken prisoner — Philip sent the Athenian prisoners home without ransom.', { hp: -10, hap: -10 }),
+]);
+gnamed('crannon', 'Crannon, 322 BC', 'The last army of free Greece against Antipater’s Macedonians in Thessaly.', [
+  ch('Fight to the end', 'fitness', 55, 'The battle was a draw; the war was lost anyway.', { valour: 2 }, 'Macedonian cavalry.', { hp: -16, slain: 0.07 }),
+  holdShield,
+]);
+gnamed('altsea', 'A Sea Battle', 'The enemy fleet is in sight.', [
+  ch('Row for their line', 'fitness', 55, 'Two of their ships sunk.', { valour: 2, plunder: 1 }, 'Rammed.', { hp: -12, slain: 0.05 }),
+  holdShield,
+]);
+gnamed('altland', 'A Battle on the Frontier', 'Their phalanx is forming up across the plain.', [
+  ch('Push hard when the lines meet', 'fitness', 55, 'They broke.', { valour: 2, plunder: 1 }, 'You went down in the push.', { hp: -12, slain: 0.05 }),
+  holdShield,
+]);
+c('gk_after', 'trophy', 'The Trophy', 'Captured armour is hung on a post where the enemy turned and fled: a trophy for the gods. The dead are collected under truce.', [
+  safe('Help gather the dead', 'Hard work, and right.', { karma: 3 }),
+  ch('Strip a fine helmet for yourself', 'none', 0, 'A Corinthian helmet with a horsehair crest.', { plunder: 1, karma: -1 }),
+]);
+c('gk_after', 'funeral', 'The Public Funeral', 'Back in Athens, the bones of the dead lie in cypress coffins, one for each tribe, and an empty bier for the missing. A great speech will be given in the Kerameikos.', [
+  safe('Listen to the funeral speech', '“The whole earth is the tomb of famous men.” You will remember it.', { hap: -2, karma: 2 }),
+  safe('Go home to your family', 'Your mother held you for a long time.', { hap: 3 }),
+]);
+c('gk_after', 'pay', 'Pay Day', 'The treasurers are paying off the crews on the quay at the Piraeus.', [
+  ch('Argue for back pay you are owed', 'confidence', 50, 'They found the money.', { cash: 20 }, 'The treasurer had you thrown off the quay.', { hap: -3 }),
+  safe('Take what you are given', 'Enough for the winter.', { cash: 8 }),
+]);
+// ---- a day on an Athenian jury: hundreds of citizens, no judge, a vote by bronze ballots
+c('gk_jury', 'impiety', 'A Charge of Impiety', 'An old man is accused of not believing in the city’s gods and of corrupting the young with his questions. He refuses to beg for mercy.', [
+  ch('Vote to acquit', 'smarts', 45, 'Acquitted by a handful of votes. You feel the city has done something it can be proud of.', { karma: 4 }, 'You voted to acquit; the majority did not.', { hap: -4 }),
+  safe('Vote with the majority', 'Condemned. You are not sure how you feel about it.', { karma: -2 }),
+]);
+c('gk_jury', 'will', 'A Disputed Inheritance', 'Two cousins claim the same estate. One has a will; the other says the will is forged. Both have brought weeping children.', [
+  ch('Study the will and the witnesses carefully', 'smarts', 50, 'You spotted the forged seal. Justice was done.', { karma: 3 }, 'You were taken in by the better speaker.', {}),
+  safe('Vote for whoever made you cry', 'The better speaker won.', {}),
+]);
+c('gk_jury', 'general', 'A General on Trial', 'A general is accused of treason after losing a city in Thrace. His defence: the reinforcements never came.', [
+  ch('Weigh the evidence, not the anger', 'discipline', 50, 'He was exiled rather than executed. He says he will write a history of the war.', { karma: 3 }, 'The jury was furious and you went with it.', { karma: -2 }),
+  safe('Vote to condemn', 'The people wanted someone to blame.', {}),
+]);
+c('gk_jury', 'loan', 'A Shipping Loan', 'A metic banker says a merchant borrowed against a cargo of grain and then claimed the ship sank. The merchant’s witnesses saw it go down.', [
+  ch('Ask how the cargo was insured', 'smarts', 55, 'The ship sank empty — the grain had been sold in another port. Fraud.', { karma: 2 }, 'Lost in the accounts.', {}),
+  safe('Side with the citizen against the foreigner', 'The banker lost. Bankers will lend less now.', { karma: -2 }),
+]);
+c('gk_jury', 'sycophant', 'A Sycophant', 'A professional prosecutor is suing a rich man — again. Everyone knows he drops cases when he is paid off.', [
+  ch('Speak up in the jury room against him', 'confidence', 50, 'He failed to get a fifth of the votes and was fined a thousand drachmas himself.', { karma: 3 }, 'Nobody listened.', {}),
+  safe('Vote quietly', 'The rich man was acquitted.', {}),
+]);
+c('gk_jury', 'assault', 'Hubris', 'A rich young man is accused of beating a poorer neighbour at a drinking party, to show that he could.', [
+  ch('Vote to make an example of him', 'discipline', 40, 'Heavily fined. The poor man’s friends carried him out on their shoulders.', { karma: 3 }, 'He had too many friends on the jury.', {}),
+  safe('Accept his apology', 'He was let off with a small fine.', {}),
+]);
+// ---- the Olympic Games: five days in high summer, a sacred truce across Greece
+c('gk_games', 'oath', 'The Oath before Zeus', 'Over the bleeding boar at the statue of Zeus of Oaths, every athlete swears he has trained for ten months and will not cheat. Bronze statues of cheats line the path to the stadium.', [
+  safe('Swear honestly', 'You have trained for this all your life.', { karma: 1 }),
+  ch('Study your rivals at the oath', 'smarts', 40, 'You saw {opp} favour his left leg.', { perf: 2 }, 'You learned nothing.', {}),
+]);
+c('gk_games', 'heat', 'The Heats', 'Forty thousand spectators packed on the bank, the sun beating down. Your heat is against {opp}.', [
+  ch('Give everything now', 'fitness', 55, 'Through to the final.', { perf: 3 }, 'You came second. Only the winner goes on.', { hap: -4 }),
+  ch('Save something for the final', 'discipline', 60, 'You won the heat easily.', { perf: 3 }, 'Too cautious — knocked out.', { hap: -4 }),
+]);
+c('gk_games', 'final', 'The Final', 'The trumpet. The crowd falls silent. Then the roar.', [
+  ch('Win it', 'fitness', 65, 'You crossed the line first. The herald calls your name, your father’s and your city’s.', { perf: 5, fame: 5 }, 'A hand’s breadth short.', { hap: -6 }),
+  ch('Outthink them', 'smarts', 60, 'You found the gap at the last moment.', { perf: 5, fame: 5 }, 'Boxed in.', { hap: -6 }),
+]);
+c('gk_games', 'crowd', 'The Crowd', 'Between events the crowd is drinking, betting and listening to Herodotus read his history aloud in the temple porch.', [
+  safe('Listen to the historian', 'Wonders of Egypt and Babylon. You stayed all afternoon.', { hap: 3 }),
+  safe('Rest in the shade', 'You slept well.', { hp: 2 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1557,7 +1746,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

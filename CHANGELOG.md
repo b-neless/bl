@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.22.0 — 2026-12-07 — Classical Athens
+- **A new era: Classical Athens, from 480 BC** (src/content/greek.ts, src/engine/greek/, src/ui/screens/greek.ts; “Classical Athens — 480 BC” on the title screen). Live a year at a time in the Athens of Themistocles, Pericles, Socrates and Demosthenes, from the year Xerxes burned the Acropolis to the Macedonian garrison of 322 BC. Money is in drachmas and obols (talents for the rich), and citizens are named for their deme.
+- **The five ranks of Athens**: thetes (rowers in the fleet, no land), zeugitai (a few fields and a hoplite’s armour), hippeis (horses and cavalry), the richest pentakosiomedimnoi (who pay for warships and choruses), and metics — free foreigners who pay the metic tax, can’t own land or vote, and keep the city’s trades going.
+- **The city’s history** as it happened: 43 dated events — the evacuation and Salamis, Plataea, the walls, the Delian League, the Parthenon, the Peloponnesian War with the countryside ravaged every summer, the plague of 430 BC, Sicily, the oligarchic coups of 411 and 404 BC, the Thirty, Socrates’ trial, and Philip and Alexander. Each age has its leading men.
+- **War**: 22 wars, each with its battle as a card — row at Salamis and Arginusae, stand in the phalanx at Plataea, Delium, Mantinea and Chaeronea, ride with the cavalry, or fit out a trireme as trierarch. Thetes row; zeugitai fight as hoplites; hippeis ride.
+- **The polis**: the Assembly on the Pnyx, the Council chosen by lot, jury days paid in obols (men over thirty), generals elected each year, ostracism with ten years’ exile, sycophants, liturgies, and pay for attending the Assembly from 395 BC. Women’s and metics’ limits are the real ones, explained on each locked action.
+- **The gods & the games**: the Olympic Games every four years (and the Great Panathenaia), the Eleusinian Mysteries, the Thesmophoria, Delphi, and competing at the City Dionysia as a playwright.
+- **Home & family**: 14 trades (potter, stonemason, shipwright, sculptor, doctor and more), fields in Attica, marriage with dowries, children named on the tenth day, and an heir who carries on the household. Conversation has its own Athenian flavour.
+- Five new achievements (one hidden). Also fixed BC years showing as negative numbers in the Story timeline, the End Year button, the Born line and the headstone, for the Roman Republic too.
+
 ## 0.21.0 — 2026-12-07 — The Roman Republic
 - **Roman Life can now begin in 133 BC** (choose “When” in the Roman Life dialog): the Republic in its last century, lived a year at a time and on into the reign of Augustus and his successors, joining the imperial history at AD 54.
 - **The Republic’s own history** (src/content/rome.ts): 41 dated events from Tiberius Gracchus’s land law to the conquest of Britain — Marius’s new legions, Arausio, the Social War, Sulla’s march on Rome and his proscriptions, Spartacus, Pompey and the pirates, Catiline, the triumvirate, Clodius’s free grain, Carrhae, the Rubicon, the Ides of March, Actium, Augustus, the Teutoburg forest, Sejanus and Caligula. Instead of an emperor, each age has its leading men.

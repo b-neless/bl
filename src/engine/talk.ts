@@ -17,6 +17,7 @@ const MAX_TURNS = 7;
 const medieval = (s: GameState) => s.era === 'medieval';
 const roman = (s: GameState) => s.era === 'roman';
 const viking = (s: GameState) => s.era === 'viking';
+const greek = (s: GameState) => s.era === 'greek';
 
 function ago(s: GameState, y: number): string {
   const n = s.year - y;
@@ -46,7 +47,7 @@ export function openTalk(s: GameState, p: Person, otherId: string): TalkSession 
   const r = o.rels[p.id];
   const v = voice(o);
   const rk = p.rels[o.id]?.kind;
-  const setting = viking(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'by the long-fire in the hall' : 'on the shore by the boat-sheds') : roman(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'in the atrium' : 'under the colonnade of the Forum') : medieval(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'by the hearth' : 'on the village green') : rk === 'spouse' || rk === 'partner' ? 'at home' : rk === 'coworker' || rk === 'boss' ? 'at work' : 'over coffee';
+  const setting = greek(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'in the courtyard of the house' : 'in the shade of a stoa in the agora') : viking(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'by the long-fire in the hall' : 'on the shore by the boat-sheds') : roman(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'in the atrium' : 'under the colonnade of the Forum') : medieval(s) ? (rk && FAMILY_KINDS.includes(rk) ? 'by the hearth' : 'on the village green') : rk === 'spouse' || rk === 'partner' ? 'at home' : rk === 'coworker' || rk === 'boss' ? 'at work' : 'over coffee';
   const sess: TalkSession = { withId: o.id, lines: [], mood: moodOf(s, o, p), turns: 0, ended: false, used: [], setting };
   const say = (text: string, tone: TalkLine['tone'] = 'neutral') => sess.lines.push({ who: 'them', text, tone });
   // 1) a broken promise is the first thing on their mind
@@ -68,8 +69,8 @@ export function openTalk(s: GameState, p: Person, otherId: string): TalkSession 
     if (bereaved) say(`It’s been hard since ${s.people[bereaved[0]]!.first} died. ${v.terse ? '' : 'Some days I forget, and then I remember.'}`.trim(), 'hurt');
     else if (o.stats.happiness < 30) say(v.terse ? 'Oh. Hello.' : `I’m not having the best time, if I’m honest.`, 'cool');
     else if (!r || r.aff < 25) say(v.blunt ? 'What do you want?' : 'Oh — it’s you.', 'cool');
-    else if (sess.mood > 1.2) say(v.funny ? `There you are! I was starting to think you’d moved ${viking(s) ? 'to Iceland' : roman(s) ? 'to Alexandria' : medieval(s) ? 'to London' : 'abroad'} without telling me.` : `It’s so good to see you${p.first ? ', ' + p.first : ''}.`, 'warm');
-    else say(viking(s) ? 'Heil! May Thor keep the weather fair for you.' : roman(s) ? 'Salve! May the gods keep you.' : medieval(s) ? `Good day to you. ${s.med ? weatherSmallTalk(s) : ''}`.trim() : `Hey. How have you been?`, 'neutral');
+    else if (sess.mood > 1.2) say(v.funny ? `There you are! I was starting to think you’d moved ${greek(s) ? 'to Sicily' : viking(s) ? 'to Iceland' : roman(s) ? 'to Alexandria' : medieval(s) ? 'to London' : 'abroad'} without telling me.` : `It’s so good to see you${p.first ? ', ' + p.first : ''}.`, 'warm');
+    else say(greek(s) ? 'Chaire! May the gods be kind to you.' : viking(s) ? 'Heil! May Thor keep the weather fair for you.' : roman(s) ? 'Salve! May the gods keep you.' : medieval(s) ? `Good day to you. ${s.med ? weatherSmallTalk(s) : ''}`.trim() : `Hey. How have you been?`, 'neutral');
   }
   return sess;
 }
@@ -103,11 +104,11 @@ export function talkOptions(s: GameState, p: Person, sess: TalkSession): TalkOpt
   add('comfort', 'Comfort them', 'Feelings', sad ? used('comfort') : 'They don’t seem to need comforting.');
   const grudge = r?.mem.some((m) => m.w < -2 && m.y >= s.year - 15) || s.world.pledges.some((x) => x.from === p.id && x.to === o.id && x.state === 'broken');
   add('apologise', 'Apologise', 'Feelings', used('apologise') ?? (grudge ? undefined : 'There is nothing to apologise for.'));
-  add('debate', viking(s) ? 'Argue about the king and his taxes' : roman(s) ? 'Argue about the emperor' : medieval(s) ? 'Argue about the lord’s new rules' : 'Debate politics', 'Feelings', used('debate'));
+  add('debate', greek(s) ? 'Argue about the war and the Assembly' : viking(s) ? 'Argue about the king and his taxes' : roman(s) ? 'Argue about the emperor' : medieval(s) ? 'Argue about the lord’s new rules' : 'Debate politics', 'Feelings', used('debate'));
   const romanticOK = adultPair && !family && (isRomantic(mine?.kind) || (!p.spouseId && !o.spouseId && !p.partnerId && !o.partnerId));
   add('flirt', 'Flirt', 'Feelings', !adultPair ? 'Only between adults.' : family ? 'Not with family.' : romanticOK ? used('flirt') : 'One of you is with someone else.');
   add('promise_visit', 'Promise to see them more often', 'Promise', used('promise_visit') ?? (s.world.pledges.some((x) => x.from === p.id && x.to === o.id && x.state === 'open') ? 'You already have a promise outstanding.' : undefined));
-  add('ask_help', viking(s) ? 'Ask to borrow some silver' : roman(s) ? 'Ask to borrow a few denarii' : medieval(s) ? 'Ask to borrow a few shillings' : 'Ask to borrow money', 'Promise', used('ask_help') ?? (ageOf(s, p) < 16 ? 'You are too young.' : undefined));
+  add('ask_help', greek(s) ? 'Ask to borrow a few drachmas' : viking(s) ? 'Ask to borrow some silver' : roman(s) ? 'Ask to borrow a few denarii' : medieval(s) ? 'Ask to borrow a few shillings' : 'Ask to borrow money', 'Promise', used('ask_help') ?? (ageOf(s, p) < 16 ? 'You are too young.' : undefined));
   add('end', 'Say goodbye', 'End');
   return out;
 }
@@ -156,7 +157,8 @@ export function talkTurn(s: GameState, p: Person, sess: TalkSession, optId: stri
     }
     case 'ask_work': {
       me(medieval(s) ? `How goes the work?` : `How’s work going?`);
-      if (viking(s)) them(o.trade ? `${o.trade} — and fishing when the weather allows. ${rng.pick(['The hay was thin this year.', 'My brother went west with the ships.', 'Pray the winter is short.'])}` : 'I work where I can.', 'neutral');
+      if (greek(s)) them(o.trade ? `${o.trade} — it puts bread and oil on the table. ${rng.pick(['The Assembly voted for war again.', 'My brother sails with the fleet in the spring.', 'Business is good while the festivals are on.'])}` : 'Not much, these days.');
+      else if (viking(s)) them(o.trade ? `${o.trade} — and fishing when the weather allows. ${rng.pick(['The hay was thin this year.', 'My brother went west with the ships.', 'Pray the winter is short.'])}` : 'I work where I can.', 'neutral');
       else if (roman(s)) them(o.trade ? `${o.trade} — it pays for the rent and the bread, most years. ${rng.pick(['The landlord raised the rent again.', 'Business is good while the games are on.', 'My patron has been generous.'])}` : 'I get by on the grain dole and what my patron gives.', 'neutral');
       else if (medieval(s)) them(o.trade ? `Same as ever — ${o.trade.toLowerCase()} is never finished. ${o.trade.match(/miller/i) ? 'Everyone wants their grain ground at once after harvest.' : o.trade.match(/smith/i) ? 'Ploughshares to mend, always.' : o.trade.match(/ale/i) ? 'The ale-taster came round again.' : 'But it keeps bread on the table.'}` : 'There’s always work on the land.', 'neutral');
       else if (o.job) them(`Still ${jobTitle(o).toLowerCase()} at ${o.job.employer}. ${o.job.perf > 70 ? 'They’ve been very happy with me lately.' : o.job.perf < 35 ? 'My boss isn’t thrilled with me.' : 'Steady enough.'}`, o.job.perf > 70 ? 'happy' : 'neutral');
@@ -174,7 +176,7 @@ export function talkTurn(s: GameState, p: Person, sess: TalkSession, optId: stri
         heard.knownBy.push(p.id);
         note(`You learned something about ${who?.first ?? 'someone'}.`);
       } else if (heard) them('I might have heard something, but it’s not my place to say.', 'cool');
-      else them(viking(s) ? 'Nothing that hasn’t already been told at every hearth in the fjord.' : roman(s) ? 'Nothing that hasn’t already been scrawled on every wall in the Subura.' : medieval(s) ? 'Nothing that hasn’t already gone round the alehouse twice.' : 'Honestly, nothing exciting.', 'neutral');
+      else them(greek(s) ? 'Nothing that hasn’t already been shouted across the agora.' : viking(s) ? 'Nothing that hasn’t already been told at every hearth in the fjord.' : roman(s) ? 'Nothing that hasn’t already been scrawled on every wall in the Subura.' : medieval(s) ? 'Nothing that hasn’t already gone round the alehouse twice.' : 'Honestly, nothing exciting.', 'neutral');
       break;
     }
     case 'reminisce': {
@@ -209,7 +211,7 @@ export function talkTurn(s: GameState, p: Person, sess: TalkSession, optId: stri
       break;
     }
     case 'joke': {
-      me(viking(s) ? rng.pick(['They say a whale beached itself at the head of the fjord.', 'I hear the king’s men are counting cows again.']) : roman(s) ? rng.pick(['They say the emperor’s horse dines better than the Senate.', 'My landlord says the building is perfectly safe. He lives on the other side of the city.']) : medieval(s) ? rng.pick(['Did you hear the reeve tried to count the geese and came up two short — both of them were his?', 'They say the miller’s thumb is made of gold — it’s been on the scales long enough.']) : rng.pick(['I told my plants a joke yesterday. Nothing. Tough crowd.', 'My phone autocorrected “on my way” to “one my whey”. Cheese emergency.']));
+      me(greek(s) ? rng.pick(['They say the Spartans are mustering again.', 'I hear a new comedy mocks the generals.', 'Someone saw an owl on the Acropolis — a good sign.']) : viking(s) ? rng.pick(['They say a whale beached itself at the head of the fjord.', 'I hear the king’s men are counting cows again.']) : roman(s) ? rng.pick(['They say the emperor’s horse dines better than the Senate.', 'My landlord says the building is perfectly safe. He lives on the other side of the city.']) : medieval(s) ? rng.pick(['Did you hear the reeve tried to count the geese and came up two short — both of them were his?', 'They say the miller’s thumb is made of gold — it’s been on the scales long enough.']) : rng.pick(['I told my plants a joke yesterday. Nothing. Tough crowd.', 'My phone autocorrected “on my way” to “one my whey”. Cheese emergency.']));
       const lands = hasTrait(o, 'funny') ? 0.85 : hasTrait(o, 'cold') || hasTrait(o, 'perfectionist') ? 0.25 : receptive;
       if (rng.chance(lands)) { them(v.funny ? 'Ha! That’s terrible. I love it.' : 'Ha! You haven’t changed.', 'happy'); feel(s, o, p, 4, 1); sess.mood += 0.4; }
       else { them(v.blunt ? 'That’s not funny.' : '…Right.', 'cool'); feel(s, o, p, -2); sess.mood -= 0.4; }
@@ -268,8 +270,8 @@ export function talkTurn(s: GameState, p: Person, sess: TalkSession, optId: stri
       break;
     }
     case 'ask_help': {
-      const amt = viking(s) ? 40 : roman(s) ? 100 * 4 : medieval(s) ? 48 * 4 : price(s, p.country, 500);
-      me(viking(s) ? `Could you lend me a couple of ounces of silver until the ships come home?` : roman(s) ? `Could you lend me twenty-five denarii until the Kalends?` : medieval(s) ? `Could you spare four shillings until Michaelmas?` : `Could you lend me ${money(s, amt)}? I’ll pay you back.`);
+      const amt = greek(s) ? 6 * 20 : viking(s) ? 40 : roman(s) ? 100 * 4 : medieval(s) ? 48 * 4 : price(s, p.country, 500);
+      me(greek(s) ? 'Could you lend me twenty drachmas until the harvest?' : viking(s) ? `Could you lend me a couple of ounces of silver until the ships come home?` : roman(s) ? `Could you lend me twenty-five denarii until the Kalends?` : medieval(s) ? `Could you spare four shillings until Michaelmas?` : `Could you lend me ${money(s, amt)}? I’ll pay you back.`);
       const can = o.cash >= amt * 2;
       const generous = hasTrait(o, 'generous') ? 0.25 : hasTrait(o, 'frugal') ? -0.2 : 0;
       if (can && rng.chance(clamp(r.trust / 120 + r.aff / 300 + generous, 0.05, 0.9))) {

@@ -163,7 +163,7 @@ function personRow(o: Person, role?: string): HTMLElement {
   const r = p.rels[o.id];
   const lock = marryLock(s, p, o);
   return h('div', { class: 'li' }, h('span', { class: 'pf mini', html: avatarSvg(o, ageOf(s, o), { size: 40, dead: !o.alive }) }),
-    h('div', { style: 'flex:1;min-width:0' }, h('b', null, fullName(o)), h('div', { class: 'muted small' }, `${role ?? o.trade ?? ''} · ${o.alive ? ageOf(s, o) : `died ${o.deathYear}`}${r ? ` · ${r.kind} · fondness ${r.aff}` : ''}`)),
+    h('div', { style: 'flex:1;min-width:0' }, h('b', null, fullName(o)), h('div', { class: 'muted small' }, `${role ?? o.trade ?? ''} · ${o.alive ? ageOf(s, o) : `died ${(o.deathYear ?? 0) > 0 ? o.deathYear : `${1 - (o.deathYear ?? 0)} BC`}`}${r ? ` · ${r.kind} · fondness ${r.aff}` : ''}`)),
     o.alive ? btn('Talk', () => talkDialog(o.id), { cls: 'small', icon: svg(I.chat) }) : null,
     o.alive && r && (r.kind === 'partner' || r.aff >= 70) && !lock ? btn('Marry', () => act(() => marry(s, p, o.id), { title: 'A wedding' }), { cls: 'small primary', icon: svg(I.rings) }) : null);
 }

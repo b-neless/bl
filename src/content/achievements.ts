@@ -164,6 +164,11 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('rebel1381', 'When Adam Delved', 'March with the commons in the rising of 1381.', 'Medieval', (_s, p) => f(p, 'rebel1381') >= 1, true),
   // Viking Life
   a('landnam', 'Landnám', 'Take ship and claim land in Iceland or Greenland.', 'Viking', (_s, p) => f(p, 'settled') >= 1),
+  a('salamis', 'The Wooden Walls', 'Row at Salamis in 480 BC.', 'Greek', (_s, p) => f(p, 'salamis') >= 1),
+  a('olympian', 'Olympic Victor', 'Win a crown of wild olive at the Olympic Games.', 'Greek', (_s, p) => f(p, 'olympian') >= 1),
+  a('dionysia', 'First Prize at the Dionysia', 'Win the tragedy competition at the City Dionysia.', 'Greek', (_s, p) => f(p, 'dionysiaWins') >= 1),
+  a('strategos', 'Strategos', 'Be elected one of the ten generals of Athens.', 'Greek', (_s, p) => f(p, 'strategos') >= 1),
+  a('ostracised', 'Potsherds', 'Be ostracised from Athens.', 'Greek', (_s, p) => f(p, 'ostracised') >= 1, true),
   a('miklagard', 'Home from Miklagard', 'Serve in the Varangian Guard and come home with your gold.', 'Viking', (_s, p) => f(p, 'miklagard') >= 1),
   a('skald', 'The Mead of Poetry', 'Earn three gold rings for your verses.', 'Viking', (_s, p) => f(p, 'poems') >= 3),
   a('valhalla', 'Chosen by the Valkyries', 'Fall in battle with your axe in your hand.', 'Viking', (_s, p) => !p.alive && /^Fell in battle/.test(p.deathCause ?? ''), true),

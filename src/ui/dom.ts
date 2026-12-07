@@ -97,3 +97,6 @@ export function meter(label: string, value: number, icon: string, colour: string
     ti(icon, colour), h('span', { class: 'm-name' }, label), bar(v, { label, tone, max: opts.max ?? 100 }),
     h('span', { class: 'm-val' }, String(value), d ? h('span', { class: `chg ${(d > 0) !== !!opts.invert ? 'up' : 'down'}` }, `${d > 0 ? '+' : ''}${d}`) : null));
 }
+
+/** A calendar year for display: years before AD 1 read as BC (year 0 is 1 BC). */
+export const yr = (n: number): string => (n > 0 ? String(n) : `${1 - n} BC`);

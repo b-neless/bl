@@ -306,6 +306,37 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Classical Athens: the Agora, Salamis, the year turning
+await step('athens', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Classical Athens/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('thete');
+  await page.locator('.modal select').nth(2).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'agora'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.greek-hero').count())) throw new Error('no agora');
+  const hero = await page.locator('.greek-hero').innerText();
+  if (!/480 BC/.test(hero) || !/Themistocles/.test(hero)) errors.push('athens: the Agora should show 480 BC and Themistocles');
+  await snap(`${k++}-athens-agora`);
+  await page.locator('.btn', { hasText: /Answer the call-up/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-athens-salamis`); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('Salamis never opened');
+  await page.locator('.btn', { hasText: /^End 480 BC/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-athens-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-athens-people`);
+});
 // Viking Life: the Hall, a raid, the winter
 await step('viking', async () => {
   await closeModals();

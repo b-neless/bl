@@ -4,7 +4,7 @@ import { ageOf, fullName, relLabel } from '../../engine/core.js';
 import { jobTitle } from '../../engine/career.js';
 import { track } from '../../content/careers.js';
 import { RENTALS } from '../../content/catalog.js';
-import { h, svg, ti, art, btn } from '../dom.js';
+import { h, svg, ti, art, btn, yr } from '../dom.js';
 import { I } from '../icons.js';
 import { app, S, P, go } from '../app.js';
 import { avatarSvg } from '../avatar.js';
@@ -37,13 +37,14 @@ function yearEl(y: JournalYear, idx: number, fresh: boolean, pid: string): HTMLE
       tone === 'good' || tone === 'bad' ? h('span', { class: 'tone', 'aria-label': tone === 'good' ? 'good news' : 'bad news' }, svg(tone === 'good' ? I.up : I.down)) : null);
   });
   const quiet = !y.lines.length;
-  const el = h('section', { class: `yr ${quiet ? 'quiet' : ''} ${fresh ? 'fresh' : ''} ${hasMs ? 'milestone-year' : ''}`, 'aria-label': `Age ${y.age}, ${y.year}` },
-    h('div', { class: 'yr-mark' }, h('span', { class: 'yr-medal', style: `--s:${st.c}` }, String(y.age)), h('span', { class: 'yr-year' }, String(y.year))),
+  const el = h('section', { class: `yr ${quiet ? 'quiet' : ''} ${fresh ? 'fresh' : ''} ${hasMs ? 'milestone-year' : ''}`, 'aria-label': `Age ${y.age}, ${yr(y.year)}` },
+    h('div', { class: 'yr-mark' }, h('span', { class: 'yr-medal', style: `--s:${st.c}` }, String(y.age)), h('span', { class: 'yr-year' }, yr(y.year))),
     h('div', { class: 'yr-body' }, quiet ? 'A quiet year.' : items));
   yearCache.set(key, { sig, el });
   if (yearCache.size > 400) { const first = yearCache.keys().next().value; if (first) yearCache.delete(first); }
   return el;
 }
+
 
 function chapterHead(st: Stage, n: number, from: number, to: number): HTMLElement {
   return h('div', { class: 'chapter' }, h('span', { class: 'ch-ic', style: `--c:${st.c}` }, svg(st.icon)),
@@ -113,7 +114,7 @@ export function journalScreen(): HTMLElement {
       tl.appendChild(yearEl(y, i, fresh && last, pid));
     }
   });
-  if (!p.alive) tl.appendChild(h('div', { class: 'rip' }, art(eventArt('death'), 'round'), h('h2', null, `${p.first} ${p.last}`), h('p', { class: 'muted' }, `${p.birthYear} – ${p.deathYear ?? s.year} · ${p.deathCause ?? ''}`), btn('See how you are remembered', () => go('death'), { cls: 'primary', icon: svg(I.star) })));
+  if (!p.alive) tl.appendChild(h('div', { class: 'rip' }, art(eventArt('death'), 'round'), h('h2', null, `${p.first} ${p.last}`), h('p', { class: 'muted' }, `${yr(p.birthYear)} – ${yr(p.deathYear ?? s.year)} · ${p.deathCause ?? ''}`), btn('See how you are remembered', () => go('death'), { cls: 'primary', icon: svg(I.star) })));
   const tip = years.length <= 2 && p.alive ? h('div', { class: 'life-tip' }, ti(I.info, 'var(--sun-d)'), h('span', null, 'Press ', h('b', null, 'AGE UP'), ' (or Space) to live the next year. Between birthdays, explore Activities, People and Work.')) : null;
   const away = s.trip ? h('div', { class: 'ju-banner', style: 'margin-top:12px' }, h('b', null, `🧳 You’re away in ${s.trip.plan.city} — day ${Math.min(s.trip.day, s.trip.days)} of ${s.trip.days}.`), btn('Back to your trip', () => go('travel'), { cls: 'small primary' })) : null;
   const layout = h('div', { class: 'life-layout has-snap' }, h('div', null, tip, tl, away), snapshot(s, p));

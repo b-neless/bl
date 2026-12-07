@@ -8,7 +8,7 @@ import { jobTitle } from '../../engine/career.js';
 import { sandboxEdit } from '../../engine/sim.js';
 import { TRAIT_BY_ID } from '../../content/catalog.js';
 import { country } from '../../content/world.js';
-import { h, btn, ti, art, meter } from '../dom.js';
+import { h, btn, ti, art, meter, yr } from '../dom.js';
 import { I, STAT_ICON } from '../icons.js';
 import { app, S, P, act, go } from '../app.js';
 import { avatarSvg, exprFor, MOOD_BG } from '../avatar.js';
@@ -53,7 +53,7 @@ export function characterScreen(): HTMLElement {
   const deg = highestDegree(p);
   const st = stageFor(age);
   const facts: [string, string, string, string][] = [
-    [I.cake, 'var(--rose-d)', 'Born', `${p.birthYear} · age ${age}`],
+    [I.cake, 'var(--rose-d)', 'Born', `${yr(p.birthYear)} · age ${age}`],
     [I.home, 'var(--teal-d)', 'Lives in', p.home.label || '—'],
     [I.cap, 'var(--sky-d)', 'Education', p.edu.current ? `Studying at ${p.edu.current.school}` : deg ? degreeText(deg) : 'None yet'],
     [I.work, 'var(--amber-d)', 'Occupation', jobTitle(p) || (p.flags.retired ? 'Retired' : age < 18 ? 'Student' : 'Unemployed')],

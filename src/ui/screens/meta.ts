@@ -6,6 +6,7 @@ import { migrate } from '../../engine/migrate.js';
 import { medNewLifeDialog } from './medieval.js';
 import { romeNewLifeDialog } from './rome.js';
 import { norseNewLifeDialog } from './norse.js';
+import { greekNewLifeDialog } from './greek.js';
 import { cardRow } from './phone.js';
 import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
@@ -13,7 +14,7 @@ import { COUNTRIES, country } from '../../content/world.js';
 import { TRAITS } from '../../content/catalog.js';
 import { ACHIEVEMENTS } from '../../content/achievements.js';
 import { dailyChallenge } from '../../content/challenges.js';
-import { h, btn, svg, clear, ti, art, debounce } from '../dom.js';
+import { h, btn, svg, clear, ti, art, debounce, yr } from '../dom.js';
 import { I } from '../icons.js';
 import { app, S, P, modal, go, toast, saveNow, applySettings, persistSettings, DEFAULT_SETTINGS, ACCENTS, sfx, confirmRisky, type Theme } from '../app.js';
 import { storage, validateSave, type SaveFile, type SaveMeta } from '../storage.js';
@@ -58,6 +59,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           cardRow('👶', 'New Life', 'Start a brand-new life anywhere in the world', () => newLifeDialog()),
           cardRow('🏰', 'Medieval Life', 'England, 1340 — live day by day', () => medNewLifeDialog()),
           cardRow('🏛️', 'Roman Life', 'The Republic from 133 BC, or the Empire from AD 54', () => romeNewLifeDialog()),
+          cardRow('🏺', 'Classical Athens', 'Athens, 480 BC — democracy, the phalanx, the theatre and Olympia', () => greekNewLifeDialog()),
           cardRow('🛶', 'Viking Life', 'Norway, AD 860 — raids, feuds and the voyages west', () => norseNewLifeDialog()),
           cardRow('💾', 'Saved Lives', saves.length ? `${saves.length} saved` : 'No saved lives yet', () => savesDialog(saves), undefined, saves.length ? undefined : 'No saved lives yet'),
           cardRow('🎯', 'Challenges', `Today: ${day.title}`, () => challengesDialog()),
@@ -79,6 +81,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
         btn(`Load a saved life${saves.length ? ` (${saves.length})` : ''}`, () => savesDialog(saves), { cls: 'big block', icon: svg(I.save), disabled: saves.length ? false : 'No saved lives yet.' }),
         btn('Medieval Life — England, 1340', () => medNewLifeDialog(), { cls: 'big block', icon: svg(I.crown) }),
         btn('Roman Life — the Republic or the Empire', () => romeNewLifeDialog(), { cls: 'big block', icon: svg(I.building) }),
+        btn('Classical Athens — 480 BC', () => greekNewLifeDialog(), { cls: 'big block', icon: svg(I.ballot) }),
         btn('Viking Life — Norway, AD 860', () => norseNewLifeDialog(), { cls: 'big block', icon: svg(I.plane) }),
         btn('Challenges', () => challengesDialog(), { cls: 'big block', icon: svg(I.target) }),
         h('div', { class: 'row' }, btn('Import save', () => importSave(), { cls: 'ghost small', icon: svg(I.upload) }), h('span', { class: 'spacer' }), btn('Settings', () => settingsDialog(), { cls: 'ghost small', icon: svg(I.gear) })),
@@ -95,7 +98,7 @@ export async function loadSlot(slot: string): Promise<void> {
     app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -210,7 +213,7 @@ export function startGame(s: GameState): void {
   app.slot = newSlot();
   app.saveName = fullName(player(s));
   app.tmKey = '';
-  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : 'life';
+  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();
@@ -230,7 +233,7 @@ export function deathScreen(): HTMLElement {
   return h('div', { class: 'screen death' },
     h('div', { class: 'memorial' },
       h('div', { class: 'stone' }, h('span', { html: avatarSvg(p, age, { size: 110, dead: true }) }), h('div', { class: 'rip-t' }, 'R.I.P.')),
-      h('div', null, h('p', { class: 'muted' }, 'In loving memory of'), h('h1', null, fullName(p)), h('p', { class: 'dates' }, `${p.birthYear} – ${p.deathYear ?? s.year} · aged ${age}`), h('p', { class: 'muted' }, `Cause of death: ${p.deathCause ?? 'unknown'}`), d ? h('p', { class: 'legacy' }, d.legacy) : null,
+      h('div', null, h('p', { class: 'muted' }, 'In loving memory of'), h('h1', null, fullName(p)), h('p', { class: 'dates' }, `${yr(p.birthYear)} – ${yr(p.deathYear ?? s.year)} · aged ${age}`), h('p', { class: 'muted' }, `Cause of death: ${p.deathCause ?? 'unknown'}`), d ? h('p', { class: 'legacy' }, d.legacy) : null,
         h('div', { class: 'row', style: 'margin-top:10px' }, h('span', { class: 'chip gold' }, svg(I.chart), `Net worth ${money(s, d?.netWorth ?? netWorth(s, p))}`), h('span', { class: 'chip' }, svg(I.tree), `Generation ${s.generation}`)))),
     d?.medals.length ? h('div', { class: 'medals' }, d.medals.map((m) => h('span', { class: 'medal-pill' }, ti(I.medal, 'var(--sun-d)'), m))) : null,
     h('div', { class: 'section-title' }, ti(I.crown, 'var(--violet-d)', 's'), h('h3', null, 'Continue the family line')),

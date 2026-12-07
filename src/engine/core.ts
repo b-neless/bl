@@ -268,10 +268,20 @@ export function fmtSilver(g: number): string {
   return `${neg}${marks >= 10 ? Math.round(marks).toLocaleString('en-GB') : marks.toFixed(1).replace(/\.0$/, '')} mark${marks >= 1.05 ? 's' : ''} of silver`;
 }
 
+/** Athenian money, counted in obols: 6 to the drachma, 6,000 drachmas to the talent. */
+export function fmtDrachma(ob: number): string {
+  const neg = ob < 0 ? '−' : '';
+  const a = Math.abs(Math.round(ob));
+  if (a < 6) return `${neg}${a} obol${a === 1 ? '' : 's'}`;
+  const dr = Math.floor(a / 6); const o = a % 6;
+  if (dr >= 6000) { const t = dr / 6000; return `${neg}${t >= 10 ? Math.round(t).toLocaleString('en-GB') : t.toFixed(1).replace(/\.0$/, '')} talent${t >= 1.05 ? 's' : ''}`; }
+  return `${neg}${dr.toLocaleString('en-GB')} dr${dr < 100 && o ? ` ${o} ob` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
   if (currency === 'HS') return fmtHs(cents);
+  if (currency === 'DRACHMA') return fmtDrachma(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

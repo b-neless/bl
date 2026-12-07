@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.22.0 adds Classical Athens from 480 BC (src/content/greek.ts, src/engine/greek/, src/ui/screens/greek.ts, the gk_* decks in src/content/shifts.ts, tests/greek.test.ts, the Athens step in tests/ui/phone.mjs): five ranks including metics, 43 dated events, 22 wars with battle cards (rower, hoplite, horseman, trierarch), the Assembly, Council, juries, generals, ostracism, oligarchies, the Olympic Games, the Dionysia, the Mysteries, trades, fields, marriage and heirs. BC years now read as BC throughout the UI.
+
 > Version 0.21.0 lets Roman Life begin in the Republic, 133 BC (src/content/rome.ts REPUBLIC_*, src/engine/rome/life.ts, 18 battle cards in src/content/shifts.ts, tests/republic.test.ts): its chronicle, wars, legions, pay, offices, elections, new men, proscriptions and grain laws, running on into the Empire. Not built yet: voting in the assemblies, patricians and plebeians as orders.
 
 > Version 0.20.0 adds content & maturity settings (src/engine/content.ts, the Content & maturity panel in Settings, tests/content.test.ts, tests/ui/content.mjs): Family / Teen / Mature presets and seven switches, per life and for new lives, each gating real engine content. Not built yet: a PIN lock, rewritten (rather than removed) graphic text.
@@ -85,7 +87,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 145 achievements (28 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 150 achievements (29 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

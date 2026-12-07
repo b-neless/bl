@@ -457,6 +457,7 @@ export interface GameState {
   med?: MedState;
   rome?: RomeState;
   norse?: NorseState;
+  greek?: import('./greek/gtypes.js').GreekState;
   /** each person's phone, by person id (messages, feed, channel, dating) */
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
@@ -476,7 +477,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis';
   /** job track id, or the sport */
   track: string;
   decks: string[];
@@ -503,7 +504,7 @@ export interface ActiveShift {
 }
 export interface CampaignRun {
   id: string; name: string; where: string; days: number; kind: string; won: boolean;
-  role: 'archer' | 'billman' | 'sutler' | 'knight' | 'legionary' | 'gladiator' | 'viking' | 'trader' | 'varangian';
+  role: 'archer' | 'billman' | 'sutler' | 'knight' | 'legionary' | 'gladiator' | 'viking' | 'trader' | 'varangian' | 'hoplite' | 'rower' | 'cavalry' | 'trierarch';
   how: 'levy' | 'volunteer' | 'forced';
   valour: number; plunder: number; ransom: number; fell?: boolean;
   /** Roman Life: the arena — your opponent and his fighting style */

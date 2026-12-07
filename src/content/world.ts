@@ -77,6 +77,7 @@ export const COUNTRY_BY_ID: Record<string, Country> = Object.fromEntries(COUNTRI
 export const HIST_COUNTRIES: Country[] = [
   { id: 'eng1340', name: 'Kingdom of England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'medieval_en', cities: ['Ashby Parva', 'Kingsford', 'Wexcombe', 'Little Holme'] },
   { id: 'rome54', name: 'Roman Empire', demonym: 'Roman', currency: 'HS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'roman', cities: ['Rome', 'Ostia', 'Puteoli', 'Capua'] },
+  { id: 'athens480', name: 'Athens', demonym: 'Athenian', currency: 'DRACHMA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'athenian', cities: ['Acharnae', 'Marathon', 'Eleusis', 'Piraeus', 'Kerameikos', 'Kollytos', 'Melite', 'Sounion', 'Alopeke', 'Kydathenaion', 'Cholargos', 'Thorikos'] },
   { id: 'norse860', name: 'Norway', demonym: 'Norse', currency: 'SILVER', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'norse', cities: ['Sogn', 'Hordaland', 'Rogaland', 'Trøndelag', 'Vestfold', 'Iceland', 'Greenland'] },
 ];
 for (const hc of HIST_COUNTRIES) COUNTRY_BY_ID[hc.id] = hc;
@@ -96,6 +97,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Ragnar Bjorn Thorstein Olaf Harald Sigurd Erik Leif Gunnar Ketil Hrolf Halfdan Ivar Ulf Thorkel Ingolf Egil Grim Hakon Arne Sven Asbjorn Thorvald Hallbjorn Orm Skeggi Floki Sten Toki Kolbein'),
     f: s('Astrid Gudrun Ingrid Sigrid Thora Helga Ragnhild Freydis Aud Gunnhild Thorgerd Hallgerd Bergthora Ingunn Asa Ylva Signy Thordis Vigdis Ragna Gyda Sæunn Jorunn Ulfhild Alfhild'),
     last: s('Ketilsson Bjornsson Thorsteinsson Olafsson Haraldsson Sigurdsson Eriksson Gunnarsson Hrolfsson Ivarsson Ulfsson Egilsson Grimsson Hakonarson Svensson Asbjornsson Ormsson Kolbeinsson'),
+  },
+  // Classical Athens: one name each; citizens are known by their deme (Pericles of Cholargos), metics by their home city
+  athenian: {
+    m: s('Kallias Nikias Lysias Demetrios Philippos Kleon Hippias Aristides Xenophon Theodoros Glaukon Kritias Lykon Charmides Apollodoros Diodotos Eukrates Laches Menon Phaidros Simon Timon Polemarchos Kephalos Ariston Euthydemos Hagnon Diphilos Mnesikles Stratokles'),
+    f: s('Aspasia Hipparete Lysistrata Myrrhine Theano Kallisto Eirene Philomene Nikarete Archippe Melissa Chrysis Phanostrate Agariste Elpinike Kleito Phaino Glykera Demarete Theodote Thrassa Lampito Praxinoa Korinna Mnesarete'),
+    last: s('of_Acharnae of_Marathon of_Eleusis of_Piraeus of_Kerameikos of_Kollytos of_Melite of_Sounion of_Alopeke of_Kydathenaion'),
   },
   // Imperial Rome: praenomina for men; women go by the feminine of the family name; surnames are nomen + cognomen
   roman: {

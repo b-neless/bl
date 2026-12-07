@@ -9,10 +9,10 @@ import { shiftLock, matchLock, startShift, startMatch, startPrisonDay, shiftView
 function oddsClass(c: number): string { return c >= 0.75 ? 'good' : c >= 0.5 ? 'mid' : c >= 0.3 ? 'risk' : 'bad'; }
 
 /** Start (or resume) a shift and walk through it. */
-export function playShift(kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' = 'job'): void {
+export function playShift(kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' = 'job'): void {
   const s = S(); const p = P();
   if (!s.shift) {
-    if (kind === 'trial' || kind === 'campaign' || kind === 'legion' || kind === 'arena' || kind === 'venue' || kind === 'raid') return;
+    if (kind === 'trial' || kind === 'campaign' || kind === 'legion' || kind === 'arena' || kind === 'venue' || kind === 'raid' || kind === 'phalanx' || kind === 'polis') return;
     let msg = '';
     act(() => { msg = kind === 'match' ? startMatch(s, p) : kind === 'prison' ? startPrisonDay(s, p) : startShift(s, p); return msg; }, { quiet: true });
     if (!s.shift) { modal({ title: kind === 'match' ? 'Match day' : kind === 'prison' ? 'A day inside' : 'Work a shift', body: msg, actions: [{ label: 'OK', cls: 'primary' }] }); return; }
@@ -69,7 +69,7 @@ function finish(walked = false): void {
   let out = '';
   const kind = s.shift?.kind ?? 'job';
   act(() => { out = finishShift(s, p, walked); return out; }, { quiet: true });
-  modal({ title: walked ? 'You left' : (kind === 'campaign' || kind === 'legion' ? (p.alive ? (kind === 'legion' ? 'Back to winter quarters' : 'Home from the war') : 'Fallen') : kind === 'arena' ? (p.alive ? (/Victory/.test(out) ? 'Victory!' : 'Alive') : 'Fallen on the sand') : kind === 'venue' ? 'Day done' : kind === 'raid' ? (p.alive ? 'Home to the fjord' : 'Valhalla') : ({ trial: 'The verdict', prison: 'Lights out', match: 'Full time', job: 'Shift over' } as Record<string, string>)[kind] ?? 'Done'), emoji: kind === 'trial' ? (/NOT GUILTY/.test(out) ? '🕊️' : '⚖️') : kind === 'campaign' ? (p.alive ? '🛡️' : '🕯️') : kind === 'legion' ? (p.alive ? '🦅' : '🕯️') : kind === 'arena' ? (p.alive ? (/Victory/.test(out) ? '🌿' : '🏟️') : '🕯️') : kind === 'raid' ? (p.alive ? '🛶' : '⚔️') : undefined, body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
+  modal({ title: walked ? 'You left' : (kind === 'campaign' || kind === 'legion' ? (p.alive ? (kind === 'legion' ? 'Back to winter quarters' : 'Home from the war') : 'Fallen') : kind === 'arena' ? (p.alive ? (/Victory/.test(out) ? 'Victory!' : 'Alive') : 'Fallen on the sand') : kind === 'venue' ? 'Day done' : kind === 'raid' ? (p.alive ? 'Home to the fjord' : 'Valhalla') : kind === 'phalanx' ? (p.alive ? 'Home to Athens' : 'Fallen') : kind === 'polis' ? (s.shift === undefined && /victor/.test(out) ? 'Olympic victor!' : 'The day is over') : ({ trial: 'The verdict', prison: 'Lights out', match: 'Full time', job: 'Shift over' } as Record<string, string>)[kind] ?? 'Done'), emoji: kind === 'trial' ? (/NOT GUILTY/.test(out) ? '🕊️' : '⚖️') : kind === 'campaign' ? (p.alive ? '🛡️' : '🕯️') : kind === 'legion' ? (p.alive ? '🦅' : '🕯️') : kind === 'arena' ? (p.alive ? (/Victory/.test(out) ? '🌿' : '🏟️') : '🕯️') : kind === 'raid' ? (p.alive ? '🛶' : '⚔️') : kind === 'phalanx' ? (p.alive ? '🏺' : '🕯️') : kind === 'polis' ? (/victor/.test(out) ? '🫒' : '⚖️') : undefined, body: h('p', { class: 'event-text' }, out), actions: [{ label: 'Done', cls: 'primary', onClick: () => app.render() }] });
 }
 
 /** The card shown on the job screen. */
