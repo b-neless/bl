@@ -1603,3 +1603,6 @@ button.status-chip:hover { background: var(--bg3); }
 .fan-bar i { display: block; min-width: 2px; }
 .fan-bar .fb-super { background: #E8573F; } .fan-bar .fb-loyal { background: #F4C542; } .fan-bar .fb-casual { background: #9AD0F5; }
 .bad-text { color: var(--tomato-d, #c0392b); }
+
+/* ---------- Viking Life ---------- */
+.norse-hero { background: linear-gradient(180deg, rgba(139, 90, 43, .12), rgba(70, 120, 160, .06) 60%, transparent); border-color: rgba(139, 90, 43, .35); }

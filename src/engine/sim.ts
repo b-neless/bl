@@ -273,7 +273,7 @@ function legacyOf(s: GameState, p: Person, worthUsd: number): { legacy: string; 
 }
 
 /** Era modules register what happens when a life continues through an heir (avoids import cycles). */
-export const ERA_HOOKS: { romeHeir?: (s: GameState, h: Person) => void } = {};
+export const ERA_HOOKS: { romeHeir?: (s: GameState, h: Person) => void; norseHeir?: (s: GameState, h: Person) => void } = {};
 
 export function playerDies(s: GameState, cause: string): void {
   const p = player(s);
@@ -324,6 +324,12 @@ export function continueAs(s: GameState, heirId: string): string {
   s.pending = [];
   delete s.death;
   const age = ageOf(s, h);
+  if (s.era === 'viking') {
+    ERA_HOOKS.norseHeir?.(s, h);
+    log(s, `I am ${fullName(h)}, ${age} winters old. The farm is mine now.`, 'big');
+    checkAchievements(s);
+    return `Now playing as ${fullName(h)}.`;
+  }
   if (s.era === 'roman') {
     ERA_HOOKS.romeHeir?.(s, h);
     log(s, `I am ${fullName(h)}, age ${age}. I am the head of the family now.`, 'big');

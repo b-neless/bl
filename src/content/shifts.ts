@@ -1264,6 +1264,146 @@ c('museum_day', 'night', 'Late Opening', 'You could open late on Fridays with mu
   safe('Keep to normal hours', 'Quiet, and fine.', {}),
 ]);
 
+// ---------------------------------------------------------------- Viking Life: raids, voyages, the Varangian Guard
+// Cash on these cards is grams of silver; {boss} is the ship’s captain, {co} a shipmate from home.
+c('vik_sea', 'storm', 'Storm on the Open Sea', 'Three days out the sky turns green. The waves are higher than the mast and the ship is taking water.', [
+  ch('Bail until your arms give out', 'fitness', 50, 'You bailed all night. The ship lived; so did you.', { valour: 1 }, 'A wave took you over the side. {co} caught your belt.', { hp: -10, slain: 0.04 }),
+  ch('Help the steersman read the swell', 'smarts', 55, 'You kept her head to the waves. {boss} gave you his own cloak.', { valour: 1 }, 'You read it wrong and the yard cracked.', { hp: -6 }),
+]);
+c('vik_sea', 'becalmed', 'Becalmed', 'No wind for six days. The water is going green in the casks and men are quarrelling.', [
+  ch('Row in shifts and keep the men singing', 'confidence', 50, 'You rowed into a breeze on the seventh day.', { co: 4 }, 'A fight broke out over the water. Knives.', { hp: -8 }),
+  safe('Sit it out and ration the water', 'Thirsty, sullen, alive.', { hp: -3 }),
+]);
+c('vik_sea', 'landfall', 'Landfall', 'Land in the fog — but whose? The captain wants someone to go ashore and look.', [
+  ch('Go ashore alone', 'discipline', 50, 'A friendly harbour. You came back with fresh water and news.', { valour: 1 }, 'Locals with spears. You ran for it.', { hp: -6 }),
+  safe('Wait for the fog to lift', 'It lifted. It was the coast you wanted.', {}),
+]);
+c('vik_sea', 'rival', 'Another Ship', 'A longship is closing fast with shields along her side. They are not from your fjord.', [
+  ch('Turn and fight them', 'skill', 55, 'You took their ship and their silver.', { valour: 2, plunder: 1 }, 'They were better than you.', { hp: -14, slain: 0.08 }),
+  ch('Out-row them', 'fitness', 50, 'You left them behind by nightfall.', {}, 'They caught you and took a toll in silver.', { cash: -60 }),
+]);
+c('vik_sea', 'omen', 'An Omen', 'A raven has landed on the stern-post. The men are muttering about Odin.', [
+  ch('Shout that Odin is with us', 'confidence', 45, 'The men cheered and rowed like madmen.', { co: 3, hap: 3 }, 'The raven flew off the wrong way. Nobody spoke for a day.', { hap: -4 }),
+  safe('Throw it a scrap of fish', 'It ate, and flew off towards land. Good enough.', {}),
+]);
+
+c('vik_raid', 'church', 'The Church on the Shore', 'A stone church by the sea. The monks are running with the altar silver.', [
+  ch('Run them down', 'fitness', 50, 'Silver, gold and a jewelled book-cover.', { plunder: 2, karma: -5 }, 'They got into the round tower and pulled the ladder up.', {}),
+  safe('Take what is left in the church', 'Candlesticks and a bell. Better than nothing.', { plunder: 1, karma: -3 }),
+]);
+c('vik_raid', 'village', 'The Village', 'The village men are forming up with spears and farm tools in front of their houses.', [
+  ch('Charge them in a shield wall', 'skill', 50, 'They broke and ran. The village was yours.', { valour: 2, plunder: 1 }, 'A farmer’s spear found the gap in your shield.', { hp: -14, slain: 0.06 }),
+  ch('Demand a ransom to leave them alone', 'confidence', 55, 'They paid in silver and cattle to see you go.', { plunder: 1, karma: 2 }, 'They called your bluff.', { hp: -6 }),
+]);
+c('vik_raid', 'berserk', 'The Berserks', 'Two of the crew are working themselves into a frenzy, biting their shields.', [
+  ch('Go in with them', 'confidence', 60, 'Nobody stood against you. The skalds will remember it.', { valour: 3, fame: 2 }, 'You took a wound you never felt until afterwards.', { hp: -18, slain: 0.08 }),
+  safe('Let them go first', 'They cleared the way. You followed.', { valour: 1 }),
+]);
+c('vik_raid', 'captives', 'The Captives', 'The crew have rounded up villagers to sell at the slave market in Dublin. A girl is screaming for her mother.', [
+  ch('Talk the captain into letting them go', 'confidence', 60, 'He laughed — then let them go. “Your share is smaller, then.”', { karma: 8, cash: -40 }, 'He laughed and didn’t.', { hap: -6, karma: 2 }),
+  safe('Say nothing', 'It is the way of the world. It doesn’t feel like it.', { karma: -6, hap: -3 }),
+]);
+c('vik_raid', 'horses', 'Horses', 'The army needs horses to move inland. There is a stud farm a day’s ride away.', [
+  ch('Lead the horse raid', 'fitness', 50, 'Forty horses. You ride now, like a lord.', { valour: 1, plunder: 1 }, 'You were kicked by a stallion.', { hp: -8 }),
+  safe('Stay with the ships', 'Someone has to guard the ships.', {}),
+]);
+c('vik_raid', 'winter', 'Wintering Over', 'The army will winter here in a fortified camp instead of going home.', [
+  ch('Stay the winter', 'discipline', 50, 'A hard winter, but you were there for the spring campaign.', { valour: 1, plunder: 1 }, 'Fever in the camp.', { hp: -12 }),
+  safe('Go home with the autumn ships', 'Home for Yule with what you had.', {}),
+]);
+
+const vnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('vik_named', id, title, text, choices);
+const shieldWall = safe('Stay in the shield wall', 'You held your place and lived.', {});
+vnamed('monastery', 'The Monastery', 'A great monastery in Ireland: high crosses, a round tower, and the treasures of three counties hidden inside.', [
+  ch('Storm the round tower', 'fitness', 55, 'You burned them out. The shrine was solid silver.', { valour: 2, plunder: 2, karma: -4 }, 'Stones from the tower.', { hp: -14, slain: 0.06 }),
+  ch('Take the abbot for ransom', 'smarts', 50, 'His people paid a fortune in silver to get him back.', { plunder: 2 }, 'The Irish king arrived first.', { hp: -10 }),
+  shieldWall,
+]);
+vnamed('york', 'Jorvik, 867', 'The Northumbrians have patched up their quarrel and are storming the walls the army took from them.', [
+  ch('Hold the broken wall', 'skill', 55, 'They died in the breach. Both their kings fell.', { valour: 3, plunder: 2 }, 'You were dragged down in the press.', { hp: -16, slain: 0.08 }),
+  shieldWall,
+]);
+vnamed('paris', 'Before Paris, 885', 'Two fortified bridges block the Seine. The Franks are fighting hard from the towers.', [
+  ch('Burn the bridge tower', 'confidence', 55, 'The tower burned — but Paris held. The Franks paid silver to see you leave.', { valour: 2, plunder: 2 }, 'Burning pitch from the walls.', { hp: -16, slain: 0.08 }),
+  ch('Drag the ships overland past the bridges', 'fitness', 50, 'You took the ships on rollers and raided Burgundy instead.', { plunder: 2 }, 'A ship rolled onto your leg.', { hp: -10 }),
+]);
+vnamed('isles', 'The Western Isles', 'The Isles are full of Norse settlers now. The richest of them has not paid what he owes your chieftain.', [
+  ch('Burn him in his hall', 'confidence', 50, 'He came out and paid, twice over.', { plunder: 2, karma: -4 }, 'His men were waiting.', { hp: -14, slain: 0.06 }),
+  ch('Talk him into paying', 'smarts', 55, 'Silver, and a feast besides.', { plunder: 1, karma: 3 }, 'He laughed you out of the hall.', { hap: -4 }),
+]);
+vnamed('wends', 'The Wendish Coast', 'A trading town of the Wends behind a palisade, with a temple of their many-headed god.', [
+  ch('Storm the palisade', 'fitness', 55, 'The town fell. The temple treasure was yours.', { valour: 2, plunder: 2 }, 'The Wends fought like wolves.', { hp: -16, slain: 0.08 }),
+  shieldWall,
+]);
+vnamed('maldon', 'Maldon, 991', 'The English ealdorman Byrhtnoth has let your army cross the causeway to fight fairly on the mainland — a proud mistake.', [
+  ch('Cut your way to Byrhtnoth', 'skill', 60, 'He fell, and his hearth-troop died around him. Then the English king paid the Danegeld.', { valour: 3, plunder: 3 }, 'His hearth-troop fought to the last man — and you nearly did.', { hp: -16, slain: 0.08 }),
+  shieldWall,
+]);
+vnamed('stamford', 'Stamford Bridge, 1066', 'You left your mail on the ships in the summer heat. Now the English king’s army is coming over the hill.', [
+  ch('Hold the bridge alone like the giant of the sagas', 'fitness', 70, 'You held them for an hour. The English needed a spear from below the bridge to get past you — and you lived.', { valour: 4 }, 'They came under the bridge.', { hp: -22, slain: 0.3 }),
+  ch('Run for the ships and your mail', 'fitness', 50, 'You came back armoured — too late to save the king, in time to save yourself.', {}, 'They caught you on the road.', { hp: -16, slain: 0.15 }),
+  ch('Form the shield ring around the king', 'discipline', 55, 'The king fell with an arrow in his throat. You carried his body to the ships.', { valour: 2 }, 'The ring broke.', { hp: -18, slain: 0.2 }),
+]);
+vnamed('vinland', 'Vinland', 'A land of tall trees, wild grapes and salmon — and the Skrælings, who came in skin boats to trade, and then came back to fight.', [
+  ch('Trade red cloth for furs', 'smarts', 50, 'A cargo of furs and timber worth a fortune in Greenland.', { plunder: 2 }, 'A bull charged out of the woods and the Skrælings fled — then came back angry.', { hp: -8 }),
+  ch('Explore further south', 'fitness', 55, 'You found the grapes Leif spoke of.', { valour: 1, plunder: 1 }, 'An arrow from the trees.', { hp: -14, slain: 0.08 }),
+]);
+vnamed('kleidion', 'Kleidion, 1014', 'The emperor Basil is fighting the Bulgarians in a mountain pass. The Guard is sent round the mountain to take them from behind.', [
+  ch('Lead the climb', 'fitness', 60, 'The Bulgarian army broke. The emperor gave the Guard gold by the handful.', { valour: 3, plunder: 3 }, 'You fell on the mountainside.', { hp: -16, slain: 0.06 }),
+  shieldWall,
+]);
+vnamed('sicily', 'Sicily, 1038', 'With George Maniakes and Harald Sigurdsson against the Saracens. A town will not surrender.', [
+  ch('Try Harald’s trick: fake a funeral to get inside', 'smarts', 55, 'The gates opened for a coffin. The town was taken.', { valour: 2, plunder: 3 }, 'They didn’t fall for it.', { hp: -10 }),
+  shieldWall,
+]);
+
+c('vik_after', 'share', 'The Share-Out', 'On the beach the plunder is heaped up and divided: the captain first, then shares by the oar.', [
+  safe('Take your share', 'Hack-silver, an arm-ring, a good cloak.', { plunder: 1 }),
+  ch('Argue for a bigger share', 'confidence', 55, 'You got it. Nobody wanted to argue back.', { plunder: 2 }, 'You lost the argument and some teeth.', { hp: -6 }),
+]);
+c('vik_after', 'wounded', 'The Wounded', '{co} has a gash in the thigh that won’t stop bleeding.', [
+  ch('Bind it and get him to the ship', 'smarts', 45, '{co} lived and swore brotherhood with you.', { co: 15, karma: 5 }, '{co} died on the beach.', { hap: -10 }),
+  safe('Leave him to the others', 'They got him to the ship, barely.', { co: -6 }),
+]);
+c('vik_after', 'drink', 'The Victory Feast', 'The ale is flowing and the boasting has started.', [
+  ch('Make a boast you will have to keep', 'confidence', 50, 'The hall roared. You’re known now.', { fame: 2, valour: 1 }, 'You boasted too much. Now you have to do it.', { hap: -3 }),
+  safe('Drink and listen', 'A good night. A bad morning.', { hp: -2, hap: 4 }),
+]);
+
+c('vik_trade', 'haggle', 'The Haggle', 'A Frisian merchant wants your furs, and is pretending he doesn’t.', [
+  ch('Hold out for a good price', 'smarts', 50, 'He paid your price in the end — with a sigh you didn’t believe.', { cash: 120 }, 'He walked away and you sold to someone else for less.', { cash: -30 }),
+  safe('Take his first offer', 'A fair enough trade.', { cash: 40 }),
+]);
+c('vik_trade', 'scales', 'The Scales', 'You weigh his silver on your folding scales. His weights look… light.', [
+  ch('Use your own weights and say so', 'confidence', 50, 'He laughed, and paid in full.', { cash: 60 }, 'He took offence. Knives came out.', { hp: -8 }),
+  safe('Say nothing', 'You were short by a few grams. You will remember his face.', { cash: -20 }),
+]);
+c('vik_trade', 'pirates', 'Pirates', 'Wendish pirates on the way home, with more men than you.', [
+  ch('Fight', 'skill', 55, 'You beat them off and took their ship’s cargo.', { valour: 2, cash: 100 }, 'They took half your cargo.', { hp: -10, cash: -120 }),
+  safe('Pay them off', 'They took a tenth of your silver and let you go.', { cash: -80 }),
+]);
+c('vik_trade', 'silk', 'Silk from Serkland', 'A Rus trader has silk from the lands of the Arabs, and a sword from the Franks. You can afford one.', [
+  ch('Buy the silk to sell at home', 'smarts', 50, 'Your wife — or your rival’s wife — will pay anything for it.', { cash: 160 }, 'The colour ran in the first rain.', { cash: -60 }),
+  ch('Buy the Ulfberht sword', 'smarts', 55, 'A real Ulfberht. You could cut through mail with it.', { cash: -120, valour: 1 }, 'A fake, with the name spelled wrong.', { cash: -120 }),
+]);
+c('vik_trade', 'toll', 'The King’s Toll', 'The king’s reeve at the market wants a toll on everything you sell.', [
+  safe('Pay it', 'Honest, and poorer.', { cash: -30 }),
+  ch('Sell outside the town at night', 'discipline', 55, 'No toll, no trouble.', { cash: 20 }, 'Caught. Fined double.', { cash: -70 }),
+]);
+
+c('vik_guard', 'palace', 'The Great Palace', 'You stand guard in halls of gold and marble. The empress’s chamberlain is plotting something, and you have heard it.', [
+  ch('Tell the captain of the Guard', 'confidence', 55, 'The plot was stopped. The emperor sent you a purse of gold.', { valour: 2, cash: 300 }, 'The chamberlain had friends. You were posted to the frontier.', { hp: -6 }),
+  safe('Keep your mouth shut', 'Guardsmen who know nothing live longer.', {}),
+]);
+c('vik_guard', 'hippodrome', 'The Hippodrome', 'The Blues and the Greens are rioting after the races and the Guard is sent in.', [
+  ch('Clear the stands with your axe', 'skill', 50, 'Order restored. The emperor noticed.', { valour: 1, cash: 80 }, 'A thrown stone.', { hp: -10 }),
+  safe('Hold the gate', 'The riot burned itself out.', {}),
+]);
+c('vik_guard', 'polutasvarf', 'Palace-Plundering', 'The emperor has died. By custom the Guard may take what it can carry from the treasury before the new emperor arrives.', [
+  ch('Fill your shirt with gold', 'fitness', 45, 'You came out clinking.', { cash: 600, plunder: 1 }, 'Someone bigger got there first.', { cash: 80 }),
+  safe('Take only a little', 'Enough, and no enemies.', { cash: 200 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1293,7 +1433,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

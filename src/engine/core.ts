@@ -259,8 +259,18 @@ export function fmtHs(asses: number): string {
   return `${neg ? '−' : ''}${hs || !frac ? hs.toLocaleString('en-GB') : ''}${frac} HS`;
 }
 
+/** Viking-age money: grams of hack-silver; a mark is about 200 g. */
+export function fmtSilver(g: number): string {
+  const neg = g < 0 ? '−' : '';
+  const a = Math.abs(Math.round(g));
+  if (a < 200) return `${neg}${a} g silver`;
+  const marks = a / 200;
+  return `${neg}${marks >= 10 ? Math.round(marks).toLocaleString('en-GB') : marks.toFixed(1).replace(/\.0$/, '')} mark${marks >= 1.05 ? 's' : ''} of silver`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
+  if (currency === 'SILVER') return fmtSilver(cents);
   if (currency === 'HS') return fmtHs(cents);
   const v = cents / 100;
   try {

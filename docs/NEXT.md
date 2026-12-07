@@ -17,5 +17,5 @@ Stages (each ends with tests, a build and delivery):
 4. Live-a-day for modern life + needs, weather, addiction/mental health, reputation. **Done in 0.8.0.**
 
 After the four stages (the player asked to keep going through the Project Infinity list):
-- 0.9.0 auctions & storage units · 0.10.0 crime that follows you · 0.11.0 travel & the world map · **0.12.0 the king’s war in Medieval Life** · **0.13.0 Roman Life** · **0.14.0 zoos & museums you run** · **0.15.0 fame & fans**.
-- Next: the Viking Age, then hotels and airlines as businesses.
+- 0.9.0 auctions & storage units · 0.10.0 crime that follows you · 0.11.0 travel & the world map · **0.12.0 the king’s war in Medieval Life** · **0.13.0 Roman Life** · **0.14.0 zoos & museums you run** · **0.15.0 fame & fans** · **0.16.0 Viking Life**.
+- Next: hotels and airlines as businesses, then places below city level abroad.

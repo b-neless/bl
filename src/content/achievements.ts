@@ -154,6 +154,11 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('reeve', 'Tally Sticks', 'Serve a year as reeve of your manor in Medieval Life.', 'Medieval', (_s, p) => f(p, 'reeve') >= 1),
   a('knighted', 'Arise, Sir Knight', 'Be knighted on the field of battle in Medieval Life.', 'Medieval', (_s, p) => f(p, 'knight') >= 1, true),
   a('rebel1381', 'When Adam Delved', 'March with the commons in the rising of 1381.', 'Medieval', (_s, p) => f(p, 'rebel1381') >= 1, true),
+  // Viking Life
+  a('landnam', 'Landnám', 'Take ship and claim land in Iceland or Greenland.', 'Viking', (_s, p) => f(p, 'settled') >= 1),
+  a('miklagard', 'Home from Miklagard', 'Serve in the Varangian Guard and come home with your gold.', 'Viking', (_s, p) => f(p, 'miklagard') >= 1),
+  a('skald', 'The Mead of Poetry', 'Earn three gold rings for your verses.', 'Viking', (_s, p) => f(p, 'poems') >= 3),
+  a('valhalla', 'Chosen by the Valkyries', 'Fall in battle with your axe in your hand.', 'Viking', (_s, p) => !p.alive && /^Fell in battle/.test(p.deathCause ?? ''), true),
   // Roman Life
   a('legionVet', 'Honesta Missio', 'Serve your twenty-five years in the legions and retire with honour.', 'Roman', (_s, p) => f(p, 'legionVet') >= 1),
   a('missio', 'Thumbs Up', 'Lose in the arena — and be spared by the crowd.', 'Roman', (_s, p) => f(p, 'missio') >= 1),

@@ -280,6 +280,35 @@ await step('rome', async () => {
     await page.waitForTimeout(150); await snap(`${k++}-rome-people`);
   }
 });
+// Viking Life: the Hall, a raid, the winter
+await step('viking', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Viking Life/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(2).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'hall'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.norse-hero').count())) throw new Error('no hall');
+  await snap(`${k++}-viking-hall`);
+  await page.locator('.btn', { hasText: /Work the farm hard/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.locator('.btn', { hasText: /Go a-viking/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-viking-raid`); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the raid never opened');
+  await page.locator('.btn', { hasText: /^End the year/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-viking-winter`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-viking-people`);
+});
 await browser.close(); srv.kill();
 console.log(JSON.stringify({ errors }, null, 1));
 if (errors.length) process.exit(1);

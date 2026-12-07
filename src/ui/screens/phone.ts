@@ -31,6 +31,7 @@ export function occupationOf(p: Person): string {
   if (!p.alive) return `Died aged ${age}`;
   if (s.era === 'medieval') return p.trade ?? (age < 14 ? 'Child' : 'Villager');
   if (s.era === 'roman') return p.trade ?? (age < 16 ? 'Child' : 'Citizen');
+  if (s.era === 'viking') return p.trade ?? (age < 16 ? 'Child' : 'Farmer');
   if (p.home.kind === 'prison') return 'Inmate';
   if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   const j = jobTitle(p);
@@ -47,7 +48,7 @@ export function charRow(): HTMLElement {
   return h('div', { class: 'ph-who' },
     h('button', { class: 'ph-face', 'aria-label': 'Open character sheet', onclick: () => go('character'), html: avatarSvg(p, age, { size: 64, dead: !p.alive, expr: exprFor(p.stats.happiness, !p.alive) }) }),
     h('div', { class: 'ph-who-t' }, h('b', null, fullName(p)), h('small', null, `💼 ${occupationOf(p)} · ${age} ${age === 1 ? 'year' : 'years'} old`)),
-    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : s.era === 'roman' ? 'Strongbox' : 'Bank Balance')));
+    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : s.era === 'roman' ? 'Strongbox' : s.era === 'viking' ? 'Silver' : 'Bank Balance')));
 }
 
 export function statCard(rows: [string, string, number][]): HTMLElement {
@@ -83,6 +84,15 @@ export function phoneLife(): HTMLElement {
   const s = S(); const p = P();
   const n = ACHIEVEMENTS.length;
   const got = Object.keys(s.achievements).length;
+  if (s.era === 'viking') return h('div', { class: 'screen ph-home' },
+    h('div', { class: 'ph-top' }, charRow(),
+      statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),
+    lifeLog(),
+    h('div', { class: 'ph-list' },
+      cardRow('🛶', 'The Hall', 'The farm, the sea, feuds, gods and the west', () => go('hall')),
+      cardRow('❤️', 'People', 'Kin, your chieftain, neighbours and enemies', () => go('people')),
+      cardRow('🏆', 'Achievements', `${got} of ${n} earned`, () => go('achievements')),
+      cardRow('⏳', 'Time Machine', 'Rewind to any year', () => go('time'))));
   if (s.era === 'roman') return h('div', { class: 'screen ph-home' },
     h('div', { class: 'ph-top' }, charRow(),
       statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),

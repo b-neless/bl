@@ -32,7 +32,7 @@ function statValue(s: GameState, p: Person, use: StatUse): number {
 
 /** Job skill (0-100): grows with shifts and experience. For athletes it is their sporting skill. */
 export function skillOf(s: GameState, p: Person): number {
-  if (s.shift?.kind === 'trial' || s.shift?.kind === 'campaign' || s.shift?.kind === 'legion' || s.shift?.kind === 'arena' || s.shift?.kind === 'venue') return s.shift.tier ?? 35;
+  if (s.shift?.kind === 'trial' || s.shift?.kind === 'campaign' || s.shift?.kind === 'legion' || s.shift?.kind === 'arena' || s.shift?.kind === 'venue' || s.shift?.kind === 'raid') return s.shift.tier ?? 35;
   if (s.shift?.kind === 'prison') return p.justice.prison?.respect ?? 30;
   if (s.shift?.kind === 'match' || (!p.job && p.fameCareer?.kind === 'athlete')) return p.fameCareer?.skill ?? 0;
   const j = p.job;
@@ -173,7 +173,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
   const sh = s.shift;
   if (!sh) return undefined;
   const card = shiftCard(sh.cards[sh.step] ?? '');
-  const title = sh.kind === 'venue' ? s.businesses[sh.track]?.name ?? 'Your place' : sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' ? sh.camp?.name ?? 'The war' : sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
+  const title = sh.kind === 'venue' ? s.businesses[sh.track]?.name ?? 'Your place' : sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' || sh.kind === 'raid' ? sh.camp?.name ?? 'The war' : sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
   return {
     kind: sh.kind,
     title,
@@ -184,7 +184,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
     choices: card ? card.choices.map((c) => { const ch = chanceOf(s, p, c.use, c.dc); return { label: fill(c.label, sh.names), stat: STAT_LABEL[c.use], odds: oddsLabel(ch), chance: ch }; }) : [],
     ...(sh.last ? { last: sh.last } : {}),
     done: sh.step >= sh.cards.length,
-    ...(sh.kind === 'arena' ? { scoreLine: `The crowd ${sh.score > 0 ? 'is with you' : sh.score < 0 ? 'is against you' : 'is undecided'} · health ${Math.round(p.stats.health)}` } : (sh.kind === 'campaign' || sh.kind === 'legion') && sh.camp ? { scoreLine: `Valour ${sh.camp.valour} · plunder ${sh.camp.plunder}${sh.camp.ransom ? ` · ${sh.camp.ransom} prisoner${sh.camp.ransom > 1 ? 's' : ''}` : ''} · health ${Math.round(p.stats.health)}` } : sh.kind === 'match' ? { scoreLine: `You ${sh.score >= 0 ? '+' : ''}${sh.score}` } : sh.kind === 'trial' ? { scoreLine: sh.score >= 3 ? 'The jury looks doubtful' : sh.score <= -3 ? 'It’s going badly' : 'It could go either way' } : {}),
+    ...(sh.kind === 'arena' ? { scoreLine: `The crowd ${sh.score > 0 ? 'is with you' : sh.score < 0 ? 'is against you' : 'is undecided'} · health ${Math.round(p.stats.health)}` } : (sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'raid') && sh.camp ? { scoreLine: `Valour ${sh.camp.valour} · plunder ${sh.camp.plunder}${sh.camp.ransom ? ` · ${sh.camp.ransom} prisoner${sh.camp.ransom > 1 ? 's' : ''}` : ''} · health ${Math.round(p.stats.health)}` } : sh.kind === 'match' ? { scoreLine: `You ${sh.score >= 0 ? '+' : ''}${sh.score}` } : sh.kind === 'trial' ? { scoreLine: sh.score >= 3 ? 'The jury looks doubtful' : sh.score <= -3 ? 'It’s going badly' : 'It could go either way' } : {}),
   };
 }
 
@@ -213,7 +213,7 @@ function applyFx(s: GameState, p: Person, sh: ActiveShift, fx: Fx, ok: boolean):
   const camp = sh.camp;
   if (fx.cash) {
     // campaign cards are priced in pence; the medieval purse counts farthings
-    const amt = camp ? Math.abs(fx.cash) * 4 : price(s, p.country, Math.abs(fx.cash));
+    const amt = camp ? Math.abs(fx.cash) * (s.era === 'viking' ? 1 : 4) : price(s, p.country, Math.abs(fx.cash));
     if (fx.cash > 0) { pay(s, p, amt, camp ? 'War' : 'Job', camp ? 'Earned on campaign' : sh.kind === 'match' ? 'Match bonus' : /kitchen|service/.test(sh.decks.join()) ? 'Tips' : 'Bonus & commission'); sh.earned += amt; out.push(`+${money(s, amt)}`); }
     else { const take = Math.min(amt, Math.max(0, p.cash)); if (take) pay(s, p, -take, 'Job', 'Out of my own pocket at work'); sh.earned -= take; out.push(`−${money(s, take)}`); }
   }
@@ -285,7 +285,7 @@ export function finishShift(s: GameState, p: Person, walkedOut = false): string 
   if (sh.kind === 'match') return finishMatch(s, p, sh, walkedOut);
   if (sh.kind === 'trial') return finishTrial(s, p, sh);
   if (sh.kind === 'prison') return finishPrisonDay(s, p, sh);
-  if (sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' || sh.kind === 'venue') { const hook = SHIFT_HOOKS[sh.kind]; return hook ? hook(s, p, sh) : 'It is over.'; }
+  if (sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' || sh.kind === 'venue' || sh.kind === 'raid') { const hook = SHIFT_HOOKS[sh.kind]; return hook ? hook(s, p, sh) : 'It is over.'; }
   const j = p.job;
   if (!j) return 'The shift ended.';
   if (walkedOut) {

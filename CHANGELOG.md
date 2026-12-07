@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.16.0 — 2026-12-07 — Viking Life
+- **A new era: Scandinavia from AD 860** (src/engine/norse/, src/content/norse.ts), lived a year at a time. Start in a free farmer’s family, as landless folk, in a smith’s family or a chieftain’s family; names run father to son (Ragnar’s son is Ragnarsson, his daughter Ragnarsdóttir); money is weighed hack-silver, in grams and marks.
+- **The farm and the winter**: land, cattle and sheep; a harvest that depends on the weather and how hard you worked; food stores that must last the household through the dark months — buy grain, or go hungry and slaughter the breeding stock. Landless families can lease a farm from the chieftain.
+- **Going a-viking**: every summer the ships sail somewhere real for the year — the Irish monasteries, the Great Army in England (865–878), the Seine and Paris, the Western Isles, the Baltic, the new raids on England (Maldon and the Danegeld), Stamford Bridge in 1066 — played as five situations with valour, plunder, wounds and death (and Valhalla). Build your own karve or longship and gather followers to sail as captain and keep the captain’s share.
+- **Trading voyages** to Kaupang, Hedeby, Birka, Dublin, Jorvik and Holmgard in the years they flourished; Christian merchants give old-faith traders worse prices.
+- **Feuds and the Thing**: insults, grazing disputes and horse-fights start blood feuds; pay wergild, take it to the Thing (where the judges may outlaw you), or take revenge — and expect ambushes.
+- **Gods and poetry**: blóts, prime-signing and baptism (Olaf Tryggvason’s men come to make you choose in 995); skaldic verse for kings, paid in gold rings.
+- **Go west**: settle Iceland from 874 and Greenland from 986 — free land, no king, and your feuds left behind — and join an expedition to Vinland around 1000.
+- **The Varangian Guard**: from 988, go east to Miklagard and serve the Greek emperor for years, saving gold, and come home rich.
+- **News over the sea** (Historical Mode): 26 dated events from the Rus attack on Miklagard to Stamford Bridge; Alternate History rolls its own raids and hard winters. 33 new cards; the Hall and People screens; four Viking achievements.
+
 ## 0.15.0 — 2026-12-07 — Fame and fans
 - **Fame in five dimensions** (src/engine/celebrity.ts): how well known you are at home and abroad, your public image (adored to despised), critical acclaim for your work, and the notoriety of your scandals — each moving on its own. A new **Fame & Fans** page (Menu → Fame) shows them all.
 - **The fans themselves**: superfans, loyal fans, casual fans and haters, shifting with your work, your image, your scandals, meet-and-greets and an official fan club (which sells merchandise).

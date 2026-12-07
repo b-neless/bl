@@ -77,6 +77,7 @@ export const COUNTRY_BY_ID: Record<string, Country> = Object.fromEntries(COUNTRI
 export const HIST_COUNTRIES: Country[] = [
   { id: 'eng1340', name: 'Kingdom of England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'medieval_en', cities: ['Ashby Parva', 'Kingsford', 'Wexcombe', 'Little Holme'] },
   { id: 'rome54', name: 'Roman Empire', demonym: 'Roman', currency: 'HS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'roman', cities: ['Rome', 'Ostia', 'Puteoli', 'Capua'] },
+  { id: 'norse860', name: 'Norway', demonym: 'Norse', currency: 'SILVER', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'norse', cities: ['Sogn', 'Hordaland', 'Rogaland', 'Trøndelag', 'Vestfold', 'Iceland', 'Greenland'] },
 ];
 for (const hc of HIST_COUNTRIES) COUNTRY_BY_ID[hc.id] = hc;
 
@@ -90,6 +91,12 @@ export function country(id: string): Country {
 const s = (x: string) => x.split(' ').map((n) => n.replace(/_/g, ' '));
 export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string[] }> = {
   // 14th-century English names (poll-tax and court-roll favourites); surnames from trades, places and fathers' names
+  // The Viking Age: first names, and the family name is the father’s name + -son / -dóttir (set when a child is born)
+  norse: {
+    m: s('Ragnar Bjorn Thorstein Olaf Harald Sigurd Erik Leif Gunnar Ketil Hrolf Halfdan Ivar Ulf Thorkel Ingolf Egil Grim Hakon Arne Sven Asbjorn Thorvald Hallbjorn Orm Skeggi Floki Sten Toki Kolbein'),
+    f: s('Astrid Gudrun Ingrid Sigrid Thora Helga Ragnhild Freydis Aud Gunnhild Thorgerd Hallgerd Bergthora Ingunn Asa Ylva Signy Thordis Vigdis Ragna Gyda Sæunn Jorunn Ulfhild Alfhild'),
+    last: s('Ketilsson Bjornsson Thorsteinsson Olafsson Haraldsson Sigurdsson Eriksson Gunnarsson Hrolfsson Ivarsson Ulfsson Egilsson Grimsson Hakonarson Svensson Asbjornsson Ormsson Kolbeinsson'),
+  },
   // Imperial Rome: praenomina for men; women go by the feminine of the family name; surnames are nomen + cognomen
   roman: {
     m: s('Gaius Lucius Marcus Publius Quintus Titus Gnaeus Sextus Aulus Decimus Servius Tiberius Manius Spurius Appius'),

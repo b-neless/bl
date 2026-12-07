@@ -30,6 +30,7 @@ import { bagScreen, townScreen } from './screens/world2.js';
 import { dayScreen, farmScreen, villageScreen, medPeopleScreen } from './screens/medieval.js';
 import { forumScreen, romePeopleScreen } from './screens/rome.js';
 import { fameScreen } from './screens/fame.js';
+import { hallScreen, norsePeopleScreen } from './screens/norse.js';
 import { setNavEra, shellEra } from './shell.js';
 import { phoneLife } from './screens/phone.js';
 import { NAV, mountShell, shellMounted, updateShell, mainEl, lastScreen, setLastScreen, setSearchHook, menusOpen, closeMenus } from './shell.js';
@@ -39,7 +40,7 @@ function screen(): HTMLElement {
   switch (app.screen) {
     case 'character': return characterScreen();
     case 'work': return occupationScreen();
-    case 'people': return app.s?.era === 'medieval' ? medPeopleScreen() : app.s?.era === 'roman' ? romePeopleScreen() : peopleScreen();
+    case 'people': return app.s?.era === 'medieval' ? medPeopleScreen() : app.s?.era === 'roman' ? romePeopleScreen() : app.s?.era === 'viking' ? norsePeopleScreen() : peopleScreen();
     case 'tree': return treeScreen();
     case 'activities': return activitiesScreen();
     case 'health': return healthScreen();
@@ -65,6 +66,7 @@ function screen(): HTMLElement {
     case 'village': return villageScreen();
     case 'forum': return forumScreen();
     case 'fame': return fameScreen();
+    case 'hall': return hallScreen();
     default: return app.settings.ui === 'phone' ? phoneLife() : journalScreen();
   }
 }
@@ -76,7 +78,8 @@ function render(): void {
   setNavEra(app.s.era);
   if (!shellMounted(root) || shellEra() !== `${app.s.era}|${app.settings.ui}`) mountShell(root);
   if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town', 'auctions', 'today', 'phone', 'justice', 'travel', 'fame'].includes(app.screen)) app.screen = 'day';
-  if (app.s.era === 'modern' && ['day', 'farm', 'village', 'forum'].includes(app.screen)) app.screen = 'life';
+  if (app.s.era === 'modern' && ['day', 'farm', 'village', 'forum', 'hall'].includes(app.screen)) app.screen = 'life';
+  if (app.s.era === 'viking' && !['hall', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'hall';
   if (app.s.era === 'medieval' && app.screen === 'forum') app.screen = 'day';
   if (app.s.era === 'roman' && !['forum', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'forum';
   const main = mainEl()!;
