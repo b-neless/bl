@@ -22,6 +22,8 @@ export interface Fx {
   remorse?: boolean;
   /** Medieval war: deeds noticed, loot taken, a prisoner for ransom, a chance of being killed outright */
   valour?: number; plunder?: number; ransom?: boolean; slain?: number;
+  /** a day running your zoo or museum: its reputation, the animals’ welfare, its bank account (USD) */
+  rep?: number; welfare?: number; bizCash?: number;
 }
 export interface ShiftChoice { label: string; use: StatUse; dc: number; ok: [string, Fx]; fail?: [string, Fx] }
 export interface ShiftCard { id: string; deck: string; title: string; text: string; minLevel?: number; choices: ShiftChoice[] }
@@ -1194,6 +1196,74 @@ c('arena_r3', 'desperate', 'Desperate', 'You are bleeding and he knows it.', [
   safe('Raise your finger and ask for mercy', 'You yielded. Now the crowd will decide.', { ko: 'loss', pts: 1 }),
 ]);
 
+// ---------------------------------------------------------------- a day running your zoo or museum
+// rep = the venue's reputation, welfare = the animals' welfare, bizCash = the venue's bank account (USD)
+c('zoo_day', 'escape', 'Escape!', 'A keeper left a gate unlatched. One of the {opp} is loose among the visitors.', [
+  ch('Clear the area and talk the keepers through a calm recapture', 'discipline', 55, 'Back in the enclosure in twenty minutes. Nobody hurt; the papers called it “textbook”.', { rep: 4 }, 'Panic, a stampede, a broken arm — and it’s on the news.', { rep: -10, bizCash: -20000 }),
+  ch('Call the police firearms team', 'none', 0, 'Safe — but the animal was shot, and the public mourned it.', { rep: -6, welfare: -6, karma: -3 }),
+]);
+c('zoo_day', 'sick', 'A Sick Animal', 'The vets think one of the {opp} has a serious infection. Treatment means flying in a specialist.', [
+  safe('Pay for the specialist', 'Expensive, but the animal pulled through.', { bizCash: -15000, welfare: 6, karma: 2 }),
+  ch('Let the staff vet try first', 'smarts', 55, 'It worked. Your vet is better than you knew.', { welfare: 3 }, 'Too late. The animal died.', { welfare: -6, rep: -3, hap: -4 }),
+]);
+c('zoo_day', 'birth', 'A Birth', 'One of the {opp} has given birth overnight. The keepers want to keep it quiet for a few weeks.', [
+  safe('Let mother and baby settle in peace', 'Six weeks later you announced it. Visitors queued.', { welfare: 4, rep: 4 }),
+  ch('Announce it now with a naming competition', 'confidence', 50, 'A national news story — and the mother coped fine.', { rep: 8, bizCash: 30000 }, 'The crowds stressed the mother; the keepers are furious.', { welfare: -8, rep: 2 }),
+]);
+c('zoo_day', 'protest', 'Protesters at the Gate', 'Animal-rights activists are blocking the entrance with banners about captivity.', [
+  ch('Invite their leaders in to see your conservation work', 'smarts', 55, 'They left with grudging respect — and one asked about volunteering.', { rep: 5 }, 'They filmed everything they didn’t like.', { rep: -6 }),
+  safe('Let them protest and keep the side gate open', 'A quiet day for takings.', { bizCash: -8000 }),
+]);
+c('zoo_day', 'school', 'A School Visit', 'Sixty seven-year-olds, four teachers and one child who has climbed onto the wall of the {opp} enclosure.', [
+  ch('Get him down with a fish and a joke', 'looks', 45, 'He got down. His teachers applauded, more or less.', { rep: 3 }, 'He fell — luckily onto the grass on your side. He’s fine; the teacher is not.', { rep: -4 }),
+  safe('Shout for a keeper', 'A keeper lifted him down. Lecture delivered.', {}),
+]);
+c('zoo_day', 'inspection', 'The Licensing Inspector', 'An unannounced inspection. She is looking hard at enclosure sizes and records.', [
+  ch('Walk her round yourself', 'confidence', 50, 'A clean report.', { rep: 3 }, 'A list of improvements, with deadlines.', { rep: -4, bizCash: -25000 }),
+  ch('Show her the records first', 'discipline', 55, 'Your paperwork was immaculate. She left early.', { rep: 4 }, 'The records had gaps. She noticed.', { rep: -5 }),
+]);
+c('zoo_day', 'keeper', 'A Keeper Is Hurt', 'A keeper was bitten while cleaning the {opp} enclosure. Not badly — this time.', [
+  safe('Close the enclosure and review procedures', 'The new two-person rule slowed things down and kept everyone safe.', { bizCash: -5000, rep: 1 }),
+  ch('Keep things running and talk to the keeper later', 'discipline', 60, 'It was a one-off.', {}, 'It happened again a month later. The union got involved.', { rep: -6, bizCash: -15000 }),
+]);
+c('zoo_day', 'sponsor', 'A Sponsor', 'An oil company wants to sponsor the new conservation centre — with its name on the door.', [
+  safe('Take the money', 'The centre was built. Some visitors grumbled about the logo.', { bizCash: 80000, rep: -3 }),
+  safe('Decline politely', 'You found a smaller, quieter donor.', { bizCash: 20000, rep: 2 }),
+]);
+
+c('museum_day', 'forgery', 'A Doubtful Piece', 'A visiting professor has quietly told you she thinks {opp} is not what the label says.', [
+  ch('Commission an independent analysis', 'smarts', 50, 'It was genuine. Her paper about it brought visitors.', { rep: 4 }, 'It was a fake. You took it down before anyone else noticed.', { rep: -3 }),
+  safe('Thank her and do nothing', 'You hope she doesn’t publish.', { rep: -1 }),
+]);
+c('museum_day', 'loan', 'A Loan Request', 'A famous museum abroad wants to borrow {opp} for a blockbuster exhibition.', [
+  safe('Lend it for a fee', 'Your piece toured the world with your museum’s name on the label.', { bizCash: 40000, rep: 5 }),
+  safe('Keep it here', 'Your visitors still get to see it.', {}),
+]);
+c('museum_day', 'donor', 'A Bequest', 'An elderly collector wants to leave you her collection — on condition it is never split up or stored away.', [
+  ch('Accept and promise a permanent gallery', 'confidence', 45, 'A whole new gallery. The papers loved her story.', { rep: 6, bizCash: -20000 }, 'Her family contested the will. Lawyers’ fees.', { bizCash: -30000 }),
+  safe('Decline the conditions', 'She left it to a rival museum.', {}),
+]);
+c('museum_day', 'child', 'A Small Hand', 'A child has touched a 400-year-old painting. Now an alarm is ringing and a parent is shouting at a guard.', [
+  ch('Calm everyone down and check the painting yourself', 'discipline', 50, 'No harm done. The family left with free membership.', { rep: 2 }, 'A smudge — the conservators will need weeks.', { bizCash: -12000 }),
+  safe('Leave it to security', 'Security handled it. Briskly.', { rep: -1 }),
+]);
+c('museum_day', 'gala', 'The Gala Dinner', 'Your annual fundraising dinner: millionaires, a minister and canapés under the dinosaur.', [
+  ch('Give a speech about the museum’s future', 'confidence', 55, 'Pledges flooded in.', { bizCash: 120000, rep: 3 }, 'The minister left early. So did the money.', { bizCash: 20000 }),
+  safe('Let the director speak', 'A pleasant evening and some useful pledges.', { bizCash: 50000 }),
+]);
+c('museum_day', 'leak', 'Water in the Gallery', 'A pipe has burst above the textiles gallery.', [
+  ch('Lead the evacuation of the collection yourself', 'fitness', 50, 'Every piece out before the ceiling came down.', { rep: 3 }, 'Two pieces were damaged.', { rep: -3, bizCash: -40000 }),
+  safe('Close the gallery and call the insurers', 'The insurers paid out. Slowly.', { bizCash: -10000 }),
+]);
+c('museum_day', 'return', 'A Return Request', 'A community overseas has formally asked for one of your pieces to be returned to them.', [
+  safe('Open talks and offer to return it', 'A ceremony, a partnership, and a lot of goodwill.', { rep: 6, karma: 6 }),
+  ch('Refuse, citing your legal title', 'confidence', 55, 'The story faded.', {}, 'The story did not fade.', { rep: -8 }),
+]);
+c('museum_day', 'night', 'Late Opening', 'You could open late on Fridays with music and a bar.', [
+  ch('Try it', 'looks', 45, 'Queues of twenty-somethings who had never been before.', { bizCash: 25000, rep: 3 }, 'A wine glass met a vitrine.', { bizCash: -8000 }),
+  safe('Keep to normal hours', 'Quiet, and fine.', {}),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1223,7 +1293,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

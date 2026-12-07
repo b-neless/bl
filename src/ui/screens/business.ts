@@ -8,6 +8,9 @@ import { I } from '../icons.js';
 import { app, S, P, act, modal, confirmRisky } from '../app.js';
 import { playMinigame } from '../minigames.js';
 import { industryArt, eventArt } from '../art.js';
+import { zooOf, museumOf, venueActions, venueAct } from '../../engine/venues.js';
+import { SPECIES_BY_ID, EXHIBITION_BY_ID } from '../../content/venues.js';
+import { playShift } from './shift.js';
 
 const SECTOR: Record<string, [string, string]> = {
   Hospitality: [I.coffee, 'var(--coral)'], 'Food & Drink': [I.chef, 'var(--amber-d)'], Retail: [I.bag, 'var(--rose-d)'], Leisure: [I.dumbbell, 'var(--violet-d)'], Technology: [I.laptop, 'var(--sky-d)'],
@@ -115,6 +118,7 @@ function detail(b: Business): HTMLElement {
         b.upgrades.length ? h('div', { class: 'chips', style: 'margin-top:8px' }, b.upgrades.map((u) => h('span', { class: 'chip good' }, svg(I.check), u))) : null,
         b.collection.length ? [h('h4', null, ind.special === 'zoo' ? 'Animals' : ind.special === 'museum' ? 'Exhibits' : 'Attractions'), h('div', { class: 'chips' }, b.collection.map((c) => h('span', { class: 'chip gold' }, c)))] : null),
       h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.chart, 'var(--sky-d)'), h('h3', null, 'Trading history')), chart(b))),
+    venuePanel(b),
     h('div', { class: 'panel', style: 'margin-top:14px' }, h('div', { class: 'panel-head' }, ti(I.bolt, sc), h('h3', null, 'Decisions'), h('span', { class: 'muted' }, 'Take effect when you age up')),
       groups.map((g) => h('div', { class: 'int-group' }, h('h4', null, g), h('div', { class: 'actions' }, acts.filter((a) => a.group === g).map((a) => btn(a.label + (a.detail ? ` · ${a.detail}` : ''), () => {
         if (a.id === 'sell') return confirmRisky(`Sell ${b.name}? Negotiate for a better price, or accept a quick sale.`, () => modal({ title: 'Sell the business', icon: I.coin, iconColour: 'var(--sun-d)', body: `Estimated value of your stake: ${money(s, Math.round(b.valuation * b.stake / 100))}.`, actions: [
@@ -124,4 +128,31 @@ function detail(b: Business): HTMLElement {
       }, { disabled: a.locked ?? false, cls: `small ${a.danger ? 'danger' : ''}` })))))),
     b.history.length ? h('div', { class: 'panel', style: 'margin-top:14px' }, h('div', { class: 'panel-head' }, ti(I.book, 'var(--slate-d)'), h('h3', null, 'Accounts')), h('div', { class: 'table-wrap' }, h('table', { class: 'table' }, h('thead', null, h('tr', null, h('th', null, 'Year'), h('th', null, 'Revenue'), h('th', null, 'Profit'), h('th', null, 'Staff'))),
       h('tbody', null, [...b.history].reverse().slice(0, 20).map((x) => h('tr', null, h('td', null, String(x.y)), h('td', null, money(s, x.revenue)), h('td', { class: x.profit >= 0 ? 'pos' : 'neg' }, money(s, x.profit)), h('td', null, String(x.staff)))))))) : null);
+}
+
+/** Zoos and museums: the animals or the pieces, and running the place yourself. */
+function venuePanel(b: Business): HTMLElement | null {
+  const s = S(); const p = P();
+  const z = zooOf(s, b);
+  const m = museumOf(s, b);
+  if (!z && !m) return null;
+  const acts = venueActions(s, p, b);
+  const groups = [...new Set(acts.map((a) => a.group))];
+  const run = (id: string) => {
+    let r = '';
+    act(() => { r = venueAct(s, p, b, id); return ''; }, { quiet: true });
+    if (r === 'VENUE') { playShift('venue'); return; }
+    modal({ title: z ? b.name : b.name, emoji: z ? '🦒' : '🏛️', body: h('p', { class: 'event-text' }, r), actions: [{ label: 'Continue', cls: 'primary' }] });
+  };
+  const head = z
+    ? h('div', { class: 'row wrap' }, h('span', { class: 'chip' }, `👥 ${z.visitors.toLocaleString('en-GB')} visitors last year`), h('span', { class: 'chip' }, `🔒 security ${z.security}/100`), h('span', { class: `chip ${z.vets ? 'good' : ''}` }, z.vets ? '🩺 full-time vets' : '🩺 vets on call'), h('span', { class: 'chip good' }, `🍼 ${z.births} born`), z.escapes ? h('span', { class: 'chip bad' }, `⚠️ ${z.escapes} escapes`) : null, z.conservation ? h('span', { class: 'chip good' }, `🌍 conservation ${z.conservation}`) : null)
+    : h('div', { class: 'row wrap' }, h('span', { class: 'chip' }, `👥 ${m!.visitors.toLocaleString('en-GB')} visitors last year`), h('span', { class: 'chip' }, `🔒 security ${m!.security}/100`), h('span', { class: 'chip' }, `🧪 conservation ${m!.conservation}/100`), m!.show ? h('span', { class: 'chip good' }, `🎟️ ${EXHIBITION_BY_ID[m!.show.id]?.name ?? ''} (${m!.show.y})`) : null, m!.thefts ? h('span', { class: 'chip bad' }, `🕵️ ${m!.thefts} thefts`) : null);
+  const list = z
+    ? h('div', { class: 'list' }, z.animals.map((g) => { const sp = SPECIES_BY_ID[g.sp]!; return h('div', { class: 'li venue-li' }, h('span', { class: 'rb-emo' }, sp.emoji), h('div', { style: 'flex:1;min-width:0' }, h('b', null, `${sp.name} · ${g.n}`), h('div', { class: 'muted small' }, `${sp.status} · enclosure ${g.enclosure}/100${g.breeding ? ' · breeding programme' : ''}${g.born ? ` · ${g.born} born here` : ''}`), meter('Welfare', g.welfare, I.heart, g.welfare < 40 ? 'var(--tomato-d)' : 'var(--mint-d)'))); }))
+    : h('div', { class: 'list' }, m!.pieces.filter((x) => !x.exposed).map((x) => h('div', { class: 'li venue-li' }, h('span', { class: 'rb-emo' }, x.itemId ? '🗝️' : '🏺'), h('div', { style: 'flex:1;min-width:0' }, h('b', null, x.name), h('div', { class: 'muted small' }, `${money(s, x.value)} · on display since ${x.since}${x.itemId ? ' · lent by you' : ''}`)))));
+  return h('div', { class: 'panel venue-panel', style: 'margin-top:14px' },
+    h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, z ? '🦒' : '🏛️'), h('h3', null, z ? 'The animals' : 'The collection')),
+    head, list,
+    groups.map((g) => h('details', { class: 'int-group', open: g.startsWith('Run') || g === 'Your animals' || g === 'On display' }, h('summary', null, h('h4', { style: 'display:inline' }, g)),
+      h('div', { class: 'actions' }, acts.filter((a) => a.group === g).map((a) => btn(a.label + (a.detail ? ` · ${a.detail}` : ''), () => run(a.id), { disabled: a.locked ?? false, cls: `small ${a.id === 'v_day' ? 'primary' : ''}`, title: a.locked ?? a.hint }))))));
 }

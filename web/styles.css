@@ -1589,3 +1589,10 @@ button.status-chip:hover { background: var(--bg3); }
 /* ---------- Roman Life ---------- */
 .rome-hero { background: linear-gradient(180deg, rgba(178, 58, 46, .09), rgba(244, 197, 66, .06) 60%, transparent); border-color: rgba(178, 58, 46, .35); }
 .rome-hero h3 { letter-spacing: .02em; }
+
+/* ---------- zoos & museums ---------- */
+.venue-panel .list { margin: 10px 0; }
+.venue-li .meter { margin-top: 4px; }
+.venue-panel details.int-group > summary { cursor: pointer; list-style: none; padding: 6px 0; }
+.venue-panel details.int-group > summary::before { content: '▸ '; color: var(--muted, #888); }
+.venue-panel details.int-group[open] > summary::before { content: '▾ '; }

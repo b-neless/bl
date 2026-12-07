@@ -80,7 +80,7 @@ const NOTABLE_CHANCE: Record<Kind, Partial<Record<Notable, number>>> = {
 };
 
 function homeItems(s: GameState, p: Person) {
-  return ownedBy(s, p.id).filter((it) => !it.loc.startsWith('p:') && it.cond > 0);
+  return ownedBy(s, p.id).filter((it) => !it.loc.startsWith('p:') && !it.loc.startsWith('b:') && it.cond > 0);
 }
 
 export function weatherYearTick(s: GameState, p: Person): void {

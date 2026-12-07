@@ -1,5 +1,6 @@
 // Second batch of original events: business, royalty, family drama, later life and the wider world.
 import type { EventDef, EvCtx } from '../engine/events.js';
+import { returnDisplays } from '../engine/venues.js';
 import type { Person, RelKind, StatKey, ExtKey, Business } from '../engine/types.js';
 import { stat, ext, feel, remember, price, pay, money, fullName, heShe, hisHer, cap, ageOf, counter } from '../engine/core.js';
 import { adoptPet, myPets } from '../engine/pets.js';
@@ -30,7 +31,7 @@ export const EVENTS2: EventDef[] = [
   { id: 'b_buyout', title: 'An Offer on the Table', cat: 'business', min: 18, cooldown: 5, weight: (c) => (hasBiz(c) ? 4 : 0), when: (c) => hasBiz(c) && biz(c)!.valuation > 0,
     text: (c) => `A rival group wants to buy ${biz(c)!.name} for ${M(c, Math.round(biz(c)!.valuation * 1.25 * biz(c)!.stake / 100))} — 25% above its value.`,
     choices: [
-      { label: 'Accept and cash out', run: (c) => { const b = biz(c)!; const amt = Math.round(b.valuation * 1.25 * b.stake / 100); pay(c.s, c.p, Math.round(amt * 0.9), 'Business', `Sale of ${b.name} (after tax)`); b.closed = c.s.year; b.closedReason = 'Sold to a rival'; counter(c.s, 'businessesSold'); fx(c, { happiness: 8, stress: -10 }); return `I sold ${b.name} for ${M(c, amt)}.`; } },
+      { label: 'Accept and cash out', run: (c) => { const b = biz(c)!; const amt = Math.round(b.valuation * 1.25 * b.stake / 100); pay(c.s, c.p, Math.round(amt * 0.9), 'Business', `Sale of ${b.name} (after tax)`); returnDisplays(c.s, b); b.closed = c.s.year; b.closedReason = 'Sold to a rival'; counter(c.s, 'businessesSold'); fx(c, { happiness: 8, stress: -10 }); return `I sold ${b.name} for ${M(c, amt)}.`; } },
       { label: 'Decline — it is not for sale', run: (c) => { fx(c, { confidence: 3 }); return `I turned the offer down. ${biz(c)!.name} stays in the family.`; } },
     ] },
   { id: 'b_strike', title: 'Staff Walkout', cat: 'business', min: 18, cooldown: 6, weight: (c) => (hasBiz(c) && biz(c)!.morale < 40 ? 5 : 0), when: (c) => hasBiz(c) && biz(c)!.morale < 40,

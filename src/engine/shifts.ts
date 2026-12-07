@@ -32,7 +32,7 @@ function statValue(s: GameState, p: Person, use: StatUse): number {
 
 /** Job skill (0-100): grows with shifts and experience. For athletes it is their sporting skill. */
 export function skillOf(s: GameState, p: Person): number {
-  if (s.shift?.kind === 'trial' || s.shift?.kind === 'campaign' || s.shift?.kind === 'legion' || s.shift?.kind === 'arena') return s.shift.tier ?? 35;
+  if (s.shift?.kind === 'trial' || s.shift?.kind === 'campaign' || s.shift?.kind === 'legion' || s.shift?.kind === 'arena' || s.shift?.kind === 'venue') return s.shift.tier ?? 35;
   if (s.shift?.kind === 'prison') return p.justice.prison?.respect ?? 30;
   if (s.shift?.kind === 'match' || (!p.job && p.fameCareer?.kind === 'athlete')) return p.fameCareer?.skill ?? 0;
   const j = p.job;
@@ -83,6 +83,8 @@ export function matchLock(s: GameState, p: Person): string | undefined {
 // ------------------------------------------------------------ starting
 /** Hooks for shift kinds that live outside this module (Medieval Life’s campaigns). */
 export const SHIFT_HOOKS: Partial<Record<ActiveShift['kind'], (s: GameState, p: Person, sh: ActiveShift) => string>> = {};
+/** Extra effects of a choice for shift kinds that live elsewhere (a day at your zoo or museum). */
+export const SHIFT_FX: Partial<Record<ActiveShift['kind'], (s: GameState, sh: ActiveShift, fx: Fx) => string[]>> = {};
 
 export function shiftNames(s: GameState, p: Person): Record<string, string> { return names(s, p); }
 function names(s: GameState, p: Person): Record<string, string> {
@@ -171,7 +173,7 @@ export function shiftView(s: GameState, p: Person): ShiftView | undefined {
   const sh = s.shift;
   if (!sh) return undefined;
   const card = shiftCard(sh.cards[sh.step] ?? '');
-  const title = sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' ? sh.camp?.name ?? 'The war' : sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
+  const title = sh.kind === 'venue' ? s.businesses[sh.track]?.name ?? 'Your place' : sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' ? sh.camp?.name ?? 'The war' : sh.kind === 'match' ? `${p.fameCareer?.extra.sport ?? 'Match'} · vs ${sh.opp?.name}` : sh.kind === 'trial' ? `R v ${p.last} · ${CRIMES[sh.crime ?? 0]?.name ?? 'the charge'}` : sh.kind === 'prison' ? `${p.justice.prison?.facility ?? 'Prison'} · year ${(p.justice.prison?.served ?? 0) + 1} of ${p.justice.prison?.sentence ?? '?'}` : `${jobTitle(p)} · ${p.job?.employer ?? ''}`;
   return {
     kind: sh.kind,
     title,
@@ -239,6 +241,7 @@ function applyFx(s: GameState, p: Person, sh: ActiveShift, fx: Fx, ok: boolean):
     (p.cases ??= []).push(wc);
     out.push(fx.case === 'commendation' ? 'Commendation pending' : fx.case === 'review' ? 'Review coming' : 'This will have consequences');
   }
+  if (SHIFT_FX[sh.kind]) out.push(...SHIFT_FX[sh.kind]!(s, sh, fx));
   if (fx.pts) sh.score += fx.pts;
   if (fx.remorse) sh.remorse = true;
   if (fx.pts !== undefined && fx.pts <= -10) sh.deal = true;
@@ -282,7 +285,7 @@ export function finishShift(s: GameState, p: Person, walkedOut = false): string 
   if (sh.kind === 'match') return finishMatch(s, p, sh, walkedOut);
   if (sh.kind === 'trial') return finishTrial(s, p, sh);
   if (sh.kind === 'prison') return finishPrisonDay(s, p, sh);
-  if (sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena') { const hook = SHIFT_HOOKS[sh.kind]; return hook ? hook(s, p, sh) : 'It is over.'; }
+  if (sh.kind === 'campaign' || sh.kind === 'legion' || sh.kind === 'arena' || sh.kind === 'venue') { const hook = SHIFT_HOOKS[sh.kind]; return hook ? hook(s, p, sh) : 'It is over.'; }
   const j = p.job;
   if (!j) return 'The shift ended.';
   if (walkedOut) {

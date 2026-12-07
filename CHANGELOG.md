@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0 — 2026-12-07 — Zoos and museums you run
+- **Zoos** (src/engine/venues.ts, src/content/venues.ts): 25 species — from meerkats to Asian elephants, polar bears and giant pandas on loan — each group with a headcount, welfare, an enclosure to improve and a place in a breeding programme. Welfare follows enclosures, keepers, vets and climate (tropical animals cost more to keep in cold countries); breeding brings young and conservation awards; neglect brings deaths, inspections, fines and licence suspensions; weak security lets dangerous animals escape — sometimes into the crowd. Visitors follow the animals people want to see.
+- **Museums**: put **your own collectibles on display** — they really move from your home into the museum (and come back when you take them home, sell the museum or it closes) — buy pieces on the art market, stage six kinds of temporary exhibition, and invest in security and conservation. Fakes come to light, thieves break in, damp gets into the stores; insurers pay for some of it.
+- **Run the place yourself**: up to three days a year at your zoo or museum, played as situations (escapes, sick animals, births, protesters, inspectors, sponsors; forgeries, loan requests, bequests, galas, burst pipes, return requests) that change its reputation, its animals and its bank account.
+- Two new achievements. Older saves’ zoo animals and museum exhibits carry over.
+
+### Fixed
+- A rival’s buy-out of a museum now returns anything you had lent it.
+
 ## 0.13.0 — 2026-12-07 — Roman Life
 - **A new era: Imperial Rome from AD 54** (src/engine/rome/, src/content/rome.ts), lived a year at a time. Start as a plebeian, the freeborn child of a freedman, an equestrian or a senatorial family; Roman names (praenomen, nomen, cognomen; women take the feminine of the family name); money in sestertii.
 - **Making a living**: twelve trades (porter to doctor) with skill, a shop of your own, school and rhetoric; rent for a garret, an apartment or a town house; bread, the free grain dole, moneylenders at 12% and creditors who take your land or your shop.

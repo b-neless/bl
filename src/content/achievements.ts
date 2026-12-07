@@ -95,6 +95,8 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('exit', 'The Exit', 'Sell a business.', 'Business', (_s, p) => f(p, 'businessesSold') >= 1),
   a('zoo_owner', 'Zookeeper-in-Chief', 'Own a zoo.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'zoo')),
   a('museum_owner', 'Curator', 'Own a museum.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'museum')),
+  a('ark', 'Noah’s Ark', 'Breed an endangered species at your own zoo.', 'Business', (_s, p) => f(p, 'rareBirths') >= 1),
+  a('lender', 'Lent by the Owner', 'Put something from your own collection on display in your museum.', 'Business', (_s, p) => f(p, 'museumLoan') >= 1),
   a('casino_owner', 'The House', 'Own a casino.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'casino')),
   a('biz_award', 'Best in Class', 'Win an industry award for your business.', 'Business', (_s, p) => f(p, 'bizAwards') >= 1),
   a('family_firm', 'Family Firm', 'Inherit a business from a parent.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.founded < p.birthYear + 16), true),

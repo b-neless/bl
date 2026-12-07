@@ -362,6 +362,10 @@ export interface Business {
   branches: number;
   upgrades: string[];
   collection: string[];
+  /** zoos: the animals, group by group */
+  zoo?: ZooState;
+  /** museums: what is on display */
+  museum?: MuseumState;
   invested: number;     // book value of fit-out and upgrades (cents)
   manager: boolean;
   public: boolean;
@@ -370,6 +374,11 @@ export interface Business {
   closed?: number;
   closedReason?: string;
 }
+
+export interface ZooGroup { sp: string; n: number; welfare: number; enclosure: number; breeding: boolean; since: number; born: number }
+export interface ZooState { animals: ZooGroup[]; security: number; vets: boolean; visitors: number; escapes: number; births: number; deaths: number; conservation: number }
+export interface MuseumPiece { id: string; name: string; value: number; itemId?: string; since: number; fake?: boolean; exposed?: boolean }
+export interface MuseumState { pieces: MuseumPiece[]; security: number; conservation: number; show?: { id: string; y: number }; visitors: number; thefts: number }
 
 export interface ActiveChallenge { id: string; title: string; goals: { text: string; key: string; arg?: number }[]; done: string[]; completed?: number; started: number }
 
@@ -427,7 +436,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue';
   /** job track id, or the sport */
   track: string;
   decks: string[];

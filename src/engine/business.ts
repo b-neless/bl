@@ -6,6 +6,7 @@ import { meetsReq, reqText } from './education.js';
 import { creditScore } from './finance.js';
 import { INDUSTRIES, INDUSTRY_BY_ID, BIZ_NAME_A, ZOO_ANIMALS, MUSEUM_EXHIBITS, type Industry } from '../content/business.js';
 import { track } from '../content/careers.js';
+import { venueYear, returnDisplays } from './venues.js';
 
 export function ownedBusinesses(s: GameState, p: Person, includeClosed = false): Business[] {
   return Object.values(s.businesses).filter((b) => b.ownerId === p.id && (includeClosed || !b.closed));
@@ -51,7 +52,7 @@ export function foundBusiness(s: GameState, p: Person, industryId: string, finan
     upgrades: [], collection: [], invested: Math.round(cost * 0.6), manager: false, public: false, valuation: Math.round(cost * 0.6), history: [],
   };
   if (ind.special === 'zoo') b.collection.push(rng.pick(ZOO_ANIMALS), rng.pick(ZOO_ANIMALS));
-  if (ind.special === 'museum') b.collection.push(rng.pick(MUSEUM_EXHIBITS));
+  if (ind.special === 'museum') b.collection.push(...rng.shuffle([...MUSEUM_EXHIBITS]).slice(0, 3));
   s.businesses[id] = b;
   counter(s, 'businessesFounded');
   stat(p, 'happiness', 6);
@@ -92,8 +93,6 @@ export function bizActions(s: GameState, p: Person, b: Business): BizAction[] {
     { id: 'upgrade', group: 'Growth', label: nextUp ? `Invest: ${nextUp}` : 'Refresh & modernise', detail: money(s, up), ...(fund(up) ? { locked: fund(up)! } : once('upgrade') ? { locked: once('upgrade')! } : {}) },
     { id: 'branch', group: 'Growth', label: ind.special ? 'Expand the site' : 'Open a new branch', detail: money(s, br), ...(fund(br) ? { locked: fund(br)! } : b.branches >= 25 ? { locked: 'Maximum size reached.' } : once('branch') ? { locked: once('branch')! } : {}) },
   ];
-  if (ind.special === 'zoo') a.push({ id: 'animal', group: 'Collection', label: 'Acquire a new animal group', detail: money(s, Math.round(up * 0.6)), ...(fund(Math.round(up * 0.6)) ? { locked: fund(Math.round(up * 0.6))! } : once('animal') ? { locked: once('animal')! } : {}) });
-  if (ind.special === 'museum') a.push({ id: 'exhibit', group: 'Collection', label: 'Acquire a new exhibit', detail: money(s, Math.round(up * 0.6)), ...(fund(Math.round(up * 0.6)) ? { locked: fund(Math.round(up * 0.6))! } : once('exhibit') ? { locked: once('exhibit')! } : {}) });
   if (ind.special === 'casino') a.push({ id: 'tables', group: 'Collection', label: 'Add gaming tables & a headline show', detail: money(s, Math.round(up * 0.6)), ...(fund(Math.round(up * 0.6)) ? { locked: fund(Math.round(up * 0.6))! } : once('tables') ? { locked: once('tables')! } : {}) });
   a.push(
     { id: 'dividend', group: 'Money', label: 'Take a dividend (25% of business cash)', ...(b.cash <= 0 ? { locked: 'The business has no spare cash.' } : {}) },
@@ -179,6 +178,7 @@ export function sellBusiness(s: GameState, p: Person, b: Business, score?: numbe
   const tax = Math.round(gross * 0.1);
   pay(s, p, gross - tax, 'Business', `Sale of ${b.name} (after 10% tax)`);
   b.closed = s.year;
+  returnDisplays(s, b);
   b.closedReason = 'Sold';
   counter(s, 'businessesSold');
   return `I sold ${b.name} for ${money(s, gross)} (${money(s, gross - tax)} after tax).`;
@@ -206,7 +206,8 @@ export function bizTick(s: GameState, b: Business): BizYear | undefined {
   const econF = 1 + (econ - 1) * ind.cyclical;
   const elasticity = b.priceLevel === 0.85 ? 1.3 : b.priceLevel === 1.2 ? 0.72 : 1;
   const mkt = [0, 0.08, 0.18, 0.3][b.marketing] ?? 0;
-  const collectionBoost = ind.special ? 1 + Math.min(1.2, b.collection.length * 0.08) : 1;
+  const venue = venueYear(s, b, isPlayerOwned);
+  const collectionBoost = venue ? venue.boost : ind.special ? 1 + Math.min(1.2, b.collection.length * 0.08) : 1;
   const absent = !b.manager && owner.job && !track(owner.job.trackId).partTime ? 0.9 : 1;
   const demand = price(s, c, ind.marketSize) * b.branches * econF * (0.35 + b.reputation / 100 * 0.85) * (0.65 + b.quality / 100 * 0.7) * elasticity * b.priceLevel * (1 + mkt) * collectionBoost * rng.float(0.85, 1.15);
   const capacity = b.staff * price(s, c, ind.revenuePerStaff) * (0.7 + b.morale / 300) * b.priceLevel * absent;
@@ -218,7 +219,7 @@ export function bizTick(s: GameState, b: Business): BizYear | undefined {
   const interest = Math.round(b.debt * b.debtRate);
   const managerPay = b.manager ? Math.round(price(s, c, ind.wage) * 2) : 0;
   const upkeep = Math.round(b.invested * 0.02);
-  const profit = revenue - wages - rent - cogs - marketing - interest - managerPay - upkeep;
+  const profit = revenue - wages - rent - cogs - marketing - interest - managerPay - upkeep - (venue?.cost ?? 0);
   const tax = Math.max(0, Math.round(profit * 0.2));
   b.cash += profit - tax;
   // drifts
@@ -245,6 +246,7 @@ export function bizTick(s: GameState, b: Business): BizYear | undefined {
     if (b.debt - b.cash <= limit) { b.debt += -b.cash; b.cash = 0; news.push(`${b.name} drew on its overdraft to cover a loss.`); }
     else {
       b.closed = s.year; b.closedReason = 'Insolvent';
+      returnDisplays(s, b);
       if (isPlayerOwned) { log(s, `${b.name} ran out of money and went into administration. The business has closed.`, 'bad'); stat(owner, 'happiness', -12); }
       return { revenue, profit, demand, capacity };
     }

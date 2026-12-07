@@ -108,6 +108,29 @@ await step('auctions', async () => {
   await snap('40-auction-result');
   await closeModals();
 });
+await step('zoo', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 1e12; a.screen = 'business'; a.query.biz = ''; a.render(); });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => { const d = document.querySelector('details.collapsible'); if (d) d.open = true; });
+  await page.locator('.gcard', { hasText: 'Zoo & Wildlife Park' }).first().click(); await page.waitForTimeout(250);
+  await page.locator('.modal-wrap:not(.closing) .btn', { hasText: /in cash/ }).first().click(); await page.waitForTimeout(300); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.query.biz = Object.keys(a.s.businesses).find((id) => a.s.businesses[id].industry === 'zoo' && a.s.businesses[id].ownerId === a.s.playerId); a.render(); });
+  await page.waitForTimeout(250);
+  if (!(await page.locator('.venue-panel').count())) throw new Error('no venue panel');
+  await page.evaluate(() => document.querySelector('.venue-panel').scrollIntoView({ block: 'start' }));
+  await snap('46-zoo');
+  await page.locator('.venue-panel .btn', { hasText: /Work a day at the zoo/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap('47-zoo-day'); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the zoo day never opened');
+  await page.evaluate(() => { const a = window.__bl; a.query.biz = ''; a.screen = 'life'; a.render(); });
+});
 await step('phone', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
   await page.locator('.ph-row', { hasText: 'Phone' }).first().click(); await page.waitForTimeout(200);
