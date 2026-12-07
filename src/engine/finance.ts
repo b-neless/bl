@@ -1,3 +1,4 @@
+import { cheatOn } from './cheatflags.js';
 // Personal finance, taxes, loans, property, vehicles, investments and the economy.
 import { clamp } from './rng.js';
 import type { GameState, Person, Economy, Asset, Loan } from './types.js';
@@ -31,7 +32,10 @@ export function economyTick(s: GameState): void {
   const opts = NEXT_PHASE[e.phase];
   e.phase = rng.weighted(opts, (o) => o[1])?.[0] ?? 'growth';
   e.phaseYears = e.phase === before ? e.phaseYears + 1 : 0;
+  if (e.phase === 'recession' && cheatOn(s, 'noRecession')) e.phase = 'growth';
   e.inflation = clamp({ boom: 0.04, growth: 0.025, slowdown: 0.02, recession: 0.005 }[e.phase] + rng.normal(0, 0.008), -0.02, 0.12);
+  // stable-price mode: general inflation is switched off; everything else still moves
+  if (s.opts.economy === 'stable' || cheatOn(s, 'stablePrices')) e.inflation = 0;
   e.rate = clamp(e.rate + (e.inflation - 0.02) * 0.4 + (e.phase === 'recession' ? -0.01 : 0) + rng.normal(0, 0.003), 0.001, 0.12);
   e.priceLevel *= 1 + e.inflation;
   e.housing = clamp(e.housing * (1 + { boom: 0.08, growth: 0.04, slowdown: 0.0, recession: -0.07 }[e.phase] + rng.normal(0, 0.02)), 0.4, 5);
@@ -129,7 +133,8 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
   let rent = 0;
   for (const a of p.assets) if (a.tenant) rent += a.tenant.rent;
   taxable += rent;
-  const tax = taxOn(s, p.country, taxable);
+  const tax = isPlayer && cheatOn(s, 'noTax') ? 0 : taxOn(s, p.country, taxable);
+  const noBills = isPlayer && cheatOn(s, 'noBills');
   sum.gross = taxable;
   sum.tax = tax;
   if (!isPlayer) {
@@ -157,15 +162,15 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
   if (divs) pay(s, p, divs, 'Dividends', 'Investment dividends');
   // ---- living costs
   // parents waive the household contribution while an adult child living at home has no income
-  const living = p.home.kind === 'parents' && salary <= 0 && pension <= 0 && statePension <= 0 && rent <= 0 ? 0 : livingCost(s, p);
+  const living = noBills ? 0 : p.home.kind === 'parents' && salary <= 0 && pension <= 0 && statePension <= 0 && rent <= 0 ? 0 : livingCost(s, p);
   if (living) { pay(s, p, -living, 'Living costs', p.home.kind === 'parents' ? 'Contribution to household' : 'Food, utilities & transport'); sum.living += living; }
-  if (p.home.kind === 'rent' && p.home.rent > 0) {
+  if (p.home.kind === 'rent' && p.home.rent > 0 && !noBills) {
     p.home.rent = Math.round(p.home.rent * (1 + s.econ.inflation));
     pay(s, p, -p.home.rent, 'Housing', `Rent — ${p.home.label}`);
     sum.living += p.home.rent;
   }
   const kids = p.children.map((id) => s.people[id]).filter((ch): ch is Person => !!ch && ch.alive && ageOf(s, ch) < 18 && ch.parents.includes(p.id));
-  if (kids.length) {
+  if (kids.length && !noBills) {
     const cost = kids.length * price(s, p.country, 6500);
     pay(s, p, -cost, 'Children', `Raising ${kids.length} child${kids.length > 1 ? 'ren' : ''}`);
     sum.living += cost;
@@ -174,17 +179,17 @@ export function financeTick(s: GameState, p: Person, salary: number): FinanceSum
     if (pet.alive && pet.ownerId === p.id) {
       const def = PETS.find((d) => d.species === pet.species);
       // children living at home don't pay for the family pet — their parents do
-      if (def && (ageOf(s, p) >= 18 || p.home.kind !== 'parents')) { const cst = price(s, p.country, def.upkeep); pay(s, p, -cst, 'Pets', `Care for ${pet.name}`); sum.other += cst; }
+      if (def && !noBills && (ageOf(s, p) >= 18 || p.home.kind !== 'parents')) { const cst = price(s, p.country, def.upkeep); pay(s, p, -cst, 'Pets', `Care for ${pet.name}`); sum.other += cst; }
     }
   }
   // ---- assets
   for (const a of p.assets) {
-    if (a.upkeep > 0) { pay(s, p, -a.upkeep, 'Upkeep', `Upkeep — ${a.name}`); sum.other += a.upkeep; a.upkeep = Math.round(a.upkeep * (1 + s.econ.inflation)); }
+    if (a.upkeep > 0 && !noBills) { pay(s, p, -a.upkeep, 'Upkeep', `Upkeep — ${a.name}`); sum.other += a.upkeep; a.upkeep = Math.round(a.upkeep * (1 + s.econ.inflation)); }
     assetTick(s, a);
   }
   // ---- loans
   for (const l of [...p.loans]) {
-    l.balance = Math.round(l.balance * (1 + l.rate));
+    if (!(isPlayer && cheatOn(s, 'noInterest'))) l.balance = Math.round(l.balance * (1 + l.rate));
     let due = Math.min(l.balance, l.payment);
     if (l.kind === 'student') {
       const threshold = wage(s, p.country, 27000);

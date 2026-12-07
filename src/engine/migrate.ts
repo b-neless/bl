@@ -2,6 +2,7 @@
 // older saves keep loading.
 import type { GameState } from './types.js';
 import { SAVE_VERSION } from './sim.js';
+import { emptyWorld, emptyCheats, emptyChrono } from './init.js';
 
 export function migrate(raw: GameState): GameState {
   const s = raw;
@@ -31,6 +32,21 @@ export function migrate(raw: GameState): GameState {
     s.mods ??= [];
     s.v = 2;
   }
+  // v2 -> v3: Project Infinity — persistent world objects, Infinity Mode, Time Machine.
+  // Nothing existing is changed; the new parts start empty and fill in as you play.
+  if (s.v < 3) {
+    s.era ??= 'modern';
+    s.world ??= emptyWorld();
+    s.cheats ??= emptyCheats();
+    s.chrono ??= emptyChrono();
+    s.sandboxAch ??= {};
+    s.ledgerCount ??= s.ledger.length;
+    s.v = 3;
+  }
+  // tolerate partial v3 objects from development builds
+  s.world = { ...emptyWorld(), ...s.world };
+  s.cheats = { ...emptyCheats(), ...s.cheats };
+  s.chrono = { ...emptyChrono(), ...s.chrono };
   if (s.v > SAVE_VERSION) throw new Error(`This save was made by a newer version of BL (format ${s.v}). Please update the game.`);
   return s;
 }

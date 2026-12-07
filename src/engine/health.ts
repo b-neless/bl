@@ -1,7 +1,7 @@
 // Health, ageing, illness, treatment and mortality.
 import { clamp } from './rng.js';
 import type { GameState, Person } from './types.js';
-import { R, ageOf, stat, ext, mod, log, price, pay, money } from './core.js';
+import { R, ageOf, bioAgeOf, stat, ext, mod, log, price, pay, money } from './core.js';
 import { CONDITIONS, CONDITION_BY_ID } from '../content/catalog.js';
 import { country } from '../content/world.js';
 
@@ -18,7 +18,7 @@ export function conditionPenalty(p: Person): number {
 
 export function ageingTick(s: GameState, p: Person): void {
   const rng = R(s);
-  const age = ageOf(s, p);
+  const age = bioAgeOf(s, p);
   // health moves toward a target set by age, lifestyle and illness (homeostasis model)
   if (p.flags.vampire !== undefined) {
     // vampires do not age; thirst is their only weakness
@@ -50,7 +50,7 @@ export function ageingTick(s: GameState, p: Person): void {
 export function conditionTick(s: GameState, p: Person): void {
   const rng = R(s);
   if (p.flags.vampire !== undefined) { p.conditions = p.conditions.filter((c) => CONDITION_BY_ID[c.id]?.kind === 'mental'); return; }
-  const age = ageOf(s, p);
+  const age = bioAgeOf(s, p);
   const isPlayer = p.id === s.playerId;
   // progress existing
   for (const c of [...p.conditions]) {
@@ -93,7 +93,7 @@ export function conditionTick(s: GameState, p: Person): void {
 }
 
 export function annualDeathChance(s: GameState, p: Person): number {
-  const age = ageOf(s, p);
+  const age = bioAgeOf(s, p);
   if (p.flags.vampire !== undefined) return clamp(0.001 + Math.max(0, (p.flags.thirst ?? 0) - 100) * 0.004, 0, 0.5);
   let q = age < 1 ? 0.002 : age < 15 ? 0.0003 : 0.000022 * Math.exp(0.092 * age);
   q *= clamp(Math.exp((typicalHealth(age) - p.stats.health) / 22), 0.4, 6);
@@ -108,7 +108,7 @@ export function deathCause(s: GameState, p: Person): string {
   if (p.flags.vampire !== undefined) return (p.flags.thirst ?? 0) > 100 ? 'Wasted away from thirst' : rng.pick(['Caught by the sunrise', 'Destroyed by vampire hunters', 'A stake through the heart']);
   const lethal = p.conditions.filter((c) => (CONDITION_BY_ID[c.id]?.lethal ?? 0) > 0).sort((a, b) => (CONDITION_BY_ID[b.id]!.lethal * b.severity) - (CONDITION_BY_ID[a.id]!.lethal * a.severity));
   if (lethal.length && rng.chance(0.75)) return `Complications of ${CONDITION_BY_ID[lethal[0]!.id]!.name.toLowerCase()}`;
-  const age = ageOf(s, p);
+  const age = bioAgeOf(s, p);
   if (age >= 75) return rng.pick(['Old age', 'Old age', 'Peacefully in their sleep', 'Heart failure', 'Natural causes']);
   if (age < 1) return 'Complications shortly after birth';
   return rng.pick(['Heart attack', 'Sudden cardiac arrest', 'Road accident', 'Stroke', 'An undiagnosed illness', 'A tragic accident at home']);

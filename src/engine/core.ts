@@ -28,6 +28,11 @@ export function ageOf(s: GameState, p: { birthYear: number; alive?: boolean; dea
   return Math.max(0, end - p.birthYear);
 }
 
+/** Biological age: chronological age minus years skipped by Infinity Mode. */
+export function bioAgeOf(s: GameState, p: Person): number {
+  return Math.max(0, ageOf(s, p) - (p.bio ?? 0));
+}
+
 export function fullName(p: Person): string {
   return `${p.first} ${p.last}`;
 }
@@ -99,6 +104,7 @@ export function pay(s: GameState, p: Person, amount: number, cat: string, desc: 
   p.cash += amt;
   if (p.id === s.playerId && amt !== 0) {
     s.ledger.push({ y: s.year, amt, cat, d: desc });
+    s.ledgerCount = (s.ledgerCount ?? 0) + 1;
     if (s.ledger.length > 4000) s.ledger.splice(0, s.ledger.length - 4000);
     if (amt > 0 && (cat === 'Salary' || cat === 'Business' || cat === 'Royalties' || cat === 'Fame')) {
       p.flags.lifetimeEarnings = (p.flags.lifetimeEarnings ?? 0) + amt;
@@ -225,7 +231,23 @@ export function counter(s: GameState, key: string, d = 1): void {
   p.flags[key] = (p.flags[key] ?? 0) + d;
 }
 
+/** Pounds, shillings and pence from farthings: £1 = 20s = 240d = 960 farthings. */
+export function fmtLsd(farthings: number): string {
+  const neg = farthings < 0;
+  let f = Math.round(Math.abs(farthings));
+  const L = Math.floor(f / 960); f -= L * 960;
+  const sh = Math.floor(f / 48); f -= sh * 48;
+  const d = Math.floor(f / 4); const q = f - d * 4;
+  const frac = q === 0 ? '' : q === 1 ? '¼' : q === 2 ? '½' : '¾';
+  const parts: string[] = [];
+  if (L) parts.push(`£${L.toLocaleString('en-GB')}`);
+  if (sh) parts.push(`${sh}s`);
+  if (d || frac || !parts.length) parts.push(`${d || (frac ? '' : '0')}${frac}d`);
+  return (neg ? '−' : '') + parts.join(' ');
+}
+
 export function fmtMoney(cents: number, currency: string): string {
+  if (currency === 'LSD') return fmtLsd(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

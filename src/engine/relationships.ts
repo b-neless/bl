@@ -1,3 +1,4 @@
+import { cheatOn } from './cheatflags.js';
 // Relationship interactions, romance, family life and NPC social simulation.
 import { clamp } from './rng.js';
 import type { GameState, Person, RelKind, Gender } from './types.js';
@@ -575,7 +576,7 @@ export function npcLifeTick(s: GameState, o: Person): void {
   const rng = R(s);
   const age = ageOf(s, o);
   // death
-  if (rng.chance(annualDeathChance(s, o))) { killPerson(s, o, deathCause(s, o)); return; }
+  if (!familyProtected(s, o) && rng.chance(annualDeathChance(s, o))) { killPerson(s, o, deathCause(s, o)); return; }
   // children of NPCs are born (only for family members, to keep the tree interesting)
   const pl = s.people[s.playerId];
   const isFamily = pl && (pl.rels[o.id] && ['parent', 'sibling', 'child', 'grandchild'].includes(pl.rels[o.id]!.kind));
@@ -616,6 +617,14 @@ export function npcLifeTick(s: GameState, o: Person): void {
 }
 
 /** Mark someone as dead and handle the consequences for the player. */
+/** Infinity Mode: 'Protect my family' keeps close relatives from dying of natural causes. */
+export function familyProtected(s: GameState, o: Person): boolean {
+  if (!cheatOn(s, 'protectFamily')) return false;
+  const pl = s.people[s.playerId];
+  const k = pl?.rels[o.id]?.kind;
+  return !!k && ['parent', 'child', 'sibling', 'grandparent', 'grandchild', 'spouse', 'partner', 'fiance'].includes(k);
+}
+
 export function killPerson(s: GameState, o: Person, cause: string): void {
   o.alive = false;
   o.deathYear = s.year;

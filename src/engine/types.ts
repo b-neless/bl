@@ -1,3 +1,7 @@
+import type { Era, World, Cheats, Chrono } from './itypes.js';
+import type { MedState } from './medieval/mtypes.js';
+export type { Era };
+
 // Core data model. Everything here is plain JSON so the whole world can be
 // saved and restored exactly. Money is always an integer number of minor units
 // (cents/pence) in the character's local currency.
@@ -221,6 +225,12 @@ export interface Person {
   wasPlayer?: boolean;
   will?: { heirs: string[] };
   pregnancy?: { due: number; otherParent?: string; adopted?: boolean };
+  /** years of biological ageing skipped (Infinity Mode): biological age = age - bio */
+  bio?: number;
+  /** medieval/needs-based modes: 0-100 each */
+  needs?: { food: number; drink: number; energy: number; warmth: number; clean: number };
+  /** occupation label for people outside the modern career system */
+  trade?: string;
 }
 
 export interface Pet {
@@ -294,6 +304,10 @@ export interface GameOptions {
   gambling: boolean;
   crime: boolean;
   supernatural?: boolean;
+  /** 'stable' disables general price inflation */
+  economy?: 'realistic' | 'stable';
+  /** mature-content preference for crime storylines */
+  crimeDetail?: 'brief' | 'full';
 }
 
 export interface DeathSummary {
@@ -364,6 +378,16 @@ export interface GameState {
   businesses: Record<string, Business>;
   challenge?: ActiveChallenge;
   mods: string[];
+  // ---- v3 (Project Infinity)
+  era: Era;
+  world: World;
+  cheats: Cheats;
+  chrono: Chrono;
+  /** achievements earned while Infinity Mode was in use, kept apart from the standard record */
+  sandboxAch: Record<string, number>;
+  /** total ledger entries ever written (the ledger itself is capped) */
+  ledgerCount: number;
+  med?: MedState;
 }
 
 export interface Outcome {

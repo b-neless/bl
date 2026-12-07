@@ -1,3 +1,4 @@
+import { cheatOn } from './cheatflags.js';
 // Fictional, abstract crime-and-justice simulation. Outcomes are probability
 // rolls against character stats — the game never describes how to commit crimes.
 import { clamp } from './rng.js';
@@ -38,7 +39,7 @@ export function commitCrime(s: GameState, p: Person, id: string): { text: string
   const chance = clamp(c.base + (p.stats.smarts - 50) / 250 + mod(p, 'risk') * 0.05 - p.justice.heat / 250 - (n - 1) * 0.08, 0.03, 0.92);
   ext(p, 'karma', c.karma);
   p.flags.crimes = (p.flags.crimes ?? 0) + 1;
-  if (rng.chance(chance)) {
+  if (cheatOn(s, 'noArrest') || rng.chance(chance)) {
     const loot = price(s, p.country, rng.int(c.reward[0], c.reward[1]));
     if (loot > 0) pay(s, p, loot, 'Other', `Proceeds of ${c.name.toLowerCase()}`);
     p.justice.heat = Math.round(clamp(p.justice.heat + c.heat * 0.4));

@@ -21,8 +21,14 @@ import { EVENTS2 } from '../content/events2.js';
 import { ACHIEVEMENTS } from '../content/achievements.js';
 import { country, COUNTRIES } from '../content/world.js';
 import { track } from '../content/careers.js';
+import { emptyWorld, emptyCheats, emptyChrono } from './init.js';
+import { applyYearCheats, survivesAll } from './cheats.js';
+import { autoYearSnapshot, onGenerationChange } from './chrono.js';
+import { inheritItems } from './items.js';
+import { shopsTick } from './shops.js';
+import { worldYearTick } from './worldtick.js';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 const SYSTEM_EVENTS: EventDef[] = [
   { id: 'sys_trial', title: 'Your Day in Court', cat: 'system', weight: 0, cooldown: 0,
@@ -58,6 +64,7 @@ export function emptyState(seed: number, year: number): GameState {
     v: SAVE_VERSION, seed, rng: seedState(seed), year, startYear: year, playerId: '', people: {}, pets: {}, journal: [], pending: [],
     econ: newEconomy(year), lineage: [], achievements: {}, nextId: 0,
     opts: { mode: 'classic', difficulty: 'normal', gambling: true, crime: true }, yearUse: {}, cooldowns: {}, ledger: [], headlinesSeen: 0, sandboxUsed: false, generation: 1, businesses: {}, mods: [],
+    era: 'modern', world: emptyWorld(), cheats: emptyCheats(), chrono: emptyChrono(), sandboxAch: {}, ledgerCount: 0,
   };
 }
 
@@ -140,6 +147,7 @@ export function advanceYear(s: GameState): void {
   const why = canAdvance(s);
   if (why) throw new Error(why);
   const p = player(s);
+  autoYearSnapshot(s);
   s.year += 1;
   s.yearUse = {};
   const rng = R(s);
@@ -148,6 +156,8 @@ export function advanceYear(s: GameState): void {
   s.journal.push({ year: s.year, age, lines: [] });
   economyTick(s);
   businessesTick(s);
+  shopsTick(s);
+  worldYearTick(s);
   // ---- player
   birth(s, p);
   educationTick(s, p);
@@ -174,8 +184,10 @@ export function advanceYear(s: GameState): void {
     financeTick(s, o, sal);
     if (o.job && oa >= country(o.country).retireAge + rng.int(-2, 4)) { o.flags.retired = 1; o.job = undefined; }
   }
-  // ---- player death check
-  if (p.stats.health <= 0 || rng.chance(annualDeathChance(s, p))) {
+  applyYearCheats(s, p);
+  // ---- player death check (Infinity Mode can protect against every cause)
+  if (survivesAll(s, p)) { if (p.stats.health <= 0) p.stats.health = 1; }
+  else if (p.stats.health <= 0 || rng.chance(annualDeathChance(s, p))) {
     playerDies(s, p.stats.health <= 0 ? deathCause(s, p) : deathCause(s, p));
     return;
   }
@@ -247,6 +259,7 @@ export function playerDies(s: GameState, cause: string): void {
   const heirs = (p.will?.heirs ?? [...(p.spouseId ? [p.spouseId] : []), ...p.children]).map((id) => person(s, id)).filter((x): x is Person => !!x && x.alive);
   const bizWorth = businessWorth(s, p);
   inheritBusinesses(s, p, heirs);
+  inheritItems(s, p, heirs);
   let estate = Math.max(0, worth - bizWorth);
   if (p.flags.charityBequest) estate = Math.round(estate * 0.75);
   const taxFree = price(s, p.country, 500000);
@@ -277,6 +290,7 @@ export function continueAs(s: GameState, heirId: string): string {
   h.wasPlayer = true;
   h.sig = true;
   s.generation += 1;
+  onGenerationChange(s, s.journal, s.ledger);
   s.journal = [];
   s.ledger = [];
   s.pending = [];
@@ -311,6 +325,10 @@ export function continueAs(s: GameState, heirId: string): string {
 export function cleanupWorld(s: GameState): void {
   const keep = new Set<string>();
   const stack: string[] = [s.playerId, ...s.lineage.map((l) => l.id)];
+  for (const o of Object.values(s.people)) if (o.flags.keep) stack.push(o.id);
+  for (const sh of Object.values(s.world.shops)) if (!sh.closed) stack.push(sh.ownerId);
+  for (const it of Object.values(s.world.items)) if (s.people[it.owner]) stack.push(it.owner);
+  for (const pl of s.world.pledges) if (pl.state === 'open') stack.push(pl.from, pl.to);
   while (stack.length) {
     const id = stack.pop()!;
     if (keep.has(id)) continue;
@@ -335,15 +353,16 @@ export function cleanupWorld(s: GameState): void {
 
 // ------------------------------------------------------------ achievements
 export function checkAchievements(s: GameState): string[] {
-  if (s.sandboxUsed) return [];
   const p = s.people[s.playerId];
   if (!p) return [];
+  // Infinity Mode never takes anything away: medals still count, in a separate sandbox record
+  const book = s.sandboxUsed ? (s.sandboxAch ??= {}) : s.achievements;
   const out: string[] = [];
   for (const a of ACHIEVEMENTS) {
-    if (s.achievements[a.id] !== undefined) continue;
+    if (book[a.id] !== undefined || s.achievements[a.id] !== undefined) continue;
     let ok = false;
     try { ok = a.check(s, p); } catch { ok = false; }
-    if (ok) { s.achievements[a.id] = s.year; out.push(a.id); }
+    if (ok) { book[a.id] = s.year; if (!s.sandboxUsed) out.push(a.id); }
   }
   return out;
 }

@@ -71,6 +71,13 @@ export const COUNTRIES: Country[] = [
 ];
 
 export const COUNTRY_BY_ID: Record<string, Country> = Object.fromEntries(COUNTRIES.map((x) => [x.id, x]));
+// Historical realms are looked up like countries but never appear in modern
+// lists (emigration, random birthplaces…). Money is counted in farthings and
+// shown as pounds, shillings and pence ('LSD').
+export const HIST_COUNTRIES: Country[] = [
+  { id: 'eng1340', name: 'Kingdom of England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'medieval_en', cities: ['Ashby Parva', 'Kingsford', 'Wexcombe', 'Little Holme'] },
+];
+for (const hc of HIST_COUNTRIES) COUNTRY_BY_ID[hc.id] = hc;
 
 export function country(id: string): Country {
   const k = COUNTRY_BY_ID[id];
@@ -81,6 +88,12 @@ export function country(id: string): Country {
 // ---------------------------------------------------------------- names
 const s = (x: string) => x.split(' ').map((n) => n.replace(/_/g, ' '));
 export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string[] }> = {
+  // 14th-century English names (poll-tax and court-roll favourites); surnames from trades, places and fathers' names
+  medieval_en: {
+    m: s('John William Richard Robert Thomas Walter Henry Roger Hugh Nicholas Simon Adam Geoffrey Ralph Stephen Peter Gilbert Philip Laurence Reginald Alan Martin Andrew Hamo Osbert'),
+    f: s('Alice Agnes Joan Margery Matilda Emma Isabel Juliana Cecily Margaret Christina Edith Avice Beatrice Mabel Petronilla Sibyl Amice Felicia Rose Lucy Denise Eleanor Hawise Maud'),
+    last: s('atte_Wode atte_Welle Miller Smyth Carter Baker Webbe Thatcher Cooke Fletcher Reeve Hayward Ploughwright Shepherd Cowherd Fuller Tailor Taverner Wright Turner Bonde Freeman Godwin Aleyn Hobbes Wattes Dawson Gibbes Pyke Swyn Croft Brook Heth Hulle Grene Lane Mere'),
+  },
   anglo: {
     m: s('James Oliver Jack Harry Noah Liam William Thomas George Henry Leo Ethan Lucas Mason Logan Daniel Samuel Joseph Benjamin Isaac Aiden Ryan Owen Caleb Nathan Dylan Arthur Theo Max Charlie Finn Jacob Michael David Christopher'),
     f: s('Olivia Amelia Isla Ava Emily Sophia Grace Lily Mia Ella Charlotte Ruby Evie Freya Chloe Harper Abigail Emma Hannah Zoe Poppy Rose Alice Florence Matilda Sienna Madison Avery Layla Scarlett Phoebe Jessica Sarah Lucy Megan'),
