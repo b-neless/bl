@@ -1251,7 +1251,7 @@ button.status-chip:hover { background: var(--bg3); }
 .ui-phone .ph-card .meter { display: grid !important; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 5px; align-items: center; }
 .ui-phone .ph-card .meter .bar { grid-column: 1 / -1; grid-row: 2; width: 100%; }
 .ui-phone .ph-card .meter .ti.emo { font-size: .95rem; min-width: 1em; }
-.ui-phone .ph-card .meter .m-name { text-transform: none; font-size: .85rem; color: #2E2E2E; }
+.ui-phone .ph-card .meter .m-name { display: inline; text-transform: none; font-size: .85rem; color: #2E2E2E; }
 .ui-phone .ph-card .tabs, .ui-phone .ph-card .seg { background: #F3F3F3 !important; border-radius: 999px; }
 .ui-phone .ph-card .tab.on, .ui-phone .ph-card .tab.active, .ui-phone .ph-card .seg .on { background: var(--ph-grad) !important; color: #fff !important; }
 .ui-phone .ph-card .section-title { color: #2B2B2B; font-weight: 800; }
@@ -1596,3 +1596,10 @@ button.status-chip:hover { background: var(--bg3); }
 .venue-panel details.int-group > summary { cursor: pointer; list-style: none; padding: 6px 0; }
 .venue-panel details.int-group > summary::before { content: '▸ '; color: var(--muted, #888); }
 .venue-panel details.int-group[open] > summary::before { content: '▾ '; }
+
+/* ---------- fame & fans ---------- */
+.fame-hero { background: linear-gradient(180deg, rgba(244, 197, 66, .12), transparent 70%); }
+.fan-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 6px 0 10px; background: var(--line, #eee); }
+.fan-bar i { display: block; min-width: 2px; }
+.fan-bar .fb-super { background: #E8573F; } .fan-bar .fb-loyal { background: #F4C542; } .fan-bar .fb-casual { background: #9AD0F5; }
+.bad-text { color: var(--tomato-d, #c0392b); }

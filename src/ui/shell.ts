@@ -34,6 +34,7 @@ const MODERN_NAV: NavItem[] = [
   { id: 'travel', label: 'Travel', title: 'Travel', icon: I.plane, c: 'var(--sky-d)', group: 2, desc: 'A world map, trips and places you’ve been' },
   { id: 'justice', label: 'Legal', title: 'Police & Courts', icon: I.police, c: '#3B5174', group: 2, desc: 'Your court case, investigations and crimes against you' },
   { id: 'auctions', label: 'Auctions', title: 'Auction Rooms', icon: I.hammer, c: 'var(--violet-d)', group: 2, desc: 'Lots, storage units and appraisals' },
+  { id: 'fame', label: 'Fame', title: 'Fame & Fans', icon: I.star, c: 'var(--sun-d)', group: 2, desc: 'Reach, image, fans, paparazzi and brand deals' },
   { id: 'tree', label: 'Family', title: 'Family Tree', icon: I.tree, c: '#D9763A', group: 2, desc: 'Your family line' },
   { id: 'world', label: 'World', title: 'World', icon: I.globe, c: 'var(--sky-d)', group: 2, desc: 'Country and economy' },
   { id: 'challenges', label: 'Challenges', title: 'Challenges', icon: I.target, c: '#D94E8F', group: 2, desc: 'Daily and weekly goals' },

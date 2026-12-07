@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.15.0 gives fame dimensions and fans (src/engine/celebrity.ts, src/ui/screens/fame.ts, tests/celebrity.test.ts): reach at home and abroad, image, acclaim, notoriety, fan segments, countries, paparazzi, stalkers, scandals, brand deals and fan clubs. Not built yet: named individual fans, award ceremonies, NPC celebrity profiles.
+
 > Version 0.14.0 makes zoos and museums playable places (src/engine/venues.ts, src/content/venues.ts, the zoo_day and museum_day decks, tests/venues.test.ts): animal groups with welfare and breeding, museum pieces including your own items, exhibitions, escapes, fakes and thefts, and days on the job. Not built yet: floor plans, named individual animals, visiting other venues.
 
 > Version 0.13.0 adds Roman Life (src/engine/rome/life.ts, src/content/rome.ts, the legion and arena decks in src/content/shifts.ts, src/ui/screens/rome.ts, tests/rome.test.ts): Imperial Rome from AD 54, a year at a time, with trades, patrons, the dole, rent and debt, public careers and treason, the legions and the arena, and the city’s history. Not built yet: items and possessions in Rome, the Republic, managing a gladiator school, life outside the city of Rome.
@@ -71,7 +73,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 132 achievements (25 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 134 achievements (25 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

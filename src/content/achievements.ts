@@ -66,6 +66,8 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('viral', 'Gone Viral', 'Go viral online.', 'Fame', (_s, p) => f(p, 'viral') >= 1),
   a('million', 'Million Followers', 'Reach one million fans or followers.', 'Fame', (_s, p) => (p.fameCareer?.fans ?? 0) >= 1_000_000),
   a('famous', 'Household Name', 'Reach 80 fame.', 'Fame', (_s, p) => p.ext.fame >= 80),
+  a('global_star', 'Big in Japan (and Everywhere Else)', 'Be known abroad — 40 or more on the world reach meter.', 'Fame', (_s, p) => (p.celeb?.reach.world ?? 0) >= 40),
+  a('brand_face', 'The Face of the Brand', 'Sign five endorsement deals.', 'Fame', (_s, p) => (p.celeb?.deals ?? 0) >= 5),
   // money
   a('saver', 'Rainy-Day Fund', 'Have savings worth $10k (USD-equivalent).', 'Money', (s, p) => toUsd(s, p.country, p.savings) >= 10000),
   a('rich', 'Comfortable', 'Reach a net worth of $1 million (USD-equivalent).', 'Money', (s, p) => usdWorth(s, p) >= 1e6),

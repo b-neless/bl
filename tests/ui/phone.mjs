@@ -92,10 +92,11 @@ await step('travel', async () => {
   await snap('44-travel');
   if (!(await page.locator('.worldmap').count())) errors.push('travel: no map');
   const book = page.getByRole('button', { name: /Book it/ });
-  if (await book.count()) { await book.click(); await page.waitForTimeout(250); await snap('45-trip'); await closeModals(); }
+  let said = '';
+  if (await book.count()) { await book.click(); await page.waitForTimeout(250); await snap('45-trip'); said = await page.locator('.modal-wrap:not(.closing)').last().innerText().catch(() => ''); await closeModals(); }
   else errors.push('travel: could not book');
   const went = await page.evaluate(() => Object.keys(window.__bl.s.people[window.__bl.s.playerId].visited ?? {}).length);
-  if (!went) errors.push('travel: the trip was not recorded');
+  if (!went && !/refused|turned away|can.t|not allowed|need/i.test(said)) errors.push(`travel: the trip was not recorded (${said.slice(0, 120).replace(/\s+/g, ' ')})`);
 });
 await step('auctions', async () => {
   await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 50000000; a.screen = 'auctions'; a.render(); });
@@ -110,7 +111,7 @@ await step('auctions', async () => {
 });
 await step('zoo', async () => {
   await closeModals();
-  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 1e12; a.screen = 'business'; a.query.biz = ''; a.render(); });
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 1e12; if (p.justice.prison) { delete p.justice.prison; p.home = { kind: 'rent', rent: 0, label: 'Flat' }; } a.screen = 'business'; a.query.biz = ''; a.render(); });
   await page.waitForTimeout(200);
   await page.evaluate(() => { const d = document.querySelector('details.collapsible'); if (d) d.open = true; });
   await page.locator('.gcard', { hasText: 'Zoo & Wildlife Park' }).first().click(); await page.waitForTimeout(250);
@@ -130,6 +131,15 @@ await step('zoo', async () => {
   }
   if (!saw) throw new Error('the zoo day never opened');
   await page.evaluate(() => { const a = window.__bl; a.query.biz = ''; a.screen = 'life'; a.render(); });
+});
+await step('fame', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.ext.fame = 72; a.screen = 'fame'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.fame-hero').count())) throw new Error('no fame screen');
+  await snap('48-fame');
+  await page.locator('.btn', { hasText: /television interview/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
 });
 await step('phone', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });

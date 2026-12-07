@@ -15,6 +15,7 @@ import { phoneYearTick } from './phone.js';
 import { shiftYearTick } from './shifts.js';
 import { investigationsYearTick } from './investigations.js';
 import { habitsYearTick } from './habits.js';
+import { celebYear } from './celebrity.js';
 import { auctionsYearTick } from './auctions.js';
 import { weatherYearTick } from './weather.js';
 import { businessWorth } from './core.js';
@@ -179,6 +180,7 @@ export function advanceYear(s: GameState): void {
   educationTick(s, p);
   const salary = jobTick(s, p);
   fameTick(s, p);
+  celebYear(s, p);
   financeTick(s, p, salary);
   insuranceTick(s, p);
   ageingTick(s, p);

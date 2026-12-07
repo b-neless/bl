@@ -10,6 +10,8 @@ import { universityOptions, tradeOptions, gradOptions, enroll, studyHarder } fro
 import { homeListings, buyHome, tradeShares, moveSavings, rentHome, buyVehicle, buyItem, sellAsset } from '../src/engine/finance.js';
 import { treat, seeDoctor } from '../src/engine/health.js';
 import { fameActions, fameAction } from '../src/engine/fame.js';
+import { celebActions, celebAct } from '../src/engine/celebrity.js';
+import { venueActions, venueAct } from '../src/engine/venues.js';
 import { prisonAction } from '../src/engine/justice.js';
 import { petAction, myPets } from '../src/engine/pets.js';
 import { autoResolve } from '../src/engine/events.js';
@@ -75,6 +77,8 @@ export function playYear(s: GameState, seed: number): void {
       } else if (roll < 0.92 && p.fameCareer) {
         const acts = fameActions(s, p).filter((a) => !a.locked && a.id !== 'quit');
         if (acts.length) fameAction(s, p, rng.pick(acts).id, rng.next());
+        const ca = celebActions(s, p).filter((a) => !a.locked);
+        if (ca.length && rng.chance(0.6)) celebAct(s, p, rng.pick(ca).id);
       } else if (roll < 0.935 && age >= 18) {
         const mine = ownedBusinesses(s, p);
         if (!mine.length || (rng.chance(0.05) && mine.length < 3)) {
@@ -85,6 +89,8 @@ export function playYear(s: GameState, seed: number): void {
           const b = rng.pick(mine);
           const acts = bizActions(s, p, b).filter((a) => !a.locked && (a.id !== 'sell' || rng.chance(0.05)) && a.id !== 'ipo');
           if (acts.length) bizAction(s, p, b, rng.pick(acts).id, rng.next());
+          const va = venueActions(s, p, b).filter((a) => !a.locked && a.id !== 'v_day');
+          if (va.length && rng.chance(0.5)) venueAct(s, p, b, rng.pick(va).id);
         }
       } else if (roll < 0.95 && p.justice.prison) {
         prisonAction(s, p, rng.pick(['behave', 'workout', 'library', 'study', 'job', 'parole', 'appeal']));

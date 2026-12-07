@@ -101,6 +101,7 @@ export function phoneLife(): HTMLElement {
       s.era !== 'medieval' ? cardRow(todayWeather(s, p).emoji, 'Live today', dayLock(s, p) ?? `${dateOf(s.year, s.doy ?? 1).label} · ${todayWeather(s, p).temp}°C ${todayWeather(s, p).label.toLowerCase()} · ${SLOTS[Math.min(3, s.slot ?? 0)]}`, () => go('today')) : null,
       p.job && s.era !== 'medieval' ? cardRow('⏱️', s.shift?.kind === 'job' ? 'Continue your shift' : 'Work a shift', shiftLock(s, p) ?? `Do the job yourself as ${jobTitle(p)}`, () => playShift('job')) : null,
       p.fameCareer?.kind === 'athlete' ? cardRow(['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? '🥊' : '🏟️', ['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? 'Take a fight' : 'Play a match', matchLock(s, p) ?? `${p.fameCareer.extra.sport} · record ${p.fameCareer.extra.wins ?? 0}–${p.fameCareer.extra.losses ?? 0}`, () => playShift('match')) : null,
+      p.celeb || p.ext.fame >= 20 ? cardRow('⭐', 'Fame & fans', p.celeb ? `Image ${p.celeb.image >= 0 ? '+' : ''}${p.celeb.image} · ${p.celeb.offers.filter((o) => o.y === s.year).length ? 'brand offers waiting' : 'fans, paparazzi, brands'}` : 'Fans, paparazzi and brand deals', () => go('fame')) : null,
       s.era !== 'medieval' ? cardRow('📱', 'Phone', phoneSub(), () => { app.tab.phone = 'home'; go('phone'); }, phoneBadge() ? `${phoneBadge()} new` : undefined) : null,
       cardRow('🎒', 'Possessions & Home', 'What you carry, your rooms and cupboards', () => go('bag')),
       cardRow('🏙️', 'Shops in Town', 'Real shops with limited stock', () => go('town')),

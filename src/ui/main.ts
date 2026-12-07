@@ -29,6 +29,7 @@ import { infinityScreen, timeScreen } from './screens/infinity.js';
 import { bagScreen, townScreen } from './screens/world2.js';
 import { dayScreen, farmScreen, villageScreen, medPeopleScreen } from './screens/medieval.js';
 import { forumScreen, romePeopleScreen } from './screens/rome.js';
+import { fameScreen } from './screens/fame.js';
 import { setNavEra, shellEra } from './shell.js';
 import { phoneLife } from './screens/phone.js';
 import { NAV, mountShell, shellMounted, updateShell, mainEl, lastScreen, setLastScreen, setSearchHook, menusOpen, closeMenus } from './shell.js';
@@ -63,6 +64,7 @@ function screen(): HTMLElement {
     case 'farm': return farmScreen();
     case 'village': return villageScreen();
     case 'forum': return forumScreen();
+    case 'fame': return fameScreen();
     default: return app.settings.ui === 'phone' ? phoneLife() : journalScreen();
   }
 }
@@ -73,7 +75,7 @@ function render(): void {
   if (!app.s) { renderKey = ''; void titleScreen(root); return; }
   setNavEra(app.s.era);
   if (!shellMounted(root) || shellEra() !== `${app.s.era}|${app.settings.ui}`) mountShell(root);
-  if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town', 'auctions', 'today', 'phone', 'justice', 'travel'].includes(app.screen)) app.screen = 'day';
+  if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town', 'auctions', 'today', 'phone', 'justice', 'travel', 'fame'].includes(app.screen)) app.screen = 'day';
   if (app.s.era === 'modern' && ['day', 'farm', 'village', 'forum'].includes(app.screen)) app.screen = 'life';
   if (app.s.era === 'medieval' && app.screen === 'forum') app.screen = 'day';
   if (app.s.era === 'roman' && !['forum', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'forum';

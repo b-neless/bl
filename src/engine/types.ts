@@ -231,6 +231,8 @@ export interface Person {
   cases?: WorkCase[];
   /** habits and dependence (drinking, smoking, drugs, gambling, screens) */
   habits?: Partial<Record<HabitKey, Habit>>;
+  /** fame in several dimensions, and the fans (see celebrity.ts) */
+  celeb?: import('./celebrity.js').Celeb;
   /** mental-health care */
   mind?: { meds?: number };
   /** needs while living day by day */

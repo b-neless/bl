@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15.0 — 2026-12-07 — Fame and fans
+- **Fame in five dimensions** (src/engine/celebrity.ts): how well known you are at home and abroad, your public image (adored to despised), critical acclaim for your work, and the notoriety of your scandals — each moving on its own. A new **Fame & Fans** page (Menu → Fame) shows them all.
+- **The fans themselves**: superfans, loyal fans, casual fans and haters, shifting with your work, your image, your scandals, meet-and-greets and an official fan club (which sells merchandise).
+- **Breaking through abroad**: hits can take off in other countries, and press tours open new ones; popularity abroad fades unless you feed it, and lifts your fan count.
+- **The price of fame**: paparazzi (and your partner on the front page), online abuse, obsessed fans who escalate from letters to turning up at your home, restraining orders and personal security.
+- **Scandals and image**: the tabloids find out about arrests, addictions and worse; apologise, deny everything, front a charity campaign, or go on television and hope it goes well.
+- **Brand deals**: well-liked stars get endorsement offers priced by fame and reach abroad; too many and fans think you’ll advertise anything; when your image collapses, brands go quiet.
+- Two new achievements. Meter names now show on phone screens.
+
 ## 0.14.0 — 2026-12-07 — Zoos and museums you run
 - **Zoos** (src/engine/venues.ts, src/content/venues.ts): 25 species — from meerkats to Asian elephants, polar bears and giant pandas on loan — each group with a headcount, welfare, an enclosure to improve and a place in a breeding programme. Welfare follows enclosures, keepers, vets and climate (tropical animals cost more to keep in cold countries); breeding brings young and conservation awards; neglect brings deaths, inspections, fines and licence suspensions; weak security lets dangerous animals escape — sometimes into the crowd. Visitors follow the animals people want to see.
 - **Museums**: put **your own collectibles on display** — they really move from your home into the museum (and come back when you take them home, sell the museum or it closes) — buy pieces on the art market, stage six kinds of temporary exhibition, and invest in security and conservation. Fakes come to light, thieves break in, damp gets into the stores; insurers pay for some of it.

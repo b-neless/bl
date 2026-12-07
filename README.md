@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.14.0" src="https://img.shields.io/badge/version-0.14.0-2f81f7">
+<img alt="Version 0.15.0" src="https://img.shields.io/badge/version-0.15.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,12 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.15.0 — fame and fans
+
+Fame now has dimensions: how well known you are at home and abroad, what the public thinks of you, what the critics think of your work, and how much scandal follows you. Your fans split into superfans, loyal fans, casual fans — and haters. Hits can take off in other countries; press tours open new ones. Being famous costs something: paparazzi, online abuse, an obsessed fan who starts turning up outside your house. Manage your image with interviews, charity and apologies (or denials), start a fan club, hire security, and take — or turn down — brand deals. Everything is on the new **Fame & Fans** page.
+
+![Fame & fans](docs/screenshots/fame.png)
 
 ## New in 0.14.0 — zoos and museums you run
 
@@ -156,7 +162,7 @@ What is and isn't built yet: [docs/INFINITY_LEDGER.md](docs/INFINITY_LEDGER.md).
 * **Businesses:** 34 industries, staff, pricing, marketing, upgrades, branches, IPOs, sales — and inheritance.
 * **Health, crime & justice, pets, travel and emigration.**
 * **Generations:** wills, estate tax, inheritance, family tree, legacy titles and medals.
-* **23 mini-games**, 132 achievements, daily/weekly challenges that never expire, optional supernatural mode, **JSON mods**.
+* **23 mini-games**, 134 achievements, daily/weekly challenges that never expire, optional supernatural mode, **JSON mods**.
 * **Looks like a game:** an original illustrated art style — characters that visibly age from baby to elder with outfits that follow their job, a story-style timeline with illustrated milestones, themed event cards, animated stat rings, an iconic Age Up button, medals with real rarity, and layouts designed separately for desktop, tablet and phone.
 * **Polish:** Pine, Daylight, OLED and high-contrast themes, signature colours, text scaling, reduced motion, full keyboard control, synthesised sound effects and optional music, optional vibration, autosave with backups.
 
