@@ -108,6 +108,7 @@ export function phoneLife(): HTMLElement {
     lifeLog(),
     p.alive ? h('div', { class: 'ph-skip' }, h('span', null, 'Skip ahead'), [3, 5, 10].map((y) => h('button', { onclick: () => skipAhead(y) }, `${y} years`))) : null,
     h('div', { class: 'ph-list' },
+      s.trip ? cardRow('🧳', `Your trip to ${s.trip.plan.city}`, `Day ${Math.min(s.trip.day, s.trip.days)} of ${s.trip.days} · ${s.trip.slot === 'day' ? 'daytime' : 'evening'}`, () => go('travel')) : null,
       s.era !== 'medieval' ? cardRow(todayWeather(s, p).emoji, 'Live today', dayLock(s, p) ?? `${dateOf(s.year, s.doy ?? 1).label} · ${todayWeather(s, p).temp}°C ${todayWeather(s, p).label.toLowerCase()} · ${SLOTS[Math.min(3, s.slot ?? 0)]}`, () => go('today')) : null,
       p.job && s.era !== 'medieval' ? cardRow('⏱️', s.shift?.kind === 'job' ? 'Continue your shift' : 'Work a shift', shiftLock(s, p) ?? `Do the job yourself as ${jobTitle(p)}`, () => playShift('job')) : null,
       p.fameCareer?.kind === 'athlete' ? cardRow(['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? '🥊' : '🏟️', ['Boxing', 'MMA'].includes(String(p.fameCareer.extra.sport)) ? 'Take a fight' : 'Play a match', matchLock(s, p) ?? `${p.fameCareer.extra.sport} · record ${p.fameCareer.extra.wins ?? 0}–${p.fameCareer.extra.losses ?? 0}`, () => playShift('match')) : null,

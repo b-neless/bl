@@ -239,7 +239,7 @@ export interface Person {
   /** needs while living day by day */
   dayNeeds?: DayNeeds;
   /** countries you have been to: first visit, trips, cities */
-  visited?: Record<string, { first: number; trips: number; cities: string[] }>;
+  visited?: Record<string, { first: number; trips: number; cities: string[]; sights?: string[] }>;
   licenses: string[];
   skills: Record<string, number>;
   home: { kind: 'parents' | 'rent' | 'owned' | 'none' | 'prison'; rent: number; label: string; assetId?: string };
@@ -460,6 +460,8 @@ export interface GameState {
   prevUse?: Record<string, number>;
   /** a shift (or match) in progress */
   shift?: ActiveShift;
+  /** A trip in progress: the days you spend at your destination (src/engine/trip.ts). */
+  trip?: ActiveTrip;
   /** recently seen shift cards, so shifts don't repeat */
   shiftSeen?: string[];
   /** day of the year (1-365) when living day by day */
@@ -555,3 +557,12 @@ export interface Habit {
   rehab?: number;
 }
 export interface DayNeeds { food: number; energy: number; social: number; fun: number; hygiene: number }
+
+export interface ActiveTrip {
+  plan: { country: string; city: string; mode: string; nights: number; stay: string; who: string };
+  day: number; days: number; slot: 'day' | 'evening';
+  base: string; here?: string;
+  seen: string[]; highlights: { name: string; joy: number }[];
+  joy: number; first: boolean; newCity: boolean; crew: string[]; tz: number; hours: number;
+  notes: string[]; bought: number; hangover?: boolean;
+}

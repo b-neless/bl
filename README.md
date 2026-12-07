@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.17.0" src="https://img.shields.io/badge/version-0.17.0-2f81f7">
+<img alt="Version 0.18.0" src="https://img.shields.io/badge/version-0.18.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,14 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.18.0 — city guides: trips day by day
+
+Book a trip and you now **arrive** — in a real city with its real districts and sights. Spend each day and evening as you like: the Louvre or the Moulin Rouge, the Grand Bazaar or a Bosphorus cruise, a day trip to the Taj Mahal, a wander round Montmartre, or a lazy day by the hotel pool. Sights exist in their own years (the Twin Towers’ deck until 2001, the Burj Khalifa from 2010), the northern lights only come out in winter, and what you buy at the market — a carpet, a bottle of Bordeaux, Murano glass — comes home with you. 53 cities have a full guide; every other city has the basics.
+
+| | |
+|---|---|
+| ![A trip to Paris](docs/screenshots/trip-paris.png) | ![A trip on the phone layout](docs/screenshots/trip-phone.png) |
 
 ## New in 0.17.0 — hotels and airlines you run
 

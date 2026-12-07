@@ -153,7 +153,10 @@ test('mass simulation: 400 full lives keep every invariant', () => {
   ages.sort((a, b) => a - b);
   const median = ages[Math.floor(ages.length / 2)]!;
   assert.ok(median >= 55 && median <= 95, 'median lifespan ' + median);
-  assert.ok(unlocked.size >= ACHIEVEMENTS.length * 0.5, `only ${unlocked.size}/${ACHIEVEMENTS.length} achievements reached by random play`);
+  // random play lives modern lives only, so the historical eras' achievements are out of its reach
+  const modern = ACHIEVEMENTS.filter((x) => !['Medieval', 'Roman', 'Viking'].includes(x.cat));
+  const got = modern.filter((x) => unlocked.has(x.id)).length;
+  assert.ok(got >= modern.length * 0.5, `only ${got}/${modern.length} modern achievements reached by random play`);
 });
 
 test('dynasties: lives continue through heirs for several generations', () => {

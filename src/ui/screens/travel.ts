@@ -4,14 +4,18 @@ import { h, btn } from '../dom.js';
 import { app, S, P, act } from '../app.js';
 import { money } from '../../engine/core.js';
 import { country } from '../../content/world.js';
-import { travelLock, destinations, quote, takeTrip, MODES, STAYS, LENGTHS, hasPassport, getPassport, passportCost, leaveLeft, type Mode, type Stay, type Who, type TripPlan } from '../../engine/travel.js';
+import { travelLock, destinations, quote, MODES, STAYS, LENGTHS, hasPassport, getPassport, passportCost, leaveLeft, type Mode, type Stay, type Who, type TripPlan } from '../../engine/travel.js';
 import { worldMapSvg } from '../worldmap.js';
+import { startTrip, takeTrip } from '../../engine/trip.js';
+import { tripScreen } from './trip.js';
+import { hasWrittenGuide } from '../../content/cityguides.js';
 
 const q = (k: string, d: string) => app.query[k] ?? d;
 const set = (k: string, v: string) => { app.query[k] = v; app.render(); };
 
 export function travelScreen(): HTMLElement {
   const s = S(); const p = P();
+  if (s.trip) return tripScreen();
   const lock = travelLock(s, p);
   const dests = destinations(s, p);
   const dc = q('tr_c', dests.find((d) => d.country !== p.country)?.country ?? p.country);
@@ -34,7 +38,7 @@ export function travelScreen(): HTMLElement {
       h('label', { class: 'field' }, h('span', null, 'Where to?'),
         h('select', { onchange: (e: Event) => { app.query.tr_city = ''; set('tr_c', (e.target as HTMLSelectElement).value); } }, dests.map((d) => h('option', { value: d.country, selected: d.country === dc || undefined }, `${d.visited ? '✓ ' : ''}${d.name} · ${d.km.toLocaleString()} km`)))),
       h('label', { class: 'field' }, h('span', null, 'City'),
-        h('select', { onchange: (e: Event) => set('tr_city', (e.target as HTMLSelectElement).value) }, dcountry.cities.filter((c) => !(dc === p.country && c === p.city)).map((c) => h('option', { value: c, selected: c === city || undefined }, `${c}${p.visited?.[dc]?.cities.includes(c) ? ' ✓' : ''}`)))),
+        h('select', { onchange: (e: Event) => set('tr_city', (e.target as HTMLSelectElement).value) }, dcountry.cities.filter((c) => !(dc === p.country && c === p.city)).map((c) => h('option', { value: c, selected: c === city || undefined }, `${c}${hasWrittenGuide(dc, c) ? ' 📖' : ''}${p.visited?.[dc]?.cities.includes(c) ? ' ✓' : ''}`)))),
       h('span', { class: 'tr-l' }, 'Getting there'), seg('tr_m', (Object.keys(MODES) as Mode[]).map((m) => [m, `${MODES[m].emoji} ${MODES[m].label}`] as [Mode, string]), plan.mode),
       h('span', { class: 'tr-l' }, 'How long'), seg('tr_n', LENGTHS.map((n) => [String(n), n === 2 ? 'Weekend' : n === 7 ? 'A week' : 'Two weeks'] as [string, string]), String(plan.nights)),
       h('span', { class: 'tr-l' }, 'Where you stay'), seg('tr_s', (Object.keys(STAYS) as Stay[]).map((k) => [k, STAYS[k].label] as [Stay, string]), plan.stay),
@@ -45,9 +49,11 @@ export function travelScreen(): HTMLElement {
         h('span', null, h('small', null, 'Time difference'), h('b', null, qt.tz ? `${qt.tz} h` : 'None')),
         h('span', null, h('small', null, 'Travel'), h('b', null, money(s, qt.travel))),
         h('span', null, h('small', null, 'Stay'), h('b', null, money(s, qt.lodging))),
-        h('span', null, h('small', null, 'Food & fun'), h('b', null, money(s, qt.food))),
+        h('span', null, h('small', null, 'Meals'), h('b', null, money(s, qt.food))),
         h('span', { class: 'tot' }, h('small', null, `Total · ${qt.people} ${qt.people > 1 ? 'people' : 'person'}`), h('b', null, money(s, qt.total)))),
-      btn(qt.lock ?? `Book it — ${money(s, qt.total)}`, () => act(() => takeTrip(S(), P(), plan), { title: `${plan.city}, ${dcountry.name}` }), { cls: 'primary block', disabled: qt.lock ?? false })),
+      btn(qt.lock ?? `Book it — ${money(s, qt.total)}`, () => act(() => startTrip(S(), P(), plan), { title: `${plan.city}, ${dcountry.name}` }), { cls: 'primary block', disabled: qt.lock ?? false }),
+      qt.lock ? null : btn('Book it and skip to the memories', () => act(() => takeTrip(S(), P(), plan), { title: `${plan.city}, ${dcountry.name}` }), { cls: 'small block' }),
+      h('p', { class: 'muted small' }, '📖 cities have a full guide to their districts and sights; every other city has the basics.')),
     p.visited && Object.keys(p.visited).length ? h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, h('h3', null, '📍 Places you’ve been')),
       h('ul', { class: 'rep-list' }, Object.entries(p.visited).sort((a, b) => a[1].first - b[1].first).map(([cid, v]) => h('li', null, `${country(cid).name} — first in ${v.first}, ${v.trips} trip${v.trips > 1 ? 's' : ''}: ${v.cities.join(', ')}`)))) : null);
 }

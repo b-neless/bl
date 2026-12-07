@@ -13,6 +13,7 @@ import { fameTick, startRoyal, nextInLine, royalTitle } from './fame.js';
 import { businessesTick, inheritBusinesses } from './business.js';
 import { phoneYearTick } from './phone.js';
 import { shiftYearTick } from './shifts.js';
+import { autoTrip, finishTrip } from './trip.js';
 import { investigationsYearTick } from './investigations.js';
 import { habitsYearTick } from './habits.js';
 import { celebYear } from './celebrity.js';
@@ -159,6 +160,8 @@ export function canAdvance(s: GameState): string | undefined {
 
 /** Advance the whole world by one year. */
 export function advanceYear(s: GameState): void {
+  // a trip still in progress plays out by itself before the year turns
+  if (s.trip) { const tp = player(s); if (tp.alive) { autoTrip(s, tp); finishTrip(s, tp); } else delete s.trip; }
   const why = canAdvance(s);
   if (why) throw new Error(why);
   const p = player(s);

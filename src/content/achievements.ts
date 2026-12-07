@@ -1,5 +1,6 @@
 // Achievements. Every unlock condition is checked automatically against real state.
 import type { GameState, Person } from '../engine/types.js';
+import { WONDERS } from './cityguides.js';
 import { ageOf, netWorth, toUsd } from '../engine/core.js';
 import { track } from './careers.js';
 
@@ -98,6 +99,8 @@ export const ACHIEVEMENTS: AchDef[] = [
   a('zoo_owner', 'Zookeeper-in-Chief', 'Own a zoo.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'zoo')),
   a('museum_owner', 'Curator', 'Own a museum.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && b.industry === 'museum')),
   a('ark', 'Noah’s Ark', 'Breed an endangered species at your own zoo.', 'Business', (_s, p) => f(p, 'rareBirths') >= 1),
+  a('sightseer', 'Seen It All', 'Visit 25 different sights in cities around the world.', 'Character', (_s, p) => Object.values(p.visited ?? {}).reduce((n, v) => n + (v.sights?.length ?? 0), 0) >= 25),
+  a('wonders', 'Wonders of the World', 'See five of the New Seven Wonders: the Great Wall, the Colosseum, Christ the Redeemer, Chichén Itzá and the Taj Mahal.', 'Character', (_s, p) => Object.values(p.visited ?? {}).reduce((n, v) => n + (v.sights ?? []).filter((id) => WONDERS.has(id)).length, 0) >= 5, true),
   a('five_star', 'Five Stars', 'Run a five-star hotel.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && (b.hotel?.stars ?? 0) >= 5)),
   a('flag_carrier', 'Flag Carrier', 'Fly ten routes from your own airline’s hub.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && (b.airline?.routes.length ?? 0) >= 10)),
   a('million_flyers', 'A Million Passengers', 'Carry a million passengers in a year on your airline.', 'Business', (s, p) => Object.values(s.businesses).some((b) => b.ownerId === p.id && !b.closed && (b.airline?.pax ?? 0) >= 1_000_000), true),

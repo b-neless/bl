@@ -91,10 +91,18 @@ await step('travel', async () => {
   const pass = page.getByRole('button', { name: /Get a passport/ }); if (await pass.count()) { await pass.click(); await page.waitForTimeout(150); await closeModals(); }
   await snap('44-travel');
   if (!(await page.locator('.worldmap').count())) errors.push('travel: no map');
-  const book = page.getByRole('button', { name: /Book it/ });
+  const book = page.getByRole('button', { name: /^Book it —/ });
   let said = '';
   if (await book.count()) { await book.click(); await page.waitForTimeout(250); await snap('45-trip'); said = await page.locator('.modal-wrap:not(.closing)').last().innerText().catch(() => ''); await closeModals(); }
   else errors.push('travel: could not book');
+  // the days of the trip
+  if (await page.locator('.trip-head').count()) {
+    await snap('45b-trip-days');
+    const sight = page.locator('.sight-card:not(:disabled)').first();
+    if (await sight.count()) { await sight.click(); await page.waitForTimeout(250); await closeModals(); } else errors.push('trip: nothing to do');
+    await page.getByRole('button', { name: /Go home early/ }).click(); await page.waitForTimeout(250); await closeModals();
+    if (await page.locator('.trip-head').count()) errors.push('trip: still away after going home');
+  }
   const went = await page.evaluate(() => Object.keys(window.__bl.s.people[window.__bl.s.playerId].visited ?? {}).length);
   if (!went && !/refused|turned away|can.t|not allowed|need/i.test(said)) errors.push(`travel: the trip was not recorded (${said.slice(0, 120).replace(/\s+/g, ' ')})`);
 });

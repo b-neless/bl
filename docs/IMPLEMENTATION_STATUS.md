@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.18.0 adds places below city level abroad (src/content/cityguides.ts, src/engine/trip.ts, src/ui/screens/trip.ts, tests/trip.test.ts, tests/ui/trip.mjs): every city has districts and sights (53 written guides, 482 real places), sights open and close in their real years, and trips are played day and evening, with market goods coming home as items. Not built yet: explorable rooms abroad, district-level emigration, transport within cities.
+
 > Version 0.17.0 makes hotels and airlines businesses you actually run (src/engine/operations.ts, src/content/operations.ts, the hotel_day and airline_day decks, tests/operations.test.ts, tests/ui/operations.mjs): rooms, tiers, amenities, housekeeping, stars, reviews and occupancy; leased aircraft by era, routes at real distances, fares, fuel, maintenance, safety, strikes and alliances. Not built yet: buying aircraft, rival airlines by name, cargo, separate hotel properties.
 
 > Version 0.16.0 adds Viking Life (src/engine/norse/life.ts, src/content/norse.ts, the vik_* decks in src/content/shifts.ts, src/ui/screens/norse.ts, tests/norse.test.ts): Scandinavia from AD 860, a year at a time — farm and winter stores, raids and trading voyages, ships and followers, feuds and the Thing, gods and poetry, Iceland, Greenland, Vinland and the Varangian Guard. Not built yet: towns, ship-to-ship warfare, day-by-day life.
@@ -72,12 +74,12 @@ means it does not exist in this build.
 | Activities | Done | 83 activities in 14 searchable categories with favourites and diminishing returns; many are played as mini-games. |
 | Crime & justice | Done (abstract) | 8 abstract crimes, arrests, trials with lawyer choice, sentences, probation, prison life, parole, appeals, escape mini-game, criminal record. |
 | Pets | Done | 10 species / 39 breeds, care actions, ageing and death. Farms/zoos: not yet. |
-| Travel & emigration | Partial | Holidays and emigration with currency conversion across 35 countries. |
+| Travel & emigration | Partial | Trips with real distances, passports and borders, lived day by day in real districts and sights (53 written city guides, generic guides elsewhere); emigration with currency conversion across 35 countries. |
 | Politics / royalty | Done | Politics via special career. Royal families in monarchies: titles, approval, engagements, patronages, state visits, succession by birth order, abdication, royal events. |
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 123 hand-written events, 317 choices, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 141 achievements (27 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 143 achievements (28 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

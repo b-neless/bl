@@ -115,7 +115,8 @@ export function journalScreen(): HTMLElement {
   });
   if (!p.alive) tl.appendChild(h('div', { class: 'rip' }, art(eventArt('death'), 'round'), h('h2', null, `${p.first} ${p.last}`), h('p', { class: 'muted' }, `${p.birthYear} – ${p.deathYear ?? s.year} · ${p.deathCause ?? ''}`), btn('See how you are remembered', () => go('death'), { cls: 'primary', icon: svg(I.star) })));
   const tip = years.length <= 2 && p.alive ? h('div', { class: 'life-tip' }, ti(I.info, 'var(--sun-d)'), h('span', null, 'Press ', h('b', null, 'AGE UP'), ' (or Space) to live the next year. Between birthdays, explore Activities, People and Work.')) : null;
-  const layout = h('div', { class: 'life-layout has-snap' }, h('div', null, tip, tl), snapshot(s, p));
+  const away = s.trip ? h('div', { class: 'ju-banner', style: 'margin-top:12px' }, h('b', null, `🧳 You’re away in ${s.trip.plan.city} — day ${Math.min(s.trip.day, s.trip.days)} of ${s.trip.days}.`), btn('Back to your trip', () => go('travel'), { cls: 'small primary' })) : null;
+  const layout = h('div', { class: 'life-layout has-snap' }, h('div', null, tip, tl, away), snapshot(s, p));
   requestAnimationFrame(() => {
     const m = document.getElementById('main');
     if (m && (fresh || firstVisit)) { m.style.scrollBehavior = firstVisit ? 'auto' : ''; m.scrollTop = m.scrollHeight; m.style.scrollBehavior = ''; }

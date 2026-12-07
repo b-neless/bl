@@ -1578,6 +1578,30 @@ button.status-chip:hover { background: var(--bg3); }
 .tr-quote span { display: flex; flex-direction: column; }
 .tr-quote small { color: var(--text3); font-size: .7rem; text-transform: uppercase; font-weight: 700; }
 .tr-quote .tot b { color: #E8574C; font-size: 1.1rem; }
+/* a trip, day by day */
+.trip-head { display: flex; flex-direction: column; gap: 10px; }
+.trip-title { display: flex; align-items: center; gap: 12px; }
+.trip-title h2 { margin: 0; }
+.trip-pin { font-size: 2rem; line-height: 1; }
+.trip-actions { gap: 8px; }
+.trip-district > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none; }
+.trip-district > summary::-webkit-details-marker { display: none; }
+.trip-district[open] > summary { margin-bottom: 10px; }
+.trip-dh { display: flex; flex-direction: column; }
+.trip-dh h3 { margin: 0; }
+.sight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+.sight-card { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 12px; border-radius: var(--r-l, 18px); background: var(--bg2); border: 0; box-shadow: 0 3px 0 var(--lip); color: var(--text); cursor: pointer; transition: transform var(--t-med, .2s); font: inherit; }
+.sight-card:hover:not(:disabled) { transform: translateY(-2px); }
+.sight-card.locked, .sight-card:disabled { opacity: .55; cursor: default; }
+.sight-card.done { outline: 2px solid var(--mint-d); }
+.sc-emo { font-size: 1.7rem; line-height: 1; }
+.sc-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sc-body b { font-family: var(--f-display); font-weight: 800; line-height: 1.2; }
+.sc-note { color: var(--text2); font-size: .82rem; }
+.sc-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sc-fee { font: 800 .74rem var(--f-text); color: var(--mint-d); padding: .12rem .45rem; border-radius: 999px; background: var(--bg3); }
+.sc-tag { font: 700 .7rem var(--f-text); color: var(--text3); padding: .12rem .45rem; border-radius: 999px; background: var(--bg3); }
+.sc-lock { font-size: .74rem; color: var(--tomato-d); font-weight: 700; }
 .ui-phone .ph-card .tr-stats span { background: #fff; border-color: #DCDCDC; }
 
 /* ---------- Medieval Life: the realm, the war, village office ---------- */
