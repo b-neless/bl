@@ -15,6 +15,7 @@ import { petAction, myPets } from '../src/engine/pets.js';
 import { autoResolve } from '../src/engine/events.js';
 import { VEHICLES, ITEMS, RENTALS } from '../src/content/catalog.js';
 import { dayLock, dayView, dayAction } from '../src/engine/day.js';
+import { auctionLock, cityAuctions, appraise, placeBid, sellables, consign } from '../src/engine/auctions.js';
 import { shiftLock, matchLock, startShift, startMatch, shiftView, shiftChoose, finishShift } from '../src/engine/shifts.js';
 import { phoneLock, phoneOf, contacts, textOptions, sendText, phoneCall, answerAsk, appLock, postOptions, makePost, likePost, commentPost, channelLock, startChannel, CHANNEL_NICHES, videoLock, makeVideo, channelTopics, datingLock, datingSetup, swipe, sendScamMoney, askOutLock, appDate, matchChat, OPENERS } from '../src/engine/phone.js';
 import { ownedBusinesses, bizActions, bizAction, foundBusiness, foundLock, INDUSTRIES } from '../src/engine/business.js';
@@ -94,6 +95,17 @@ export function playYear(s: GameState, seed: number): void {
       }
     } catch (e) {
       throw new Error(`autoplayer action failed at age ${age}, roll ${roll.toFixed(2)}: ${(e as Error).stack}`);
+    }
+  }
+  // the auction rooms
+  if (p.alive && age >= 18 && rng.chance(0.15) && !auctionLock(s, p)) {
+    try {
+      const sale = cityAuctions(s, p).filter((a) => a.state === 'open');
+      if (sale.length) { const a = rng.pick(sale); if (a.kind === 'lot' && rng.chance(0.4)) appraise(s, p, a.items[0]!); placeBid(s, p, a.id, Math.round(a.estimate[1] * rng.float(0.3, 1.6))); }
+      const mine = sellables(s, p);
+      if (mine.length && rng.chance(0.3)) consign(s, p, rng.pick(mine).id);
+    } catch (e) {
+      throw new Error(`autoplayer auction failed at age ${age}: ${(e as Error).stack}`);
     }
   }
   // a few days lived one at a time

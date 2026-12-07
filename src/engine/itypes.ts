@@ -166,6 +166,8 @@ export interface Auction {
   fee?: number;
   hint?: string[];
   opened?: boolean;
+  /** the person who consigned it, if not the house */
+  seller?: string;
 }
 
 export interface World {

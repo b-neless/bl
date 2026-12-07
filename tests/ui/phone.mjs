@@ -85,6 +85,17 @@ await step('today', async () => {
   if ((await page.evaluate(() => window.__bl.s.doy ?? 1)) <= doy0) errors.push('today: the day never ended');
   await snap('38-today-next');
 });
+await step('auctions', async () => {
+  await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 50000000; a.screen = 'auctions'; a.render(); });
+  await page.waitForTimeout(200);
+  await snap('39-auctions');
+  if ((await page.locator('.au-card').count()) < 4) errors.push('auctions: the sale is missing');
+  const bid = page.locator('.au-card .btn', { hasText: 'Bid' }).first();
+  await bid.click(); await page.waitForTimeout(150);
+  await page.locator('.modal-wrap:not(.closing) .modal-actions .btn', { hasText: 'Up to' }).last().click(); await page.waitForTimeout(250);
+  await snap('40-auction-result');
+  await closeModals();
+});
 await step('phone', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'life'; a.render(); });
   await page.locator('.ph-row', { hasText: 'Phone' }).first().click(); await page.waitForTimeout(200);

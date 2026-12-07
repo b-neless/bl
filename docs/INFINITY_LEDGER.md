@@ -70,20 +70,22 @@ point is in `docs/baseline.json`.
 - Stat locks now hold at every change, not only at the yearly check (previously an event answered after a birthday could drop a locked stat until the next year).
 - No new Infinity features; everything under "Not started yet" is still not started.
 
+## Done since 0.4.0 (honest list)
+
+- **0.6.0 — Phone & internet, first part**: messages and calls with every contact (NPCs answer in character and message you first), a social feed built from real changes in contacts' lives, a video channel with a production loop and ad revenue, a dating app with matches, dates, catfish and scammers, scam texts. *Not built*: an app store, a browser, online shops, food delivery, ride booking, streaming, NPC app developers.
+- **0.7.0 — Careers as playable loops**: shifts for all 163 jobs from 167 situation cards in 25 decks (deep decks for medicine, police, law, kitchens, shops and offices), consequences settled yearly (lawsuits, inquiries, bans), matches for athletes and three-round fights for boxing and MMA. *Not built*: a creator studio beyond the phone's Channel app, a courtroom trial simulator, a mechanic's garage.
+- **0.8.0 — Finer time steps in modern life**: an optional day-by-day mode with needs and weather. Also habits & addiction, mental health and reputation.
+- **0.9.0 — Auctions & storage units, appraisal service**: yearly city sales with hidden values and fakes, proxy bidding against named rivals, unseen storage units, appraisals and consignment, all using the real item system (items are moved or consumed, never conjured).
+
 ## Not started yet (honest list)
 
-From the briefs, these do **not** exist in 0.4.0:
-
-- **Other historical periods**: Classical Greece, Rome (republic & empire, gladiators, arena management, Roman politics), Late Antiquity, Viking Age (longhouses, ships, voyages), Abbasid, West African, South Asian, East Asian and Mongol-era societies, the Renaissance, early maritime exploration, desert caravans. Only England c. 1340 is playable.
-- **Kingdom, nobility & war**: royal court, councils, taxes as a ruler, armies, recruitment, campaigns, conquest, dynamic borders, usurpation, factions, dynastic claims. (Modern royalty from 0.2 still exists.)
-- **Phone & internet**: in-game smartphone OS, app store, NPC social media feeds, messaging, calls, video platforms, streaming, browser, online shops/marketplaces, food delivery, ride booking, online dating, NPC app developers, gaming ecosystem, free-text actions.
-- **Careers rebuilt as playable loops**: YouTube creator studio, MMA, lawyer/courtroom, doctor, detective, teacher, chef, mechanic, pilot, etc. (the 0.2/0.3 career system and its special careers still exist).
-- **Auctions & storage units, appraisal service, museums, zoos, construction/floor-plan editor, hotel/airline/etc. businesses, fame dimensions & fan simulation, social-media follower economy.**
-- **Crime overhaul**: persistent investigations, trials with evidence, murder storylines, prison daily life (the 0.2 abstract crime/prison system still exists; poaching in Medieval Life is the first persistent incident).
+- **Other historical periods**: Classical Greece, Rome (republic & empire, gladiators, arena management, Roman politics), Late Antiquity, Viking Age, Abbasid, West African, South Asian and East Asian eras, and later periods. Only Medieval England (1340) exists besides modern life.
+- **Kingdom, nobility & war**: royal court, councils, taxes as a ruler, armies, campaigns, conquest, dynamic borders, usurpation, factions, dynastic claims. (Modern royalty from 0.2 still exists.)
+- **Museums, zoos, construction/floor-plan editor, hotel/airline/etc. businesses, fame dimensions & fan simulation.**
+- **Crime overhaul**: persistent investigations, trials with evidence, murder storylines, prison daily life.
 - **Global map and Earth-scale travel** with real distances; hierarchical locations below city level outside your home.
-- **Finer time steps in modern life** (day/week/month); modern life still advances a year at a time.
-- **Content volume**: the 10× targets (5,000 items, 1,000 occupations, 10,000 events…) are not met. 0.4.0 adds ~360 item definitions, 23 shop types, 45 cheats, 30 recipes, 9 crops, 8 species. See docs/content-counts.json.
-- **Mature content settings** beyond the existing crime/gambling toggles.
+- **Content volume**: the 10× targets (5,000 items, 1,000 occupations, 10,000 events…) are not met. See docs/content-counts.json for the real numbers.
+- **Mature content settings** beyond the existing crime/gambling toggles (illegal drugs follow the crime toggle).
 
 ## Test & performance record (0.4.0)
 

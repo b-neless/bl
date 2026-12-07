@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.9.0 adds auctions, storage units, appraisals and consignment (src/engine/auctions.ts, tests/auctions.test.ts). Not built yet: live round-by-round bidding (bids are maximums, resolved at once), auctions for vehicles and houses, and selling your storage-unit finds to dealers directly from the unit.
+
 > Version 0.8.0 adds living day by day (src/engine/day.ts), weather & seasons (weather.ts), habits, addiction & mental health (habits.ts) and reputation (reputation.ts), with tests in tests/living.test.ts and the autoplayer using all of them. Not built yet: hour-by-hour time, travelling or holidays inside a day, weather in Medieval Life (it has its own seasons), NPC addictions, and reputation that differs city by city.
 
 > Version 0.7.0 adds playable shifts (src/engine/shifts.ts, src/content/shifts.ts, tests/shifts.test.ts): every job maps to a deck; 167 situation cards; consequences settled yearly; matches and fights for athletes. Not built yet: choosing which shift to work (night/day), shifts in Medieval Life, team-mates as named NPCs inside matches, and per-employer reputations.

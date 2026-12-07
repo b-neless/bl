@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.8.0" src="https://img.shields.io/badge/version-0.8.0-2f81f7">
+<img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,12 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.9.0 — auctions & storage units
+
+Your city's **Auction Rooms** (menu → Auctions) hold a sale every year: real antiques, art, records, coins and memorabilia with hidden true values — and the odd fake — plus **storage units sold unseen** (you only see what's by the door). Pay for a pre-sale appraisal or take the gamble, set the most you'll pay and bid against named dealers, collectors and bargain hunters (20% buyer's premium). Whatever you win comes home with you — storage units can hide real treasure under the junk. Get your own things **appraised** (fakes are exposed) and **sell them at auction** for a 15% commission; appraised pieces fetch more.
+
+![Auction rooms](docs/screenshots/auctions.png)
 
 ## New in 0.8.0 — day by day, and things that follow you
 

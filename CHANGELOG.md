@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — 2026-12-07 — Auctions & storage units
+- **Auction Rooms** in every modern city (src/engine/auctions.ts): a yearly sale of four lots and two storage units, generated once a year from real items with hidden true values (some are fakes). Proxy bidding against named rival bidders (dealers, collectors, bargain hunters) with a room narration; 20% buyer's premium; won lots and units are moved into your home. Lots you don't win go to rivals when the year turns.
+- **Storage units** are sold unseen with a glimpse of what's by the door; most hold junk, some hold collectibles.
+- **Appraisals** of lots before you bid, and of anything collectible you own, reveal the true value and expose fakes.
+- **Consign** your own things for sale (15% commission, six a year); appraised pieces attract higher bids.
+
 ## 0.8.0 — 2026-12-07 — Day by day
 - **Live today** (src/engine/day.ts): an optional day-by-day mode for modern life with four parts of the day, 30 choices that depend on the day of the week, holidays, your job, school, partner, friends, phone, cravings and the weather; five needs (food, energy, social, fun, hygiene) with end-of-day effects; capped yearly gains from daily routines; finishing the year turns it.
 - **Weather & seasons** (src/engine/weather.ts): climates for all 35 countries, hemispheres and wet/dry seasons, deterministic daily weather that never touches the game's random numbers, and yearly notable weather (heatwaves, cold snaps, storms, floods, droughts) with real effects on health, bills, jobs, homes and belongings.
