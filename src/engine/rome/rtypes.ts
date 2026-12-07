@@ -28,6 +28,8 @@ export interface RomeLudus {
 }
 
 export interface RomeState {
+  /** Which Rome this life began in: the Empire (AD 54) or the Republic (133 BC). */
+  period?: 'empire' | 'republic';
   cls: RomeClass;
   history: 'historical' | 'alternate';
   home: RomeHome;

@@ -1140,6 +1140,79 @@ lnamed('danube', 'On the Frozen Danube', 'The Iazyges ride across the frozen riv
   ch('Stand on your shield and hold their charge', 'discipline', 55, 'The ice was your friend: their horses slid and fell.', { valour: 2, plunder: 1 }, 'The ice cracked under the fighting.', { hp: -16, slain: 0.08 }),
   holdLine,
 ]);
+// ---- the Republic’s wars (Roman Life from 133 BC)
+lnamed('muthul', 'The Muthul, 109 BC', 'Jugurtha’s Numidians have ambushed the column on a dry plain, their horsemen darting in and out of the scrub.', [
+  ch('Close ranks and march for the river', 'discipline', 50, 'The column held together and reached water. Jugurtha’s men melted away.', { valour: 2 }, 'The horsemen cut off your maniple.', { hp: -12, slain: 0.05 }),
+  holdLine,
+]);
+lnamed('arausio', 'Arausio, 105 BC', 'Two Roman armies on the Rhône, their generals refusing to speak to each other. The Cimbri and Teutones are coming on in their hundreds of thousands.', [
+  ch('Fight your way to the river', 'fitness', 65, 'You swam the Rhône in your armour and lived. Very few did.', { valour: 1 }, 'The river took you.', { hp: -25, slain: 0.25 }),
+  safe('Stand with the eagle', 'The army was destroyed around you. You were dragged clear, half dead.', { hp: -18 }),
+]);
+lnamed('aquae', 'Aquae Sextiae, 102 BC', 'Marius has kept you on the hill and made you watch the Teutones for days, to get used to the size of them. Now they are coming up the slope.', [
+  ch('Throw your pila and charge downhill on the order', 'discipline', 50, 'They broke, and an ambush fell on their rear. The Teutones are no more.', { valour: 3, plunder: 2 }, 'You charged too soon.', { hp: -12, slain: 0.05 }),
+  holdLine,
+]);
+lnamed('asculum', 'The Siege of Asculum, 89 BC', 'Romans and Italians who served side by side in the same armies are fighting each other in the hills of Picenum.', [
+  ch('Go over the wall with the assault', 'fitness', 60, 'Asculum fell. You recognised a man you had marched with against the Cimbri.', { valour: 2, hap: -4 }, 'Thrown back from the wall.', { hp: -14, slain: 0.06 }),
+  safe('Guard the siege lines', 'A long winter in the trenches.', { hp: -3 }),
+]);
+lnamed('chaeronea', 'Chaeronea, 86 BC', 'Mithridates’s great army fills the plain in Boeotia, with scythed chariots in front. Sulla has had you dig ditches on the flanks and plant stakes.', [
+  ch('Stand behind the stakes and let the chariots come', 'discipline', 50, 'The chariots broke on the stakes and the men behind them ran.', { valour: 3, plunder: 2 }, 'A chariot got through.', { hp: -16, slain: 0.06 }),
+  holdLine,
+]);
+lnamed('colline', 'The Colline Gate, 82 BC', 'Night is falling at the gates of Rome itself. Sulla’s left wing is breaking under the Samnites.', [
+  ch('Rally to Sulla on his white horse', 'confidence', 55, 'The line held through the night. By morning it was over — and the proscriptions began.', { valour: 2, karma: -2 }, 'You were caught in the rout against the walls.', { hp: -18, slain: 0.1 }),
+  safe('Fight to stay alive until dawn', 'You lived. Many did not.', { hap: -5 }),
+]);
+lnamed('sertorius', 'Against Sertorius in Spain', 'Sertorius, a Roman general gone over to the Spanish tribes, fights from the mountains. He never stands where you expect him.', [
+  ch('Pursue his raiders into the hills', 'skill', 55, 'You caught a war band in a gorge.', { valour: 2, plunder: 1 }, 'It was a trap.', { hp: -14, slain: 0.06 }),
+  ch('Guard the supply train', 'discipline', 45, 'The grain got through.', {}, 'Raiders burned the wagons.', { hp: -8 }),
+]);
+lnamed('spartacus', 'Against Spartacus, 71 BC', 'Crassus has dug a ditch and wall across the toe of Italy to trap the slave army. They are trying to break out in a winter storm.', [
+  ch('Hold the wall in the snow', 'discipline', 55, 'The break-out failed. The war ended in Lucania that spring.', { valour: 2 }, 'They filled the ditch with brushwood and corpses and came over.', { hp: -14, slain: 0.06 }),
+  holdLine,
+]);
+lnamed('lucullus', 'Tigranocerta, 69 BC', 'Lucullus has followed King Tigranes deep into Armenia. The king laughed at your army: “Too many for ambassadors, too few for soldiers.”', [
+  ch('Climb the hill and take the cataphracts in the rear', 'fitness', 55, 'The armoured horsemen panicked; the king fled without his crown.', { valour: 3, plunder: 3 }, 'You were ridden down.', { hp: -16, slain: 0.07 }),
+  holdLine,
+]);
+lnamed('alesia', 'Alesia, 52 BC', 'Vercingetorix is trapped on his hill behind your ten miles of ditches, walls and towers. Now a vast Gallic relief army is attacking you from the outside.', [
+  ch('Hold the weakest part of the outer wall', 'discipline', 55, 'Caesar himself came up in his red cloak, and the Gauls broke. Vercingetorix surrendered the next day.', { valour: 3, plunder: 3 }, 'They broke through your stretch of wall.', { hp: -16, slain: 0.07 }),
+  ch('Work the artillery on the towers', 'smarts', 45, 'Your bolts kept them off the wall all day.', { valour: 1, plunder: 1 }, 'Fire arrows set your tower alight.', { hp: -10 }),
+]);
+lnamed('carrhae', 'Carrhae, 53 BC', 'A flat desert, no shade, and Parthian horse archers circling you with camels bringing them fresh arrows. Crassus’s son has ridden out after them.', [
+  ch('Form the testudo and wait for night', 'discipline', 55, 'In the dark you got away to Carrhae with a handful of men. Crassus did not.', { valour: 1 }, 'The arrows never stopped.', { hp: -22, slain: 0.2 }),
+  safe('Run for the hills in the night', 'You reached Syria weeks later, starving.', { hp: -14, hap: -6 }),
+]);
+lnamed('pharsalus', 'Pharsalus, 48 BC', 'Pompey’s army is twice the size of yours, his cavalry seven times. Caesar has put a fourth line of cohorts behind the horse.', [
+  ch('Stand in the fourth line and stab upwards at the riders', 'discipline', 55, 'Pompey’s cavalry fled; his army followed. Caesar pardoned the prisoners.', { valour: 3, plunder: 2 }, 'You were ridden over.', { hp: -14, slain: 0.06 }),
+  safe('Fight in the main line', 'Romans against Romans all morning. You came through.', { hap: -4 }),
+]);
+lnamed('philippi', 'Philippi, 42 BC', 'Two battles in three weeks in the marshes of Macedonia. Brutus’s men are the same men you served beside under Caesar.', [
+  ch('Storm Brutus’s camp', 'fitness', 55, 'The camp fell. Brutus died by his own hand that night.', { valour: 2, plunder: 2 }, 'You were driven back into the marsh.', { hp: -14, slain: 0.06 }),
+  holdLine,
+]);
+lnamed('actium', 'Actium, 31 BC', 'The two fleets face each other off the coast of Greece. You are a marine on one of Agrippa’s light ships; Antony’s are huge and slow.', [
+  ch('Board one of Antony’s great ships', 'fitness', 55, 'You took her. Cleopatra’s squadron hoisted sail and fled, and Antony followed her.', { valour: 3, plunder: 2 }, 'You fell between the hulls.', { hp: -16, slain: 0.08 }),
+  ch('Throw fire pots from the deck', 'skill', 50, 'The great ships burned.', { valour: 2 }, 'The wind blew the fire back on you.', { hp: -10 }),
+]);
+lnamed('cantabria', 'In the Cantabrian Mountains', 'Twenty years of war in the north of Spain. The hill tribes would rather die than surrender.', [
+  ch('Climb to the hill fort', 'fitness', 60, 'The fort fell after a long siege.', { valour: 2, plunder: 1 }, 'Rocks and javelins from above.', { hp: -14, slain: 0.06 }),
+  holdLine,
+]);
+lnamed('teutoburg', 'The Teutoburg Forest, AD 9', 'Three legions strung out along a muddy track through the forest in a storm, with the baggage and the families. Arminius, the German prince who was Varus’s friend, has disappeared.', [
+  ch('Break out through the trees in the night', 'fitness', 65, 'A handful of you reached the Rhine. The three legions were never seen again.', { valour: 1 }, 'The Germans were waiting in the trees.', { hp: -30, slain: 0.35 }),
+  safe('Stay with the eagle', 'You were taken prisoner. Years later Germanicus’s army found the bones on the field — and you were freed.', { hp: -20, hap: -10 }),
+]);
+lnamed('idistaviso', 'Idistaviso, AD 16', 'Germanicus has brought the Germans to battle on the Weser, under Arminius himself.', [
+  ch('Push them into the river', 'fitness', 55, 'The Germans broke. One of Varus’s lost eagles was found that year.', { valour: 3, plunder: 2 }, 'A charge from the woods.', { hp: -14, slain: 0.06 }),
+  holdLine,
+]);
+lnamed('medway', 'The Medway, AD 43', 'The Britons hold the far bank of a wide river. The general has sent Batavian auxiliaries to swim across in their armour.', [
+  ch('Cross with the second wave', 'fitness', 55, 'After two days the Britons broke. Claudius came to lead the march on Camulodunum.', { valour: 2, plunder: 2 }, 'The current took you.', { hp: -14, slain: 0.05 }),
+  holdLine,
+]);
 lnamed('skirmish', 'Skirmish on the Frontier', 'Raiders have crossed the frontier and burned a village. Your century is sent after them.', [
   ch('Lead the pursuit', 'skill', 50, 'You caught them before they reached the river.', { valour: 2, plunder: 1 }, 'They turned and fought.', { hp: -12, slain: 0.05 }),
   holdLine,

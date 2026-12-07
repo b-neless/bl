@@ -261,8 +261,8 @@ await step('rome', async () => {
   await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
   await page.waitForSelector('.title-screen');
   await page.getByRole('button', { name: /Roman Life/ }).click();
-  await page.locator('.modal select').nth(0).selectOption('male');
-  await page.locator('.modal select').nth(2).selectOption('adult');
+  await page.locator('.modal select').nth(1).selectOption('male');
+  await page.locator('.modal select').nth(3).selectOption('adult');
   await page.getByRole('button', { name: 'Begin' }).click();
   await page.waitForTimeout(600); await closeModals();
   await page.evaluate(() => { const a = window.__bl; a.screen = 'forum'; a.render(); });
@@ -287,6 +287,24 @@ await step('rome', async () => {
     await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
     await page.waitForTimeout(150); await snap(`${k++}-rome-people`);
   }
+});
+// The Roman Republic: 133 BC
+await step('republic', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Roman Life/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('republic');
+  if (!(await page.locator('.modal', { hasText: '133 BC' }).count())) errors.push('republic: the dialog should describe 133 BC');
+  await page.locator('.modal select').nth(1).selectOption('male');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'forum'; a.render(); });
+  await page.waitForTimeout(200);
+  const hero = await page.locator('.rome-hero').innerText().catch(() => '');
+  if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
+  await snap(`${k++}-republic-forum`);
 });
 // Viking Life: the Hall, a raid, the winter
 await step('viking', async () => {

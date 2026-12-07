@@ -65,7 +65,7 @@ export function forumScreen(): HTMLElement {
   return h('div', { class: 'screen stack' },
     ...(app.settings.ui === 'phone' ? phoneRomeHeader() : []),
     h('div', { class: 'panel rome-hero' },
-      h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, '🏛️'), h('div', { style: 'flex:1' }, h('h3', null, `${v.year} · Rome`), h('div', { class: 'muted small' }, `Emperor ${v.emperor} · ${v.cls}`)), h('span', { class: 'chip' }, money(s, p.cash))),
+      h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, '🏛️'), h('div', { style: 'flex:1' }, h('h3', null, `${v.year} · Rome`), h('div', { class: 'muted small' }, `${v.republic ? `The age of ${v.emperor}` : `Emperor ${v.emperor}`} · ${v.cls}`)), h('span', { class: 'chip' }, money(s, p.cash))),
       h('p', { class: 'small' }, status),
       h('div', { class: 'row wrap' },
         h('span', { class: 'chip' }, svg(I.home), v.home.name),
@@ -110,19 +110,23 @@ export function romePeopleScreen(): HTMLElement {
 }
 
 export function romeNewLifeDialog(): void {
-  const f = { gender: 'male' as 'male' | 'female', cls: 'plebs' as RomeClass, start: 'youth' as 'born' | 'youth' | 'adult', history: 'historical' as 'historical' | 'alternate' };
+  const f = { gender: 'male' as 'male' | 'female', cls: 'plebs' as RomeClass, start: 'youth' as 'born' | 'youth' | 'adult', history: 'historical' as 'historical' | 'alternate', period: 'empire' as 'empire' | 'republic' };
+  const intro = h('p', null);
+  const setIntro = () => { intro.textContent = f.period === 'republic' ? 'Rome, 133 BC. The Republic rules the Mediterranean, and is tearing itself apart: the Gracchi, Marius and Sulla, Spartacus, Pompey and Caesar — and, at the end, an emperor.' : 'Rome, AD 54. A city of a million people under a sixteen-year-old emperor called Nero. Tenements six storeys high, free bread for citizens, games in the arena — and fire, fever and informers.'; };
+  setIntro();
   const sel = (label: string, opts: [string, string][], on: (v: string) => void) => h('label', { class: 'field' }, h('span', null, label), (() => { const e = h('select', null, opts.map(([v, t]) => h('option', { value: v }, t))) as HTMLSelectElement; e.onchange = () => on(e.value); return e; })());
   const nameIn = h('input', { type: 'text', placeholder: 'Leave blank for a Roman name', maxlength: '20' }) as HTMLInputElement;
   const body = h('div', { class: 'stack' },
-    h('p', null, 'Rome, AD 54. A city of a million people under a sixteen-year-old emperor called Nero. Tenements six storeys high, free bread for citizens, games in the arena — and fire, fever and informers.'),
+    sel('When', [['empire', 'Imperial Rome, AD 54 — under Nero'], ['republic', 'The Republic, 133 BC — the age of the Gracchi']], (v) => { f.period = v as typeof f.period; setIntro(); }),
+    intro,
     h('p', { class: 'muted small' }, 'A year at a time: learn a trade or live off your land, cultivate a patron, join the legions or the gladiators, climb the ladder of offices — and live through fires, plagues, civil wars and the moods of emperors.'),
     h('label', { class: 'field' }, h('span', null, 'First name (praenomen)'), nameIn),
     sel('Gender', [['male', 'Man'], ['female', 'Woman']], (v) => { f.gender = v as 'male' | 'female'; }),
     sel('Family', (['plebs', 'libertine', 'equestrian', 'senatorial'] as RomeClass[]).map((c) => [c, ({ plebs: 'Plebeian — a garret in a tenement, a trade, a patron', libertine: 'A freedman’s child — your father was a slave; you are freeborn', equestrian: 'Equestrian — land, money and a town house', senatorial: 'Senatorial — an old name, great wealth, and danger' } as Record<RomeClass, string>)[c]] as [string, string]), (v) => { f.cls = v as RomeClass; }),
     sel('Start', [['youth', 'Aged 16, just come of age'], ['adult', 'Aged 20'], ['born', 'Born this year']], (v) => { f.start = v as typeof f.start; }),
-    sel('History', [['historical', 'Historical — Nero, the Great Fire, the Year of the Four Emperors, Vesuvius…'], ['alternate', 'Alternate history — your own wars and plagues']], (v) => { f.history = v as typeof f.history; }));
+    sel('History', [['historical', 'Historical — the real events of the years you live through'], ['alternate', 'Alternate history — your own wars and plagues']], (v) => { f.history = v as typeof f.history; }));
   modal({ title: 'Roman Life', emoji: '🏛️', wide: true, body, actions: [{ label: 'Cancel' }, { label: 'Begin', cls: 'primary', onClick: () => {
-    const s = newRomanGame({ ...(nameIn.value.trim() ? { first: nameIn.value.trim().slice(0, 20) } : {}), gender: f.gender, cls: f.cls, start: f.start, history: f.history });
+    const s = newRomanGame({ ...(nameIn.value.trim() ? { first: nameIn.value.trim().slice(0, 20) } : {}), gender: f.gender, cls: f.cls, start: f.start, history: f.history, period: f.period });
     startGame(s);
     app.screen = 'forum';
     app.render();

@@ -7,6 +7,9 @@ export const ROME_START = 54;
 
 export interface Emperor { name: string; from: number; to: number; /** treason trials and terror */ terror?: boolean }
 export const EMPERORS: Emperor[] = [
+  { name: 'Augustus', from: -26, to: 14 },
+  { name: 'Tiberius', from: 14, to: 37, terror: true },
+  { name: 'Caligula', from: 37, to: 41, terror: true },
   { name: 'Claudius', from: 41, to: 54 },
   { name: 'Nero', from: 54, to: 68, terror: true },
   { name: 'Galba', from: 68, to: 69 },
@@ -24,7 +27,114 @@ export const EMPERORS: Emperor[] = [
 ];
 export function emperorIn(year: number): Emperor { return EMPERORS.find((e) => year >= e.from && year < e.to) ?? EMPERORS[EMPERORS.length - 1]!; }
 /** Years when the emperor’s suspicion fell hardest on the great families. */
-export function terrorYear(year: number): boolean { return (year >= 62 && year <= 68) || (year >= 89 && year <= 96) || (year >= 182 && year <= 192) || (year >= 211 && year <= 217); }
+export function terrorYear(year: number): boolean { return year === -81 || year === -80 || year === -42 || (year >= 31 && year <= 37) || (year >= 39 && year <= 41) || (year >= 62 && year <= 68) || (year >= 89 && year <= 96) || (year >= 182 && year <= 192) || (year >= 211 && year <= 217); }
+
+// ------------------------------------------------------------ the Republic (from 133 BC)
+// Years are astronomical: 133 BC is -132, 1 BC is 0, AD 1 is 1.
+export const REPUBLIC_START = -132;
+/** Before Augustus there was no emperor: these are the men whose age it was. */
+export const REPUBLIC_LEADERS: { name: string; from: number; to: number }[] = [
+  { name: 'the Gracchi', from: -132, to: -121 },
+  { name: 'the Senate', from: -120, to: -108 },
+  { name: 'Gaius Marius', from: -107, to: -87 },
+  { name: 'Sulla', from: -86, to: -79 },
+  { name: 'Pompey the Great', from: -78, to: -61 },
+  { name: 'Caesar, Pompey and Crassus', from: -60, to: -50 },
+  { name: 'Julius Caesar', from: -49, to: -44 },
+  { name: 'Antony, Octavian and Lepidus', from: -43, to: -32 },
+  { name: 'Octavian', from: -31, to: -27 },
+];
+/** Who ruled — or dominated — Rome in a year. */
+export function rulerIn(year: number): { name: string; emperor: boolean } {
+  if (year < -26) return { name: REPUBLIC_LEADERS.find((l) => year >= l.from && year <= l.to)?.name ?? 'the Senate', emperor: false };
+  return { name: emperorIn(year).name, emperor: true };
+}
+export const isRepublic = (year: number) => year < -26;
+
+export const REPUBLIC_CHRONICLE: RomeChronicle[] = [
+  { id: 'tgracchus', y: -132, tone: 'bad', text: 'The tribune Tiberius Gracchus passed a law to share out public land among poor citizens. Senators and their slaves clubbed him and three hundred of his followers to death on the Capitol.' },
+  { id: 'grainlaw', y: -122, tone: 'good', text: 'Gaius Gracchus, Tiberius’s brother, is tribune. His grain law gives every citizen in Rome a monthly ration of grain at a fixed low price.' },
+  { id: 'ggracchus', y: -120, tone: 'bad', text: 'The Senate declared an emergency against Gaius Gracchus. He died on the Aventine, and three thousand of his supporters were executed.' },
+  { id: 'jugurtha', y: -111, tone: 'neutral', text: 'Jugurtha of Numidia has massacred the Italian traders at Cirta. Rome has declared war — and Jugurtha is bribing senators.' },
+  { id: 'marius', y: -106, tone: 'neutral', text: 'Gaius Marius, a new man from Arpinum, is consul. He is enlisting the landless poor in the legions, with the promise of land when they retire.' },
+  { id: 'arausio', y: -104, tone: 'bad', text: 'Disaster at Arausio: the Cimbri and Teutones have destroyed two Roman armies on the Rhône. Tens of thousands are dead. Rome fears the Gauls are coming again.' },
+  { id: 'aquae', y: -101, tone: 'good', text: 'Marius has destroyed the Teutones at Aquae Sextiae.' },
+  { id: 'vercellae', y: -100, tone: 'good', fx: 'games', text: 'The Cimbri have been wiped out at Vercellae. Marius is hailed as the third founder of Rome, and there are games.' },
+  { id: 'social', y: -90, tone: 'bad', fx: 'civilwar', text: 'The tribune Livius Drusus, who wanted to give the Italian allies the citizenship, has been murdered. The allies have risen in revolt: the Social War.' },
+  { id: 'sullamarch', y: -87, tone: 'bad', fx: 'civilwar', text: 'Sulla has marched his army on Rome — the first time a Roman army has taken the city. In Asia, King Mithridates has had every Roman and Italian in the province killed in a single day.' },
+  { id: 'cinna', y: -86, tone: 'bad', fx: 'purge', text: 'With Sulla in the East, Marius and Cinna have taken Rome. Their men are hunting down Sulla’s friends; heads are displayed on the Rostra.' },
+  { id: 'mariusdead', y: -85, tone: 'neutral', text: 'Marius is dead, seventeen days into his seventh consulship.' },
+  { id: 'proscription', y: -81, tone: 'bad', fx: 'purge', text: 'Sulla has won at the Colline Gate. Lists of names are posted in the Forum: anyone on them may be killed, and their property is sold at auction.' },
+  { id: 'dictator', y: -80, tone: 'neutral', text: 'Sulla is dictator. He has doubled the Senate, given it back the courts and fixed the minimum ages for every office.' },
+  { id: 'sullaresigns', y: -78, tone: 'neutral', text: 'Sulla has laid down his powers and retired to Campania. He died a year later.' },
+  { id: 'spartacus', y: -72, tone: 'bad', text: 'Seventy gladiators led by a Thracian called Spartacus have broken out of a school at Capua. Runaway slaves are flocking to them, and they have beaten two Roman armies.' },
+  { id: 'spartacusend', y: -70, tone: 'neutral', text: 'Crassus has crushed Spartacus’s army in Lucania. Six thousand captives have been crucified along the Appian Way.' },
+  { id: 'pompeycrassus', y: -69, tone: 'neutral', text: 'Pompey and Crassus are consuls together, each with an army outside the city.' },
+  { id: 'pirates', y: -66, tone: 'good', text: 'Pompey has cleared the pirates from the whole Mediterranean in three months. The grain ships are coming in and bread is cheap again.' },
+  { id: 'catiline', y: -62, tone: 'neutral', text: 'The consul Cicero has exposed a conspiracy led by Catiline. Five conspirators were strangled in the Tullianum without trial.' },
+  { id: 'triumvirate', y: -59, tone: 'neutral', text: 'Caesar, Pompey and Crassus have agreed to run the state between them. Caesar is consul.' },
+  { id: 'freegrain', y: -57, tone: 'good', text: 'The tribune Clodius has made the grain ration free for every citizen in Rome.' },
+  { id: 'pompeytheatre', y: -54, tone: 'good', fx: 'games', text: 'Pompey has opened Rome’s first stone theatre, with games in which twenty elephants fought in the Circus.' },
+  { id: 'carrhae', y: -52, tone: 'bad', text: 'Crassus is dead in the desert at Carrhae and his son with him. The Parthians have taken the eagles of seven legions.' },
+  { id: 'clodius', y: -51, tone: 'bad', text: 'Clodius was killed by Milo’s gang on the Appian Way. At his funeral the mob burned the Senate house. In Gaul, Vercingetorix has surrendered to Caesar at Alesia.' },
+  { id: 'rubicon', y: -48, tone: 'bad', fx: 'civilwar', text: 'Caesar has crossed the Rubicon with one legion. Pompey and most of the Senate have fled Italy.' },
+  { id: 'pharsalus', y: -47, tone: 'neutral', text: 'Caesar has beaten Pompey at Pharsalus. Pompey fled to Egypt, where he was murdered on the beach.' },
+  { id: 'triumphs', y: -45, tone: 'good', fx: 'congiarium', text: 'Caesar has celebrated four triumphs, and every citizen on the grain list has been given 400 sesterces.' },
+  { id: 'caesargames', y: -45, tone: 'good', fx: 'games', text: 'Caesar’s triumphal games: a battle staged in the Circus with elephants, and a naval battle on an artificial lake.' },
+  { id: 'calendar', y: -44, tone: 'neutral', text: 'Caesar’s new calendar has begun: 365 days, with a leap day every fourth year.' },
+  { id: 'ides', y: -43, tone: 'bad', text: 'On the Ides of March, Caesar was stabbed to death in the Senate by men he had pardoned. His will leaves every citizen 300 sesterces.' },
+  { id: 'proscription43', y: -42, tone: 'bad', fx: 'purge', text: 'Antony, Octavian and Lepidus have posted their own proscription lists. Cicero’s head and hands have been nailed to the Rostra.' },
+  { id: 'philippi', y: -41, tone: 'neutral', text: 'Brutus and Cassius are dead at Philippi.' },
+  { id: 'actium', y: -30, tone: 'neutral', text: 'Octavian’s fleet has beaten Antony and Cleopatra at Actium. Within a year both were dead, and Egypt belongs to Rome.' },
+  { id: 'augustus', y: -26, tone: 'good', text: 'The Senate has given Octavian the name Augustus. He says he has restored the Republic; everyone knows who rules.' },
+  { id: 'varus', y: 9, tone: 'bad', text: 'Three legions under Varus have been wiped out in the Teutoburg forest in Germany. The old emperor is said to beat his head on the door: “Varus, give me back my legions!”' },
+  { id: 'augustusdead', y: 14, tone: 'neutral', text: 'Augustus is dead at Nola, aged 75. His stepson Tiberius is emperor.' },
+  { id: 'sejanus', y: 31, tone: 'bad', fx: 'purge', text: 'Sejanus, the commander of the Praetorian Guard, has been executed for plotting against Tiberius. The treason trials of his friends go on for years.' },
+  { id: 'caligula', y: 37, tone: 'good', fx: 'congiarium', text: 'Tiberius is dead. The young Gaius — “Caligula” — is emperor, and has paid out his predecessor’s bequests to the people.' },
+  { id: 'claudius', y: 41, tone: 'neutral', text: 'Caligula has been murdered by his own guards. They found his uncle Claudius hiding behind a curtain and made him emperor.' },
+  { id: 'britain', y: 43, tone: 'good', text: 'Claudius has invaded Britain. He rode into Camulodunum on an elephant.' },
+];
+export const REPUBLIC_WARS: RomeWar[] = [
+  { id: 'jugurtha', from: -111, to: -105, province: 'Africa', name: 'The war against Jugurtha', card: 'muthul', won: true },
+  { id: 'arausio', from: -104, to: -104, province: 'Gallia', name: 'The Cimbri and Teutones', card: 'arausio', won: false },
+  { id: 'cimbri', from: -103, to: -100, province: 'Gallia', name: 'Marius against the Cimbri and Teutones', card: 'aquae', won: true },
+  { id: 'social', from: -90, to: -88, province: 'Italia', name: 'The Social War', card: 'asculum', won: true },
+  { id: 'mithridates', from: -88, to: -84, province: 'Asia', name: 'Sulla’s war against Mithridates', card: 'chaeronea', won: true },
+  { id: 'colline', from: -82, to: -81, province: '*', name: 'Sulla’s civil war', card: 'colline', won: true },
+  { id: 'sertorius', from: -79, to: -71, province: 'Hispania', name: 'The war against Sertorius', card: 'sertorius', won: true },
+  { id: 'spartacus', from: -72, to: -70, province: 'Italia', name: 'The war against Spartacus', card: 'spartacus', won: true },
+  { id: 'lucullus', from: -73, to: -62, province: 'Asia', name: 'Lucullus and Pompey in the East', card: 'lucullus', won: true },
+  { id: 'gaul', from: -57, to: -50, province: 'Gallia', name: 'Caesar’s Gallic war', card: 'alesia', won: true },
+  { id: 'carrhae', from: -53, to: -52, province: 'Syria', name: 'Crassus’s Parthian war', card: 'carrhae', won: false },
+  { id: 'civil49', from: -48, to: -44, province: '*', name: 'Caesar’s civil war', card: 'pharsalus', won: true },
+  { id: 'philippi', from: -41, to: -41, province: '*', name: 'The war against Brutus and Cassius', card: 'philippi', won: true },
+  { id: 'actium', from: -30, to: -30, province: '*', name: 'The war against Antony and Cleopatra', card: 'actium', won: true },
+  { id: 'cantabria', from: -28, to: -18, province: 'Hispania', name: 'The Cantabrian wars', card: 'cantabria', won: true },
+  { id: 'varus', from: 9, to: 9, province: 'Germania', name: 'Varus in the Teutoburg forest', card: 'teutoburg', won: false },
+  { id: 'germanicus', from: 14, to: 16, province: 'Germania', name: 'Germanicus beyond the Rhine', card: 'idistaviso', won: true },
+  { id: 'claudiusbritain', from: 43, to: 47, province: 'Britannia', name: 'The conquest of Britain', card: 'medway', won: true },
+];
+/** Legions before the imperial titles: numbered armies raised by their generals. */
+export const REPUBLIC_LEGIONS: Legion[] = [
+  { id: 'r_x', name: 'the Tenth Legion', province: 'Gallia' },
+  { id: 'r_vii', name: 'the Seventh Legion', province: 'Gallia' },
+  { id: 'r_ix', name: 'the Ninth Legion', province: 'Hispania' },
+  { id: 'r_xiii', name: 'the Thirteenth Legion', province: 'Italia' },
+  { id: 'r_iv', name: 'the Fourth Legion', province: 'Asia' },
+  { id: 'r_iii', name: 'the Third Legion', province: 'Africa' },
+  { id: 'r_vi', name: 'the Sixth Legion', province: 'Syria' },
+  { id: 'r_i', name: 'the First Legion', province: 'Macedonia' },
+];
+/** The ladder of offices in the Republic, with Sulla’s minimum ages; elections were won with money. */
+export const REPUBLIC_OFFICES: Office[] = [
+  { id: 'tribmil', name: 'Military tribune', age: 20, cost: 5000, desc: 'A staff officer in a legion — elected by the people, and the first step for a young man of family.' },
+  { id: 'quaestor', name: 'Quaestor', age: 30, after: 'tribmil', cost: 60000, desc: 'Treasury work; since Sulla, a seat in the Senate for life.' },
+  { id: 'tribplebs', name: 'Tribune of the plebs', age: 30, after: 'quaestor', cost: 80000, desc: 'Sacred, untouchable, with a veto over everything — the office of the Gracchi.' },
+  { id: 'aedile', name: 'Aedile', age: 36, after: 'tribplebs', cost: 250000, desc: 'Streets, markets and the games — which you pay for, lavishly, to win votes for later.' },
+  { id: 'praetor', name: 'Praetor', age: 39, after: 'aedile', cost: 300000, desc: 'A judge of the courts, and then a province to govern.' },
+  { id: 'governor', name: 'Governor of a province (propraetor)', age: 40, after: 'praetor', cost: 0, desc: 'A year ruling a province — and paying back your election debts.' },
+  { id: 'consul', name: 'Consul', age: 42, after: 'governor', cost: 500000, desc: 'One of the two heads of the Republic, giving your name to the year.' },
+];
 
 export type RomeFx = 'fire' | 'purge' | 'civilwar' | 'plague' | 'payrise' | 'games' | 'congiarium' | 'famine';
 export interface RomeChronicle { id: string; y: number; text: string; tone: 'good' | 'bad' | 'neutral'; fx?: RomeFx }

@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.21.0 lets Roman Life begin in the Republic, 133 BC (src/content/rome.ts REPUBLIC_*, src/engine/rome/life.ts, 18 battle cards in src/content/shifts.ts, tests/republic.test.ts): its chronicle, wars, legions, pay, offices, elections, new men, proscriptions and grain laws, running on into the Empire. Not built yet: voting in the assemblies, patricians and plebeians as orders.
+
 > Version 0.20.0 adds content & maturity settings (src/engine/content.ts, the Content & maturity panel in Settings, tests/content.test.ts, tests/ui/content.mjs): Family / Teen / Mature presets and seven switches, per life and for new lives, each gating real engine content. Not built yet: a PIN lock, rewritten (rather than removed) graphic text.
 
 > Version 0.19.0 adds floor plans and building work (src/engine/build.ts, src/content/rooms.ts, src/ui/screens/build.ts, tests/build.test.ts, tests/ui/build.mjs): a grid plan for every owned home, drawing rooms, planning permission, builders, conversions, demolition, basements, value and perks, and self-built houses on empty plots. Not built yet: furniture placement, doors and windows, property development for others.
