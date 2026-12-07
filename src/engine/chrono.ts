@@ -6,7 +6,7 @@ import type { GameState } from './types.js';
 import type { Snapshot } from './itypes.js';
 import { ageOf } from './core.js';
 
-const KEEP: Record<Snapshot['kind'], number> = { year: 30, decade: 60, day: 14, named: 30, auto: 5 };
+const KEEP: Record<Snapshot['kind'], number> = { year: 25, decade: 40, day: 7, named: 25, auto: 5 };
 
 function serialise(s: GameState): string {
   const { chrono: _c, journal: _j, ledger: _l, ...rest } = s;
