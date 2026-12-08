@@ -2122,6 +2122,125 @@ c('vj_sabha', 'gift', 'The Gift', 'You have brought a palm-leaf manuscript of yo
   safe('Leave it with the chamberlain', 'Delivered.', {}),
 ]);
 
+// ------------------------------------------------------------ Song China, 1100–1368 (0.30.0)
+c('sg_march', 'barges', 'The Grain Barges', 'The army’s rice comes up the canal, and the canal is low. The barges are stuck on the mud.', [
+  ch('Haul them through yourselves', 'fitness', 50, 'The rice arrived. Your commander noticed who pulled.', { valour: 1 }, 'You strained your back for nothing.', { hp: -6 }),
+  safe('Wait for the water', 'Three days of short rations.', {}),
+]);
+c('sg_march', 'deserters', 'The Deserters', 'Two men in your unit are going to run. With the unit’s name tattooed on their faces, they will be caught anywhere.', [
+  ch('Talk them round', 'confidence', 45, 'They stayed.', { valour: 1, karma: 2 }, 'They ran — and were brought back in chains.', {}),
+  safe('Keep out of it', 'You heard them go in the night.', {}),
+]);
+c('sg_march', 'rain', 'The Rains', 'Weeks of rain. Crossbow strings go slack in the wet.', [
+  ch('Keep your section’s strings dry inside your clothes', 'discipline', 45, 'Your section was the only one that could still shoot.', { valour: 2 }, 'The strings were ruined anyway.', {}),
+  safe('Trust the waxed covers', 'Most of them held.', {}),
+]);
+c('sg_battle', 'crossbows', 'The Crossbows', 'The enemy’s armoured horsemen are coming on at a trot. Your company stands in three ranks: one shooting, one drawing, one loading.', [
+  ch('Hold the volley until they are close', 'discipline', 55, 'The volley emptied their saddles.', { valour: 2 }, 'You loosed too soon, and they came on.', { hp: -14, slain: 0.04 }),
+  safe('Shoot with the rest', 'The ranks kept shooting. The charge broke.', { valour: 1, hp: -3 }),
+]);
+c('sg_battle', 'firelance', 'The Fire Lances', 'Bamboo tubes packed with gunpowder, tied to spears, that spit flame for as long as it takes to say a prayer.', [
+  ch('Lead the fire-lance charge', 'confidence', 55, 'Their horses bolted from the flames.', { valour: 2, slain: 0.02 }, 'Your lance burst in your hands.', { hp: -14 }),
+  safe('Stay with the spearmen', 'The line held.', { hp: -3 }),
+]);
+c('sg_battle', 'ladders', 'The Ladders', 'Ladders against the wall, and the enemy coming up them.', [
+  ch('Push the ladders back with a forked pole', 'fitness', 50, 'The ladder went over with six men on it.', { valour: 2 }, 'A spear caught you over the parapet.', { hp: -14, slain: 0.04 }),
+  safe('Drop stones from the wall', 'They gave up the climb.', { valour: 1 }),
+]);
+const sgnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('sg_named', id, title, text, choices);
+sgnamed('xixia', 'The North-West Frontier', 'Tong Guan, the eunuch general, is building forts deeper into Tangut land. The Xia horsemen come out of the dust to attack the work parties.', [
+  ch('Ride out after them', 'fitness', 55, 'You caught them in a gully.', { valour: 2, plunder: 2 }, 'They led you into an ambush.', { hp: -14, slain: 0.04 }),
+  safe('Guard the builders', 'The fort went up.', { plunder: 1 }),
+]);
+sgnamed('fangla', 'Fang La’s Rebels', 'The rebels hold the hill towns of Zhejiang. Most of them are farmers ruined by the Flower and Rock Network.', [
+  ch('Offer pardons to the ones who surrender', 'confidence', 50, 'Whole villages came down from the hills.', { valour: 2, karma: 3 }, 'They did not trust you.', {}),
+  safe('Follow orders and storm the towns', 'The towns fell. It was ugly.', { plunder: 2, karma: -3 }),
+]);
+sgnamed('yanjing', 'Yanjing, 1122', 'The plan was to take Yanjing while the Liao were collapsing. But the Liao have turned and are fighting like men with nothing to lose.', [
+  ch('Hold your ground while the others retreat', 'confidence', 55, 'Your company got out in good order.', { valour: 2 }, 'You were caught in the rout.', { hp: -16, slain: 0.05 }),
+  safe('Fall back with the army', 'A long, shameful retreat.', {}),
+]);
+sgnamed('kaifeng', 'The Walls of Kaifeng', 'The Jurchens are at the walls of the capital. Inside, a quack who says he can summon an army of spirit soldiers has been given command of a gate.', [
+  ch('Hold your stretch of the wall', 'fitness', 60, 'Your stretch held. Not all of them did.', { valour: 2 }, 'The wall was breached beside you.', { hp: -18, slain: 0.08 }),
+  safe('Get your family out through the south gate', 'You got them out.', { karma: 2 }),
+]);
+sgnamed('yancheng', 'Yancheng, 1140', 'Wuzhu’s armoured cavalry is charging with the horses chained together in threes. Yue Fei has told his infantry to go in low with long axes.', [
+  ch('Go in under the horses and cut their legs', 'fitness', 60, 'One horse fell and dragged down the other two. The charge broke. Yue Fei saw you.', { valour: 3, plunder: 2 }, 'A hoof caught you.', { hp: -16, slain: 0.05 }),
+  safe('Shoot from the second rank', 'The Jin fell back.', { valour: 1, plunder: 1 }),
+]);
+sgnamed('caishi', 'Caishi, 1161', 'The Jin emperor is crossing the Yangtze with hundreds of boats. Our paddle-wheel warships, turned by men on treadmills inside, are going out to meet them, and the catapults are loaded with thunderclap bombs.', [
+  ch('Work the treadmill on the lead ship', 'fitness', 55, 'Your ship rammed straight through their boats. The river was full of Jin soldiers.', { valour: 3, plunder: 2 }, 'A grapple dragged your ship against theirs, and they boarded.', { hp: -14, slain: 0.04 }),
+  safe('Light the bombs on the bank', 'The smoke and the bangs threw their boats into panic.', { valour: 1, plunder: 1 }),
+]);
+sgnamed('huai', 'The Huai River', 'Han Tuozhou’s war has gone wrong. The Jin are counter-attacking along the Huai, and our commanders are blaming each other.', [
+  ch('Cover the retreat across the river', 'confidence', 55, 'You got your men across.', { valour: 2 }, 'You were caught on the wrong bank.', { hp: -14, slain: 0.05 }),
+  safe('Retreat with the army', 'Back over the river.', {}),
+]);
+sgnamed('luoyang', 'Luoyang, 1234', 'We have marched into the old capitals, empty and burned. The grain has not come. The Mongols are breaking the dykes of the Yellow River.', [
+  ch('Hold the army together as the water rises', 'discipline', 55, 'Your unit got out.', { valour: 2 }, 'The flood took half your company.', { hp: -16, slain: 0.06 }),
+  safe('Run for the south', 'You ran with everyone else.', {}),
+]);
+sgnamed('diaoyu', 'Diaoyu Fortress', 'The fortress sits on a mountain between two rivers. The Great Khan Möngke himself is besieging it.', [
+  ch('Join the night sally', 'fitness', 55, 'You burned their siege towers.', { valour: 3, plunder: 1 }, 'You were caught outside the gate.', { hp: -14, slain: 0.05 }),
+  safe('Hold the walls', 'The Mongols could not take it.', { valour: 1 }),
+]);
+sgnamed('xiangyang', 'Xiangyang', 'The fifth year of the siege. The relief fleet broke through with salt and cloth, and its commanders died doing it. Now the Persian engines are throwing stones that crash through the walls.', [
+  ch('Rebuild the wall under fire', 'fitness', 60, 'The wall stood another day.', { valour: 2 }, 'A stone hit the wall beside you.', { hp: -18, slain: 0.07 }),
+  safe('Keep watch on the river', 'You watched the city surrender.', {}),
+]);
+sgnamed('dingjiazhou', 'Dingjiazhou, 1275', 'Jia Sidao has brought the last great army down the Yangtze. The Mongol guns have opened up, and the commander of the van has already run.', [
+  ch('Rally your men', 'confidence', 60, 'Your men held long enough to get away.', { valour: 2 }, 'You went down in the panic.', { hp: -18, slain: 0.07 }),
+  safe('Run', 'Everyone ran.', {}),
+]);
+sgnamed('alt', 'Battle', 'Two armies in the field.', [
+  ch('Fight in the front rank', 'fitness', 50, 'The enemy broke.', { valour: 2, plunder: 2 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { plunder: 1 }),
+]);
+c('sg_after', 'rewards', 'The Rewards', 'The commander is giving out silver and bolts of silk to those who fought well.', [
+  ch('Speak up for your section', 'confidence', 45, 'Extra silver for all of you.', { plunder: 2 }, 'Ignored.', {}),
+  safe('Take what you are given', 'Fair shares.', { plunder: 1 }),
+]);
+c('sg_after', 'surgeon', 'The Surgeon', 'An army doctor with a printed manual of wounds is working his way through the wounded.', [
+  safe('Help him', 'You held men down while he worked. He thanked you.', { karma: 3 }),
+  safe('Rest', 'You slept for a day.', { hp: 4 }),
+]);
+c('sg_after', 'letter', 'The Letter Home', 'A scribe in the camp writes letters for soldiers who cannot.', [
+  ch('Pay him to write home, and send money with it', 'none', 0, 'Your family will know you are alive.', { karma: 2, cash: -3 }, '', {}),
+  safe('Send word with a man going home', 'Word went.', {}),
+]);
+c('sg_exam', 'cell', 'The Cell', 'Each candidate is locked into a cell with a board for a desk and a pot for a toilet, for three days. The man in the next cell is groaning.', [
+  ch('Shut it out and write', 'discipline', 50, 'You wrote steadily until the candle went out.', { valour: 2 }, 'You lost half a day.', {}),
+  safe('Write slowly and carefully', 'Neat, if not inspired.', { valour: 1 }),
+]);
+c('sg_exam', 'classics', 'The Classics', 'A passage from the Spring and Autumn Annals, with three commentaries on it. Explain what it means.', [
+  ch('Quote all three and reconcile them', 'skill', 50, 'A masterly answer.', { valour: 2 }, 'You mixed up two of the commentaries.', {}),
+  safe('Follow the commentary everyone follows', 'Correct, if ordinary.', { valour: 1 }),
+]);
+c('sg_exam', 'policy', 'The Policy Question', 'How should the state pay for the frontier armies without ruining the farmers?', [
+  ch('Argue boldly for reform', 'smarts', 60, 'A brilliant essay — and the examiner agrees with you.', { valour: 3 }, 'Too bold. The examiner is of the other party.', {}),
+  safe('Echo the classics and the chief councillor', 'Safe, and dull.', { valour: 1 }),
+]);
+c('sg_exam', 'poem', 'The Poem', 'A poem in the regulated form, on the theme “Spring rain on the palace gate”.', [
+  ch('Write something fresh', 'confidence', 55, 'The examiner read it twice.', { valour: 2 }, 'Fresh, but you broke a tone rule.', {}),
+  safe('A correct poem with the right rhymes', 'Correct.', { valour: 1 }),
+]);
+c('sg_exam', 'crib', 'The Crib Book', 'In the latrine you find a tiny printed book of model essays, small enough to hide in a sleeve.', [
+  safe('Leave it where it is', 'You went back to your cell with nothing.', { karma: 2 }),
+  ch('Take it', 'confidence', 50, 'Nobody saw. One of the essays is almost the same question.', { valour: 2, karma: -5 }, 'A guard saw, and took it. He wrote down your seat number.', { karma: -5 }),
+]);
+c('sg_exam', 'taboo', 'The Forbidden Character', 'Halfway down the page you realise you have written a character from the emperor’s personal name. It is forbidden.', [
+  ch('Rewrite the whole page', 'discipline', 55, 'Rewritten in time.', { valour: 1 }, 'You ran out of time.', {}),
+  safe('Leave it, and hope', 'You hoped.', {}),
+]);
+c('sg_exam', 'throne', 'The Final Question', '{boss} has set the final question: what makes a good minister?', [
+  ch('Answer frankly: one who tells the ruler what he does not want to hear', 'smarts', 60, 'Frank and elegant. It was noticed.', { valour: 3 }, 'Frank, and not elegant.', {}),
+  safe('Answer with the classics', 'Learned.', { valour: 1 }),
+]);
+c('sg_exam', 'candle', 'The Last Candle', 'Night has fallen. You have one candle and two essays to finish.', [
+  ch('Write fast', 'skill', 50, 'Both finished, and both good.', { valour: 2 }, 'Both finished, both rushed.', {}),
+  safe('Finish one well', 'One good essay, one half-done.', { valour: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2161,6 +2280,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  sg_march: '🥾', sg_battle: '🏹', sg_named: '⚔️', sg_after: '🏮', sg_exam: '📜',
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
   military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', ab_march: '🐪', ab_battle: '⚔️', ab_named: '🌙', ab_after: '🏺', ab_majlis: '📜', ml_march: '🏹', ml_battle: '⚔️', ml_named: '🐎', ml_after: '🥁', ml_court: '👑', vj_march: '🐘', vj_battle: '⚔️', vj_named: '🛕', vj_after: '🪨', vj_sabha: '📜', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };

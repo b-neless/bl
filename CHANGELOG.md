@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.30.0 — 2026-12-08 — Song China
+- **A new era: Song China from AD 1100** (src/content/song.ts, src/engine/song/, src/ui/screens/song.ts; “Song China — AD 1100” on the title screen). Live a year at a time in Kaifeng, the Eastern Capital, from Huizong’s accession through the fall of the north, the Southern Song at Hangzhou, the Mongol conquest and the Yuan. Money is bronze cash, strung a thousand to the string.
+- **Five kinds of family and three faiths.**
+  - The families are farmers, artisans, merchants, gentry and soldiers.
+  - You can be Buddhist, Daoist or Jewish (the Kaifeng community).
+  - Names are written family name first, and a married woman keeps her own family name.
+- **The civil service examinations, played as cards.**
+  - Study the classics at home or at a private academy.
+  - Sit the prefectural examination, then the metropolitan and palace examinations, held every three years. Expect a locked cell, the policy question, the forbidden character and a crib book in the latrine.
+  - A jinshi becomes an official, from county registrar to Chief Councillor. Come first and you are zhuangyuan, first in the empire.
+  - Gentry sons can take a post through their family’s privilege instead, but rarely rise far without the degree.
+  - Fail often enough and you may be granted a facilitated degree in old age.
+  - Women cannot sit the examinations. The Yuan abolish them from 1276 until 1315.
+- **The Imperial Army,** from tattooed soldier to general. Eleven wars are played as cards, among them Yancheng with Yue Fei, the paddle-wheel ships at Caishi, Diaoyu, Xiangyang and Dingjiazhou.
+- **The monasteries.** Buy an ordination certificate from the government and become a novice, a monk or nun, an abbot or abbess, and in the end head one of the Five Mountains. Daoists enter a Daoist temple instead.
+- **History in 37 dated events,** among them:
+  - The Flower and Rock Network, Fang La and Song Jiang’s outlaws.
+  - The Jingkang disaster of 1127: Kaifeng falls, and your family flees south to Hangzhou.
+  - Li Qingzhao, Yue Fei’s death and his rehabilitation, and paper money and its inflation.
+  - Lin’an surrenders to Bayan, the end at Yamen, Marco Polo, and the Ming.
+- **Thirteen trades,** from silk weaving, celadon and woodblock printing to teahouses, storytelling, the tea trade and the salt vouchers. Rice land is counted in mu.
+- **Also in the city:** the Lantern Festival, the pleasure quarters, cuju football, cricket fights, poetry gatherings, and West Lake.
+- **Also new:** nine achievements (one hidden), and Song conversation lines.
+
 ## 0.29.0 — 2026-12-08 — Vijayanagara
 - **A new era: Vijayanagara from 1509** (src/content/vijayanagara.ts, src/engine/vijayanagara/, src/ui/screens/vijayanagara.ts; “Vijayanagara — 1509” on the title screen). Live a year at a time in the City of Victory, from Krishnadevaraya’s coronation through Talikota and the move to Penukonda. Money is counted in gold varahas (pagodas) and fanams, about ten fanams to the varaha.
 - **Five kinds of family and three faiths.**

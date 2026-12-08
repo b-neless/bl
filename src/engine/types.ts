@@ -462,6 +462,7 @@ export interface GameState {
   abb?: import('./abbasid/atypes.js').AbbState;
   mali?: import('./mali/mtypes.js').MaliState;
   vij?: import('./vijayanagara/vtypes.js').VijState;
+  song?: import('./song/stypes.js').SongState;
   /** each person's phone, by person id (messages, feed, channel, dating) */
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
@@ -481,7 +482,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus' | 'ghazwa' | 'majlis' | 'kele' | 'audience' | 'yuddha' | 'sabha';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus' | 'ghazwa' | 'majlis' | 'kele' | 'audience' | 'yuddha' | 'sabha' | 'zhanyi' | 'keju';
   /** job track id, or the sport */
   track: string;
   decks: string[];

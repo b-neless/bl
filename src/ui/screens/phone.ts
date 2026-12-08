@@ -33,7 +33,7 @@ export function occupationOf(p: Person): string {
   if (s.era === 'roman') return p.trade ?? (age < 16 ? 'Child' : 'Citizen');
   if (s.era === 'viking') return p.trade ?? (age < 16 ? 'Child' : 'Farmer');
   if (s.era === 'greek') return p.trade ?? (age < 14 ? 'Child' : 'Citizen');
-  if (s.era === 'byzantine' || s.era === 'abbasid' || s.era === 'mali' || s.era === 'vijayanagara') return p.trade ?? (age < 14 ? 'Child' : 'Citizen');
+  if (s.era === 'byzantine' || s.era === 'abbasid' || s.era === 'mali' || s.era === 'vijayanagara' || s.era === 'song') return p.trade ?? (age < 14 ? 'Child' : 'Citizen');
   if (p.home.kind === 'prison') return 'Inmate';
   if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   const j = jobTitle(p);
@@ -50,7 +50,7 @@ export function charRow(): HTMLElement {
   return h('div', { class: 'ph-who' },
     h('button', { class: 'ph-face', 'aria-label': 'Open character sheet', onclick: () => go('character'), html: avatarSvg(p, age, { size: 64, dead: !p.alive, expr: exprFor(p.stats.happiness, !p.alive) }) }),
     h('div', { class: 'ph-who-t' }, h('b', null, fullName(p)), h('small', null, `💼 ${occupationOf(p)} · ${age} ${age === 1 ? 'year' : 'years'} old`)),
-    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : s.era === 'roman' ? 'Strongbox' : s.era === 'viking' ? 'Silver' : s.era === 'greek' ? 'Drachmas' : s.era === 'byzantine' ? 'Solidi' : s.era === 'abbasid' ? 'Dirhams' : s.era === 'mali' ? 'Gold & cowries' : s.era === 'vijayanagara' ? 'Varahas' : 'Bank Balance')));
+    h('div', { class: 'ph-bal in' }, h('strong', null, money(s, p.cash)), h('small', null, s.era === 'medieval' ? 'Purse' : s.era === 'roman' ? 'Strongbox' : s.era === 'viking' ? 'Silver' : s.era === 'greek' ? 'Drachmas' : s.era === 'byzantine' ? 'Solidi' : s.era === 'abbasid' ? 'Dirhams' : s.era === 'mali' ? 'Gold & cowries' : s.era === 'vijayanagara' ? 'Varahas' : s.era === 'song' ? 'Strings of cash' : 'Bank Balance')));
 }
 
 export function statCard(rows: [string, string, number][]): HTMLElement {
@@ -86,6 +86,15 @@ export function phoneLife(): HTMLElement {
   const s = S(); const p = P();
   const n = ACHIEVEMENTS.length;
   const got = Object.keys(s.achievements).length;
+  if (s.era === 'song') return h('div', { class: 'screen ph-home' },
+    h('div', { class: 'ph-top' }, charRow(),
+      statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),
+    lifeLog(),
+    h('div', { class: 'ph-list' },
+      cardRow('🏮', 'The Capital', 'Work, the examinations, serving the state, war and the city', () => go('song')),
+      cardRow('❤️', 'People', 'Family, friends and a patron at court', () => go('people')),
+      cardRow('🏆', 'Achievements', `${got} of ${n} earned`, () => go('achievements')),
+      cardRow('⏳', 'Time Machine', 'Rewind to any year', () => go('time'))));
   if (s.era === 'vijayanagara') return h('div', { class: 'screen ph-home' },
     h('div', { class: 'ph-top' }, charRow(),
       statCard([['happiness', 'Happiness', p.stats.happiness], ['health', 'Health', p.stats.health], ['smarts', 'Smarts', p.stats.smarts], ['looks', 'Looks', p.stats.looks]])),

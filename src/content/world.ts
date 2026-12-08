@@ -81,6 +81,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'rome54', name: 'Roman Empire', demonym: 'Roman', currency: 'HS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'roman', cities: ['Rome', 'Ostia', 'Puteoli', 'Capua'] },
   { id: 'athens480', name: 'Athens', demonym: 'Athenian', currency: 'DRACHMA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'athenian', cities: ['Acharnae', 'Marathon', 'Eleusis', 'Piraeus', 'Kerameikos', 'Kollytos', 'Melite', 'Sounion', 'Alopeke', 'Kydathenaion', 'Cholargos', 'Thorikos'] },
   { id: 'hampi1509', name: 'Vijayanagara', demonym: 'Vijayanagaran', currency: 'VARAHA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'vijaya', cities: ['the Krishna bazaar', 'the Hampi bazaar', 'the royal centre', 'Kamalapura', 'Anegondi across the river', 'Hospet', 'the Muslim quarter', 'the Jain temples quarter', 'Penukonda'] },
+  { id: 'kaifeng1100', name: 'Song China', demonym: 'Song', currency: 'CASH', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'song', cities: ['Kaifeng', 'Lin’an', 'the Bian canal by the Rainbow Bridge', 'the Xiangguo temple market', 'outside the Song Gate', 'the shore of West Lake', 'the Imperial Way'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -93,6 +94,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   athens480: { skin: [1, 3], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   hampi1509: { skin: [3, 6], hair: [0, 1], eyes: [0, 4, 4] },
   mali1312: { skin: [5, 7], hair: [0, 0], eyes: [4, 4, 0] },
+  kaifeng1100: { skin: [1, 3], hair: [0, 0], eyes: [4, 4, 0] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -120,6 +122,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Song China: given names of one or two syllables (written after the family name); daughters were often called by their place in the family (Erniang, “second girl”)
+  song: {
+    m: s('Anshi Shi Guang Xiu Fei Yu Jun Hao Wen Zhong Kang Ming Tingjian Zhiyuan Shizhong Boyan Gongyi Zifang Chongwen Yanzhi Kejia Jiuling Mengde Shaoyou Ziyou Qiji Bangyan Xi Lian Hong Jie Tao'),
+    f: s('Qingzhao Shuzhen Yuxiu Lanying Meiniang Xiaoyun Ruyi Hongyu Suzhen Yuehua Liniang Qiaoniang Huiniang Erniang Sanniang Siniang Lianhua Baozhu Yingying Cuiying Xiangyun Wanniang Jinying Fengxian'),
+    last: s('Zhao Wang Li Zhang Liu Chen Yang Huang Zhou Wu Xu Sun Ma Zhu Hu Lin Guo He Gao Luo Zheng Liang Xie Song Tang Han Cao Deng Feng Shen Su Lu Fan Ouyang Sima'),
   },
   // The Mali empire: Mande and Muslim given names; the clan name (jamu) is the surname
   mande: {

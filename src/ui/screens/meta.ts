@@ -11,6 +11,7 @@ import { byzNewLifeDialog } from './byzantine.js';
 import { abbNewLifeDialog } from './abbasid.js';
 import { maliNewLifeDialog } from './mali.js';
 import { vijNewLifeDialog } from './vijayanagara.js';
+import { songNewLifeDialog } from './song.js';
 import { cardRow } from './phone.js';
 import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
@@ -66,6 +67,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           cardRow('🏺', 'Classical Athens', 'Athens, 480 BC — democracy, the phalanx, the theatre and Olympia', () => greekNewLifeDialog()),
           cardRow('☦️', 'Constantinople', 'AD 527 — Justinian, the Hippodrome, Hagia Sophia and the plague', () => byzNewLifeDialog()),
           cardRow('🌙', 'Abbasid Baghdad', 'AD 786 — Harun al-Rashid, the House of Wisdom, paper and poetry', () => abbNewLifeDialog()),
+          cardRow('🏮', 'Song China', 'AD 1100 — Kaifeng, the examinations, paper money, and the fall of the north', () => songNewLifeDialog()),
           cardRow('🌾', 'The Mali empire', '1312 — Mansa Musa, gold and salt, Timbuktu and the Niger', () => maliNewLifeDialog()),
           cardRow('🛕', 'Vijayanagara', '1509 — Krishnadevaraya, the City of Victory, horses, diamonds and poets', () => vijNewLifeDialog()),
           cardRow('🛶', 'Viking Life', 'Norway, AD 860 — raids, feuds and the voyages west', () => norseNewLifeDialog()),
@@ -92,6 +94,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
         btn('Classical Athens — 480 BC', () => greekNewLifeDialog(), { cls: 'big block', icon: svg(I.ballot) }),
         btn('Constantinople — AD 527', () => byzNewLifeDialog(), { cls: 'big block', icon: svg(I.crown) }),
         btn('Abbasid Baghdad — AD 786', () => abbNewLifeDialog(), { cls: 'big block', icon: svg(I.book) }),
+        btn('Song China — AD 1100', () => songNewLifeDialog(), { cls: 'big block', icon: svg(I.book) }),
         btn('The Mali empire — 1312', () => maliNewLifeDialog(), { cls: 'big block', icon: svg(I.coin) }),
         btn('Vijayanagara — 1509', () => vijNewLifeDialog(), { cls: 'big block', icon: svg(I.building) }),
         btn('Viking Life — Norway, AD 860', () => norseNewLifeDialog(), { cls: 'big block', icon: svg(I.plane) }),
@@ -110,7 +113,7 @@ export async function loadSlot(slot: string): Promise<void> {
     app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : app.s.era === 'mali' ? 'mali' : app.s.era === 'vijayanagara' ? 'vijaya' : 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : app.s.era === 'mali' ? 'mali' : app.s.era === 'vijayanagara' ? 'vijaya' : app.s.era === 'song' ? 'song' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -225,7 +228,7 @@ export function startGame(s: GameState): void {
   app.slot = newSlot();
   app.saveName = fullName(player(s));
   app.tmKey = '';
-  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : s.era === 'mali' ? 'mali' : s.era === 'vijayanagara' ? 'vijaya' : 'life';
+  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : s.era === 'mali' ? 'mali' : s.era === 'vijayanagara' ? 'vijaya' : s.era === 'song' ? 'song' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();

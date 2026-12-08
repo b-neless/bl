@@ -33,8 +33,9 @@ export function bioAgeOf(s: GameState, p: Person): number {
   return Math.max(0, ageOf(s, p) - (p.bio ?? 0));
 }
 
+/** Chinese names (flag sf) put the family name first. */
 export function fullName(p: Person): string {
-  return `${p.first} ${p.last}`;
+  return p.flags?.sf ? `${p.last} ${p.first}` : `${p.first} ${p.last}`;
 }
 
 export function heShe(p: Person): string {
@@ -311,6 +312,14 @@ export function fmtVaraha(f: number): string {
   const v = Math.floor(a / 10); const fn = a % 10;
   return `${neg}${v.toLocaleString('en-GB')} varaha${v === 1 ? '' : 's'}${v < 20 && fn ? ` ${fn} fn` : ''}`;
 }
+/** Song China’s money: bronze cash, strung a thousand to the string (guan). */
+export function fmtCash(w: number): string {
+  const neg = w < 0 ? '−' : '';
+  const a = Math.abs(Math.round(w));
+  if (a < 1000) return `${neg}${a.toLocaleString('en-GB')} cash`;
+  const v = Math.floor(a / 1000); const rest = Math.floor((a % 1000) / 100) * 100;
+  return `${neg}${v.toLocaleString('en-GB')} string${v === 1 ? '' : 's'}${v < 10 && rest ? ` ${rest} cash` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -320,6 +329,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'DIRHAM') return fmtDirham(cents);
   if (currency === 'COWRIE') return fmtCowrie(cents);
   if (currency === 'VARAHA') return fmtVaraha(cents);
+  if (currency === 'CASH') return fmtCash(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
