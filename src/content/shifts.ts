@@ -2799,6 +2799,132 @@ c('gi_after', 'buddy', 'Your Buddy', 'Your foxhole buddy is from Brooklyn, and h
   safe('Share the last of your cigarettes', 'He would do the same for you.', { karma: 1 }),
 ]);
 
+// ------------------------------------------------------------ Meiji Japan, 1868– (0.39.0)
+c('mj_mill', 'whistle', 'The Whistle', 'Half past four in the morning, and the whistle. Two hundred girls out of the dormitory and down to the reeling room.', [
+  ch('Be first at your basin', 'discipline', 45, 'The overseer marked you down as a model worker.', { valour: 2 }, 'You were late, and lost half a day’s pay.', { cash: -1 }),
+  safe('Go down with the others', 'Another day.', { valour: 1 }),
+]);
+c('mj_mill', 'basin', 'The Basin', 'Your fingers in water near boiling, finding the ends of the threads on the floating cocoons, all day long.', [
+  ch('Keep the thread even, whatever the pain', 'skill', 50, 'An even thread: first grade, for the American market.', { valour: 3 }, 'Your thread broke again and again. Second grade.', { hp: -3 }),
+  safe('Work steadily', 'Ordinary thread.', { valour: 1, hp: -2 }),
+]);
+c('mj_mill', 'overseer', 'The Overseer', 'The overseer is docking pay for “poor thread” from every girl on your row.', [
+  ch('Ask him, politely, to show you the faults', 'confidence', 55, 'He could not, and he let it go — this time.', { valour: 2 }, 'He docked you double for talking back.', { cash: -2 }),
+  safe('Bow and say nothing', 'You will send home less this month.', { cash: -1 }),
+]);
+c('mj_mill', 'faint', 'The Girl Beside You', 'The girl at the next basin is coughing blood into her sleeve and swaying on her feet.', [
+  ch('Cover her basin as well as yours until the break', 'fitness', 50, 'She made it to the break. You did twice the work.', { valour: 2, karma: 3 }, 'You both fell behind, and both were docked.', { cash: -1, karma: 2 }),
+  safe('Call the overseer', 'They sent her home to her village. Everyone knows what the cough means.', {}),
+]);
+c('mj_mill', 'letter', 'The Letter', 'A letter from home: your father needs more money for the land tax, and asks if you can ask the mill for another advance.', [
+  ch('Ask the office for an advance', 'confidence', 50, 'They gave it — against another year’s contract.', { valour: 1, cash: 3 }, 'They refused.', {}),
+  safe('Write back that you are already sending everything', 'Your mother wrote back to say she understood.', {}),
+]);
+c('mj_mill', 'fire', 'Fire in the Dormitory', 'Fire! The dormitory, where the doors are locked at night to stop girls running away.', [
+  ch('Break the window shutters and get the girls out', 'fitness', 55, 'Every girl on your floor got out.', { valour: 4, karma: 3 }, 'You got out, burned.', { hp: -12 }),
+  safe('Get yourself out', 'You got out.', { hp: -3 }),
+]);
+c('mj_rick', 'foreigner', 'The Foreigner', 'A tall foreigner with a guidebook wants to go to Asakusa, and is waving a silver coin.', [
+  ch('Take the long way, past the sights, and tell him about them', 'confidence', 45, 'He gave you double, and wrote your name in his notebook.', { valour: 3, cash: 1 }, 'He thought you were cheating him.', {}),
+  safe('Run him straight there', 'A fair fare.', { valour: 1 }),
+]);
+c('mj_rick', 'hill', 'Kudanzaka', 'A fat merchant wants to go up Kudan hill, and will not get out and walk.', [
+  ch('Run it all the way up', 'fitness', 55, 'To the top without stopping. The merchant tipped you.', { valour: 3 }, 'Your legs gave out halfway.', { hp: -4 }),
+  safe('Hire a boy to push from behind', 'You paid the boy from the fare.', { valour: 1 }),
+]);
+c('mj_rick', 'rain', 'The Downpour', 'Rain like a waterfall, and everybody in the city wants a rickshaw.', [
+  ch('Raise your price and keep running', 'fitness', 45, 'The best day of the month.', { valour: 3, cash: 1 }, 'You slipped in the mud and broke a shaft.', { hp: -3, cash: -1 }),
+  safe('Shelter under the eaves', 'The rain stopped at dusk.', {}),
+]);
+c('mj_rick', 'geisha', 'The Geisha', 'A geisha must be at a teahouse in Shimbashi before the gentlemen arrive, and she is late.', [
+  ch('Run as you have never run', 'fitness', 50, 'She arrived as the first guest stepped in. She will ask for you again.', { valour: 3 }, 'She was late. She did not ask for you again.', {}),
+  safe('Run at your usual pace', 'She was a little late.', { valour: 1 }),
+]);
+c('mj_rick', 'drunk', 'The Drunk', 'A drunk ex-samurai at the end of the ride says he does not pay coolies.', [
+  ch('Stand your ground and call for a policeman', 'confidence', 55, 'The policeman made him pay, and then some.', { valour: 2 }, 'He swung at you.', { hp: -5 }),
+  safe('Let it go', 'One fare lost.', {}),
+]);
+c('mj_rick', 'race', 'The Race', 'Another puller is racing you for a fare at Shimbashi station.', [
+  ch('Sprint for it', 'fitness', 50, 'Yours.', { valour: 2 }, 'He was faster.', {}),
+  safe('Wait for the next train', 'The next train brought three fares.', { valour: 1 }),
+]);
+c('mj_march', 'march', 'The March', 'Thirty kilometres a day in new leather boots that do not fit, when you grew up in straw sandals.', [
+  ch('Keep your place in the column', 'fitness', 50, 'You marched into camp with your section.', { valour: 1 }, 'Your feet bled through the boots.', { hp: -6 }),
+  safe('Change back into sandals when the sergeant is not looking', 'Your feet thanked you.', {}),
+]);
+c('mj_march', 'beriberi', 'The White Rice', 'The army feeds you polished white rice — the first time in your life you have had all you can eat — and men are falling sick with beriberi.', [
+  ch('Eat the barley and beans when you can get them', 'smarts', 50, 'You stayed well when half the company had swollen legs.', { valour: 1 }, 'Beriberi: your legs would not hold you.', { hp: -12 }),
+  safe('Eat the white rice', 'Your legs feel heavy.', { hp: -4 }),
+]);
+c('mj_march', 'cold', 'The Cold', 'A Manchurian winter, thirty below, and summer uniforms because the winter ones have not come.', [
+  ch('Wrap your feet in newspaper and keep moving', 'discipline', 50, 'You kept all your toes.', { valour: 1 }, 'Frostbite.', { hp: -10 }),
+  safe('Huddle by the fire', 'You lived.', { hp: -4 }),
+]);
+c('mj_battle', 'charge', 'Banzai', 'The order is to charge with the bayonet across open ground into the enemy’s rifles.', [
+  ch('Go forward with the first wave', 'confidence', 60, 'You reached their line.', { valour: 3 }, 'You fell in the open.', { hp: -18, slain: 0.07 }),
+  safe('Go forward with the second', 'The first wave took the worst of it.', { valour: 1, hp: -4 }),
+]);
+c('mj_battle', 'shells', 'The Guns', 'Shells bursting overhead, and the trench walls collapsing.', [
+  ch('Dig out the men who were buried', 'fitness', 50, 'You dug out three men alive.', { valour: 3 }, 'A shell burst over you.', { hp: -14, slain: 0.04 }),
+  safe('Keep your head down', 'The barrage passed.', { hp: -3 }),
+]);
+c('mj_battle', 'flag', 'The Regimental Colours', 'The regiment’s colours, given by the Emperor himself, are in danger of being taken.', [
+  ch('Fight your way to the colours', 'confidence', 60, 'The colours were saved.', { valour: 4 }, 'You were cut down.', { hp: -18, slain: 0.07 }),
+  safe('Hold your place in the line', 'Others saved the colours.', { valour: 1 }),
+]);
+const mjnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('mj_named', id, title, text, choices);
+mjnamed('boshin', 'The Northern Campaign', 'North through the mountains against the domains still loyal to the shogun, under the imperial brocade banner.', [
+  ch('Lead the attack up the pass', 'confidence', 55, 'The pass was taken.', { valour: 3 }, 'A ball in the shoulder.', { hp: -14, slain: 0.04 }),
+  safe('Bring up the guns', 'The guns did the work.', { valour: 1 }),
+]);
+mjnamed('aizu', 'Tsuruga Castle', 'The imperial army has the castle surrounded, and is shelling it day and night. Inside, the women of Aizu are fighting beside the men.', [
+  ch('Hold the walls', 'discipline', 60, 'You held for a month. Then the lord surrendered.', { valour: 3 }, 'A shell burst on the wall.', { hp: -18, slain: 0.07 }),
+  safe('Carry the wounded to shelter', 'You saved who you could.', { valour: 1, karma: 2 }),
+]);
+mjnamed('tabaruzaka', 'Tabaruzaka', 'Seventeen days of rain and swordsmen in the hills. Satsuma’s samurai are cutting down the conscripts at close quarters.', [
+  ch('Hold your rifle steady as they come', 'discipline', 60, 'Farmers’ sons with rifles stopped the samurai. Nobody will laugh at the conscript army again.', { valour: 3 }, 'A sword stroke.', { hp: -16, slain: 0.06 }),
+  safe('Volunteer for the police sword unit', 'The ex-samurai of the police fought the Satsuma men sword to sword.', { valour: 2, hp: -6 }),
+]);
+mjnamed('shiroyama', 'Shiroyama', 'The last few hundred, on the hill above Kagoshima, surrounded by thirty thousand. At dawn, Saigō leads them down the hill.', [
+  ch('Go down the hill with Saigō', 'confidence', 70, 'You lived. How, you will never know.', { valour: 4 }, 'You fell on the hillside.', { hp: -22, slain: 0.2 }),
+  safe('Stay with the wounded and surrender', 'You were taken prisoner.', { valour: 0 }),
+]);
+mjnamed('pyongyang', 'Pyongyang', 'The Chinese army is behind the walls of Pyongyang. The attack goes in at dawn from three sides.', [
+  ch('Go over the wall at the Peony Peak', 'fitness', 55, 'The city fell by evening.', { valour: 3 }, 'Hit on the wall.', { hp: -14, slain: 0.04 }),
+  safe('Hold the river crossing', 'The Chinese retreated north in the night.', { valour: 1 }),
+]);
+mjnamed('portarthur', '203 Metre Hill', 'Port Arthur: Russian machine guns behind concrete, and General Nogi sending in attack after attack up the bare hillside.', [
+  ch('Go up the hill', 'confidence', 65, 'In December, you were among the men who took the summit. Below, the Russian fleet lay in range of the guns.', { valour: 4 }, 'The machine guns.', { hp: -22, slain: 0.12 }),
+  safe('Dig saps towards the forts', 'Months of digging under fire.', { valour: 2, hp: -6 }),
+]);
+mjnamed('mukden', 'Mukden', 'The greatest battle the world has seen: half a million men, a hundred miles of front, three weeks in the frozen fields.', [
+  ch('Push through the Russian line', 'fitness', 60, 'The Russians fell back. Mukden is taken.', { valour: 3 }, 'Hit in the frozen kaoliang.', { hp: -18, slain: 0.06 }),
+  safe('Hold the line', 'You held.', { valour: 1, hp: -6 }),
+]);
+mjnamed('tsingtao', 'Tsingtao', 'The German fortress on the China coast, besieged with British allies and the new aeroplanes overhead.', [
+  ch('Storm the redoubt', 'confidence', 55, 'The Germans surrendered the next day.', { valour: 3 }, 'Wounded at the wire.', { hp: -12, slain: 0.03 }),
+  safe('Dig the siege trenches', 'The guns did the rest.', { valour: 1 }),
+]);
+mjnamed('siberia', 'Siberia', 'Guarding a railway in Siberia against Red partisans, in a war nobody at home can explain.', [
+  ch('Hold the blockhouse through the winter', 'discipline', 55, 'You held, and came home.', { valour: 2 }, 'Partisans attacked in the night.', { hp: -14, slain: 0.04 }),
+  safe('Keep to the train', 'You came home.', { hp: -4 }),
+]);
+mjnamed('alt', 'Battle', 'A battle, far from home.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your position', 'The day was won.', { valour: 1 }),
+]);
+c('mj_after', 'letter', 'The Letter Home', 'A brush, a sheet of paper and a quiet hour.', [
+  safe('Write the truth', 'Your mother kept it in the family altar.', { karma: 1 }),
+  safe('Write that the army feeds you well', 'It does, at least.', {}),
+]);
+c('mj_after', 'lantern', 'The Victory Parade', 'Lanterns and flags in every street at home, and banzai for the soldiers.', [
+  safe('March in the parade', 'The whole town cheered.', { hap: 4 }),
+  safe('Visit the families of the dead', 'They thanked you, and asked how he died.', { karma: 2 }),
+]);
+c('mj_after', 'shrine', 'The Shrine at Kudan', 'The names of the dead are enshrined at the Shōkonsha in Kudan.', [
+  safe('Pray for your friends', 'You stood a long time before the shrine.', { karma: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2838,6 +2964,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  mj_mill: '🧵', mj_rick: '🏃', mj_march: '🥾', mj_battle: '🎌', mj_named: '⚔️', mj_after: '🏮',
   cg_run: '🚚', cg_gig: '🎺', gi_march: '🥾', gi_battle: '🪖', gi_named: '⚔️', gi_after: '✉️',
   fw_trail: '🐂', fw_claim: '⛏️', fw_march: '🥾', fw_battle: '🎖️', fw_named: '⚔️', fw_after: '✉️',
   vc_march: '🚢', vc_battle: '🎖️', vc_named: '⚔️', vc_after: '✉️', lo_beat: '🔦',

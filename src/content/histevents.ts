@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'roman' | 'viking';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'roman', 'viking'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'roman' | 'viking';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'meiji', 'roman', 'viking'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, roman: 2800, viking: 300 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, meiji: 2800, roman: 2800, viking: 300 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi, meiji: c.s.meiji } as Record<string, { standing: number } | undefined>)[c.s.era];
 /** standing among one’s peers: dignitas in Rome, honour among the Norse */
 const stand = (c: EvCtx, d: number) => {
   const [o, k] = c.s.era === 'roman' ? [c.s.rome as unknown as Record<string, number> | undefined, 'dignitas'] : c.s.era === 'viking' ? [c.s.norse as unknown as Record<string, number> | undefined, 'honour'] : [ES(c) as unknown as Record<string, number> | undefined, 'standing'];
@@ -47,6 +47,7 @@ function faith(c: EvCtx): string {
     case 'aztec': return c.s.year >= 1522 ? 'christian' : 'mexica';
     case 'inca': return c.s.year >= 1534 ? 'christian' : 'andean';
     case 'victorian': return c.s.vic?.faith === 'jewish' ? 'jewish' : 'christian';
+    case 'meiji': return c.s.meiji?.faith === 'christian' ? 'christian' : 'buddhist';
     case 'chicago': return c.s.chi?.origin === 'jewish' ? 'jewish' : c.s.chi?.origin === 'black' ? 'baptist' : c.s.chi?.origin === 'american' ? 'protestant' : 'catholic';
     case 'frontier': return c.s.west?.origin === 'chinese' ? 'chinese' : c.s.west?.origin === 'irish' || c.s.west?.origin === 'californio' ? 'catholic' : 'protestant';
     case 'roman': return 'roman';
@@ -59,6 +60,7 @@ function god(c: EvCtx): string {
   const f = faith(c);
   if (era(c) === 'greek') return 'the gods';
   if (era(c) === 'victorian') return 'God';
+  if (era(c) === 'meiji') return f === 'christian' ? 'God and the Virgin' : 'the kami and the Buddha';
   if (era(c) === 'chicago') return f === 'jewish' ? 'God' : f === 'catholic' ? 'God and the saints' : 'the Lord';
   if (era(c) === 'frontier') return f === 'chinese' ? 'Guan Di and the ancestors' : f === 'catholic' ? 'God and the saints' : 'the Lord';
   if (era(c) === 'roman') return 'Jupiter and the gods of the household';
@@ -88,6 +90,7 @@ function festival(c: EvCtx): string {
     case 'victorian': return f === 'jewish' ? 'Passover: the house turned upside down for leaven, and the whole family at the Seder' : 'Christmas: a goose from the goose club, a pudding boiled in a cloth, and a tree in the window like the Queen’s';
     case 'inca': return c.s.year >= 1534 ? 'Corpus Christi in Cusco: the saints of every parish carried through the square, and the old dances in front of them' : 'Inti Raymi, the feast of the sun at midwinter: the Sapa Inca in the square at dawn, and chicha for everyone';
     case 'aztec': return c.s.year >= 1522 ? 'Corpus Christi: the streets strewn with flowers, and dancers in feathers from every barrio in front of the procession' : 'Panquetzaliztli, the raising of the banners: paper flags on every house and fruit tree, and the whole city at the Great Temple';
+    case 'meiji': return f === 'christian' && c.s.year >= 1873 ? 'Christmas, kept openly at last, in the new church' : 'The New Year: pine and bamboo at the gate, mochi pounded in the yard, and the first visit of the year to the shrine';
     case 'chicago': return c.s.chi?.origin === 'jewish' ? 'Passover: the Seder at your grandmother’s table, and the youngest asking the Four Questions' : c.s.chi?.origin === 'polish' ? 'Wigilia, Christmas Eve: an empty place set at the table for the stranger, the wafer shared, and midnight mass at St. Joseph’s' : c.s.chi?.origin === 'italian' ? 'The feast of Our Lady of Mount Carmel: the statue carried through the streets with dollar bills pinned to her robe, and a brass band behind her' : c.s.chi?.origin === 'black' ? 'The Bud Billiken parade down South Parkway: marching bands, drill teams and every child on the South Side' : c.s.chi?.origin === 'irish' ? 'St. Patrick’s Day: the parade down State Street, and the whole of Bridgeport in green' : 'The Fourth of July: fireworks over the lake and a picnic in Lincoln Park';
     case 'frontier': return f === 'chinese' ? 'The New Year: firecrackers in Chinatown, a lion dance down the street, and red envelopes for the children' : 'The Fourth of July: a parade down Main Street, a speech from the courthouse steps, a picnic, and fireworks after dark';
     case 'edo': return 'O-bon: lanterns lit to guide the ancestors home, and the whole ward dancing in the street';
@@ -102,6 +105,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   roman: { place: 'the insula', healer: 'a Greek doctor', diviner: 'an astrologer from the East', lender: 'a moneylender in the Forum', judge: 'the praetor’s court', grain: 'Bread', fire: 'Fire! The insula across the street is burning, and the vigiles are still three streets away with their buckets and blankets.', quarrel: 'Your neighbour on the floor above throws his slops out of the window, and most of them land on your doorstep.' },
   viking: { place: 'the district', healer: 'a wise woman who knows herbs and healing runes', diviner: 'a seeress with her staff', lender: 'a rich farmer', judge: 'the Thing', grain: 'Barley', fire: 'Fire! The roof of the longhouse next door has caught, and the wind is carrying sparks towards yours.', quarrel: 'Your neighbour’s sheep keep getting into your hayfield, and he laughs when you complain.' },
   victorian: { place: 'the street', healer: 'the doctor', diviner: 'a gypsy fortune-teller at the fair', lender: 'the pawnbroker', judge: 'the magistrate', grain: 'Bread', fire: 'Fire! The house two doors down is alight, and the brigade’s engine has not come.', quarrel: 'The family through the wall rows every night, and the man has started on you.' },
+  meiji: { place: 'the neighbourhood', healer: 'a doctor of Chinese medicine — or one of the new Western doctors', diviner: 'a fortune-teller at the shrine gate', lender: 'the pawnbroker', judge: 'the police magistrate', grain: 'Rice', fire: 'Fire! The fire bell is ringing fast, and the wind is carrying sparks over the rooftops towards your house.', quarrel: 'Your neighbour has put up a Western-style fence a foot onto your land.' },
   chicago: { place: 'the block', healer: 'the doctor at the dispensary', diviner: 'a dream book from the drugstore', lender: 'the loan shark on the corner', judge: 'the alderman', grain: 'Bread', fire: 'Fire! The wooden three-flat next door is burning, and the engine company is still coming up Halsted.', quarrel: 'The family downstairs has started keeping chickens in the yard, and they come up the back stairs into your kitchen.' },
   frontier: { place: 'the county', healer: 'the doctor, if he is sober', diviner: 'a travelling phrenologist', lender: 'the bank in town', judge: 'the justice of the peace', grain: 'Flour', fire: 'Fire! A lamp has gone over in the livery stable, and the whole wooden street is going up.', quarrel: 'Your neighbour’s fence has moved twenty feet onto your land, and his cattle are in your corn.' },
   inca: { place: 'the ayllu', healer: 'a healer who reads coca leaves', diviner: 'a diviner who reads coca leaves and the fat of a llama', lender: 'the kuraka', judge: 'the kuraka', grain: 'Maize', fire: 'Fire! The thatch of the kancha next to yours is burning, and the wind is carrying the sparks over the wall.', quarrel: 'Your neighbour’s llamas have broken down the wall of your terrace and eaten the young maize.' },
@@ -396,6 +400,24 @@ const CHI_EVENTS: EventDef[] = [
   ] }),
 ];
 
+// Meiji Japan
+const MJ_EVENTS: EventDef[] = [
+  ev({ id: 'mj_strike', era: ['meiji'], title: 'The Walkout', min: 12, weight: 2, cooldown: 6, when: (c) => (c.s.meiji?.trade?.id === 'silk' || c.s.meiji?.trade?.id === 'cotton') && (c.s.meiji?.history === 'alternate' || c.s.year >= 1886), text: () => 'The mill owners have agreed among themselves on longer hours and lower pay. The girls of your dormitory are whispering about walking out, as the girls did at the Amamiya mill in Kōfu.', choices: [
+    { label: 'Walk out with the others', run: (c) => { c.p.flags.mjStrike = 1; if (c.rng.chance(0.5)) { stand(c, 3); stat(c.p, 'happiness', 4); return 'A hundred girls in the temple yard, and the owners gave way on the hours.'; } stand(c, -2); spend(c, 0.3, 'Wages lost in the strike'); return 'The owners held out, and the ringleaders were sent home. You went back to your basin.'; } },
+    { label: 'Sign the petition, but stay at your basin', run: (c) => { stand(c, 1); return 'The owners read the petition, and changed nothing.'; } },
+    { label: 'Keep your head down', run: () => 'Your father needs every sen.' },
+  ] }),
+  ev({ id: 'mj_gyunabe', era: ['meiji'], title: 'Civilisation and Enlightenment', min: 10, weight: 0.8, cooldown: 6, when: (c) => c.s.meiji?.history === 'alternate' || c.s.year >= 1870, text: () => 'Everyone is talking about the beef-pot houses: “A man who does not eat beef is no man of the new age.” Your grandmother says the house will be polluted.', choices: [
+    { label: (c) => `Try it (${M(c, 0.01)})`, run: (c) => { spend(c, 0.01, 'Beef'); stat(c.p, 'happiness', 3); return 'Tough, sweet with soy and sugar, and very modern. You did not tell your grandmother.'; } },
+    { label: 'Keep to fish and vegetables', run: () => 'Your grandmother approves.' },
+  ] }),
+  ev({ id: 'mj_lantern', era: ['meiji'], title: 'The Lantern Procession', min: 6, weight: 6, cooldown: 4, when: (c) => [1895, 1905].includes(c.s.year), text: () => 'Victory! Tonight there is a lantern procession through the city, and the whole neighbourhood is out with paper lanterns on poles, shouting banzai.', choices: [
+    { label: 'Carry a lantern and shout banzai', run: (c) => { stat(c.p, 'happiness', 4); stand(c, 1); return 'Ten thousand lanterns over the moat, and a crush at the palace gate.'; } },
+    { label: (c) => `Give to the fund for the families of the dead (${M(c, 0.05)})`, lock: afford(0.05), run: (c) => { spend(c, 0.05, 'For the families of the dead'); ext(c.p, 'karma', 2); stand(c, 2); return 'Your name was printed in the newspaper’s list of donors.'; } },
+    { label: 'Stay home', run: () => 'The cheering went on until midnight.' },
+  ] }),
+];
+
 // Rome, Empire and Republic
 const ROME_EVENTS: EventDef[] = [
   ev({ id: 'ro_salutatio', era: ['roman'], title: 'The Morning Call', min: 18, weight: 0.9, cooldown: 4, text: () => 'Before dawn, the clients are gathering at a great man’s door for the morning greeting. He gives a little money to those who come, and remembers those who do not.', choices: [
@@ -429,5 +451,5 @@ const NORSE_EVENTS: EventDef[] = [
   ] }),
 ];
 
-export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...MJ_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
 export const HIST_ERAS: Era[] = HIST;

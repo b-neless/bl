@@ -88,6 +88,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'london1840', name: 'Victorian Britain', demonym: 'British', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'victorian', cities: ['Whitechapel', 'Spitalfields', 'Bermondsey', 'St Giles', 'Stepney', 'Southwark', 'Clerkenwell', 'Lambeth', 'Shoreditch', 'Islington', 'Camden Town', 'Holborn', 'Kennington', 'Bloomsbury', 'Kensington', 'Highbury', 'Mayfair', 'Belgravia', 'the City'] },
   { id: 'west1850', name: 'The United States', demonym: 'American', currency: 'DOLLAR', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'frontier', cities: ['St. Louis', 'California', 'Oregon', 'Colorado', 'Kansas', 'Texas', 'Oklahoma'] },
   { id: 'chicago1920', name: 'The United States', demonym: 'American', currency: 'DOLLAR', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'chicago', cities: ['Bridgeport', 'Back of the Yards', 'Little Italy', 'Bronzeville', 'Maxwell Street', 'Hyde Park', 'the Gold Coast'] },
+  { id: 'tokyo1868', name: 'Japan', demonym: 'Japanese', currency: 'YEN', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'meiji', cities: ['Tokyo', 'Osaka', 'Kagoshima', 'Hagi', 'Aizu-Wakamatsu', 'Suwa', 'Hokkaidō', 'Hawaii', 'California'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -107,6 +108,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   london1840: { skin: [0, 2], hair: [0, 4], eyes: [0, 1, 1, 2, 3, 4] },
   west1850: { skin: [0, 4], hair: [0, 4], eyes: [0, 0, 1, 1, 2, 3, 4, 4] },
   chicago1920: { skin: [0, 2], hair: [0, 4], eyes: [0, 0, 1, 1, 2, 3, 4, 4] },
+  tokyo1868: { skin: [1, 2], hair: [0, 0], eyes: [4, 4, 0] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -134,6 +136,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Meiji Japan (each class has its own names in src/engine/meiji/life.ts)
+  meiji: {
+    m: s('Tarō Jirō Saburō Kumakichi Sakichi Seiichi Heikichi Genzō Tokujirō Kōtarō'),
+    f: s('Hana Kiku Haru Tome Matsu Ume Yoshi Fuku Kane Tsuru'),
+    last: s('Satō Suzuki Takahashi Tanaka Watanabe Itō Yamamoto Nakamura Kobayashi Katō'),
   },
   // Chicago, 1920s–1940s (each origin has its own names in src/engine/chicago/life.ts)
   chicago: {

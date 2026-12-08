@@ -353,6 +353,14 @@ export function fmtDollar(cents: number): string {
   return `${neg ? '−' : ''}${d >= 1000 || r === 0 ? `$${ds}` : `$${ds}.${String(r).padStart(2, '0')}`}`;
 }
 
+/** Meiji yen and sen: ¥3.50, ¥1,200. */
+export function fmtYen(sen: number): string {
+  const neg = sen < 0; const c = Math.abs(Math.round(sen));
+  const y = Math.floor(c / 100), r = c % 100;
+  const ys = y.toLocaleString('en-US');
+  return `${neg ? '−' : ''}${y >= 1000 || r === 0 ? `¥${ys}` : `¥${ys}.${String(r).padStart(2, '0')}`}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -367,6 +375,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'CACAO') return fmtCacao(cents);
   if (currency === 'CLOTH') return fmtCloth(cents);
   if (currency === 'DOLLAR') return fmtDollar(cents);
+  if (currency === 'YEN') return fmtYen(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

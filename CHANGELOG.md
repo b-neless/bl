@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.39.0 — 2026-12-08 — Meiji Japan
+- **A new era: Japan from 1868** (src/content/meiji.ts, src/engine/meiji/, src/ui/screens/meiji.ts; “Meiji Japan — 1868” on the title screen). Live a year at a time from the Boshin War through the end of the samurai, the railways, schools and mills, the constitution and the Diet, the wars with China and Russia, the Taishō boom, the rice riots and the Great Kantō earthquake. Money is yen and sen, and the year is shown in the era calendar too (Meiji 1, Taishō 1). Names are family name first.
+- **Five kinds of family, six homes and two faiths.**
+  - The families are daimyo, samurai, merchants, craftsmen and farmers.
+  - Home is Edo/Tokyo, Osaka, Satsuma, Chōshū, Aizu or a silk village in Shinshū. Satsuma and Chōshū men are favoured in the army and the ministries until 1900; Aizu fights on the losing side in 1868.
+  - A Christian family of Urakami is sent into exile in 1868 and comes home when the ban is lifted in 1873.
+- **The end of the samurai:** the topknot (cut it from 1871), the sword ban, and the stipend turned into bonds in 1876 that pay very little. In 1877, a Satsuma samurai can ride with Saigō to Shiroyama.
+- **The silk mill and the rickshaw, played as cards:** the half-past-four whistle, the boiling basins, the overseer’s fines, the coughing girl at the next basin, the locked dormitory; a foreign tourist, Kudan hill, a geisha who is late, a drunk who will not pay.
+- **War, played as cards:** the northern campaign and Tsuruga Castle (1868), Tabaruzaka and Shiroyama (1877), Pyongyang (1894), 203 Metre Hill and Mukden (1904–05), Tsingtao (1914) and Siberia. Before 1873 only samurai bear arms; from 1873 men are conscripted at twenty, and reservists are recalled in wartime. The Military Academy (from 1875) makes officers.
+- **Careers:** the army (private to general), the ministries (clerk to minister — university men only for the higher posts after 1894), the Diet (from 1890: member, party leader, prime minister), and the great companies (clerk to president).
+- **The vote by the law of each year:** men of 25 paying ¥15 in direct tax from 1890, ¥10 from 1900, ¥3 from 1919, and every man from 1925. Women cannot vote, and before 1922 cannot even attend a political meeting.
+- **Land and the land tax:** rice land pays in cash at the price of rice; in the Matsukata deflation of 1882–85 farmers sell their fields to the moneylenders. Farm daughters go to the silk mills and send their wages home.
+- **Moving on:** Tokyo and Osaka; Hokkaidō (as a soldier-settler, for samurai, from 1875 — on land that was the Ainu’s); three-year contracts on the sugar plantations of Hawaii (1885–1907); California (1890–1907); and picture brides (1908–20).
+- **Learning:** temple schools, then compulsory elementary school from 1872; the University of Tokyo from 1877 (women’s colleges from 1901).
+- **19 kinds of work,** from farmer, carpenter and maid to silk and cotton mills, the coal pits, the police, schoolteaching, the railways, nursing, reporting, Western medicine and engineering.
+- **History in 53 dated events,** including the Byakkotai, the Ainu, Ashio, the Hibiya riots and the murders of Koreans after the 1923 earthquake.
+- **Also new:** ten achievements (one hidden), Meiji conversation lines, the shared life events, and three of Japan’s own: a walkout at the mill, the first beef-pot restaurant, and the lantern processions of 1895 and 1905.
+- **Money** is shown as ¥3.50 or ¥1,200 (`fmtYen` in src/engine/core.ts).
+
 ## 0.38.0 — 2026-12-08 — Chicago, 1920
 - **A new era: Chicago from 1920** (src/content/chicago.ts, src/engine/chicago/, src/ui/screens/chicago.ts; “Chicago — 1920” on the title screen). Live a year at a time from the first night of Prohibition through the beer wars, the Crash, the Depression and the New Deal, the world’s fair, the Second World War and Korea. Money is dollars and cents, and wages and prices follow the times: cut in the Depression, up in the war.
 - **Five kinds of family and six origins.**
