@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.37.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.38.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,18 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.38.0 — Chicago, 1920
+
+A new era: **Chicago from Prohibition to the war**. You can be a working, clerk’s, shopkeeping, professional or Gold Coast family, and old-stock American, Irish, Polish, Italian, Jewish or Black. You can:
+- Play jazz on the South Side and run beer for the Outfit, both played as cards.
+- Walk a beat, or climb the machine from precinct captain to mayor.
+- Buy stocks before 1929, look for work in 1932, and build parks for the WPA.
+- Land at Omaha Beach, and come home to the GI Bill.
+
+Money is counted in dollars and cents.
+
+![Chicago, 1920](docs/screenshots/chicago-1920.png)
 
 ## New in 0.37.0 — The American frontier, 1850
 

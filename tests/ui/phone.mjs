@@ -379,6 +379,40 @@ await step('frontier', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-west-people`);
 });
+// Chicago: the city, a jazz gig, the year turning
+await step('chicago', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Chicago/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('female');
+  await page.locator('.modal select').nth(1).selectOption('worker');
+  await page.locator('.modal select').nth(2).selectOption('black');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.chi.trade = { id: 'musician', skill: 40, since: 1920 }; a.screen = 'chicago'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.chi-hero').count())) throw new Error('no Chicago screen');
+  const hero = await page.locator('.chi-hero').innerText();
+  if (!/1920/.test(hero) || !/Mayor Thompson/.test(hero) || !/Bronzeville/.test(hero)) errors.push('chicago: the screen should show 1920, Mayor Thompson and Bronzeville');
+  await snap(`${k++}-chi-city`);
+  await page.locator('.btn', { hasText: /Play a night on the South Side/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-chi-gig`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the gig never began');
+  const gigs = await page.evaluate(() => window.__bl.s.chi.gigs);
+  if (gigs !== 1) errors.push('chicago: the gig should count, got ' + gigs);
+  await page.locator('.btn', { hasText: /^End 1920/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-chi-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-chi-people`);
+});
 // Cusco: the city, a chasqui run, the year turning
 await step('inca', async () => {
   await closeModals();

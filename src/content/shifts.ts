@@ -2688,6 +2688,117 @@ c('fw_after', 'payday', 'Payday', 'The paymaster has come, four months late.', [
   safe('Spend it at the sutler’s', 'Canned peaches and tobacco.', { cash: 5, hap: 3 }),
 ]);
 
+// ------------------------------------------------------------ Chicago, 1920– (0.38.0)
+c('cg_run', 'load', 'The Brewery in Cicero', 'Midnight at a “closed” brewery. Forty barrels of beer to load onto a truck marked FRESH PRODUCE before the shift change at the police station.', [
+  ch('Load fast and quiet', 'fitness', 45, 'Forty barrels in twenty minutes, and nobody on the street saw a thing.', { valour: 2 }, 'A barrel got away from you and burst all over the alley.', { hp: -3 }),
+  safe('Keep watch at the corner', 'Nobody came.', { valour: 1 }),
+]);
+c('cg_run', 'hijack', 'The North Siders', 'A sedan is pulling alongside on Ogden Avenue. The men in it are not from your outfit, and they are not smiling.', [
+  ch('Floor it through the red light', 'confidence', 55, 'You lost them under the El.', { valour: 3 }, 'They shot out a tyre. You got away on foot, without the beer.', { hp: -10, slain: 0.04 }),
+  safe('Pull over and let them take it', 'They took the truck. The boss will not be pleased.', { valour: 0 }),
+]);
+c('cg_run', 'copper', 'The Copper', 'A patrolman has stepped into the street with his hand up.', [
+  ch('Hand him an envelope and a smile', 'confidence', 45, 'He touched his cap and waved you on.', { valour: 2, cash: -20 }, 'He was honest. You spent the night in the lockup until the lawyer came.', { hp: -2 }),
+  safe('Tell him it is fresh produce', 'He did not believe you, but he let you go.', { valour: 1 }),
+]);
+c('cg_run', 'raid', 'The Raid', 'You are carrying the last barrel into the speakeasy when somebody shouts “Feds!” and the back door bursts open.', [
+  ch('Out through the coal chute', 'fitness', 50, 'Over the back fence and gone.', { valour: 2 }, 'Collared in the alley.', { hp: -4 }),
+  safe('Sit down at a table and order a coffee', 'They looked at you a long time, and moved on.', { valour: 1 }),
+]);
+c('cg_run', 'tail', 'The Tail', 'The same Ford has been three cars behind you since Roosevelt Road.', [
+  ch('Lead him on a tour of the West Side', 'smarts', 50, 'He gave up at the stockyards.', { valour: 2 }, 'He followed you all the way to the drop. The boss had to move the warehouse.', {}),
+  safe('Pull into a diner and wait him out', 'An hour and two pieces of pie later, he was gone.', { valour: 1 }),
+]);
+c('cg_run', 'boss', 'The Boss Wants a Word', 'A back booth in a restaurant on 22nd Street. The boss is cutting his steak and asking about a man in your crew who talks too much.', [
+  ch('Vouch for him', 'confidence', 55, 'The boss nodded. Your man will never know how close it was.', { valour: 3, karma: 2 }, 'The boss did not like your answer.', { valour: 0 }),
+  safe('Say you don’t know anything', 'The boss smiled. That was the right answer, here.', { valour: 1, karma: -2 }),
+]);
+c('cg_gig', 'cutting', 'The Cutting Contest', 'Three in the morning, and a horn player from New York has climbed onto the bandstand to cut every man in Chicago.', [
+  ch('Take him on, chorus for chorus', 'skill', 55, 'Twelve choruses, and on the last one the room was on its feet for you.', { valour: 3 }, 'He cut you. Badly.', { hap: -4 }),
+  safe('Let the older men handle him', 'They handled him.', { valour: 1 }),
+]);
+c('cg_gig', 'record', 'The Record Date', 'A scout from OKeh Records wants the band in a studio on Michigan Avenue. One take, into a horn, no second chances.', [
+  ch('Play it like the club at four in the morning', 'skill', 55, 'The record is in the window of every music store on the Stroll.', { valour: 3, cash: 50 }, 'You split a note on the take. It is on the record for ever.', {}),
+  safe('Play it safe', 'A clean take, and a check for twenty-five dollars.', { valour: 1, cash: 25 }),
+]);
+c('cg_gig', 'raid', 'The Raid', 'The house lights come up in the middle of the set. Prohibition agents in the doorway.', [
+  ch('Keep playing', 'confidence', 50, 'The band played on while the agents emptied the bar. The crowd sang along.', { valour: 2 }, 'They took your horn as evidence.', { cash: -30 }),
+  safe('Pack up and slip out the back', 'Gone before the wagon came.', { valour: 1 }),
+]);
+c('cg_gig', 'crowd', 'The Dance Floor', 'The floor is packed and the dancers want something hotter.', [
+  ch('Kick the tempo up and take a break', 'skill', 45, 'The floor went wild.', { valour: 2 }, 'The rhythm section could not keep up.', {}),
+  safe('Give them the waltz the owner likes', 'The owner was happy. The dancers were not.', { valour: 1 }),
+]);
+c('cg_gig', 'sitin', 'The Visitor', 'A young cornet player just off the train from New Orleans asks if he can sit in for a number.', [
+  ch('Hand him the solo', 'confidence', 40, 'Nobody in the room had ever heard anything like it. You will tell people you were there.', { valour: 3, karma: 2 }, 'He blew you off the stand. You laughed about it later.', {}),
+  safe('Tell him to come back tomorrow', 'He came back tomorrow, and was hired somewhere else.', {}),
+]);
+c('cg_gig', 'owner', 'Payday', 'The club owner says the take was light tonight and he can only pay half.', [
+  ch('Stand up for the band', 'confidence', 55, 'He paid in full.', { valour: 2, cash: 15 }, 'You are not playing that club again.', {}),
+  safe('Take the half', 'Half is better than nothing.', { cash: 5 }),
+]);
+c('gi_march', 'ship', 'The Troopship', 'Two weeks across the Atlantic in a converted liner, fifteen thousand men aboard, watching for U-boats.', [
+  ch('Keep your squad sharp with drills on deck', 'discipline', 45, 'Your squad came ashore ready.', { valour: 1 }, 'Seasick the whole way.', { hp: -4 }),
+  safe('Play cards in the hold', 'You won forty dollars, and lost it again.', {}),
+]);
+c('gi_march', 'rain', 'Foxholes in the Rain', 'Cold rain, a foxhole with a foot of water in it, and trench foot going around the company.', [
+  ch('Change your socks every night, whatever it takes', 'discipline', 50, 'Your feet stayed sound when men were being carried off.', { valour: 1 }, 'Trench foot. You limped for weeks.', { hp: -10 }),
+  safe('Endure it', 'It was miserable.', { hp: -4 }),
+]);
+c('gi_march', 'mail', 'Mail Call', 'Mail call, the first in six weeks.', [
+  safe('Read the letters from home twice', 'Everyone on the block sends their best.', { hap: 4 }),
+  safe('Share your package from home', 'Cookies, crushed to crumbs, and gone in a minute.', { karma: 1 }),
+]);
+c('gi_battle', 'hedgerow', 'The Machine Gun', 'A German machine gun in a stone farmhouse has your platoon pinned in a ditch.', [
+  ch('Crawl up the ditch with grenades', 'fitness', 55, 'The gun went quiet.', { valour: 3 }, 'Hit crawling up the ditch.', { hp: -16, slain: 0.06 }),
+  safe('Call for the mortars', 'The mortars took the farmhouse apart.', { valour: 1 }),
+]);
+c('gi_battle', 'medic', 'Medic!', 'A man in your squad is down in the open, calling out.', [
+  ch('Go out and drag him back', 'confidence', 60, 'You got him back to the aid station alive.', { valour: 4 }, 'You were hit going out.', { hp: -18, slain: 0.06 }),
+  safe('Cover the medic', 'The medic got him.', { valour: 1 }),
+]);
+c('gi_battle', 'shelling', 'The Barrage', 'Artillery coming in, walking towards your line.', [
+  ch('Stay put in your hole', 'discipline', 50, 'The barrage passed over you.', { valour: 2 }, 'A near miss. Your ears rang for a week.', { hp: -10, slain: 0.03 }),
+  safe('Run for the cellar', 'You made the cellar.', { hp: -3 }),
+]);
+const ginamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('gi_named', id, title, text, choices);
+ginamed('northafrica', 'Kasserine Pass', 'Your first battle: green troops, German panzers coming through a pass in the Tunisian mountains.', [
+  ch('Hold your ground as the line breaks', 'discipline', 60, 'You held, and helped stop them at Thala.', { valour: 3 }, 'Overrun in the pass.', { hp: -16, slain: 0.05 }),
+  safe('Fall back with your company', 'A hard lesson. The army learned it.', { valour: 1 }),
+]);
+ginamed('italy', 'Salerno', 'The beaches at Salerno, and German guns on the hills above them.', [
+  ch('Push up off the beach to the high ground', 'fitness', 55, 'You took the ridge by nightfall.', { valour: 3 }, 'Hit on the beach.', { hp: -16, slain: 0.05 }),
+  safe('Dig in behind the dunes', 'The navy’s guns saved the beachhead.', { valour: 1 }),
+]);
+ginamed('normandy', 'Omaha Beach', 'Six-thirty in the morning, June the sixth. The ramp goes down and the water is full of bullets.', [
+  ch('Get off the beach and up the bluff', 'confidence', 65, 'Up through the wire and the minefield to the top of the bluff. By nightfall the beach was held.', { valour: 4 }, 'Hit in the surf.', { hp: -22, slain: 0.1 }),
+  safe('Take cover behind the seawall', 'You lived. Many did not.', { hp: -6, valour: 1 }),
+]);
+ginamed('bulge', 'The Ardennes', 'Snow, fog, and the German army coming out of the forest in the last great attack of the war.', [
+  ch('Hold the crossroads', 'discipline', 60, 'You held until the armour came up.', { valour: 4 }, 'Frostbite, and a bullet.', { hp: -18, slain: 0.06 }),
+  safe('Fall back to the next town', 'You fell back, and held there.', { valour: 1, hp: -6 }),
+]);
+ginamed('korea', 'The Chosin Reservoir', 'Thirty below zero, and the Chinese army in the hills on every side.', [
+  ch('Fight your way out to the sea', 'fitness', 60, 'Seventy-eight miles, and you brought your wounded with you.', { valour: 4 }, 'Frostbite, and worse.', { hp: -20, slain: 0.07 }),
+  safe('Ride out on the trucks', 'You made it to the ships at Hungnam.', { hp: -8, valour: 1 }),
+]);
+ginamed('alt', 'Battle', 'A battle, far from home.', [
+  ch('Lead the attack', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your position', 'The day was won.', { valour: 1 }),
+]);
+c('gi_after', 'letter', 'The Letter Home', 'A V-mail form and a stub of pencil.', [
+  safe('Write the truth', 'The censor blacked out half of it.', { karma: 1 }),
+  safe('Write that everything is fine', 'Your mother read it to the whole block.', {}),
+]);
+c('gi_after', 'leave', 'A Pass', 'Two days’ leave in a town behind the lines.', [
+  safe('Find a hot bath and a real bed', 'The best sleep of your life.', { hp: 6 }),
+  safe('Find a bar and a dance', 'A night to forget the war.', { hap: 4, cash: -10 }),
+]);
+c('gi_after', 'buddy', 'Your Buddy', 'Your foxhole buddy is from Brooklyn, and he will not shut up about the Dodgers.', [
+  safe('Argue the Cubs with him all night', 'You will be friends for life.', { hap: 3 }),
+  safe('Share the last of your cigarettes', 'He would do the same for you.', { karma: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2727,6 +2838,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  cg_run: '🚚', cg_gig: '🎺', gi_march: '🥾', gi_battle: '🪖', gi_named: '⚔️', gi_after: '✉️',
   fw_trail: '🐂', fw_claim: '⛏️', fw_march: '🥾', fw_battle: '🎖️', fw_named: '⚔️', fw_after: '✉️',
   vc_march: '🚢', vc_battle: '🎖️', vc_named: '⚔️', vc_after: '✉️', lo_beat: '🔦',
   ic_march: '🏔️', ic_battle: '🪨', ic_named: '⚔️', ic_after: '🎉', ic_chasqui: '🏃',

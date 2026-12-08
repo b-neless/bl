@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.38.0 — 2026-12-08 — Chicago, 1920
+- **A new era: Chicago from 1920** (src/content/chicago.ts, src/engine/chicago/, src/ui/screens/chicago.ts; “Chicago — 1920” on the title screen). Live a year at a time from the first night of Prohibition through the beer wars, the Crash, the Depression and the New Deal, the world’s fair, the Second World War and Korea. Money is dollars and cents, and wages and prices follow the times: cut in the Depression, up in the war.
+- **Five kinds of family and six origins.**
+  - The families are working, clerks, shopkeepers, professionals and the rich of the Gold Coast.
+  - You can be old-stock American, Irish (Bridgeport), Polish (Back of the Yards), Italian (Little Italy), Jewish (Maxwell Street) or Black (Bronzeville, a family come north from Mississippi in the Great Migration).
+  - The neighbourhoods matter, as they did. Black workers are last hired and first fired in the Depression; only Black men are hired as Pullman porters; restrictive covenants keep Black families to the Black Belt until 1948, and from 1934 the FHA will not insure a mortgage in a neighbourhood its maps shade red.
+- **Jazz, played as cards:** cutting contests, a record date, a raid in the middle of the set, a young cornet player off the train from New Orleans, and a club owner who wants to pay half.
+- **The Outfit, played as cards:** beer runs from Cicero during Prohibition — hijackers, a patrolman with his hand out, a federal raid, a tail, and a word with the boss. Rise from lookout to boss. The heat builds; it ends in Joliet, or worse. After Repeal the Outfit moves into gambling and the unions.
+- **The Second World War and Korea, played as cards:** Kasserine Pass, Salerno, Omaha Beach, the Ardennes and the Chosin Reservoir. Men are drafted from 1942 unless they work in a war plant; women can join the Women’s Army Corps but not serve in combat. Veterans come home to the GI Bill.
+- **Money:** buy stocks in the boom and watch them in 1929; banks fail from 1930 to 1932; buy a brick bungalow outright, or from 1934 with an FHA mortgage. When the money runs out the family is evicted, as families were.
+- **The Depression:** layoffs year by year by the real unemployment rate; looking for work at the factory gate; relief; the WPA (1935–42) and, for young men, the CCC (1933–42).
+- **Careers:** the police (patrolman to captain; Chicago had policewomen from 1913, and an envelope from the bootleggers is always on offer), the machine (precinct captain to mayor — no woman sat on the City Council until 1971), the Outfit, and the army.
+- **Nineteen jobs,** from the killing floor at the Union Stock Yards and the open hearth to Marshall Field’s, the Hawthorne Works, a typing pool on LaSalle Street, the bandstand, the newsroom, law and medicine (with a college degree), and from 1942 the war plants.
+- **History in 37 dated events,** from the Black Sox and Louis Armstrong’s arrival to the St. Valentine’s Day Massacre, the Crash, Cermak, Repeal, Dillinger, the Memorial Day Massacre, Pearl Harbor and Emmett Till.
+- **Also new:** ten achievements (one hidden), Chicago conversation lines, the shared life events, and three of the city’s own: the rent party, the Cubs in the World Series, and the policy wheel.
+- **Frontier:** people whose parents the game does not know now look like their origin (no more blond Chinese miners).
+
 ## 0.37.0 — 2026-12-08 — The American frontier
 - **A new era: St. Louis from 1850** (src/content/frontier.ts, src/engine/frontier/, src/ui/screens/frontier.ts; “The American Frontier — 1850” on the title screen). Live a year at a time from the gold rush through the Civil War, the Homestead Act, the railroad from sea to sea, the cattle drives and the land run, to the closing of the frontier and beyond. Money is dollars and cents.
 - **Five kinds of family and five origins.**

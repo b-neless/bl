@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'roman' | 'viking';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'roman', 'viking'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'roman' | 'viking';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'roman', 'viking'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, roman: 2800, viking: 300 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, roman: 2800, viking: 300 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi } as Record<string, { standing: number } | undefined>)[c.s.era];
 /** standing among one’s peers: dignitas in Rome, honour among the Norse */
 const stand = (c: EvCtx, d: number) => {
   const [o, k] = c.s.era === 'roman' ? [c.s.rome as unknown as Record<string, number> | undefined, 'dignitas'] : c.s.era === 'viking' ? [c.s.norse as unknown as Record<string, number> | undefined, 'honour'] : [ES(c) as unknown as Record<string, number> | undefined, 'standing'];
@@ -47,6 +47,7 @@ function faith(c: EvCtx): string {
     case 'aztec': return c.s.year >= 1522 ? 'christian' : 'mexica';
     case 'inca': return c.s.year >= 1534 ? 'christian' : 'andean';
     case 'victorian': return c.s.vic?.faith === 'jewish' ? 'jewish' : 'christian';
+    case 'chicago': return c.s.chi?.origin === 'jewish' ? 'jewish' : c.s.chi?.origin === 'black' ? 'baptist' : c.s.chi?.origin === 'american' ? 'protestant' : 'catholic';
     case 'frontier': return c.s.west?.origin === 'chinese' ? 'chinese' : c.s.west?.origin === 'irish' || c.s.west?.origin === 'californio' ? 'catholic' : 'protestant';
     case 'roman': return 'roman';
     case 'viking': return c.s.norse?.faith ?? 'old';
@@ -58,6 +59,7 @@ function god(c: EvCtx): string {
   const f = faith(c);
   if (era(c) === 'greek') return 'the gods';
   if (era(c) === 'victorian') return 'God';
+  if (era(c) === 'chicago') return f === 'jewish' ? 'God' : f === 'catholic' ? 'God and the saints' : 'the Lord';
   if (era(c) === 'frontier') return f === 'chinese' ? 'Guan Di and the ancestors' : f === 'catholic' ? 'God and the saints' : 'the Lord';
   if (era(c) === 'roman') return 'Jupiter and the gods of the household';
   if (era(c) === 'viking') return f === 'christian' ? 'the White Christ' : f === 'primsigned' ? 'Thor — and the White Christ, to be safe' : 'Odin and Thor';
@@ -86,6 +88,7 @@ function festival(c: EvCtx): string {
     case 'victorian': return f === 'jewish' ? 'Passover: the house turned upside down for leaven, and the whole family at the Seder' : 'Christmas: a goose from the goose club, a pudding boiled in a cloth, and a tree in the window like the Queen’s';
     case 'inca': return c.s.year >= 1534 ? 'Corpus Christi in Cusco: the saints of every parish carried through the square, and the old dances in front of them' : 'Inti Raymi, the feast of the sun at midwinter: the Sapa Inca in the square at dawn, and chicha for everyone';
     case 'aztec': return c.s.year >= 1522 ? 'Corpus Christi: the streets strewn with flowers, and dancers in feathers from every barrio in front of the procession' : 'Panquetzaliztli, the raising of the banners: paper flags on every house and fruit tree, and the whole city at the Great Temple';
+    case 'chicago': return c.s.chi?.origin === 'jewish' ? 'Passover: the Seder at your grandmother’s table, and the youngest asking the Four Questions' : c.s.chi?.origin === 'polish' ? 'Wigilia, Christmas Eve: an empty place set at the table for the stranger, the wafer shared, and midnight mass at St. Joseph’s' : c.s.chi?.origin === 'italian' ? 'The feast of Our Lady of Mount Carmel: the statue carried through the streets with dollar bills pinned to her robe, and a brass band behind her' : c.s.chi?.origin === 'black' ? 'The Bud Billiken parade down South Parkway: marching bands, drill teams and every child on the South Side' : c.s.chi?.origin === 'irish' ? 'St. Patrick’s Day: the parade down State Street, and the whole of Bridgeport in green' : 'The Fourth of July: fireworks over the lake and a picnic in Lincoln Park';
     case 'frontier': return f === 'chinese' ? 'The New Year: firecrackers in Chinatown, a lion dance down the street, and red envelopes for the children' : 'The Fourth of July: a parade down Main Street, a speech from the courthouse steps, a picnic, and fireworks after dark';
     case 'edo': return 'O-bon: lanterns lit to guide the ancestors home, and the whole ward dancing in the street';
   }
@@ -99,6 +102,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   roman: { place: 'the insula', healer: 'a Greek doctor', diviner: 'an astrologer from the East', lender: 'a moneylender in the Forum', judge: 'the praetor’s court', grain: 'Bread', fire: 'Fire! The insula across the street is burning, and the vigiles are still three streets away with their buckets and blankets.', quarrel: 'Your neighbour on the floor above throws his slops out of the window, and most of them land on your doorstep.' },
   viking: { place: 'the district', healer: 'a wise woman who knows herbs and healing runes', diviner: 'a seeress with her staff', lender: 'a rich farmer', judge: 'the Thing', grain: 'Barley', fire: 'Fire! The roof of the longhouse next door has caught, and the wind is carrying sparks towards yours.', quarrel: 'Your neighbour’s sheep keep getting into your hayfield, and he laughs when you complain.' },
   victorian: { place: 'the street', healer: 'the doctor', diviner: 'a gypsy fortune-teller at the fair', lender: 'the pawnbroker', judge: 'the magistrate', grain: 'Bread', fire: 'Fire! The house two doors down is alight, and the brigade’s engine has not come.', quarrel: 'The family through the wall rows every night, and the man has started on you.' },
+  chicago: { place: 'the block', healer: 'the doctor at the dispensary', diviner: 'a dream book from the drugstore', lender: 'the loan shark on the corner', judge: 'the alderman', grain: 'Bread', fire: 'Fire! The wooden three-flat next door is burning, and the engine company is still coming up Halsted.', quarrel: 'The family downstairs has started keeping chickens in the yard, and they come up the back stairs into your kitchen.' },
   frontier: { place: 'the county', healer: 'the doctor, if he is sober', diviner: 'a travelling phrenologist', lender: 'the bank in town', judge: 'the justice of the peace', grain: 'Flour', fire: 'Fire! A lamp has gone over in the livery stable, and the whole wooden street is going up.', quarrel: 'Your neighbour’s fence has moved twenty feet onto your land, and his cattle are in your corn.' },
   inca: { place: 'the ayllu', healer: 'a healer who reads coca leaves', diviner: 'a diviner who reads coca leaves and the fat of a llama', lender: 'the kuraka', judge: 'the kuraka', grain: 'Maize', fire: 'Fire! The thatch of the kancha next to yours is burning, and the wind is carrying the sparks over the wall.', quarrel: 'Your neighbour’s llamas have broken down the wall of your terrace and eaten the young maize.' },
   aztec: { place: 'the calpulli', healer: 'a ticitl, a healer with herbs and steam', diviner: 'a reader of the day-signs', lender: 'a pochteca trader', judge: 'the calpulli elders', grain: 'Maize', fire: 'Fire! The thatch on the houses next to yours has caught, and the wind off the lake is driving the sparks.', quarrel: 'Your neighbour has moved the willow stakes at the edge of his chinampa into the canal you share.' },
@@ -375,6 +379,23 @@ const WEST_EVENTS: EventDef[] = [
   ] }),
 ];
 
+// Chicago
+const CHI_EVENTS: EventDef[] = [
+  ev({ id: 'cg_rentparty', era: ['chicago'], title: 'The Rent Party', min: 14, weight: 0.9, cooldown: 4, text: () => 'The family upstairs is short on the rent, so tonight there is a party: a quarter at the door, a piano player, fried chicken and a pot of greens, and the whole building dancing.', choices: [
+    { label: (c) => `Pay your quarter and dance (${money(c.s, 25)})`, run: (c) => { if (c.p.cash >= 25) pay(c.s, c.p, -25, 'Living', 'A rent party'); stat(c.p, 'happiness', 5); stand(c, 1); return 'The piano player went till dawn, and the rent got paid.'; } },
+    { label: (c) => `Slip them something extra (${M(c, 0.05)})`, lock: afford(0.05), run: (c) => { spend(c, 0.05, 'Help with the rent'); ext(c.p, 'karma', 2); stand(c, 2); return 'They will not forget it.'; } },
+    { label: 'Stay in and try to sleep', run: () => 'The floor shook until five in the morning.' },
+  ] }),
+  ev({ id: 'cg_worldseries', era: ['chicago'], title: 'The World Series', min: 6, weight: 6, cooldown: 3, when: (c) => [1929, 1932, 1935, 1938, 1945].includes(c.s.year), text: () => 'The Cubs are in the World Series! The whole block is gathered around the radio in the barbershop.', choices: [
+    { label: (c) => `Bet ${M(c, 0.02)} on the Cubs`, lock: afford(0.02), run: (c) => { if (c.s.chi?.history === 'alternate' && c.rng.chance(0.5)) { gain(c, 0.04, 'Won a bet on the Cubs'); return 'They won! The whole North Side went crazy.'; } spend(c, 0.02, 'Lost a bet on the Cubs'); return 'They lost. Wait till next year.'; } },
+    { label: 'Listen on the radio with everyone', run: (c) => { stat(c.p, 'happiness', 3); return 'They lost, but what a week it was.'; } },
+  ] }),
+  ev({ id: 'cg_policy', era: ['chicago'], title: 'The Policy Wheel', min: 16, weight: 0.8, cooldown: 4, text: () => 'The policy runner is on the block with his slips: a nickel on three numbers, drawn twice a day. The policy kings of Bronzeville are the richest men on the South Side.', choices: [
+    { label: (c) => `Play a nickel on your dream-book numbers (${money(c.s, 5)})`, run: (c) => { if (c.p.cash >= 5) pay(c.s, c.p, -5, 'Living', 'Policy'); if (c.rng.chance(0.03)) { pay(c.s, c.p, 1000, 'Gifts', 'Hit the policy'); stat(c.p, 'happiness', 8); return 'Your numbers came out! Ten dollars, paid in cash on the spot.'; } return 'Not your numbers. Not this time.'; } },
+    { label: 'Keep your nickel', run: () => 'The runner moved on down the block.' },
+  ] }),
+];
+
 // Rome, Empire and Republic
 const ROME_EVENTS: EventDef[] = [
   ev({ id: 'ro_salutatio', era: ['roman'], title: 'The Morning Call', min: 18, weight: 0.9, cooldown: 4, text: () => 'Before dawn, the clients are gathering at a great man’s door for the morning greeting. He gives a little money to those who come, and remembers those who do not.', choices: [
@@ -408,5 +429,5 @@ const NORSE_EVENTS: EventDef[] = [
   ] }),
 ];
 
-export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
 export const HIST_ERAS: Era[] = HIST;

@@ -48,12 +48,18 @@ const GIVEN: Record<WestOrigin, { male: readonly string[]; female: readonly stri
   chinese: { male: ['Ah Sing', 'Ah Lum', 'Kwong', 'Sing', 'Chung', 'Hong', 'Kee', 'Wah', 'Yung', 'Lai'], female: ['Ah Toy', 'Mei', 'Lan', 'Ying', 'Sum', 'Yuet', 'Kam', 'Siu'] },
   californio: { male: ['José', 'Mariano', 'Pío', 'Juan Bautista', 'Andrés', 'Salvador', 'Ignacio', 'Tiburcio', 'Joaquín', 'Antonio'], female: ['María', 'Josefa', 'Encarnación', 'Guadalupe', 'Rosa', 'Concepción', 'Teresa', 'Luisa'] },
 };
+/** How people of each origin looked, for those whose parents the game does not know. */
+const TINT: Record<WestOrigin, { skin: [number, number]; hair: [number, number]; eyes: number[] }> = {
+  american: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 2, 3, 4] }, irish: { skin: [0, 0], hair: [1, 4], eyes: [1, 1, 2, 3] }, german: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 2, 3, 0] },
+  chinese: { skin: [1, 2], hair: [0, 0], eyes: [4, 4, 0] }, californio: { skin: [1, 4], hair: [0, 1], eyes: [0, 4, 4] },
+};
 function birth(s: GameState, o: { birthYear: number; gender?: Gender; parents?: Person[]; region: string; first?: string; last?: string; origin: WestOrigin }): Person {
   const x = makePerson(s, { birthYear: o.birthYear, country: WEST_C, city: o.region, wealthClass: 1, ...(o.parents ? { parents: o.parents } : {}), ...(o.gender ? { gender: o.gender } : {}), ...(o.first ? { first: o.first } : {}) });
   const given = GIVEN[o.origin];
   if (!o.first) { const taken = takenNames(s, o.parents ?? []); const pool = (x.gender === 'male' ? given.male : given.female).filter((n) => !taken.has(n)); x.first = R(s).pick(pool.length ? pool : x.gender === 'male' ? given.male : given.female); }
   x.last = o.last ?? R(s).pick(SURNAMES[o.origin]);
   if (o.origin === 'chinese') x.flags.sf = 1;
+  if (!o.parents?.length) { const t = TINT[o.origin]; const rng = R(s); x.look.skin = rng.int(t.skin[0], t.skin[1]); x.look.hairColor = rng.int(t.hair[0], t.hair[1]); x.look.eyes = rng.pick(t.eyes); }
   if (o.first) x.first = o.first;
   return x;
 }
