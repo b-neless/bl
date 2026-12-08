@@ -286,12 +286,22 @@ export function fmtSolidus(f: number): string {
   if (sol >= 7200) { const lb = sol / 72; return `${neg}${Math.round(lb).toLocaleString('en-GB')} lb of gold`; }
   return `${neg}${sol.toLocaleString('en-GB')} sol${sol < 20 && fo ? ` ${fo} f` : ''}`;
 }
+/** Abbasid money, counted in danaqs: 6 to the silver dirham, about 20 dirhams to the gold dinar. */
+export function fmtDirham(d: number): string {
+  const neg = d < 0 ? '−' : '';
+  const a = Math.abs(Math.round(d));
+  if (a < 6) return `${neg}${a} danaq${a === 1 ? '' : 's'}`;
+  const dh = Math.floor(a / 6); const dq = a % 6;
+  if (dh >= 400) return `${neg}${Math.round(dh / 20).toLocaleString('en-GB')} dinars`;
+  return `${neg}${dh.toLocaleString('en-GB')} dirham${dh === 1 ? '' : 's'}${dh < 50 && dq ? ` ${dq} dq` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
   if (currency === 'HS') return fmtHs(cents);
   if (currency === 'DRACHMA') return fmtDrachma(cents);
   if (currency === 'SOLIDUS') return fmtSolidus(cents);
+  if (currency === 'DIRHAM') return fmtDirham(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

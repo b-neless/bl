@@ -78,6 +78,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'eng1340', name: 'Kingdom of England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'medieval_en', cities: ['Ashby Parva', 'Kingsford', 'Wexcombe', 'Little Holme'] },
   { id: 'rome54', name: 'Roman Empire', demonym: 'Roman', currency: 'HS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'roman', cities: ['Rome', 'Ostia', 'Puteoli', 'Capua'] },
   { id: 'athens480', name: 'Athens', demonym: 'Athenian', currency: 'DRACHMA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'athenian', cities: ['Acharnae', 'Marathon', 'Eleusis', 'Piraeus', 'Kerameikos', 'Kollytos', 'Melite', 'Sounion', 'Alopeke', 'Kydathenaion', 'Cholargos', 'Thorikos'] },
+  { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
   { id: 'norse860', name: 'Norway', demonym: 'Norse', currency: 'SILVER', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'norse', cities: ['Sogn', 'Hordaland', 'Rogaland', 'Trøndelag', 'Vestfold', 'Iceland', 'Greenland'] },
 ];
@@ -98,6 +99,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Ragnar Bjorn Thorstein Olaf Harald Sigurd Erik Leif Gunnar Ketil Hrolf Halfdan Ivar Ulf Thorkel Ingolf Egil Grim Hakon Arne Sven Asbjorn Thorvald Hallbjorn Orm Skeggi Floki Sten Toki Kolbein'),
     f: s('Astrid Gudrun Ingrid Sigrid Thora Helga Ragnhild Freydis Aud Gunnhild Thorgerd Hallgerd Bergthora Ingunn Asa Ylva Signy Thordis Vigdis Ragna Gyda Sæunn Jorunn Ulfhild Alfhild'),
     last: s('Ketilsson Bjornsson Thorsteinsson Olafsson Haraldsson Sigurdsson Eriksson Gunnarsson Hrolfsson Ivarsson Ulfsson Egilsson Grimsson Hakonarson Svensson Asbjornsson Ormsson Kolbeinsson'),
+  },
+  // Abbasid Baghdad: given names, with a nisba for where a family came from or what it did
+  baghdadi: {
+    m: s('Ahmad Muhammad Ali Hasan Husayn Ja’far Abdallah Ibrahim Ishaq Yahya Yusuf Harun Musa Isa Sulayman Khalid Umar Fadl Abbas Tahir Hamid Zayd Salih Yuhanna Hunayn Jibril Thabit Sahl Ya’qub Dawud'),
+    f: s('Fatima Zubayda Aisha Khadija Maryam Ulayya Rabi’a Asma Sakina Zaynab Ruqayya Layla Hind Su’ad Amina Hafsa Buran Shaghab Arib Sara Hanna Rahil Thamal Qabiha'),
+    last: s('al-Baghdadi al-Basri al-Kufi al-Khurasani al-Warraq al-Attar al-Tamimi al-Anbari al-Mawsili al-Harrani al-Farghani al-Wasiti al-Isfahani al-Dimashqi al-Sufi ibn_Yahya ibn_Ishaq ibn_Sahl'),
   },
   // Constantinople, 6th century: Christian and old Roman names; bynames from a place or a trait (John the Cappadocian)
   byzantine: {

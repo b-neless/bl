@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.27.0 — 2026-12-08 — The Abbasid caliphate: Baghdad
+- **A new era: Baghdad from AD 786** (src/content/abbasid.ts, src/engine/abbasid/, src/ui/screens/abbasid.ts; “Abbasid Baghdad — AD 786” on the title screen). Live a year at a time in the City of Peace, from Harun al-Rashid to the Buyids. Money is counted in silver dirhams and danaqs, and fortunes in gold dinars.
+- **Five kinds of family and three faiths.** Families range from porters and water-carriers to the notables of the Sawad. You can be Muslim, Christian or Jewish, and the rules of the time apply plainly:
+  - Christians and Jews pay the jizya and cannot serve in the army or as judges.
+  - They do serve as secretaries, physicians, bankers and translators.
+  - Women can own, inherit, trade and teach hadith, but not hold office.
+- **History as it happened**, in 33 dated events:
+  - **Under Harun and the brothers:** paper comes to Baghdad in 794, the Barmakids fall, and the war between al-Amin and al-Ma’mun brings the siege of 812.
+  - **Learning and its trials:** the House of Wisdom and al-Khwarizmi, then the Mihna and Ibn Hanbal.
+  - **The court moves:** to Samarra, then the 850 decree and the murder of al-Mutawakkil.
+  - **Later events:** the Zanj revolt, the court’s return to Baghdad, al-Hallaj, and the Buyids.
+- **Learning:**
+  - Study in the mosque circles.
+  - Translate Galen, Aristotle and Euclid at the House of Wisdom.
+  - Compose poems and recite at the majlis of a great man, played as cards. A good poem earns a purse and a robe of honour.
+- **The Mihna (833–848).** A jurist must answer whether the Qur’an was created. Saying yes keeps your post. Refusing means prison and the whip, and the honour of the city.
+- **Three careers:**
+  - **The diwans:** from clerk to vizier, and the confiscation that ended most viziers.
+  - **The army:** from Heraclea and Amorium to the Zanj marshes, played as cards.
+  - **The law:** student, jurist, qadi and chief judge.
+- **Everyday life:** fifteen trades (paper-maker, bookseller, astronomer, banker…), farms on the Sawad, voyages to India, the Hajj or your faith’s pilgrimage, the hammam, the Tigris by night, marriage with the dower, and heirs.
+- **Also new:** eight achievements (one hidden), and Baghdad conversation lines.
+
 ## 0.26.0 — 2026-12-08 — Late Antiquity: Constantinople
 - **A new era: Constantinople from AD 527** (src/content/byzantine.ts, src/engine/byzantine/, src/ui/screens/byzantine.ts; “Constantinople — AD 527” on the title screen). Live a year at a time in the New Rome of Justinian and Theodora, through to Heraclius and beyond. Money is counted in copper folles and gold solidi (180 folles to the solidus), and fortunes in pounds of gold.
 - **Five kinds of family:** the city poor on the bread dole, guild artisans, merchants, families of the imperial service, and senators with estates in Thrace.

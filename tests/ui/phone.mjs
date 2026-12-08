@@ -306,6 +306,38 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Abbasid Baghdad: the city, an evening at the majlis, the year turning
+await step('baghdad', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Abbasid Baghdad/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('female');
+  await page.locator('.modal select').nth(1).selectOption('merchant');
+  await page.locator('.modal select').nth(2).selectOption('christian');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.people[a.s.playerId].stats.smarts = 75; a.screen = 'baghdad'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.abb-hero').count())) throw new Error('no Baghdad screen');
+  const hero = await page.locator('.abb-hero').innerText();
+  if (!/AD 786/.test(hero) || !/Harun/.test(hero) || !/Christian/.test(hero)) errors.push('baghdad: the screen should show AD 786, Harun al-Rashid and the family’s faith');
+  await snap(`${k++}-baghdad-city`);
+  await page.locator('.btn', { hasText: /Recite at the majlis/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-baghdad-majlis`); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the majlis never opened');
+  await page.locator('.btn', { hasText: /^End AD 786/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-baghdad-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-baghdad-people`);
+});
 // Constantinople: the City, a chariot race, the year turning
 await step('constantinople', async () => {
   await closeModals();

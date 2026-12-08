@@ -8,6 +8,7 @@ import { romeNewLifeDialog } from './rome.js';
 import { norseNewLifeDialog } from './norse.js';
 import { greekNewLifeDialog } from './greek.js';
 import { byzNewLifeDialog } from './byzantine.js';
+import { abbNewLifeDialog } from './abbasid.js';
 import { cardRow } from './phone.js';
 import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
@@ -62,6 +63,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           cardRow('🏛️', 'Roman Life', 'The Republic from 133 BC, or the Empire from AD 54', () => romeNewLifeDialog()),
           cardRow('🏺', 'Classical Athens', 'Athens, 480 BC — democracy, the phalanx, the theatre and Olympia', () => greekNewLifeDialog()),
           cardRow('☦️', 'Constantinople', 'AD 527 — Justinian, the Hippodrome, Hagia Sophia and the plague', () => byzNewLifeDialog()),
+          cardRow('🌙', 'Abbasid Baghdad', 'AD 786 — Harun al-Rashid, the House of Wisdom, paper and poetry', () => abbNewLifeDialog()),
           cardRow('🛶', 'Viking Life', 'Norway, AD 860 — raids, feuds and the voyages west', () => norseNewLifeDialog()),
           cardRow('💾', 'Saved Lives', saves.length ? `${saves.length} saved` : 'No saved lives yet', () => savesDialog(saves), undefined, saves.length ? undefined : 'No saved lives yet'),
           cardRow('🎯', 'Challenges', `Today: ${day.title}`, () => challengesDialog()),
@@ -85,6 +87,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
         btn('Roman Life — the Republic or the Empire', () => romeNewLifeDialog(), { cls: 'big block', icon: svg(I.building) }),
         btn('Classical Athens — 480 BC', () => greekNewLifeDialog(), { cls: 'big block', icon: svg(I.ballot) }),
         btn('Constantinople — AD 527', () => byzNewLifeDialog(), { cls: 'big block', icon: svg(I.crown) }),
+        btn('Abbasid Baghdad — AD 786', () => abbNewLifeDialog(), { cls: 'big block', icon: svg(I.book) }),
         btn('Viking Life — Norway, AD 860', () => norseNewLifeDialog(), { cls: 'big block', icon: svg(I.plane) }),
         btn('Challenges', () => challengesDialog(), { cls: 'big block', icon: svg(I.target) }),
         h('div', { class: 'row' }, btn('Import save', () => importSave(), { cls: 'ghost small', icon: svg(I.upload) }), h('span', { class: 'spacer' }), btn('Settings', () => settingsDialog(), { cls: 'ghost small', icon: svg(I.gear) })),
@@ -101,7 +104,7 @@ export async function loadSlot(slot: string): Promise<void> {
     app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -216,7 +219,7 @@ export function startGame(s: GameState): void {
   app.slot = newSlot();
   app.saveName = fullName(player(s));
   app.tmKey = '';
-  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : 'life';
+  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();
