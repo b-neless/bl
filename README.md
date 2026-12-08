@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.47.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.48.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.48.0 — New Kingdom Egypt, 1350 BC
+
+A new era: **Thebes from Akhenaten to the end of the New Kingdom**. You can be born a farmer on the god’s land, a tomb-builder of Set Maat, or into a scribe’s, priest’s or noble family. You can:
+- Cut the kings’ tombs in the Valley and carry cargoes on the Nile. Both are played as cards.
+- Rise from scribe to Vizier or from wab priest to High Priest of Amun, and fight at Kadesh and against the sea peoples.
+- Follow the Aten to Akhetaten, join the first strike in history, rob a tomb if you dare, and get ready for eternity.
+
+Money is counted in deben of copper.
+
+![New Kingdom Egypt, 1350 BC](docs/screenshots/egypt-1350bc.png)
 
 ## New in 0.47.0 — Tudor London, 1530
 

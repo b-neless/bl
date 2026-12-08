@@ -98,7 +98,7 @@ export function newMedievalGame(o: MedStart = {}): GameState {
   relate(s, me, father, 'parent', 'child', 70, 80);
   const sibs: Person[] = [];
   if (start !== 'newborn') for (let i = 0; i < rng.int(1, 2); i++) {
-    const sb = makePerson(s, { birthYear: 1340 - rng.int(8, Math.max(9, myAge - 1)), country: C, city: VILLAGE, parents: [mother, father], last: surname, wealthClass: 1 });
+    const sb = makePerson(s, { birthYear: Math.max(mother.birthYear + 15, 1340 - rng.int(8, Math.max(9, myAge - 1))), country: C, city: VILLAGE, parents: [mother, father], last: surname, wealthClass: 1 });
     relate(s, me, sb, 'sibling', 'sibling', 60, 65); relate(s, mother, sb, 'child', 'parent', 80, 75); sibs.push(sb);
   }
   for (const x of [mother, father, ...sibs]) { x.trade = x === mother ? 'Housewife and brewster' : x === father ? 'Husbandman' : 'Child'; x.needs = { food: 80, drink: 80, energy: 90, warmth: 80, clean: 70 }; }

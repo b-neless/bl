@@ -4055,6 +4055,147 @@ c('td_after', 'home', 'Home', 'The road home, and the spire of St Paul’s over 
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ New Kingdom Egypt, 1350 BC– (0.48.0)
+c('eg_tomb', 'corridor', 'The Corridor', 'Cutting the corridor deeper into the hill with copper chisels and stone pounders, by the light of lamps with salt in the oil so they do not smoke.', [
+  ch('Keep the line true', 'discipline', 55, 'The scribe of the tomb measured it and wrote “straight” on his ostracon.', { valour: 3 }, 'The corridor wandered a cubit to the left.', {}),
+  safe('Clear the chips', 'Baskets of limestone chips up the slope all day.', { valour: 1 }),
+]);
+c('eg_tomb', 'crack', 'The Bad Rock', 'The chisel has hit a seam of shale. The ceiling is cracking.', [
+  ch('Shore it and cut round it', 'smarts', 60, 'The draughtsman changed the plan, and the tomb turned a corner.', { valour: 3 }, 'A slab came down beside you.', { hp: -10, slain: 0.02 }),
+  safe('Tell the foreman and wait', 'Two days lost.', {}),
+]);
+c('eg_tomb', 'plaster', 'The Plaster', 'The walls must be plastered before the draughtsmen can outline the Book of Gates.', [
+  ch('Plaster it smooth as linen', 'discipline', 55, 'The draughtsman ran his hand along it and said nothing — the highest praise.', { valour: 3 }, 'It cracked as it dried.', {}),
+  safe('Do it well enough', 'Well enough.', { valour: 1 }),
+]);
+c('eg_tomb', 'scorpion', 'The Scorpion', 'A scorpion in the basket of chips.', [
+  ch('Kill it with the pounder', 'fitness', 55, 'Squashed.', { valour: 1 }, 'It stung you on the hand.', { hp: -8 }),
+  safe('Leave the basket', 'Somebody else will find it.', {}),
+]);
+c('eg_tomb', 'vizier', 'The Vizier’s Inspection', 'The vizier himself has come up to the Valley to see how the king’s tomb is going.', [
+  ch('Show him the finished chamber', 'confidence', 55, 'He praised the gang, and promised extra rations.', { valour: 4, cash: 2 }, 'He found a fault, and the foreman took it out on you.', {}),
+  safe('Keep your head down and work', 'He walked past.', {}),
+]);
+c('eg_tomb', 'absent', 'The Absence Register', 'The scribe of the tomb keeps a register of who is absent and why: “brewing beer”, “stung by a scorpion”, “his wife was bleeding”, “embalming his brother”.', [
+  ch('Ask for a day off to brew beer', 'confidence', 50, 'He wrote it down: “brewing beer”. A day in the shade.', { hap: 4 }, 'He wrote “lazy” instead.', {}),
+  safe('Turn up', 'Another day in the hill.', { valour: 1 }),
+]);
+c('eg_barge', 'sandbank', 'The Sandbank', 'The river is falling, and there is a sandbank where there was water last month.', [
+  ch('Read the water and steer round it', 'smarts', 55, 'Through the channel by a hand’s breadth.', { valour: 3 }, 'Aground, for two days, with the cargo going off.', { cash: -1 }),
+  safe('Unload and drag her over', 'Hard work, but you got through.', { hp: -3 }),
+]);
+c('eg_barge', 'wind', 'The North Wind', 'Going south, the wind is behind you; going north, you row against it. Today it is a gale.', [
+  ch('Put up the sail and run with it', 'confidence', 55, 'Three days’ journey in one.', { valour: 3 }, 'The mast cracked.', { cash: -1, hp: -4 }),
+  safe('Tie up and wait', 'A day lost.', {}),
+]);
+c('eg_barge', 'toll', 'The Toll Station', 'Officials of the fortress at the river bend want a share of the cargo for the king.', [
+  ch('Show them the temple’s decree of exemption', 'smarts', 55, 'They read it, grumbled, and waved you through.', { valour: 3 }, 'They took a jar of oil anyway.', { cash: -1 }),
+  safe('Pay up', 'A jar of oil and a sack of grain.', { cash: -1 }),
+]);
+c('eg_barge', 'hippo', 'The Hippopotamus', 'A hippopotamus surfaces beside the boat, and opens its mouth.', [
+  ch('Beat the water with the poles', 'confidence', 55, 'It sank away.', { valour: 2 }, 'It overturned the stern.', { hp: -10, slain: 0.02 }),
+  safe('Row hard for the bank', 'You got away.', {}),
+]);
+c('eg_barge', 'bargain', 'The Bargain', 'At the market by the quay: your cargo of grain for oil, linen and copper — all valued in deben.', [
+  ch('Haggle', 'smarts', 55, 'A deben of copper more than you hoped.', { valour: 3, cash: 1 }, 'The buyer was sharper than you.', {}),
+  safe('Take the first fair offer', 'Fair enough.', { valour: 1 }),
+]);
+c('eg_barge', 'myrrh', 'The Myrrh Terraces', 'Punt: houses on stilts, and the chief and his wife coming down to the shore to see the ships.', [
+  ch('Trade for living myrrh trees, roots and all', 'smarts', 60, 'Thirty-one trees in baskets, to plant before the temple of Amun.', { valour: 4, cash: 2 }, 'They died on the voyage.', {}),
+  safe('Buy resin and ebony', 'A good cargo.', { valour: 1 }),
+]);
+c('eg_march', 'desert', 'The Desert Road', 'The Ways of Horus across Sinai: wells a day apart, and the sun.', [
+  ch('Keep your men to the water ration', 'discipline', 50, 'Everyone reached Gaza.', { valour: 1 }, 'Men fell out on the road.', {}),
+  safe('Endure', 'You arrived.', { hp: -3 }),
+]);
+c('eg_march', 'bread', 'The Bread', 'The baggage train is behind, and there is no bread.', [
+  ch('Forage in the villages', 'confidence', 50, 'Grain, onions and a goat.', { valour: 1, plunder: 0.5 }, 'The villagers had hidden everything.', {}),
+  safe('Go hungry', 'One hungry night.', { hp: -2 }),
+]);
+c('eg_march', 'fever', 'The Fever', 'Fever in the camp, from the marsh water.', [
+  ch('Drink only from the wells', 'smarts', 55, 'You stayed well.', { valour: 1 }, 'You did not.', { hp: -12, slain: 0.02 }),
+  safe('Endure', 'A week of shivering.', { hp: -5 }),
+]);
+c('eg_battle', 'chariots', 'The Chariots', 'The enemy’s chariots, coming at the gallop.', [
+  ch('Stand with your shield and spear', 'discipline', 60, 'The horses swerved away from the spears.', { valour: 3 }, 'Ridden down.', { hp: -16, slain: 0.05 }),
+  safe('Run for the infantry square', 'You made it.', { valour: 1 }),
+]);
+c('eg_battle', 'arrows', 'The Arrows', 'The archers loose in volleys: composite bows, and the sky goes dark.', [
+  ch('Shoot back from the chariot', 'fitness', 55, 'Their line broke.', { valour: 3 }, 'An arrow in the shoulder.', { hp: -14, slain: 0.04 }),
+  safe('Shelter behind your shield', 'You lived.', { valour: 1 }),
+]);
+c('eg_battle', 'hands', 'The Count of Hands', 'After the battle, the scribes count the enemy dead by their cut-off right hands.', [
+  ch('Bring your hands to the scribe', 'confidence', 50, 'Your name was written in the list, with your count.', { valour: 3, plunder: 1 }, 'Someone claimed yours.', {}),
+  safe('Leave it', 'You were too tired.', {}),
+]);
+const egnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('eg_named', id, title, text, choices);
+egnamed('ikayta', 'Ikayta', 'A rebellion of desert people in the gold lands of Nubia, east of the river.', [
+  ch('Chase them into the hills', 'fitness', 55, 'Rounded up, and marched to Egypt as captives.', { valour: 3, plunder: 1 }, 'An ambush in a wadi.', { hp: -12, slain: 0.03 }),
+  safe('Guard the wells', 'They came to the wells in the end.', { valour: 1 }),
+]);
+egnamed('amurru', 'The Lands of Amurru', 'Horemheb’s army in Syria, testing the Hittites at Kadesh.', [
+  ch('Assault the walls', 'confidence', 60, 'You got in, and got out again with plunder.', { valour: 3, plunder: 1 }, 'Hit on the wall.', { hp: -14, slain: 0.04 }),
+  safe('Hold the camp', 'The army went home without the town.', {}),
+]);
+egnamed('betshean', 'Beth-Shean', 'Seti’s army, divided into three, against the rebel princes of Canaan.', [
+  ch('Storm the town with the division of Amun', 'confidence', 55, 'Beth-Shean is taken in a single day.', { valour: 3, plunder: 1 }, 'Hit at the gate.', { hp: -14, slain: 0.04 }),
+  safe('Hold the road', 'The rebels never reached it.', { valour: 1 }),
+]);
+egnamed('setikadesh', 'Kadesh, under Seti', 'Seti has marched to Kadesh on the Orontes, and taken it.', [
+  ch('Climb the walls', 'fitness', 60, 'Kadesh is Egypt’s — for now.', { valour: 4, plunder: 1 }, 'Thrown from the ladder.', { hp: -14, slain: 0.04 }),
+  safe('Guard the prisoners', 'A long march home with them.', { valour: 1 }),
+]);
+egnamed('kadesh', 'Kadesh', 'Two Bedouin told the king the Hittites were far away. They were behind the city: two thousand five hundred chariots, falling on the division of Ra as it marched.', [
+  ch('Rally round the king', 'confidence', 65, 'The king charged, the Ne’arin came up from the coast, and the Hittites were driven into the river.', { valour: 4 }, 'The chariots went straight through.', { hp: -20, slain: 0.08 }),
+  safe('Run for the camp of Amun', 'You got to the camp. Half the division did not.', { hp: -6 }),
+]);
+egnamed('dapur', 'Dapur', 'A Hittite fortress in the land of Amurru, and the king’s sons at the ladders.', [
+  ch('Up the ladders with the princes', 'fitness', 60, 'Dapur is taken.', { valour: 4, plunder: 1 }, 'Speared at the top.', { hp: -16, slain: 0.05 }),
+  safe('Hold the shields over the sappers', 'The wall came down.', { valour: 1 }),
+]);
+egnamed('irem', 'Irem', 'A rising in Irem, south of the fourth cataract.', [
+  ch('March through the night and surprise them', 'discipline', 55, 'Seven thousand captives and their cattle.', { valour: 3, plunder: 1 }, 'They were waiting.', { hp: -12, slain: 0.03 }),
+  safe('Follow the column', 'Hot, long, and over.', {}),
+]);
+egnamed('perire', 'Perire', 'The Libyans of Meryey, with their wives and children and herds, and the northerners from the sea with them, have invaded the Western Delta.', [
+  ch('Stand with the archers', 'discipline', 60, 'Six hours of shooting, and Meryey fled barefoot, leaving his bow.', { valour: 4, plunder: 1 }, 'Hit in the press.', { hp: -14, slain: 0.04 }),
+  safe('Guard the baggage', 'The plunder came past you: swords, cattle, silver.', { valour: 1 }),
+]);
+egnamed('libya1', 'The Libyan War', 'The Libyans again, in the Western Delta, to settle by force.', [
+  ch('Charge with the chariots', 'confidence', 55, 'They broke.', { valour: 3, plunder: 1 }, 'Your horse went down.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { valour: 1 }),
+]);
+egnamed('djahy', 'Djahy', 'The land army of the sea peoples, coming down the coast of Canaan in ox-carts, with their families.', [
+  ch('Hold the frontier', 'discipline', 60, 'The carts and the warriors in horned helmets broke on the Egyptian line.', { valour: 4 }, 'A long sword through your shield.', { hp: -16, slain: 0.05 }),
+  safe('Shoot from the flanks', 'They never reached you.', { valour: 1 }),
+]);
+egnamed('delta', 'The Mouths of the Nile', 'The ships of the sea peoples in the river mouths, and the Egyptian fleet closing in with archers lining the banks.', [
+  ch('Throw grappling hooks and capsize them', 'fitness', 60, 'Their ships overturned, and they were dragged ashore and counted.', { valour: 4 }, 'Over the side, in armour.', { hp: -16, slain: 0.06 }),
+  safe('Row and keep the line', 'The archers did the rest.', { valour: 1 }),
+]);
+egnamed('meshwesh', 'The Meshwesh', 'The Meshwesh Libyans, a whole people on the move, against Egypt’s western forts.', [
+  ch('Pursue them into the desert', 'fitness', 55, 'Two thousand captured, and their cattle.', { valour: 3, plunder: 1 }, 'The desert took your water.', { hp: -12, slain: 0.03 }),
+  safe('Hold the fort', 'They went round.', {}),
+]);
+egnamed('panehsy', 'The Streets of Thebes', 'Nubian troops under Panehsy against the High Priest’s men, in the streets around Karnak.', [
+  ch('Hold the temple gate', 'confidence', 60, 'Panehsy was driven south, out of Thebes.', { valour: 4 }, 'Hit at the gate.', { hp: -16, slain: 0.05 }),
+  safe('Protect your street', 'Your street was spared.', { valour: 1 }),
+]);
+egnamed('alt', 'Battle', 'A battle somewhere in the king’s wars.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('eg_after', 'letter', 'The Letter Home', 'A letter home, written by an army scribe on a scrap of papyrus.', [
+  safe('Tell them everything', 'Your mother had the village scribe read it twice.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('eg_after', 'physician', 'The Army Physician', 'Raw meat on the wound the first day, then honey and grease.', [
+  safe('Rest', 'Two weeks in a tent.', { hp: 6 }),
+]);
+c('eg_after', 'home', 'Home', 'The boat upriver, and the pylons of Karnak on the horizon.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4094,6 +4235,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  eg_tomb: '⛏️', eg_barge: '⛵', eg_march: '🏜️', eg_battle: '🏹', eg_named: '🛡️', eg_after: '✉️',
   td_playhouse: '🎭', td_voyage: '⛵', td_march: '🥾', td_battle: '⚔️', td_named: '🏰', td_after: '✉️',
   pr_zurkhaneh: '💪', pr_silk: '🐪', pr_march: '🥾', pr_battle: '⚔️', pr_named: '🏰', pr_after: '✉️',
   js_market: '🧺', js_flight: '🏃', js_march: '🥾', js_battle: '🏹', js_named: '🐢', js_after: '✉️',

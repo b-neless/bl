@@ -422,6 +422,15 @@ export function fmtTuman(c: number): string {
   return `${neg ? '−' : ''}${body} ${r === 1 ? 'tuman' : 'tumans'}`;
 }
 
+/** Deben of copper, counted in tenths (kite): 6 kite, 3.5 deben, 1,200 deben. */
+export function fmtDeben(k: number): string {
+  const neg = k < 0; const a = Math.abs(Math.round(k));
+  if (a < 10) return `${neg ? '−' : ''}${a} kite`;
+  const r = a / 10;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 10) / 10);
+  return `${neg ? '−' : ''}${body} deben`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -444,6 +453,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LIRA') return fmtLira(cents);
   if (currency === 'NYANG') return fmtNyang(cents);
   if (currency === 'TUMAN') return fmtTuman(cents);
+  if (currency === 'DEBEN') return fmtDeben(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

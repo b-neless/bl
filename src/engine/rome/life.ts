@@ -88,7 +88,7 @@ export function newRomanGame(o: RomeStart = {}): GameState {
   relate(s, me, mother, 'parent', 'child', 80, 85);
   const sibs: Person[] = [];
   for (let i = 0; i < rng.int(0, 3); i++) {
-    const sb = birth(s, { birthYear: START - rng.int(Math.max(0, myAge - 6), myAge + 6), parents: [father, mother], family });
+    const sb = birth(s, { birthYear: Math.max(mother.birthYear + 15, START - rng.int(Math.max(0, myAge - 6), myAge + 6)), parents: [father, mother], family });
     if (ageOf(s, sb) < 0) continue;
     relate(s, me, sb, 'sibling', 'sibling', rng.int(45, 75)); sibs.push(sb);
   }

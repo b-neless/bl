@@ -93,7 +93,7 @@ export function newWestGame(o: WestStart = {}): GameState {
   relate(s, me, father, 'parent', 'child', 70, 80);
   relate(s, me, mother, 'parent', 'child', 80, 85);
   for (let i = 0; i < rng.int(1, 4); i++) {
-    const sb = birth(s, { birthYear: WEST_START - rng.int(Math.max(0, myAge - 8), myAge + 8), parents: [father, mother], region, last: fam, origin });
+    const sb = birth(s, { birthYear: Math.max(mother.birthYear + 15, WEST_START - rng.int(Math.max(0, myAge - 8), myAge + 8)), parents: [father, mother], region, last: fam, origin });
     if (ageOf(s, sb) < 0) continue;
     relate(s, me, sb, 'sibling', 'sibling', rng.int(45, 80)); sb.sig = true; sb.flags.keep = 1;
   }

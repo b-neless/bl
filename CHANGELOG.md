@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.48.0 — 2026-12-08 — New Kingdom Egypt
+- **A new era: Thebes from 1350 BC** (src/content/egypt.ts, src/engine/egypt/, src/ui/screens/egypt.ts; “New Kingdom Egypt — 1350 BC” on the title screen).
+  - Live a year at a time from Akhenaten’s third year to the end of the New Kingdom: the Aten and the city of Akhetaten, the closing of Amun’s temples, Tutankhamun and the restoration, Horemheb, Seti and Ramesses the Great, Kadesh and the silver peace treaty, the sea peoples, the tomb-builders’ strike, the murder of Ramesses III, the tomb-robbery trials, the war of the High Priest, and the end of the Ramessides.
+  - Money is deben of copper, counted in tenths (shown as 6 kite, 3.5 deben or 1,200 deben). The grain prices of the late Ramessides are built in.
+  - People are named the Egyptian way: Paneb son of Nefersenut, Iyneferti daughter of Kha.
+- **Five families:** farmers on a field of Amun, the tomb-builders of Set Maat, a scribe’s family, a priest’s family and a noble family.
+- **The rules of the time:**
+  - the Nile’s flood decides the harvest: a low Nile means hunger, a high one takes houses;
+  - farmers pay a harvest tax and are called up for the corvée (more often while Akhetaten and Pi-Ramesses are being built). Scribes are exempt;
+  - only boys go to the scribes’ school, and office needs reading and writing;
+  - women work as weavers, brewers, mourners, wet nurses and chantresses of Amun, keep their own property in marriage, and can make a will;
+  - under Akhenaten the temples of Amun are shut and their priests sent home. Worship the Aten and go to Akhetaten, or wait for the restoration;
+  - tomb robbers are beaten, sent to the quarries or impaled.
+- **The tomb, played as cards:** the corridor, the bad rock, the plaster, the scorpion, the vizier’s inspection, and the absence register (“brewing beer”).
+- **The river, played as cards:** the sandbank, the north wind, the toll station, the hippopotamus, the bargain — and, for temple traders under Ramesses III, the voyage to Punt.
+- **War, played as cards:** 13 wars, including Ikayta, Horemheb in Syria, Seti at Beth-Shean and Kadesh, Ramesses at Kadesh and Dapur, Merneptah against the Libyans, the sea peoples by land and by sea, and the war of the High Priest in the streets of Thebes.
+- **Careers:**
+  - the scribes, from the granary to Vizier;
+  - the temple, from wab priest to High Priest of Amun;
+  - the army (nobles start in a chariot) and the fleet;
+  - the Medjay, the desert police of the west bank.
+- **The court:** stand below the Window of Appearances for the gold of honour.
+- **Eternity:** have your tomb cut (cheaper at Set Maat), buy a coffin and a Book of the Dead.
+- **The gods and the town:** the household shrine of Bes and Taweret, the oracle of the god Amenhotep, the Opet festival, the Beautiful Festival of the Valley, the beer house, senet and the marshes.
+- **Also new:**
+  - 10 achievements (349 in all, 51 hidden), including Vizier of the Two Lands, Kadesh, Horizon of the Aten, True of Voice, We Are Hungry and the hidden Robber of Tombs;
+  - three life events of its own — the strike of 1157 BC, the scorpion and an old woman’s will — plus the shared ones;
+  - heirs carry on the family (a noble family keeps its tomb).
+- **Fixed:** in every historical era, an older brother or sister could be born when your mother was still a child. Siblings are now born after she turns fifteen.
+
 ## 0.47.0 — 2026-12-08 — Tudor London
 - **A new era: London from 1530** (src/content/tudor.ts, src/engine/tudor/, src/ui/screens/tudor.ts; “Tudor London — 1530” on the title screen).
   - Live a year at a time from Henry VIII’s great matter to the South Sea Bubble: the break with Rome and the dissolution, Edward’s prayer book, the fires of Smithfield, Elizabeth and the Armada, the Globe, the Gunpowder Plot, the Civil War and the King’s head, the Restoration, the Plague and the Fire, and the Glorious Revolution.
