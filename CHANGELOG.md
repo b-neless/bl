@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.46.0 — 2026-12-08 — Safavid Isfahan
+- **A new era: Isfahan from 1598** (src/content/persia.ts, src/engine/persia/, src/ui/screens/persia.ts; “Safavid Isfahan — 1598” on the title screen).
+  - Live a year at a time from the year Shah Abbas made Isfahan his capital to the fall of the Qajars in 1925: the great square and the blue mosques, New Julfa, the Afghan siege of 1722, Nader Shah and the spoils of Delhi, the Zand and the Qajars, the wars with Russia, the Bab, the tobacco boycott and the Constitutional Revolution.
+  - Money is tumans of fifty silver abbasis (shown as 12 abbasis, 3.5 tumans or 1,200 tumans).
+- **Five families and four faiths.**
+  - The families are peasants on the Zayandeh river, bazaar craftsmen, merchants, sayyids of the ulama, and Qizilbash khans.
+  - You can be Shia, Armenian (moved to New Julfa in 1605, with the silk trade), Jewish (forced to convert in 1656–61) or Zoroastrian. From 1844 you can follow the Bab, and live through the persecutions of 1850 and 1852.
+- **The rules of the time:**
+  - non-Muslims pay the jizya (until 1882) and, under the purity laws, may not sell food to Muslims;
+  - Muslims may not make wine;
+  - women of good family keep to the andarun;
+  - only Shia scholars join the ulama;
+  - converts to Islam give up their old trades and leave New Julfa.
+- **The zurkhaneh, played as cards:** the clubs, the spinning, the bout, the bow to the youngest, the push-ups and the visiting champion. Become a pahlavan, then champion of Iran.
+- **The silk caravans, played as cards:** grading the bales, the mountain road, the Ottoman customs, the buyers of Aleppo, the partner in Smyrna, the letter of credit. Ten caravans make a silk merchant’s name.
+- **War, played as cards:** 13 wars, including:
+  - Tabriz, Kakheti, Hormuz, Baghdad and Kandahar under the Safavids;
+  - Gulnabad and Damghan against the Afghans;
+  - Karnal with Nader Shah, with a share of the treasure of Delhi;
+  - Ganja, Erivan and Herat;
+  - the barricades of Tabriz for the constitution.
+- **Careers:**
+  - the army, from musketeer to commander-in-chief, or straight to captain as a khan’s son;
+  - the divan, from scribe to Grand Vizier;
+  - the ulama, from mullah to Mullabashi.
+- **The court:** the Shah at the Ali Qapu, polo in the Maidan (until 1722) and gifts. The court is at Isfahan until Nader, has no fixed home until 1786, and is at Tehran after that.
+- **The constitution:** stand for the Majlis in 1906 or 1909, or join the constitutionalist fighters in 1908.
+- **Also new:**
+  - 23 kinds of work, from porter and carpet weaver to gaz-maker, tile-maker, winemaker, painter of the royal library and telegraph clerk;
+  - Bandar Abbas and Tehran;
+  - the coffeehouse storytellers, the bridge at dusk and Muharram;
+  - 52 dated events;
+  - ten achievements, one of them hidden;
+  - conversation lines of the time;
+  - three new life events: the tobacco fatwa, the bast of 1906, and Nowruz.
+
 ## 0.45.0 — 2026-12-08 — Joseon Korea
 - **A new era: Joseon Korea from 1592** (src/content/joseon.ts, src/engine/joseon/, src/ui/screens/joseon.ts; “Joseon Korea — 1592” on the title screen).
   - Live a year at a time in Hanseong (Seoul) from the spring the Japanese invaded to annexation in 1910: Admiral Yi and the turtle ships, the Manchu invasions and the surrender at Samjeondo, the factional purges, Yeongjo and Jeongjo, Hwaseong, the Catholic martyrs, the Donghak, the opening of the ports, the Gabo reforms, the murder of Queen Min and the righteous armies.

@@ -3765,6 +3765,147 @@ c('js_after', 'home', 'Home', 'The road home, and the village gate with its carv
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Safavid Isfahan, 1598– (0.46.0)
+c('pr_zurkhaneh', 'clubs', 'The Clubs', 'The morshed beats the drum and chants from the Shahnameh; the men in the pit swing the heavy wooden clubs over their shoulders in time.', [
+  ch('Take the heaviest pair', 'fitness', 55, 'You kept the rhythm to the end. The old pahlavans nodded.', { valour: 3 }, 'Your shoulder gave out halfway.', { hp: -4 }),
+  safe('Swing a lighter pair', 'Steady work.', { valour: 1 }),
+]);
+c('pr_zurkhaneh', 'spin', 'The Spinning', 'One by one, the men spin in the middle of the pit, faster and faster, arms out, like dervishes.', [
+  ch('Spin until the drum stops', 'discipline', 55, 'Two hundred turns, and you walked straight afterwards.', { valour: 3 }, 'You fell over, and everyone laughed.', {}),
+  safe('Spin a little, and step back', 'Respectable.', { valour: 1 }),
+]);
+c('pr_zurkhaneh', 'bout', 'The Bout', 'A wrestler from another zurkhaneh has come to challenge your best man — and your best man is ill.', [
+  ch('Wrestle him yourself', 'fitness', 60, 'You threw him on his back, and the whole pit cheered.', { valour: 4 }, 'He threw you, hard.', { hp: -6 }),
+  safe('Let someone else go', 'Your side lost.', {}),
+]);
+c('pr_zurkhaneh', 'humble', 'The Bow', 'In the zurkhaneh, the champion bows to the youngest and the poorest. A rich man’s son has come in and expects to go first.', [
+  ch('Remind him of the rules, politely', 'confidence', 55, 'He waited his turn. The morshed rang the bell for you.', { valour: 3, karma: 2 }, 'His father is your landlord.', {}),
+  safe('Let it go', 'Peace in the pit.', {}),
+]);
+c('pr_zurkhaneh', 'shena', 'The Push-ups', 'Shena: the long wooden boards, and push-ups to the drum until the morshed says stop.', [
+  ch('Keep going to the end', 'discipline', 50, 'Your arms were jelly. Your pride was not.', { valour: 2 }, 'You collapsed on the board.', {}),
+  safe('Rest when you need to', 'No shame in it.', { valour: 1 }),
+]);
+c('pr_zurkhaneh', 'champion', 'The Champion', 'A famous pahlavan from Tehran is visiting, and offers to wrestle anyone.', [
+  ch('Step into the pit', 'confidence', 65, 'You lasted the whole bout. He kissed your forehead afterwards.', { valour: 5 }, 'Three seconds, flat on your back.', { hp: -5 }),
+  safe('Watch and learn', 'You learned a lot.', { valour: 1 }),
+]);
+c('pr_silk', 'bales', 'The Bales', 'Raw silk from Gilan, to be weighed, graded and baled for the road.', [
+  ch('Grade it yourself, bale by bale', 'smarts', 55, 'The best silk, at the best price.', { valour: 3 }, 'The Gilan dealer slipped in wet silk to add weight.', { cash: -2 }),
+  safe('Trust the dealer', 'Good enough.', { valour: 1 }),
+]);
+c('pr_silk', 'kurds', 'The Mountain Road', 'The road through the Kurdish mountains to Erzurum. The guards say there are raiders ahead.', [
+  ch('Pay the local chief for safe passage', 'smarts', 55, 'His men rode with you through the passes.', { valour: 3, cash: -1 }, 'He took the money and the raiders came anyway.', { cash: -3, hp: -6 }),
+  safe('Wait at the caravanserai for a bigger caravan', 'Three weeks lost.', { valour: 1 }),
+]);
+c('pr_silk', 'customs', 'The Ottoman Customs', 'The customs house at the Ottoman border, and an official who wants to weigh every bale twice.', [
+  ch('Show him your firman from the Sultan', 'confidence', 55, 'He waved you through.', { valour: 2 }, 'He wanted a gift as well as the firman.', { cash: -2 }),
+  safe('Pay the gift', 'It is always the same.', { cash: -1 }),
+]);
+c('pr_silk', 'aleppo', 'Aleppo', 'The khans of Aleppo: Venetians, English, French and Dutch, all wanting your silk.', [
+  ch('Play them against each other', 'smarts', 60, 'The Venetian paid in gold, and paid well.', { valour: 4 }, 'They agreed among themselves, and offered you less.', { cash: -2 }),
+  safe('Sell to your usual buyer', 'A fair price.', { valour: 1 }),
+]);
+c('pr_silk', 'partner', 'The Partner', 'Your partner in Smyrna writes that he needs more capital — and you have heard he gambles.', [
+  ch('Go and look at his books', 'discipline', 55, 'He was honest. The business is growing.', { valour: 3 }, 'He had lost half of it.', { cash: -3 }),
+  safe('Send what he asks', 'You hope for the best.', { cash: -1 }),
+]);
+c('pr_silk', 'letter', 'The Letter of Credit', 'A letter of credit drawn on a house in Venice, in your pocket for six months.', [
+  ch('Have it cashed in Aleppo, at a discount', 'smarts', 50, 'A small loss, and the money in hand.', { valour: 2 }, 'The house in Venice had failed.', { cash: -2 }),
+  safe('Hold it', 'It was honoured, eventually.', { valour: 1 }),
+]);
+c('pr_march', 'heat', 'The Heat', 'The salt desert, and the wells far apart.', [
+  ch('March at night', 'smarts', 50, 'You lost no men to the sun.', { valour: 2 }, 'You lost the road in the dark.', { hp: -4 }),
+  safe('Endure', 'You arrived, burnt and thirsty.', { hp: -4 }),
+]);
+c('pr_march', 'mountains', 'The Mountains', 'Snow on the passes of Azerbaijan.', [
+  ch('Keep your men moving through the drifts', 'discipline', 55, 'Over the pass before the storm.', { valour: 2 }, 'Frostbite.', { hp: -8 }),
+  safe('Wait out the storm', 'Two days in the snow.', { hp: -4 }),
+]);
+c('pr_march', 'pay', 'The Pay', 'The treasury is late again. The men are grumbling.', [
+  ch('Keep them together until it comes', 'confidence', 55, 'It came, and you still had your company.', { valour: 2 }, 'Half deserted.', {}),
+  safe('Say nothing', 'It came, late.', {}),
+]);
+c('pr_battle', 'zamburak', 'The Camel Guns', 'The zamburaks — swivel guns on the backs of kneeling camels — are opening fire beside you.', [
+  ch('Advance under their cover', 'confidence', 60, 'The enemy line broke.', { valour: 3 }, 'A camel bolted through your ranks.', { hp: -12, slain: 0.03 }),
+  safe('Hold your ground', 'The guns did the work.', { valour: 1 }),
+]);
+c('pr_battle', 'cavalry', 'The Charge', 'The horsemen form up for a charge, lances down.', [
+  ch('Ride in the front rank', 'confidence', 60, 'The enemy broke.', { valour: 3 }, 'Your horse went down.', { hp: -16, slain: 0.05 }),
+  safe('Ride in the second', 'The enemy broke.', { valour: 1, hp: -3 }),
+]);
+c('pr_battle', 'volley', 'The Volley', 'Musketeers in three ranks, kneeling, firing in turn.', [
+  ch('Keep your rank firing steady', 'discipline', 55, 'Volley after volley; they could not close.', { valour: 3 }, 'A ball in the leg.', { hp: -14, slain: 0.04 }),
+  safe('Fire when you can', 'Smoke everywhere.', { valour: 1 }),
+]);
+const prnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('pr_named', id, title, text, choices);
+prnamed('tabriz', 'Tabriz', 'The Ottoman garrison of Tabriz, and the Shah’s new army of musketeers and cannon outside the walls.', [
+  ch('Storm the breach', 'confidence', 60, 'Tabriz is Persian again, after twenty years.', { valour: 4 }, 'Hit in the breach.', { hp: -16, slain: 0.05 }),
+  safe('Work the guns', 'The walls came down.', { valour: 1 }),
+]);
+prnamed('kakheti', 'Kakheti', 'The vineyards and forests of eastern Georgia, and the Georgians fighting from every hill.', [
+  ch('Chase the Georgian horsemen into the hills', 'fitness', 55, 'They scattered.', { valour: 3 }, 'An ambush in the forest.', { hp: -14, slain: 0.04 }),
+  safe('Guard the captives', 'Long lines of them, going south.', { karma: -2 }),
+]);
+prnamed('hormuz', 'Hormuz', 'The Portuguese fortress on its island, and English ships in the strait bombarding it.', [
+  ch('Go in with the first wave across the beach', 'confidence', 60, 'The Portuguese surrendered after ten weeks. Hormuz is Persian.', { valour: 4 }, 'Hit on the beach.', { hp: -14, slain: 0.04 }),
+  safe('Dig the trenches', 'The heat was worse than the guns.', { hp: -6 }),
+]);
+prnamed('baghdad', 'Baghdad', 'The walls of Baghdad, with the shrines of the Imams beyond them.', [
+  ch('Go over the wall at night', 'confidence', 60, 'A gate opened from inside. Baghdad is the Shah’s.', { valour: 4 }, 'Hit on the wall.', { hp: -16, slain: 0.05 }),
+  safe('Hold the siege lines', 'The city fell.', { valour: 1 }),
+]);
+prnamed('baghdad1638', 'Baghdad Lost', 'Sultan Murad IV himself is outside the walls with a hundred thousand men and the great guns.', [
+  ch('Hold the breach', 'discipline', 65, 'You held for a day. Then the city fell, and you got out by the river.', { valour: 3 }, 'The breach was stormed.', { hp: -20, slain: 0.08 }),
+  safe('Fall back to the citadel', 'The garrison surrendered.', { hp: -8 }),
+]);
+prnamed('kandahar', 'Kandahar', 'The Mughal garrison of Kandahar, in winter, before the Mughal relief can come over the passes.', [
+  ch('Storm the walls', 'confidence', 60, 'Kandahar is Persian.', { valour: 4 }, 'Hit on the walls.', { hp: -14, slain: 0.04 }),
+  safe('Hold the passes against the Mughals', 'They never came.', { valour: 1 }),
+]);
+prnamed('gulnabad', 'Gulnabad', 'The Shah’s great army — gilded, slow, and quarrelling — against twenty thousand hungry Afghans.', [
+  ch('Stand with the Georgian guard', 'discipline', 65, 'Your flank held while the rest broke. You got back to the city.', { valour: 4 }, 'The Afghans broke through.', { hp: -20, slain: 0.08 }),
+  safe('Run with the rest', 'You reached the city walls, and the siege began.', { hp: -6, karma: -1 }),
+]);
+prnamed('damghan', 'Damghan', 'Nader’s drilled musketeers against the Afghan army.', [
+  ch('Hold the square against the Afghan charge', 'discipline', 60, 'The Afghans broke, and ran all the way to Isfahan.', { valour: 4 }, 'Cut down in the charge.', { hp: -16, slain: 0.05 }),
+  safe('Fire from the second rank', 'Volley after volley.', { valour: 2 }),
+]);
+prnamed('karnal', 'Karnal', 'Nader Shah’s army against the Mughal host — elephants, guns and a hundred thousand men who have not fought in a generation.', [
+  ch('Charge with Nader’s horse', 'confidence', 60, 'In three hours, the Mughal army was gone.', { valour: 4 }, 'An elephant’s tusk.', { hp: -16, slain: 0.05 }),
+  safe('Fire from the camel guns', 'The elephants panicked.', { valour: 2 }),
+]);
+prnamed('ganja', 'Ganja', 'The Russians are storming the citadel of Ganja with bayonets.', [
+  ch('Defend the citadel to the end', 'discipline', 65, 'The citadel fell; you got out over the wall at night.', { valour: 4 }, 'Killed in the citadel.', { hp: -20, slain: 0.08 }),
+  safe('Retreat with the cavalry', 'The Caucasus is being lost.', { hp: -4 }),
+]);
+prnamed('erivan', 'Erivan', 'The Crown Prince’s new-model army, trained by Europeans, against General Paskevich.', [
+  ch('Hold the fortress walls', 'discipline', 60, 'You held for weeks, until the walls came down.', { valour: 3 }, 'Hit by a shell.', { hp: -16, slain: 0.05 }),
+  safe('Fall back to Tabriz', 'Erivan has fallen.', { hp: -4 }),
+]);
+prnamed('herat', 'Herat', 'The walls of Herat, and an Afghan garrison waiting for the British to save it.', [
+  ch('Go into the breach', 'confidence', 60, 'Herat surrendered — and then the British landed in the Gulf.', { valour: 3 }, 'Hit in the breach.', { hp: -14, slain: 0.04 }),
+  safe('Hold the siege lines', 'The city fell, and was given back.', { hp: -4 }),
+]);
+prnamed('sattarkhan', 'The Barricades of Tabriz', 'Sattar Khan and his fighters hold the Amirkhiz quarter of Tabriz, street by street, against the Shah’s army.', [
+  ch('Hold the barricade on your street', 'confidence', 60, 'They came three times, and three times fell back. Tabriz held out.', { valour: 4 }, 'A bullet over the barricade.', { hp: -16, slain: 0.05 }),
+  safe('Carry bread and bullets', 'The city ate grass by the end. It held.', { valour: 2 }),
+]);
+prnamed('alt', 'Battle', 'A battle on the frontier of the empire.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('pr_after', 'letter', 'The Letter Home', 'A scribe in the camp bazaar writes home for you, in flowery Persian.', [
+  safe('Tell them everything', 'Your mother kept it in the Qur’an by her bed.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('pr_after', 'hakim', 'The Hakim', 'A hakim with ointments, cupping glasses and a very sharp knife.', [
+  safe('Rest', 'Two weeks in a tent.', { hp: 6 }),
+]);
+c('pr_after', 'home', 'Home', 'The road home, and the blue domes over the plane trees.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3804,6 +3945,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  pr_zurkhaneh: '💪', pr_silk: '🐪', pr_march: '🥾', pr_battle: '⚔️', pr_named: '🏰', pr_after: '✉️',
   js_market: '🧺', js_flight: '🏃', js_march: '🥾', js_battle: '🏹', js_named: '🐢', js_after: '✉️',
   fl_bottega: '🎨', fl_banco: '💰', fl_march: '🥾', fl_battle: '⚔️', fl_named: '🏰', fl_after: '✉️',
   mg_karkhana: '🏛️', mg_kafila: '🐫', mg_march: '🐘', mg_battle: '⚔️', mg_named: '🏰', mg_after: '✉️',

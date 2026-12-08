@@ -413,6 +413,15 @@ export function fmtNyang(c: number): string {
   return `${neg ? '−' : ''}${body} nyang`;
 }
 
+/** Tumans of fifty silver abbasis (counted in hundredths of a tuman): 12 abbasis, 3.5 tumans, 1 tuman, 1,200 tumans. */
+export function fmtTuman(c: number): string {
+  const neg = c < 0; const a = Math.abs(Math.round(c));
+  if (a < 100) { const ab = Math.max(a ? 1 : 0, Math.round(a / 2)); return `${neg ? '−' : ''}${ab} abbasi${ab === 1 ? '' : 's'}`; }
+  const r = a / 100;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 100) / 100);
+  return `${neg ? '−' : ''}${body} ${r === 1 ? 'tuman' : 'tumans'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -434,6 +443,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'MRUPEE') return fmtRupee(cents);
   if (currency === 'LIRA') return fmtLira(cents);
   if (currency === 'NYANG') return fmtNyang(cents);
+  if (currency === 'TUMAN') return fmtTuman(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
