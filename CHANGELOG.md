@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.45.0 — 2026-12-08 — Joseon Korea
+- **A new era: Joseon Korea from 1592** (src/content/joseon.ts, src/engine/joseon/, src/ui/screens/joseon.ts; “Joseon Korea — 1592” on the title screen).
+  - Live a year at a time in Hanseong (Seoul) from the spring the Japanese invaded to annexation in 1910: Admiral Yi and the turtle ships, the Manchu invasions and the surrender at Samjeondo, the factional purges, Yeongjo and Jeongjo, Hwaseong, the Catholic martyrs, the Donghak, the opening of the ports, the Gabo reforms, the murder of Queen Min and the righteous armies.
+  - Money is nyang of a hundred pun (shown as 45 pun, 3.5 nyang or 1,200 nyang). Names are written surname first (Yi Sun-sin); slaves carry the rough names their masters gave them.
+- **Five families, and faiths that change.**
+  - The families are yangban, jungin interpreters, tenant farmers, Jongno shopkeepers, and nobi — slaves of a yangban household.
+  - Families begin Confucian or Buddhist. From 1784 you can join the secret Catholics (and face the persecutions of 1791, 1801, 1839 and 1866), and from 1860 the Donghak.
+- **Birth decides:**
+  - only yangban sons sit the civil examination in practice;
+  - slaves give their masters half of what they earn and cannot leave their work;
+  - commoners pay the military cloth tax, which is halved in 1750 and laid on everyone in 1871;
+  - monks may not enter the capital from 1623 to 1895;
+  - palace maids belong to the King and never marry.
+  - Commoners can buy a blank certificate of office.
+- **Freedom for a slave:** buy yourself from your master, fight in the Imjin War, find your record burned with the palace registers in 1592, or wait for 1894. Or run, played as cards: the first night, the slave hunter at the inn, the ferryman, the mountain temple, a new name, hunger.
+- **The five-day markets, played as cards:** the peddlers’ guild, the yangban’s servant, the rains, wild ginseng, the storyteller, the scales.
+- **War, played as cards:** 15 battles, including:
+  - Jinju, Haengju, Myeongnyang and Noryang with Admiral Yi;
+  - Sarhu, Anju, Namhansan and the Amur;
+  - Jeongju, Jeongjoksan and Gwangseong;
+  - the righteous armies of 1592, 1895 and 1907;
+  - the Donghak charge at Ugeumchi.
+- **Careers:**
+  - the examinations: civil, military and technical, held every three years until 1894;
+  - the civil service, from the ninth rank to Chief State Councillor;
+  - the army, up to Naval Commander of the Three Provinces;
+  - the Office of Interpreters, with private trade on the Beijing embassy;
+  - the palace, from maid to royal consort;
+  - the mountain temples.
+- **The factions (1592–1800):** the Westerners, the Southerners and the Northerners. The purges of 1623, 1680, 1689, 1694 and 1721 bring dismissal, exile to a far island and the poison cup. In exile you can write books, like Jeong Yak-yong.
+- **Also new:**
+  - 21 kinds of work, from tenant farmer and peddler to gisaeng, uinyeo, shaman and court painter;
+  - Uiju on the Yalu;
+  - pansori and mask dances;
+  - 55 dated events;
+  - ten achievements, one of them hidden;
+  - conversation lines of the time;
+  - three new life events: Haengju, building Hwaseong, and the Dano festival.
+
 ## 0.44.0 — 2026-12-08 — Renaissance Florence
 - **A new era: Florence from 1490** (src/content/florence.ts, src/engine/florence/, src/ui/screens/florence.ts; “Renaissance Florence — 1490” on the title screen).
   - Live a year at a time from Lorenzo the Magnificent to Florence as the capital of Italy: the French invasion and the fall of the Medici, Savonarola and the Bonfire of the Vanities, Soderini’s republic and Machiavelli, the David, two Medici popes, the siege of 1529–30, the dukes and grand dukes, Galileo, the Lorraine reformers who abolished the death penalty, Napoleon, and Italy.

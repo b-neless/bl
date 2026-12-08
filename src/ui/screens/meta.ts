@@ -24,6 +24,7 @@ import { qgNewLifeDialog } from './qing.js';
 import { ruNewLifeDialog } from './russia.js';
 import { mgNewLifeDialog } from './mughal.js';
 import { flNewLifeDialog } from './florence.js';
+import { jsNewLifeDialog } from './joseon.js';
 import { cardRow } from './phone.js';
 import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
@@ -87,6 +88,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           cardRow('🎩', 'Victorian London', '1840 — fog and gaslight, the workhouse and the Empire, the vote and the Great War', () => vicNewLifeDialog()),
           cardRow('🤠', 'The American Frontier', '1850 — the gold rush, the wagon trains, the Civil War and the railroad', () => westNewLifeDialog()),
           cardRow('🎷', 'Chicago', '1920 — Prohibition and jazz, the Outfit, the Crash, the New Deal and the war', () => chiNewLifeDialog()),
+          cardRow('🏯', 'Joseon Korea', '1592 — the Japanese invasions, Admiral Yi, yangban and slaves, the examinations and the Donghak', () => jsNewLifeDialog()),
           cardRow('⚜️', 'Renaissance Florence', '1490 — the Medici, Savonarola, Machiavelli, the David, the siege and Galileo', () => flNewLifeDialog()),
           cardRow('🕌', 'Mughal Agra', '1600 — Akbar’s court, the Taj Mahal, the Peacock Throne, Aurangzeb, Nadir Shah and 1857', () => mgNewLifeDialog()),
           cardRow('🏰', 'St Petersburg', '1861 — the serfs freed, the Table of Ranks, the underground, 1917, the Terror and the siege', () => ruNewLifeDialog()),
@@ -141,7 +143,7 @@ export async function loadSlot(slot: string): Promise<void> {
     app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : app.s.era === 'mali' ? 'mali' : app.s.era === 'vijayanagara' ? 'vijaya' : app.s.era === 'song' ? 'song' : app.s.era === 'edo' ? 'edo' : app.s.era === 'aztec' ? 'aztec' : app.s.era === 'inca' ? 'inca' : app.s.era === 'victorian' ? 'london' : app.s.era === 'frontier' ? 'frontier' : app.s.era === 'chicago' ? 'chicago' : app.s.era === 'meiji' ? 'meiji' : app.s.era === 'ottoman' ? 'istanbul' : app.s.era === 'qing' ? 'canton' : app.s.era === 'russia' ? 'petersburg' : app.s.era === 'mughal' ? 'agra' : app.s.era === 'florence' ? 'florence' : 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : app.s.era === 'mali' ? 'mali' : app.s.era === 'vijayanagara' ? 'vijaya' : app.s.era === 'song' ? 'song' : app.s.era === 'edo' ? 'edo' : app.s.era === 'aztec' ? 'aztec' : app.s.era === 'inca' ? 'inca' : app.s.era === 'victorian' ? 'london' : app.s.era === 'frontier' ? 'frontier' : app.s.era === 'chicago' ? 'chicago' : app.s.era === 'meiji' ? 'meiji' : app.s.era === 'ottoman' ? 'istanbul' : app.s.era === 'qing' ? 'canton' : app.s.era === 'russia' ? 'petersburg' : app.s.era === 'mughal' ? 'agra' : app.s.era === 'florence' ? 'florence' : app.s.era === 'joseon' ? 'hanseong' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -256,7 +258,7 @@ export function startGame(s: GameState): void {
   app.slot = newSlot();
   app.saveName = fullName(player(s));
   app.tmKey = '';
-  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : s.era === 'mali' ? 'mali' : s.era === 'vijayanagara' ? 'vijaya' : s.era === 'song' ? 'song' : s.era === 'edo' ? 'edo' : s.era === 'aztec' ? 'aztec' : s.era === 'inca' ? 'inca' : s.era === 'victorian' ? 'london' : s.era === 'frontier' ? 'frontier' : s.era === 'chicago' ? 'chicago' : s.era === 'meiji' ? 'meiji' : s.era === 'ottoman' ? 'istanbul' : s.era === 'qing' ? 'canton' : s.era === 'russia' ? 'petersburg' : s.era === 'mughal' ? 'agra' : s.era === 'florence' ? 'florence' : 'life';
+  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : s.era === 'mali' ? 'mali' : s.era === 'vijayanagara' ? 'vijaya' : s.era === 'song' ? 'song' : s.era === 'edo' ? 'edo' : s.era === 'aztec' ? 'aztec' : s.era === 'inca' ? 'inca' : s.era === 'victorian' ? 'london' : s.era === 'frontier' ? 'frontier' : s.era === 'chicago' ? 'chicago' : s.era === 'meiji' ? 'meiji' : s.era === 'ottoman' ? 'istanbul' : s.era === 'qing' ? 'canton' : s.era === 'russia' ? 'petersburg' : s.era === 'mughal' ? 'agra' : s.era === 'florence' ? 'florence' : s.era === 'joseon' ? 'hanseong' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();

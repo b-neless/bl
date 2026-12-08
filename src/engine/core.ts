@@ -404,6 +404,15 @@ export function fmtLira(c: number): string {
   return `${neg ? '−' : ''}${body} ${r === 1 ? 'lira' : 'lire'}`;
 }
 
+/** Nyang of a hundred pun: 45 pun, 3.5 nyang, 1,200 nyang. */
+export function fmtNyang(c: number): string {
+  const neg = c < 0; const a = Math.abs(Math.round(c));
+  if (a < 100) return `${neg ? '−' : ''}${a} pun`;
+  const r = a / 100;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 100) / 100);
+  return `${neg ? '−' : ''}${body} nyang`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -424,6 +433,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'RUBLE') return fmtRuble(cents);
   if (currency === 'MRUPEE') return fmtRupee(cents);
   if (currency === 'LIRA') return fmtLira(cents);
+  if (currency === 'NYANG') return fmtNyang(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

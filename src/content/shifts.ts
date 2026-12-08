@@ -3616,6 +3616,155 @@ c('fl_after', 'home', 'Home', 'The road home, and Brunelleschi’s dome over the
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Joseon, 1592– (0.45.0)
+c('js_market', 'guild', 'The Peddlers’ Guild', 'The guild’s officer is checking every peddler’s licence and taking dues.', [
+  ch('Show your licence and stand your ground on the dues', 'confidence', 55, 'He let you off the extra.', { valour: 2 }, 'He fined you for arguing.', { cash: -2 }),
+  safe('Pay up', 'The guild protects its own, they say.', { cash: -1 }),
+]);
+c('js_market', 'yangban', 'The Yangban’s Servant', 'A yangban’s servant is taking your best goods “on credit” — which means never.', [
+  ch('Politely ask for the money', 'smarts', 60, 'He paid, to avoid a scene in the market.', { valour: 3 }, 'He had you beaten for insolence.', { hp: -6 }),
+  safe('Let it go', 'There is nothing else to do.', { cash: -2 }),
+]);
+c('js_market', 'rain', 'The Rains', 'The monsoon came early: the road between markets is a river.', [
+  ch('Wade through to the next market anyway', 'fitness', 55, 'You were the only peddler there. You sold everything.', { valour: 3 }, 'Your pack went into the stream.', { cash: -2 }),
+  safe('Wait at a jumak', 'Two days of rain and rice wine.', { cash: -1 }),
+]);
+c('js_market', 'ginseng', 'Wild Ginseng', 'A mountain man has a wild ginseng root, shaped like a little man, worth a fortune if it is real.', [
+  ch('Judge it and buy it', 'smarts', 60, 'Real — and a rich man in Hanseong paid ten times what you paid.', { valour: 4, cash: 3 }, 'Cultivated root, dressed up. You were cheated.', { cash: -3 }),
+  safe('Pass', 'Probably wise.', {}),
+]);
+c('js_market', 'storyteller', 'The Storyteller', 'A crowd has gathered round a storyteller by your stall, and they are blocking your customers.', [
+  ch('Sell rice cakes to the crowd', 'confidence', 50, 'You sold out.', { valour: 2 }, 'The storyteller wanted a cut.', {}),
+  safe('Listen too', 'It was a good story.', { hap: 2 }),
+]);
+c('js_market', 'scales', 'The Scales', 'A customer says your weights are light.', [
+  ch('Weigh it again in front of everyone', 'discipline', 50, 'They were honest, and everyone saw it.', { valour: 2 }, 'They were light — by a hair.', {}),
+  safe('Give a little extra', 'He went away happy.', { cash: -1 }),
+]);
+c('js_flight', 'night', 'The First Night', 'Out through the back gate after the evening bell, with a bundle of rice and straw sandals.', [
+  ch('Walk all night, off the roads', 'fitness', 55, 'Thirty li by dawn, and nobody behind you.', { valour: 2 }, 'You got lost in the hills, and walked in a circle.', { hp: -4 }),
+  safe('Hide in a barn until the hue and cry dies down', 'Two days in the straw.', { valour: 1 }),
+]);
+c('js_flight', 'hunter', 'The Slave Hunter', 'A man with a rope and a description of you is asking questions at the jumak.', [
+  ch('Slip out through the kitchen', 'smarts', 60, 'Out the back, over the wall, and gone.', { valour: 3 }, 'He saw you go.', { hp: -6 }),
+  safe('Sit still and keep your face down', 'He looked at you, and moved on.', { valour: 1 }),
+]);
+c('js_flight', 'ferry', 'The Ferry', 'The ferryman wants to see your tag — the wooden name tag every man must carry.', [
+  ch('Talk your way across', 'confidence', 60, 'You said you were a monk’s servant. He believed you.', { valour: 3 }, 'He called for the guard.', { hp: -8 }),
+  safe('Wait for night and swim', 'Cold, but across.', { hp: -4, valour: 1 }),
+]);
+c('js_flight', 'monk', 'The Mountain Temple', 'A temple in the hills. Monks ask no questions — sometimes.', [
+  ch('Ask the abbot for shelter', 'smarts', 55, 'He gave you a week of rice and a road north.', { valour: 3 }, 'A novice ran to the village.', {}),
+  safe('Sleep in the woods behind it', 'A cold night.', { hp: -3 }),
+]);
+c('js_flight', 'name', 'A New Name', 'A village where nobody knows you. The headman wants to know who you are.', [
+  ch('Tell him a story he can believe', 'smarts', 60, 'A commoner from the south, whose family died in the famine. He wrote you into the register.', { valour: 4 }, 'He did not believe you.', {}),
+  safe('Offer to work his fields for nothing', 'He took you on, and asked no more.', { valour: 1 }),
+]);
+c('js_flight', 'hunger', 'Hunger', 'The rice ran out three days ago.', [
+  ch('Steal from a field', 'fitness', 50, 'Raw barley and a cucumber, and away.', { valour: 1 }, 'The farmer’s dog.', { hp: -5 }),
+  safe('Beg at a house', 'A woman gave you a bowl of rice and did not ask.', { karma: 1 }),
+]);
+c('js_march', 'roads', 'The Roads', 'Mountains, rivers and paths that are not roads.', [
+  ch('Keep your men moving', 'discipline', 50, 'You arrived with your company.', { valour: 1 }, 'Stragglers everywhere.', {}),
+  safe('Endure', 'You arrived.', { hp: -3 }),
+]);
+c('js_march', 'refugees', 'The Refugees', 'The road is full of families fleeing south with everything they own on their backs.', [
+  ch('Share your rations', 'discipline', 50, 'A child lived because of you.', { karma: 3 }, 'You went hungry for it.', { hp: -4 }),
+  safe('March past', 'You did not look.', {}),
+]);
+c('js_march', 'winter', 'The Winter', 'Snow, and thin cotton uniforms.', [
+  ch('Build a fire-heated floor in the camp', 'smarts', 55, 'Your company slept warm.', { valour: 2 }, 'Frostbite in two toes.', { hp: -8 }),
+  safe('Huddle together', 'Cold, but alive.', { hp: -4 }),
+]);
+c('js_battle', 'arquebus', 'The Arquebuses', 'The enemy fire in volleys, three ranks taking turns, and the smoke hides everything.', [
+  ch('Charge through the smoke', 'confidence', 60, 'You were among them before they could reload.', { valour: 3 }, 'The next volley.', { hp: -16, slain: 0.05 }),
+  safe('Shoot back with your bow from cover', 'Arrow for ball, all afternoon.', { valour: 1, hp: -3 }),
+]);
+c('js_battle', 'walls', 'The Walls', 'Ladders against the wall, and the enemy coming up them.', [
+  ch('Push the ladders off', 'fitness', 55, 'Over they went.', { valour: 3 }, 'A spear from below.', { hp: -14, slain: 0.04 }),
+  safe('Drop stones', 'The wall held.', { valour: 1 }),
+]);
+c('js_battle', 'cannon', 'The Cannon', 'The great guns, and the “flying thunder” bombs that burst after they land.', [
+  ch('Load and fire as fast as you can', 'discipline', 55, 'The gun did terrible work.', { valour: 3 }, 'The barrel burst.', { hp: -14, slain: 0.04 }),
+  safe('Carry the powder', 'Dangerous enough.', { valour: 1 }),
+]);
+const jsnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('js_named', id, title, text, choices);
+jsnamed('jinju', 'Jinju', 'Twenty thousand Japanese against the walls of Jinju, held by four thousand men under Kim Si-min.', [
+  ch('Hold the wall through the night assault', 'discipline', 60, 'Six days, and the Japanese gave up. Kim Si-min was shot on the last day.', { valour: 4 }, 'Hit on the wall.', { hp: -16, slain: 0.05 }),
+  safe('Carry arrows and stones', 'The walls held.', { valour: 1 }),
+]);
+jsnamed('haengju', 'Haengju', 'The hill fortress above the Han, with wooden palisades, and thirty thousand Japanese coming up the slope in seven waves.', [
+  ch('Hold the palisade', 'discipline', 60, 'The seventh wave broke. The Japanese carried their dead away on stretchers.', { valour: 4 }, 'An arrow in the shoulder.', { hp: -14, slain: 0.04 }),
+  safe('Work the fire-arrow carts', 'A hundred arrows at a time, rockets in a box.', { valour: 2 }),
+]);
+jsnamed('myeongnyang', 'Myeongnyang', 'Thirteen ships against more than a hundred, in a strait where the tide runs like a river.', [
+  ch('Stay with Admiral Yi’s flagship in the front', 'confidence', 65, 'The tide turned, and so did the battle. Thirty Japanese ships sunk; not one of ours.', { valour: 5 }, 'Hit on deck.', { hp: -16, slain: 0.05 }),
+  safe('Row', 'You rowed until your hands bled.', { valour: 2 }),
+]);
+jsnamed('noryang', 'Noryang', 'Night, the last battle: the Japanese are trying to break out of the strait to go home.', [
+  ch('Board their flagship', 'confidence', 60, 'By dawn the strait was full of burning ships. The admiral was dead; nobody was told until the battle was over.', { valour: 4 }, 'Killed in the boarding.', { hp: -20, slain: 0.08 }),
+  safe('Fire the cannon', 'The guns did not stop all night.', { valour: 2 }),
+]);
+jsnamed('sarhu', 'Sarhu', 'Ten thousand Korean soldiers sent to help the Ming against the Jurchen horsemen, in the hills beyond the Yalu.', [
+  ch('Hold the line against the cavalry', 'discipline', 60, 'You held — and then your general surrendered. You walked home months later.', { valour: 3 }, 'Ridden down.', { hp: -18, slain: 0.07 }),
+  safe('Surrender with your general', 'Prisoners, then home.', { hp: -6 }),
+]);
+jsnamed('jeongmyo', 'Anju', 'The Jurchen horsemen are at the walls of Anju, and the commander has sworn not to surrender.', [
+  ch('Fight to the last on the wall', 'confidence', 60, 'The city fell, but you got out through the river gate.', { valour: 3 }, 'Killed on the wall.', { hp: -18, slain: 0.08 }),
+  safe('Slip out before the end', 'You lived.', { hp: -4, karma: -1 }),
+]);
+jsnamed('namhansan', 'Namhansan', 'Forty-seven days in the mountain fortress with the King, in the snow, with rations for a month.', [
+  ch('Raid the Qing camp at night', 'confidence', 60, 'You came back with rice and horses — and the siege went on.', { valour: 3 }, 'Caught outside the walls.', { hp: -16, slain: 0.06 }),
+  safe('Hold the wall', 'In the end the King walked out to surrender.', { hp: -8 }),
+]);
+jsnamed('amur', 'The Amur', 'Korean musketeers on the Amur, against the Russians in their stockade and their boats.', [
+  ch('Fire from the riverbank as the boats come in', 'discipline', 55, 'The Russian boats burned. Their commander is dead.', { valour: 4 }, 'Hit by a ball from the boats.', { hp: -14, slain: 0.04 }),
+  safe('Hold the baggage', 'The battle was won.', { valour: 1 }),
+]);
+jsnamed('hong', 'Jeongju', 'The rebels hold the walled town of Jeongju, and the government army has besieged it for months.', [
+  ch('Help dig the mine under the north wall', 'fitness', 55, 'The mine went up, and the wall came down.', { valour: 3 }, 'The tunnel collapsed.', { hp: -14, slain: 0.04 }),
+  safe('Hold the siege lines', 'Months of cold.', { hp: -4 }),
+]);
+jsnamed('ganghwa', 'Jeongjoksan', 'The French marines are marching on the mountain fortress of Jeongjoksan on Ganghwa, and General Yang Heon-su’s tiger hunters are waiting inside.', [
+  ch('Fire from the walls as they come up', 'discipline', 55, 'The French went back down the hill, and back to their ships.', { valour: 4 }, 'Hit by a rifle ball.', { hp: -14, slain: 0.04 }),
+  safe('Guard the gate', 'The French left Korea.', { valour: 1 }),
+]);
+jsnamed('gwangseong', 'Gwangseong', 'The Americans have landed with rifles and cannon against the fort at Gwangseong. General Eo Jae-yeon’s men have sworn not to retreat.', [
+  ch('Fight in the fort to the end', 'confidence', 65, 'Wounded, you were left for dead, and lived. The Americans sailed away.', { valour: 4 }, 'Killed in the fort, with the general.', { hp: -22, slain: 0.12 }),
+  safe('Throw sand at the enemy when the ammunition runs out', 'The fort fell. You were taken prisoner, and released.', { hp: -8 }),
+]);
+jsnamed('redrobe', 'The Red-Robed General', 'A scholar called Gwak Jae-u, in a red robe, leading his righteous army against the Japanese supply lines along the Nakdong.', [
+  ch('Ambush the supply column in the reeds', 'smarts', 55, 'Rice, arrows and horses — and the Japanese garrison went hungry.', { valour: 4 }, 'The column was ready for you.', { hp: -14, slain: 0.04 }),
+  safe('Scout the river', 'You brought back word of a crossing.', { valour: 1 }),
+]);
+jsnamed('ugeumchi', 'Ugeumchi', 'December: the peasant army must take the Ugeumchi pass to reach Gongju. On the ridge, Japanese soldiers with rifles — and a Gatling gun.', [
+  ch('Charge up the ridge with the others', 'confidence', 65, 'You reached the top, and lived. Of twenty thousand, a few hundred came back.', { valour: 4 }, 'Cut down on the slope.', { hp: -22, slain: 0.15 }),
+  safe('Fall back to the village', 'The army broke. You walked home through the snow.', { hp: -8 }),
+]);
+jsnamed('eulmi', 'The Righteous Armies', 'Scholars and peasants with matchlocks in the mountains, to avenge the Queen and save their topknots.', [
+  ch('Raid the Japanese telegraph post', 'confidence', 55, 'You cut the wire and burned the post.', { valour: 3 }, 'They were waiting.', { hp: -14, slain: 0.04 }),
+  safe('Carry messages through the hills', 'You were not caught.', { valour: 1 }),
+]);
+jsnamed('jeongmi', 'The Last Righteous Armies', 'Disbanded soldiers and tiger hunters, against Japanese troops with modern rifles, in the mountains of Gangwon and Jeolla.', [
+  ch('Ambush the patrol in the pass', 'confidence', 60, 'They lost twenty men; you lost none.', { valour: 4 }, 'The patrol had a machine gun.', { hp: -18, slain: 0.07 }),
+  safe('Hide in the villages', 'The villages fed you, and paid for it.', { hp: -4 }),
+]);
+jsnamed('alt', 'Battle', 'A battle in the hills of Joseon.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('js_after', 'letter', 'The Letter Home', 'A letter in hangul, the people’s script, that your wife can read herself.', [
+  safe('Write the truth', 'She kept it in a lacquer box for the rest of her life.', { karma: 1 }),
+  safe('Write that you are well', 'Short and kind.', {}),
+]);
+c('js_after', 'physician', 'The Physician', 'Needles, moxa, and a bitter tea.', [
+  safe('Rest', 'Two weeks on a warm floor.', { hp: 6 }),
+]);
+c('js_after', 'home', 'Home', 'The road home, and the village gate with its carved guardian posts.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3655,6 +3804,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  js_market: '🧺', js_flight: '🏃', js_march: '🥾', js_battle: '🏹', js_named: '🐢', js_after: '✉️',
   fl_bottega: '🎨', fl_banco: '💰', fl_march: '🥾', fl_battle: '⚔️', fl_named: '🏰', fl_after: '✉️',
   mg_karkhana: '🏛️', mg_kafila: '🐫', mg_march: '🐘', mg_battle: '⚔️', mg_named: '🏰', mg_after: '✉️',
   ru_factory: '🏭', ru_underground: '🕯️', ru_march: '🥾', ru_battle: '🪖', ru_named: '⚔️', ru_after: '✉️',

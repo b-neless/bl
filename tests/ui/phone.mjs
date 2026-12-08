@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Joseon: the city, a market day, the year turning
+await step('joseon', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Joseon Korea/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('merchant');
+  await page.locator('.modal select').nth(2).selectOption('confucian');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'hanseong'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.jos-hero').count())) throw new Error('no Hanseong screen');
+  const hero = await page.locator('.jos-hero').innerText();
+  if (!/1592/.test(hero) || !/Seonjo/.test(hero) || !/Hanseong/.test(hero)) errors.push('joseon: the screen should show 1592, King Seonjo and Hanseong');
+  await snap(`${k++}-js-city`);
+  await page.locator('.btn', { hasText: /Work the five-day market/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-js-market`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the market day never began');
+  await page.locator('.btn', { hasText: /^End 1592/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-js-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-js-people`);
+});
 // Florence: the city, a day in the bottega, the year turning
 await step('florence', async () => {
   await closeModals();
