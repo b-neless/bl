@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.32.0 — 2026-12-08 — Edo Japan
+- **A new era: Edo from 1700** (src/content/edo.ts, src/engine/edo/, src/ui/screens/edo.ts; “Edo Japan — 1700” on the title screen). Live a year at a time in the shogun’s capital, from the Dog Shogun through the famines and reforms, Perry’s black ships and the end of the shogunate, into Meiji Tokyo. Money is gold ryō, bu and copper mon, about four thousand mon to the ryō.
+- **Five kinds of family and three faiths.**
+  - The families are farmers, artisans, merchants, samurai (with a hereditary stipend in rice) and rōnin (with nothing).
+  - You can be a Pure Land or Nichiren Buddhist, or a hidden Christian praying in secret behind a Buddhist front. An informer may come knocking.
+  - Names are written family name first. A bride joins her husband’s house and takes its name.
+- **The fire brigade, played as cards.** Edo burns most years. Join your ward’s brigade and turn out when it does: take the standard up onto the roof, pull houses down for a firebreak, face the rival brigade, or go back in for a child.
+- **The kabuki stage, played as cards.** Rise from bit player to thousand-ryō actor through seasons on the stage: the great mie pose, the women’s roles, the flower path, quick changes and ghosts. Women have been banned from the stage since 1629, and the game says so.
+- **Careers:**
+  - **The shogun’s service:** from gokenin retainer to town magistrate and junior councillor.
+  - **A great merchant house:** from apprentice sweeping the floor to master.
+  - **The trades:** thirteen, from carpenter and indigo dyer to bathhouse keeper, print publisher, rice broker and physician. Samurai may only teach or doctor openly, but they can make umbrellas at home, quietly.
+- **The floating world:** cherry blossoms at Ueno, the bathhouse, kabuki at the Nakamura-za, woodblock prints to collect, haiku and haikai gatherings, fencing schools, and the pilgrimage to Ise. In the years of mass pilgrimage, the road feeds the pilgrims.
+- **History in 36 dated events,** among them:
+  - The forty-seven rōnin, Fuji’s eruption, Yoshimune and Ōoka, the famines and rice riots, and the Dutch anatomy book.
+  - Hokusai’s Great Wave, Perry, the Ansei earthquake, cholera, Sakuradamon and “Ee ja nai ka”.
+  - Edo becomes Tokyo. The swords go into a chest, and stipends become bonds.
+- **Also new:** nine achievements (one hidden), Edo conversation lines, and three Edo life events (the informer, the samurai who won’t pay his bill, the illegal news sheet). The twenty shared life events now come up in Edo too.
+
 ## 0.31.0 — 2026-12-08 — Choices in the historical eras
 - **Life events with choices now come up in six historical eras:** Athens, Constantinople, Baghdad, Mali, Vijayanagara and Song China (src/content/histevents.ts). Most years bring one, and sometimes two. You answer them the way you answer events in modern life, and the year doesn’t turn until you have.
 - **Twenty everyday situations are written for each place.** The healer, the judge, the diviner, the festival and the god you pray to all fit the city and your family’s faith. The situations include:

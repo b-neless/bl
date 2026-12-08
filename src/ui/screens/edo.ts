@@ -1,0 +1,136 @@
+// Edo screens: the year’s choices and the people you know.
+// Rules live in src/engine/edo/life.ts; this only shows them.
+import type { Person } from '../../engine/types.js';
+import { ageOf, fullName, person } from '../../engine/core.js';
+import { ES, edoActions, edoAct, edoYear, edoView, newEdoGame, yearLabel, type EdoAction } from '../../engine/edo/life.js';
+import { EDO_CLASS_NAME, EDO_FAITH_NAME, type EdoClass, type EdoFaith } from '../../content/edo.js';
+import { h, btn, svg, ti, meter } from '../dom.js';
+import { I } from '../icons.js';
+import { app, S, P, act, modal, go, showPending } from '../app.js';
+import { playShift } from './shift.js';
+import { talkDialog } from './world2.js';
+import { avatarSvg } from '../avatar.js';
+import { startGame } from './meta.js';
+import { phoneRomeHeader } from './phone.js';
+
+const GROUP_ICON: Record<string, [string, string]> = {
+  Now: [I.bolt, 'var(--tomato-d)'], Work: [I.hammer, 'var(--amber-d)'], 'Choose a trade': [I.work, 'var(--amber-d)'], Careers: [I.crown, '#1E3A8A'], 'The fire brigade': [I.fire, '#B91C1C'],
+  'The floating world': [I.palette, '#BE185D'], 'Home & family': [I.heart, 'var(--rose-d)'],
+};
+
+function doAct(a: EdoAction): void {
+  const s = S(); const p = P();
+  let r = '';
+  act(() => { r = edoAct(s, p, a.id); return ''; }, { quiet: true });
+  if (r === 'HIKESHI') { playShift('hikeshi'); return; }
+  if (r === 'BUTAI') { playShift('butai'); return; }
+  if (r === 'CONTINUE') { playShift(s.shift?.kind === 'butai' ? 'butai' : 'hikeshi'); return; }
+  if (!P().alive) { go('death'); return; }
+  modal({ title: a.label, body: h('p', { class: 'event-text' }, r), tone: /lost|died|fell|preferred|said nothing|won\.|threw/i.test(r) ? 'bad' : 'neutral', actions: [{ label: 'Continue', cls: 'primary' }] });
+}
+
+/** The year turns. */
+export function edoAgeUI(): void {
+  const s = S();
+  // the year waits until this year’s choices are made
+  if (s.pending.length) { showPending(); return; }
+  let news: string[] = [];
+  act(() => { news = edoYear(s); return ''; }, { quiet: true });
+  if (!P().alive) { go('death'); return; }
+  modal({
+    title: `${yearLabel(s.year)} · age ${ageOf(s, P())}`,
+    emoji: '🏯',
+    body: news.length ? h('div', { class: 'stack' }, news.slice(0, 8).map((n) => h('p', { class: 'event-text' }, n))) : h('p', { class: 'event-text' }, 'A quiet year.'),
+    actions: [{ label: 'Continue', cls: 'primary', onClick: () => setTimeout(() => { if (S().pending.length) showPending(); }, 80) }],
+  });
+}
+
+function actionGrid(acts: EdoAction[]): HTMLElement {
+  const groups = [...new Set(acts.map((a) => a.group))];
+  return h('div', { class: 'stack' }, groups.map((g) => {
+    const [ic, c] = GROUP_ICON[g] ?? [I.star, 'var(--slate-d)'];
+    return h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(ic, c), h('h3', null, g)),
+      h('div', { class: 'act-grid' }, acts.filter((a) => a.group === g).map((a) => h('div', { class: `act-row ${a.locked ? 'locked' : ''}` },
+        btn(a.label, () => doAct(a), { cls: `small block ${a.id === 'e_continue' ? 'primary' : ''}`, disabled: a.locked ?? false, title: a.locked ?? a.hint }),
+        a.locked && a.locked !== 'Done this year.' ? h('small', { class: 'muted' }, a.locked) : a.hint ? h('small', { class: 'muted' }, a.hint) : null))));
+  }));
+}
+
+export function edoScreen(): HTMLElement {
+  const s = S(); const p = P();
+  if (!p.alive) { go('death'); return h('div'); }
+  const v = edoView(s);
+  return h('div', { class: 'screen stack' },
+    ...(app.settings.ui === 'phone' ? phoneRomeHeader() : []),
+    h('div', { class: 'panel edo-hero' },
+      h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, '🏯'), h('div', { style: 'flex:1' }, h('h3', null, `${v.year} · ${v.city}`), h('div', { class: 'muted small' }, `The time of ${v.shogun} · ${v.cls.split(' — ')[0]}`))),
+      h('div', { class: 'row wrap' },
+        h('span', { class: 'chip' }, `📍 ${v.ward}`),
+        h('span', { class: 'chip' }, `${v.faith === 'Hidden Christian' ? '✝️' : '🪷'} ${v.faith}`),
+        v.stipend ? h('span', { class: 'chip' }, `🍚 a stipend of ${v.stipend} koku`) : null,
+        v.land ? h('span', { class: 'chip' }, `🌾 ${v.land} rice field${v.land === 1 ? '' : 's'}`) : null,
+        v.trade ? h('span', { class: 'chip' }, `🔨 ${v.trade.name} · skill ${Math.round(v.trade.skill)}`) : null,
+        v.career ? h('span', { class: 'chip' }, `👑 ${v.career}`) : null,
+        v.brigade ? h('span', { class: 'chip' }, '🧯 the ward’s fire brigade') : null,
+        v.fire ? h('span', { class: 'chip bad' }, `🔥 fire in ${v.fire}`) : null,
+        v.famine ? h('span', { class: 'chip bad' }, '🥀 a hungry year') : null),
+      meter('Standing', v.standing, I.crown, 'var(--sun-d)'),
+      h('p', { class: 'muted small' }, [v.prints ? `${v.prints} print${v.prints === 1 ? '' : 's'}` : '', v.poetry ? `haiku ${v.poetry}` : '', v.fires ? `${v.fires} fire${v.fires === 1 ? '' : 's'} fought` : '', v.performances ? `${v.performances} season${v.performances === 1 ? '' : 's'} on stage` : ''].filter(Boolean).join(' · '))),
+    v.news.length ? h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.calendar, 'var(--violet-d)'), h('h3', null, 'This year')), ...v.news.slice(0, 6).map((n) => h('p', { class: 'small' }, n))) : null,
+    actionGrid(edoActions(s, p)),
+    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.forward, 'var(--slate-d)'), h('h3', null, 'The year turns')),
+      h('p', { class: 'muted small' }, 'When you are ready, let the year turn: the rice harvest and the stipends, the household fed, the New Year, and the news from the castle.'),
+      btn(`End ${yearLabel(s.year)}`, () => edoAgeUI(), { cls: 'primary', icon: svg(I.forward) })));
+}
+
+function personRow(o: Person, role?: string): HTMLElement {
+  const s = S();
+  const r = P().rels[o.id];
+  return h('div', { class: 'li' }, h('span', { html: avatarSvg(o, ageOf(s, o), { size: 40, dead: !o.alive }) }),
+    h('div', { style: 'flex:1;min-width:0' }, h('b', null, fullName(o)), h('div', { class: 'muted small' }, [role ?? r?.kind ?? '', o.alive ? `${ageOf(s, o)}` : `died ${yearLabel(o.deathYear ?? s.year)}`, o.trade ?? '', r ? `fondness ${Math.round(r.aff)}` : ''].filter(Boolean).join(' · '))),
+    o.alive && ageOf(s, o) >= 4 ? btn('Talk', () => talkDialog(o.id), { cls: 'small dark', icon: svg(I.chat) }) : null);
+}
+
+export function edoPeopleScreen(): HTMLElement {
+  const s = S(); const p = P();
+  void ES(s);
+  const known = Object.keys(p.rels).map((id) => person(s, id)).filter((x): x is Person => !!x);
+  const fam = known.filter((o) => ['parent', 'child', 'spouse', 'sibling', 'ex'].includes(p.rels[o.id]!.kind));
+  const patron = known.filter((o) => p.rels[o.id]!.kind === 'boss');
+  const others = known.filter((o) => !fam.includes(o) && !patron.includes(o));
+  return h('div', { class: 'screen stack' },
+    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.heart, 'var(--rose-d)'), h('h3', null, 'Household')),
+      fam.length ? h('div', { class: 'list' }, fam.filter((o) => o.alive).map((o) => personRow(o))) : h('p', { class: 'muted' }, 'You have no family left.')),
+    patron.length ? h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.crown, 'var(--sun-d)'), h('h3', null, 'A patron')), h('div', { class: 'list' }, patron.map((o) => personRow(o, 'patron')))) : null,
+    h('div', { class: 'panel' }, h('div', { class: 'panel-head' }, ti(I.people, 'var(--teal-d)'), h('h3', null, 'Neighbours and friends')),
+      h('div', { class: 'list' }, others.filter((o) => o.alive).map((o) => personRow(o)))),
+    h('details', { class: 'panel collapsible' }, h('summary', { class: 'panel-head', style: 'cursor:pointer;list-style:none' }, ti(I.tomb, 'var(--slate-d)'), h('h3', null, 'The family altar')),
+      h('div', { class: 'list' }, known.filter((o) => !o.alive).map((o) => personRow(o)))));
+}
+
+export function edoNewLifeDialog(): void {
+  const f = { gender: 'male' as 'male' | 'female', cls: 'merchant' as EdoClass, start: 'youth' as 'born' | 'youth' | 'adult', faith: 'pureland' as EdoFaith, history: 'historical' as 'historical' | 'alternate' };
+  const sel = (label: string, opts: [string, string][], on: (v: string) => void, val?: string) => h('label', { class: 'field' }, h('span', null, label), (() => { const e = h('select', null, opts.map(([v, t]) => h('option', { value: v, selected: v === val || undefined }, t))) as HTMLSelectElement; e.onchange = () => on(e.value); return e; })());
+  const nameIn = h('input', { type: 'text', placeholder: 'Leave blank for a name of the time', maxlength: '20' }) as HTMLInputElement;
+  const body = h('div', { class: 'stack' },
+    h('p', null, 'Edo, 1700: the shogun’s capital, a million people — the samurai in the walled compounds of the lords, the townspeople in the row-houses of Nihonbashi and Kanda. Kabuki, woodblock prints, bathhouses, and fires so frequent they are called the flowers of Edo. The country has been at peace for a century, and closed to the world.'),
+    h('p', { class: 'muted small' }, 'A year at a time: farm, work a craft or run a shop; serve the shogun; rise in a merchant house; act on the kabuki stage; fight fires with your ward’s brigade; write haiku, buy prints, go on pilgrimage to Ise. Women ran shops, inns and bathhouses and taught in the temple schools, but did not serve the shogun or act on the kabuki stage. Your family name comes first.'),
+    h('label', { class: 'field' }, h('span', null, 'Given name'), nameIn),
+    sel('Gender', [['male', 'Man'], ['female', 'Woman']], (v) => { f.gender = v as 'male' | 'female'; }),
+    sel('Family', (['farmer', 'artisan', 'merchant', 'samurai', 'ronin'] as EdoClass[]).map((c) => [c, EDO_CLASS_NAME[c]] as [string, string]), (v) => { f.cls = v as EdoClass; }, 'merchant'),
+    sel('Faith', (['pureland', 'nichiren', 'hidden'] as EdoFaith[]).map((x) => [x, x === 'hidden' ? 'Hidden Christian — in secret, behind a Buddhist front' : EDO_FAITH_NAME[x]] as [string, string]), (v) => { f.faith = v as EdoFaith; }),
+    sel('Start', [['youth', 'Aged 16'], ['adult', 'Aged 20'], ['born', 'Born this year']], (v) => { f.start = v as typeof f.start; }),
+    sel('History', [['historical', 'Historical — the 47 rōnin, Fuji, the famines, Perry’s black ships…'], ['alternate', 'Alternate history — no dated events']], (v) => { f.history = v as typeof f.history; }));
+  modal({ title: 'Edo Japan', emoji: '🏯', wide: true, body, actions: [{ label: 'Cancel' }, { label: 'Begin', cls: 'primary', onClick: () => {
+    const s = newEdoGame({ ...(nameIn.value.trim() ? { first: nameIn.value.trim().slice(0, 20) } : {}), gender: f.gender, cls: f.cls, start: f.start, faith: f.faith, history: f.history });
+    startGame(s);
+    app.screen = 'edo';
+    app.render();
+  } }] });
+}
+
+export function edoHeader(): string {
+  const s = S();
+  const g = ES(s);
+  return `${yearLabel(s.year)} · ${EDO_CLASS_NAME[g.cls].split(' — ')[0]} · ${EDO_FAITH_NAME[g.faith]}`;
+}

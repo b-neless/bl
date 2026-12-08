@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.31.0" src="https://img.shields.io/badge/version-0.31.0-2f81f7">
+<img alt="Version 0.32.0" src="https://img.shields.io/badge/version-0.32.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,18 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.32.0 — Edo Japan, 1700
+
+A new era: **the shogun’s capital, a city of a million people**. You can be a farmer, artisan, merchant, samurai or rōnin family, and a Buddhist or a hidden Christian. You can:
+- Fight Edo’s fires with your ward’s brigade, and act on the kabuki stage, both played as cards.
+- Serve the shogun as a samurai, or rise from apprentice to master of a merchant house.
+- Collect woodblock prints, write haiku, and go on pilgrimage to Ise.
+- Live through the forty-seven rōnin, Fuji’s eruption and Perry’s black ships, until Edo becomes Tokyo.
+
+Money is counted in ryō, bu and mon.
+
+![Edo, 1700](docs/screenshots/edo-city.png)
 
 ## New in 0.31.0 — Choices in the historical eras
 

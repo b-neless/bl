@@ -320,6 +320,15 @@ export function fmtCash(w: number): string {
   const v = Math.floor(a / 1000); const rest = Math.floor((a % 1000) / 100) * 100;
   return `${neg}${v.toLocaleString('en-GB')} string${v === 1 ? '' : 's'}${v < 10 && rest ? ` ${rest} cash` : ''}`;
 }
+/** Edo money: copper mon, about four thousand to the gold ryō (four bu to the ryō). */
+export function fmtRyo(m: number): string {
+  const neg = m < 0 ? '−' : '';
+  const a = Math.abs(Math.round(m));
+  if (a < 1000) return `${neg}${a.toLocaleString('en-GB')} mon`;
+  if (a < 4000) { const bu = Math.floor(a / 1000); const rest = Math.floor((a % 1000) / 100) * 100; return `${neg}${bu} bu${rest ? ` ${rest} mon` : ''}`; }
+  const ryo = Math.floor(a / 4000); const bu = Math.floor((a % 4000) / 1000);
+  return `${neg}${ryo.toLocaleString('en-GB')} ryō${ryo < 10 && bu ? ` ${bu} bu` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -330,6 +339,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'COWRIE') return fmtCowrie(cents);
   if (currency === 'VARAHA') return fmtVaraha(cents);
   if (currency === 'CASH') return fmtCash(cents);
+  if (currency === 'RYO') return fmtRyo(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

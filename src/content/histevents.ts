@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo } as Record<string, { standing: number } | undefined>)[c.s.era];
 const stand = (c: EvCtx, d: number) => { const g = ES(c); if (g) g.standing = Math.max(0, Math.min(100, g.standing + d)); };
 const bond = (c: EvCtx, d: number) => { const r = c.o ? c.p.rels[c.o.id] : undefined; if (r) r.aff = Math.max(0, Math.min(100, r.aff + d)); };
 function rel(c: EvCtx, kinds: RelKind[], f?: (o: Person) => boolean): Person | undefined {
@@ -39,6 +39,7 @@ function faith(c: EvCtx): string {
     case 'mali': return c.s.mali?.faith ?? 'muslim';
     case 'vijayanagara': return c.s.vij?.faith ?? 'hindu';
     case 'song': return c.s.song?.faith ?? 'buddhist';
+    case 'edo': return c.s.edo?.faith ?? 'pureland';
     case 'byzantine': return 'christian';
     default: return 'pagan';
   }
@@ -46,6 +47,7 @@ function faith(c: EvCtx): string {
 function god(c: EvCtx): string {
   const f = faith(c);
   if (era(c) === 'greek') return 'the gods';
+  if (era(c) === 'edo') return f === 'hidden' ? 'God and the Virgin, in secret' : 'the Buddha and the kami';
   if (era(c) === 'byzantine' || f === 'christian') return 'God and the saints';
   if (f === 'muslim' || f === 'jewish') return 'God';
   if (f === 'traditional') return 'the ancestors';
@@ -63,6 +65,7 @@ function festival(c: EvCtx): string {
     case 'mali': return f === 'muslim' ? 'Tabaski: a ram for every family that can afford one, and the whole town at prayer' : 'The harvest festival: masks, drums, and the first millet given to the ancestors';
     case 'vijayanagara': return f === 'muslim' ? 'Eid: new clothes, prayers in the Muslim quarter, and sweets sent to the neighbours' : 'Deepavali: lamps on every wall and roof, fireworks, and new clothes';
     case 'song': return 'The New Year: firecrackers, door gods pasted on the gates, and three days of visiting';
+    case 'edo': return 'O-bon: lanterns lit to guide the ancestors home, and the whole ward dancing in the street';
   }
 }
 const FL: Record<HistEra, { place: string; healer: string; diviner: string; lender: string; judge: string; grain: string; fire: string; quarrel: string }> = {
@@ -71,6 +74,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   abbasid: { place: 'the quarter', healer: 'a physician from the bimaristan', diviner: 'an interpreter of dreams', lender: 'a jahbadh, a banker', judge: 'the qadi', grain: 'Bread', fire: 'Fire in the suq! The reed roofs of the stalls are burning one after another down the street.', quarrel: 'Your neighbour has opened a window that looks straight into your courtyard, where the women of the house sit.' },
   mali: { place: 'the town', healer: 'a healer who knows the leaves and the roots', diviner: 'a diviner who reads the sand', lender: 'a Wangara trader', judge: 'the elders', grain: 'Millet', fire: 'Fire! A spark from a cooking fire has caught the thatch, and the dry harmattan is carrying it from roof to roof.', quarrel: 'Your neighbour’s goats have eaten half your garden again.' },
   vijayanagara: { place: 'the street', healer: 'a vaidya', diviner: 'an astrologer', lender: 'a moneylender in the bazaar', judge: 'the elders of the street', grain: 'Rice', fire: 'Fire in the bazaar! The palm-leaf roofs are going up one after another.', quarrel: 'Your neighbour has dug a channel that takes your share of the water from the canal.' },
+  edo: { place: 'the ward', healer: 'a doctor of Chinese medicine', diviner: 'a fortune-teller at the shrine gate', lender: 'a rice broker', judge: 'the ward headman', grain: 'Rice', fire: 'Fire! The bell on the fire tower is ringing fast, and the wind is blowing sparks over the rooftops towards your row-house.', quarrel: 'Your neighbour on the other side of the paper wall plays the shamisen until the small hours, badly.' },
   song: { place: 'the ward', healer: 'a physician who reads the pulse', diviner: 'a fortune-teller with a pot of bamboo sticks', lender: 'the pawnshop', judge: 'the magistrate', grain: 'Rice', fire: 'Fire! The drums are beating on the fire watchtower, and the flames are two streets away.', quarrel: 'Your neighbour has built his new wall a foot onto your side of the lane.' },
 };
 const F = (c: EvCtx) => FL[era(c)];
@@ -261,6 +265,20 @@ const PLACES: EventDef[] = [
   ev({ id: 'sg_printed', era: ['song'], title: 'A Printed Book', min: 10, weight: 0.8, cooldown: 6, text: () => 'A bookshop on the street has a new printed edition of the Analects with Zhu Xi’s commentary — cheap, small, and easy to read.', when: (c) => c.s.year >= 1190, choices: [
     { label: (c) => `Buy it (${M(c, 0.05)})`, lock: afford(0.05), run: (c) => { spend(c, 0.05, 'A book'); stat(c.p, 'smarts', 2); if (c.s.song && man(c)) c.s.song.study += 1; return 'You read it walking home, and walked into a pillar.'; } },
     { label: 'Read a page in the shop', run: (c) => { stat(c.p, 'smarts', 1); return 'The owner let you read for a while, then coughed.'; } },
+  ] }),
+  // Edo
+  ev({ id: 'ed_informer', era: ['edo'], title: 'An Informer', min: 16, weight: 1.2, cooldown: 15, when: (c) => faith(c) === 'hidden', text: () => 'A neighbour has seen something through a gap in the shutters. He hints that the magistrate pays well for news of Christians.', choices: [
+    { label: (c) => `Pay him to keep quiet (${M(c, 0.4)})`, lock: afford(0.4), run: (c) => { spend(c, 0.4, 'Silence'); ext(c.p, 'stress', 6); return 'He took the money. He will be back.'; } },
+    { label: 'Make a show of devotion at the Buddhist temple', run: (c) => { stand(c, 1); ext(c.p, 'stress', 4); return 'You were at the temple every day for a month, loudly. The talk died down.'; } },
+    { label: 'Move to another ward', run: (c) => { spend(c, 0.3, 'Moving house'); stand(c, -3); if (c.s.edo) c.s.edo.ward = c.rng.pick(['Fukagawa', 'Honjo', 'Shiba'].filter((w) => w !== c.s.edo!.ward)); return 'You moved across the river in the night. The hidden image came with you, wrapped in a quilt.'; } },
+  ] }),
+  ev({ id: 'ed_debt', era: ['edo'], title: 'The Samurai’s Bill', min: 20, weight: 0.8, when: (c) => !!c.s.edo?.trade && c.s.edo.cls !== 'samurai' && c.s.edo.cls !== 'ronin', text: () => 'A samurai of the neighbourhood has not paid his bill for a year. He looks straight through you in the street.', choices: [
+    { label: 'Ask him politely for the money', run: (c) => { if (c.rng.chance(0.5)) { gain(c, 0.3, 'A bill paid'); return 'He paid, red-faced, in old coins.'; } stand(c, -1); return 'He put his hand on his sword and asked if you were calling him a thief.'; } },
+    { label: 'Forget it', run: (c) => { spend(c, 0.3, 'An unpaid bill'); return 'You wrote it off. Everyone does.'; } },
+  ] }),
+  ev({ id: 'ed_kawaraban', era: ['edo'], title: 'The News Sheet', min: 10, weight: 0.8, cooldown: 4, text: () => 'A man with his face half-hidden under a straw hat is selling an illegal news sheet on the bridge, singing out the headlines.', choices: [
+    { label: (c) => `Buy one (${money(c.s, 16)})`, run: (c) => { if (c.p.cash >= 16) pay(c.s, c.p, -16, 'Living', 'A news sheet'); stat(c.p, 'happiness', 2); return c.rng.pick(['A double love suicide at Sonezaki — with a picture.', 'A two-headed calf born in Shimōsa.', 'A great fire in Osaka, with the death toll, probably invented.']); } },
+    { label: 'Walk on', run: () => 'You walked on.' },
   ] }),
 ];
 

@@ -2241,6 +2241,56 @@ c('sg_exam', 'candle', 'The Last Candle', 'Night has fallen. You have one candle
   safe('Finish one well', 'One good essay, one half-done.', { valour: 1 }),
 ]);
 
+// ------------------------------------------------------------ Edo Japan, 1700–1877 (0.32.0)
+c('ed_fire', 'matoi', 'The Standard', 'The brigade’s standard — a great white tassel on a pole — has to go up on the roof next to the fire, to show where the firebreak will be. Whoever holds it stays until the brigade is done.', [
+  ch('Take the standard up onto the roof', 'confidence', 60, 'You danced the standard on the ridge with the fire roaring beside you. The whole ward saw.', { valour: 3, fame: 1 }, 'The roof gave way under you.', { hp: -16, slain: 0.03 }),
+  safe('Hold the ladder for the bearer', 'He came down singed and grinning.', { valour: 1 }),
+]);
+c('ed_fire', 'firebreak', 'The Firebreak', 'Water will not stop this one. The only way is to pull the houses down ahead of it with hooks and ropes.', [
+  ch('Climb up and hook the beams', 'fitness', 55, 'The house came down in a cloud of dust, and the fire had nowhere to go.', { valour: 2 }, 'A beam fell on your shoulder.', { hp: -14, slain: 0.02 }),
+  safe('Haul on the ropes', 'It came down.', { valour: 1 }),
+]);
+c('ed_fire', 'rival', 'The Rival Brigade', 'The brigade from the next ward has arrived and wants the honour of this fire. Their men are squaring up to yours with fire hooks.', [
+  ch('Talk them into working together', 'confidence', 50, 'Both standards went up side by side.', { valour: 2 }, 'It turned into a brawl while the fire spread.', { hp: -8 }),
+  safe('Leave the brawling to the hotheads', 'You kept working while they fought.', { valour: 1 }),
+]);
+c('ed_fire', 'child', 'The Child', 'A woman is screaming that her child is still inside a burning row-house.', [
+  ch('Wrap yourself in a wet blanket and go in', 'fitness', 60, 'You came out with the child under your arm. The mother fell at your feet.', { valour: 3, karma: 4 }, 'The smoke drove you back, and you were burned.', { hp: -18, slain: 0.03 }),
+  safe('Break through the back wall with a hook', 'The child came out through the hole, black with soot and alive.', { valour: 2, karma: 3 }),
+]);
+c('ed_fire', 'wind', 'The Wind Changes', 'The wind has swung round. Sparks are flying over your heads to the street behind.', [
+  ch('Run ahead and soak the roofs', 'fitness', 50, 'The sparks fell on wet thatch and died.', { valour: 2 }, 'Too late — the street behind is burning.', { hp: -6 }),
+  safe('Fall back with the brigade', 'You lived to fight it at the canal.', {}),
+]);
+c('ed_fire', 'storehouse', 'The Storehouse', 'A merchant is begging you to save his fireproof storehouse. The clay walls are cracking in the heat.', [
+  ch('Seal the doors with wet mud', 'discipline', 50, 'The storehouse stood, black and steaming, with everything inside it safe. The merchant has promised you a reward.', { valour: 1, cash: 4 }, 'The doors burst open with the heat.', { hp: -6 }),
+  safe('Tell him it is gone', 'It was.', {}),
+]);
+c('ed_stage', 'mie', 'The Pose', 'The climax of the scene: you must freeze in a great mie, eyes crossed, while the wooden clappers crack.', [
+  ch('Hold it a breath longer than anyone dares', 'confidence', 55, 'The gallery roared your house name.', { valour: 2 }, 'You wobbled. Someone laughed.', {}),
+  safe('Hold it as you were taught', 'Correct, and forgotten.', { valour: 1 }),
+]);
+c('ed_stage', 'onnagata', 'The Woman’s Role', 'You are playing a court lady tonight. Every movement — the walk, the turn of the wrist, the voice — must be more womanly than any woman.', [
+  ch('Play her with real grief', 'skill', 55, 'Women in the audience wept, and copied your hairstyle the next day.', { valour: 3 }, 'Stiff. The critics were cruel.', {}),
+  safe('Play her by the book', 'Graceful enough.', { valour: 1 }),
+]);
+c('ed_stage', 'hanamichi', 'The Flower Path', 'Your exit is down the hanamichi, the walkway through the audience, close enough to touch.', [
+  ch('Stop halfway and turn back with a look', 'confidence', 50, 'The whole house held its breath.', { valour: 2 }, 'You stopped, and forgot why.', {}),
+  safe('Walk off with dignity', 'Dignified.', { valour: 1 }),
+]);
+c('ed_stage', 'rival', 'The Rival', '{opp} has been changing the blocking so that you end up behind a screen.', [
+  ch('Outplay him in front of the audience', 'skill', 55, 'The audience followed you, screen or no screen.', { valour: 2 }, 'He won that round.', {}),
+  safe('Complain to {boss}', 'He promised to sort it out.', {}),
+]);
+c('ed_stage', 'quickchange', 'The Quick Change', 'In the middle of a dance your costume is to be pulled away by the stagehands to reveal another underneath, in one movement.', [
+  ch('Trust them and spin', 'discipline', 50, 'A flash of new colour, and the gasp of a thousand people.', { valour: 2 }, 'A thread caught. You finished the dance in half of each costume.', {}),
+  safe('Do the slow version', 'It worked.', { valour: 1 }),
+]);
+c('ed_stage', 'ghost', 'The Ghost', 'You are playing a ghost tonight, rising through the trapdoor in the smoke.', [
+  ch('Make it truly frightening', 'skill', 55, 'A woman in the front row fainted. It will be in all the guidebooks.', { valour: 3 }, 'The trapdoor stuck halfway.', {}),
+  safe('Play it as the old actors did', 'Spooky enough.', { valour: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2280,6 +2330,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  ed_fire: '🔥', ed_stage: '🎭',
   sg_march: '🥾', sg_battle: '🏹', sg_named: '⚔️', sg_after: '🏮', sg_exam: '📜',
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
   military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', ab_march: '🐪', ab_battle: '⚔️', ab_named: '🌙', ab_after: '🏺', ab_majlis: '📜', ml_march: '🏹', ml_battle: '⚔️', ml_named: '🐎', ml_after: '🥁', ml_court: '👑', vj_march: '🐘', vj_battle: '⚔️', vj_named: '🛕', vj_after: '🪨', vj_sabha: '📜', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',

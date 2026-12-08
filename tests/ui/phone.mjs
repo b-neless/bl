@@ -306,6 +306,38 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Edo Japan: the city, the fire brigade at a fire, the year turning
+await step('edo', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Edo Japan/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('artisan');
+  await page.locator('.modal select').nth(2).selectOption('pureland');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.edo.brigade = true; a.s.edo.fire = 'Kanda'; a.screen = 'edo'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.edo-hero').count())) throw new Error('no Edo screen');
+  const hero = await page.locator('.edo-hero').innerText();
+  if (!/1700/.test(hero) || !/Tsunayoshi/.test(hero)) errors.push('edo: the screen should show 1700 and Tsunayoshi');
+  await snap(`${k++}-edo-city`);
+  await page.locator('.btn', { hasText: /Turn out for the fire in Kanda/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-edo-fire`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the fire never started');
+  await page.locator('.btn', { hasText: /^End 1700/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-edo-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-edo-people`);
+});
 // Song China: the capital, the examination hall, the year turning
 await step('song', async () => {
   await closeModals();
