@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.41.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.42.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.42.0 — St Petersburg, 1861
+
+A new era: **St Petersburg, Petrograd and Leningrad from the emancipation of the serfs to 1953**. You can be a peasant, townsman’s, merchant, priest’s or noble family; Orthodox, Jewish, Lutheran or Catholic. You can:
+- Work the Putilov works and print leaflets in the revolutionary underground, both played as cards.
+- Climb the Table of Ranks to “Your Excellency”, sit in the Duma, or rise in the Party — and survive it.
+- March on Bloody Sunday, storm the Winter Palace, and live through the siege.
+
+Money is counted in rubles and kopecks.
+
+![St Petersburg, 1861](docs/screenshots/russia-petersburg.png)
 
 ## New in 0.41.0 — Qing Canton, 1840
 

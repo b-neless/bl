@@ -3197,6 +3197,139 @@ c('qg_after', 'home', 'Home', 'The river, and the city’s smoke on the horizon.
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ St Petersburg, 1861– (0.42.0)
+c('ru_factory', 'whistle', 'The Whistle', 'Six in the morning, black outside, and the Putilov whistle howling over the Narva gate.', [
+  ch('Be at your bench before the gate shuts', 'discipline', 45, 'On time, every day this month.', { valour: 2 }, 'The gate shut in your face: a fine of half a day’s pay.', { cash: -1 }),
+  safe('Run for it with the rest', 'Just in time.', { valour: 1 }),
+]);
+c('ru_factory', 'fines', 'The Fines Book', 'The foreman is writing in the fines book again: for talking, for lateness, for a spoiled part, for not taking your cap off.', [
+  ch('Argue the fine', 'confidence', 55, 'He crossed it out — this time.', { valour: 2 }, 'He doubled it.', { cash: -2 }),
+  safe('Take your cap off and say nothing', 'Fined anyway.', { cash: -1 }),
+]);
+c('ru_factory', 'accident', 'The Belt', 'The drive belt has caught the sleeve of the boy at the next lathe.', [
+  ch('Throw the lever', 'fitness', 55, 'You stopped it in time. The boy kept his arm.', { valour: 4, karma: 3 }, 'You were too late, and nearly lost your own hand.', { hp: -12, slain: 0.02 }),
+  safe('Shout for the foreman', 'The boy lost his arm. The company paid him twenty rubles.', {}),
+]);
+c('ru_factory', 'leaflet', 'The Leaflet', 'Someone has left a leaflet in your locker: “Workers of the Putilov works! Eight hours! A ruble a day!”', [
+  ch('Read it and pass it on', 'confidence', 50, 'It went round the whole shop by dinner.', { valour: 2 }, 'A police spy saw you.', {}),
+  safe('Burn it in the stove', 'Safer.', {}),
+]);
+c('ru_factory', 'payday', 'Payday', 'Saturday, pay, and the tavern by the gate open and waiting.', [
+  ch('Take the money straight home', 'discipline', 50, 'Your wife counted it twice and smiled.', { valour: 2 }, 'You stopped for one.', { cash: -2 }),
+  safe('One glass with the men', 'It was not one.', { cash: -1, hap: 3 }),
+]);
+c('ru_factory', 'strike', 'The Strike Vote', 'The men of your shop are voting to strike over the four men sacked yesterday.', [
+  ch('Speak for the strike', 'confidence', 55, 'The shop came out, and the four men were taken back.', { valour: 3 }, 'You were marked down as a ringleader.', {}),
+  safe('Vote with the majority', 'The strike lasted a week.', { valour: 1, cash: -1 }),
+]);
+c('ru_underground', 'press', 'The Press', 'A hectograph in a cellar: gelatine, purple ink, a hundred copies an hour, and the smell gives you away.', [
+  ch('Print through the night', 'discipline', 50, 'Two thousand leaflets by dawn.', { valour: 3 }, 'The ink ran; half are unreadable.', {}),
+  safe('Print what you can and clear away', 'Five hundred, and no trace.', { valour: 1 }),
+]);
+c('ru_underground', 'tail', 'The Tail', 'A man in a bowler hat has been behind you since the Liteiny bridge.', [
+  ch('Lose him through the passage-courtyards', 'smarts', 55, 'In one courtyard and out of another street. He is gone.', { valour: 3 }, 'He knows where you live now.', {}),
+  safe('Go home and stay there', 'The meeting went on without you.', {}),
+]);
+c('ru_underground', 'trunk', 'The Trunk', 'A trunk with a false bottom, full of newspapers printed abroad, to bring across the border from Finland.', [
+  ch('Carry it yourself', 'confidence', 60, 'The customs man waved you through.', { valour: 4 }, 'The customs man knocked on the bottom of the trunk.', { hp: -2 }),
+  safe('Give it to a courier', 'It arrived.', { valour: 1 }),
+]);
+c('ru_underground', 'mayovka', 'The Mayovka', 'A May Day meeting in the woods outside the city: red flags, speeches, a hundred workers.', [
+  ch('Make the speech', 'confidence', 55, 'They cheered you in the clearing.', { valour: 3 }, 'Cossacks came through the trees.', { hp: -8 }),
+  safe('Stand lookout', 'You whistled in time; everyone scattered.', { valour: 2 }),
+]);
+c('ru_underground', 'provocateur', 'The Provocateur', 'Somebody in the circle is working for the Okhrana. Arrests have followed every meeting he knew about.', [
+  ch('Set a trap with a false meeting', 'smarts', 60, 'The police raided an empty flat. Now you know who it is.', { valour: 4 }, 'You suspected the wrong man.', { karma: -2 }),
+  safe('Break up the circle and start again', 'Safer, and slower.', { valour: 1 }),
+]);
+c('ru_underground', 'search', 'The Search', 'Three in the morning: boots on the stairs, and a gendarme officer with a warrant.', [
+  ch('Get the papers into the stove before the door gives', 'fitness', 55, 'They found nothing but ash.', { valour: 3 }, 'They found a pamphlet under the mattress.', { hp: -3 }),
+  safe('Open the door calmly', 'They tore up the floorboards, and left.', { valour: 1 }),
+]);
+c('ru_march', 'mud', 'The Mud', 'The roads of the western front are rivers of mud. The guns sink to the axles.', [
+  ch('Keep your section moving', 'discipline', 50, 'You arrived with your section.', { valour: 1 }, 'You lost two men to the hospital and one to the woods.', {}),
+  safe('Endure', 'You arrived.', { hp: -3 }),
+]);
+c('ru_march', 'lice', 'The Lice', 'Lice, and typhus behind them.', [
+  ch('Boil your shirt in the field kitchen', 'discipline', 50, 'You stayed well.', { valour: 1 }, 'Typhus. Three weeks of fever.', { hp: -16, slain: 0.04 }),
+  safe('Scratch and endure', 'A week of fever.', { hp: -6 }),
+]);
+c('ru_march', 'rifles', 'One Rifle for Three', 'There are not enough rifles. You are told to pick one up from a dead man.', [
+  ch('Find one before the attack', 'fitness', 55, 'You found one.', { valour: 2 }, 'You went into the attack with a bayonet tied to a stick.', { hp: -8 }),
+  safe('Wait at the back', 'You were given one by evening.', {}),
+]);
+c('ru_battle', 'bayonet', 'The Bayonet', '“The bullet is a fool, the bayonet a fine fellow,” the old soldiers say. The order is to charge.', [
+  ch('Go with the first wave, shouting “Ura!”', 'confidence', 60, 'The enemy trench was taken.', { valour: 3 }, 'You fell in the wire.', { hp: -18, slain: 0.07 }),
+  safe('Go with the second', 'The trench was taken.', { valour: 1, hp: -4 }),
+]);
+c('ru_battle', 'guns', 'The Barrage', 'Heavy shells, and the trench caving in around you.', [
+  ch('Dig out the buried men', 'fitness', 55, 'You dug out four men alive.', { valour: 3 }, 'A shell burst over you.', { hp: -14, slain: 0.05 }),
+  safe('Keep your head down', 'The barrage passed.', { hp: -3 }),
+]);
+c('ru_battle', 'wounded', 'The Wounded Officer', 'Your officer is down in the open.', [
+  ch('Go out and get him', 'confidence', 60, 'You carried him back on your shoulders.', { valour: 4 }, 'You were hit too.', { hp: -16, slain: 0.05 }),
+  safe('Cover the stretcher-bearers', 'They got him.', { valour: 1 }),
+]);
+const runamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('ru_named', id, title, text, choices);
+runamed('shipka', 'The Shipka Pass', 'A handful of Russians and Bulgarian volunteers on the Eagle’s Nest, against Suleiman Pasha’s army. When the cartridges run out, they throw rocks.', [
+  ch('Hold the Eagle’s Nest', 'discipline', 60, 'The pass held. Then came the winter on the summit, in summer boots.', { valour: 4 }, 'Hit on the rocks.', { hp: -18, slain: 0.06 }),
+  safe('Carry ammunition up the mountain', 'The pass held.', { valour: 2, hp: -6 }),
+]);
+runamed('liaoyang', 'Liaoyang', 'Fields of tall kaoliang in Manchuria, and the Japanese in it, attacking for ten days.', [
+  ch('Hold the redoubt', 'discipline', 55, 'You held — and then General Kuropatkin ordered the retreat.', { valour: 3 }, 'Hit in the kaoliang.', { hp: -14, slain: 0.04 }),
+  safe('Retreat in good order', 'North to Mukden.', { hp: -4 }),
+]);
+runamed('mukden', 'Mukden', 'Three weeks of battle in the frozen fields, the biggest the world has ever seen.', [
+  ch('Hold the line', 'discipline', 60, 'You held, until the order to retreat came.', { valour: 3 }, 'Wounded in the snow.', { hp: -16, slain: 0.05 }),
+  safe('Get out of the encirclement', 'You got out.', { hp: -6 }),
+]);
+runamed('tannenberg', 'Tannenberg', 'East Prussia: General Samsonov’s army is marching blind into the forests, and the Germans can read its radio messages.', [
+  ch('Fight your way out of the ring', 'fitness', 60, 'You got out through the forest. Most of the army did not; General Samsonov shot himself.', { valour: 3 }, 'Wounded in the forest.', { hp: -18, slain: 0.07 }),
+  safe('Surrender with your company', 'Prisoner of war in Germany until 1918.', { hp: -10 }),
+]);
+runamed('retreat', 'The Great Retreat', 'No shells for the guns, not enough rifles, and the Germans advancing through Poland.', [
+  ch('Hold the rearguard', 'discipline', 60, 'The rearguard held long enough.', { valour: 3 }, 'The rearguard was overrun.', { hp: -16, slain: 0.06 }),
+  safe('March east', 'Hundreds of miles, burning the villages behind you.', { hp: -6, karma: -1 }),
+]);
+runamed('brusilov', 'The Brusilov Offensive', 'General Brusilov’s new way: short barrages, everywhere at once, and the Austrians cannot tell where the blow will fall.', [
+  ch('Go over with the storm group', 'confidence', 60, 'The Austrian line broke for sixty miles.', { valour: 4 }, 'The machine guns.', { hp: -18, slain: 0.06 }),
+  safe('Follow up', 'Thousands of prisoners came back past you.', { valour: 1 }),
+]);
+runamed('perekop', 'Perekop', 'November: the Whites hold the Perekop isthmus into the Crimea. The Red Army wades across the freezing Sivash lagoon at night to take them from behind.', [
+  ch('Wade the Sivash', 'fitness', 60, 'Across, waist-deep in icy water, and onto the Whites’ flank. The Crimea is taken.', { valour: 4 }, 'The water rose.', { hp: -16, slain: 0.05 }),
+  safe('Attack the wall head on', 'The wall fell when the flank turned.', { valour: 1, hp: -8 }),
+]);
+runamed('winterwar', 'The Mannerheim Line', 'Forty below, and Finnish ski troops in white appearing from the forest and vanishing again.', [
+  ch('Storm the bunkers', 'confidence', 60, 'The line broke in February.', { valour: 3 }, 'Hit in the snow.', { hp: -18, slain: 0.07 }),
+  safe('Dig in and keep the fire going', 'Many froze. You did not.', { hp: -8 }),
+]);
+runamed('leningrad', 'The Neva Bridgehead', 'A patch of riverbank on the far side of the Neva, a mile wide, held for months to break the blockade. They call it the Nevsky Patch.', [
+  ch('Cross the river to the bridgehead', 'confidence', 65, 'You held it. Few who crossed came back.', { valour: 4 }, 'Killed on the ice.', { hp: -22, slain: 0.12 }),
+  safe('Hold the line on the near bank', 'Shelled day and night.', { hp: -10, valour: 1 }),
+]);
+runamed('bagration', 'Operation Bagration', 'June: the great summer offensive in Belorussia, through the marshes the Germans thought impassable.', [
+  ch('Lead the way through the marsh', 'fitness', 55, 'The German front collapsed.', { valour: 3 }, 'Hit in the marsh.', { hp: -14, slain: 0.04 }),
+  safe('Follow the tanks', 'Three hundred miles in five weeks.', { valour: 1 }),
+]);
+runamed('berlin', 'Berlin', 'Street by street to the Reichstag.', [
+  ch('Climb to the roof with the flag', 'confidence', 60, 'The red flag over the Reichstag.', { valour: 4 }, 'A sniper on the stairs.', { hp: -16, slain: 0.05 }),
+  safe('Clear the cellars', 'The garrison surrendered.', { valour: 1 }),
+]);
+runamed('alt', 'Battle', 'A battle at the edge of the empire.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your position', 'The day was won.', { valour: 1 }),
+]);
+c('ru_after', 'letter', 'The Letter Home', 'A field post card and a stub of pencil.', [
+  safe('Write the truth', 'The censor blacked out half of it.', { karma: 1 }),
+  safe('Write that you are well and fed', 'Your mother kept it behind the icon.', {}),
+]);
+c('ru_after', 'hospital', 'The Field Hospital', 'A hospital train, nurses in white headscarves, and carbolic.', [
+  safe('Rest', 'Two weeks between sheets.', { hp: 6 }),
+]);
+c('ru_after', 'home', 'Home', 'The Warsaw station, and the city in the fog.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3236,6 +3369,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  ru_factory: '🏭', ru_underground: '🕯️', ru_march: '🥾', ru_battle: '🪖', ru_named: '⚔️', ru_after: '✉️',
   qg_exam: '📜', qg_river: '🛶', qg_march: '🥾', qg_battle: '🏯', qg_named: '⚔️', qg_after: '🏮',
   ot_fire: '🔥', ot_bazaar: '🧿', ot_march: '🥾', ot_battle: '🛡️', ot_named: '🌙', ot_after: '✉️',
   mj_mill: '🧵', mj_rick: '🏃', mj_march: '🥾', mj_battle: '🎌', mj_named: '⚔️', mj_after: '🏮',

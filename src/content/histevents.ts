@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'ottoman' | 'qing' | 'roman' | 'viking';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'meiji', 'ottoman', 'qing', 'roman', 'viking'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'ottoman' | 'qing' | 'russia' | 'roman' | 'viking';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'meiji', 'ottoman', 'qing', 'russia', 'roman', 'viking'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, meiji: 2800, ottoman: 700, qing: 1200, roman: 2800, viking: 300 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, meiji: 2800, ottoman: 700, qing: 1200, russia: 5500, roman: 2800, viking: 300 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi, meiji: c.s.meiji, ottoman: c.s.otto, qing: c.s.qing } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi, meiji: c.s.meiji, ottoman: c.s.otto, qing: c.s.qing, russia: c.s.rus } as Record<string, { standing: number } | undefined>)[c.s.era];
 /** standing among one’s peers: dignitas in Rome, honour among the Norse */
 const stand = (c: EvCtx, d: number) => {
   const [o, k] = c.s.era === 'roman' ? [c.s.rome as unknown as Record<string, number> | undefined, 'dignitas'] : c.s.era === 'viking' ? [c.s.norse as unknown as Record<string, number> | undefined, 'honour'] : [ES(c) as unknown as Record<string, number> | undefined, 'standing'];
@@ -47,6 +47,7 @@ function faith(c: EvCtx): string {
     case 'aztec': return c.s.year >= 1522 ? 'christian' : 'mexica';
     case 'inca': return c.s.year >= 1534 ? 'christian' : 'andean';
     case 'victorian': return c.s.vic?.faith === 'jewish' ? 'jewish' : 'christian';
+    case 'russia': return c.s.rus?.faith === 'jewish' ? 'jewish' : c.s.rus?.faith === 'orthodox' ? 'orthodox' : 'christian';
     case 'qing': return c.s.qing?.people === 'manchu' ? 'buddhist' : 'chinese';
     case 'ottoman': return c.s.otto?.millet === 'muslim' ? 'muslim' : c.s.otto?.millet === 'jewish' ? 'jewish' : c.s.otto?.millet === 'armenian' ? 'armenian' : 'christian';
     case 'meiji': return c.s.meiji?.faith === 'christian' ? 'christian' : 'buddhist';
@@ -62,6 +63,7 @@ function god(c: EvCtx): string {
   const f = faith(c);
   if (era(c) === 'greek') return 'the gods';
   if (era(c) === 'victorian') return 'God';
+  if (era(c) === 'russia') return f === 'jewish' ? 'God' : f === 'orthodox' ? 'God and the Mother of God' : 'God and the saints';
   if (era(c) === 'qing') return 'the ancestors and the gods of the temple';
   if (era(c) === 'ottoman') return f === 'armenian' ? 'God and Saint Gregory the Illuminator' : f === 'christian' ? 'God and the saints' : 'God';
   if (era(c) === 'meiji') return f === 'christian' ? 'God and the Virgin' : 'the kami and the Buddha';
@@ -94,6 +96,7 @@ function festival(c: EvCtx): string {
     case 'victorian': return f === 'jewish' ? 'Passover: the house turned upside down for leaven, and the whole family at the Seder' : 'Christmas: a goose from the goose club, a pudding boiled in a cloth, and a tree in the window like the Queen’s';
     case 'inca': return c.s.year >= 1534 ? 'Corpus Christi in Cusco: the saints of every parish carried through the square, and the old dances in front of them' : 'Inti Raymi, the feast of the sun at midwinter: the Sapa Inca in the square at dawn, and chicha for everyone';
     case 'aztec': return c.s.year >= 1522 ? 'Corpus Christi: the streets strewn with flowers, and dancers in feathers from every barrio in front of the procession' : 'Panquetzaliztli, the raising of the banners: paper flags on every house and fruit tree, and the whole city at the Great Temple';
+    case 'russia': return f === 'jewish' ? 'Pesach: the Seder, and the door opened for Elijah' : f === 'orthodox' ? (c.s.year >= 1929 && c.s.year < 1990 ? 'The New Year: a fir tree with a red star on top, mandarins, and Grandfather Frost' : 'Easter: the midnight procession, “Christ is risen!”, kulich and painted eggs') : 'Christmas: a tree with candles, carols in German or Polish, and a goose';
     case 'qing': return 'The New Year: firecrackers, red couplets on the doors, lion dancers in the street, and lucky money in red packets';
     case 'ottoman': return f === 'muslim' ? 'The Şeker Bayramı at the end of Ramadan: new clothes, sweets, hands kissed, and swings and carousels in the squares' : f === 'jewish' ? 'Pesah: the Seder in Ladino, the way it has been sung since Spain' : f === 'armenian' ? 'Easter at the Patriarchal church in Kumkapı: candles, red eggs and choreg' : 'Easter at the Patriarchate in Fener: midnight candles, red eggs and the lamb';
     case 'meiji': return f === 'christian' && c.s.year >= 1873 ? 'Christmas, kept openly at last, in the new church' : 'The New Year: pine and bamboo at the gate, mochi pounded in the yard, and the first visit of the year to the shrine';
@@ -111,6 +114,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   roman: { place: 'the insula', healer: 'a Greek doctor', diviner: 'an astrologer from the East', lender: 'a moneylender in the Forum', judge: 'the praetor’s court', grain: 'Bread', fire: 'Fire! The insula across the street is burning, and the vigiles are still three streets away with their buckets and blankets.', quarrel: 'Your neighbour on the floor above throws his slops out of the window, and most of them land on your doorstep.' },
   viking: { place: 'the district', healer: 'a wise woman who knows herbs and healing runes', diviner: 'a seeress with her staff', lender: 'a rich farmer', judge: 'the Thing', grain: 'Barley', fire: 'Fire! The roof of the longhouse next door has caught, and the wind is carrying sparks towards yours.', quarrel: 'Your neighbour’s sheep keep getting into your hayfield, and he laughs when you complain.' },
   victorian: { place: 'the street', healer: 'the doctor', diviner: 'a gypsy fortune-teller at the fair', lender: 'the pawnbroker', judge: 'the magistrate', grain: 'Bread', fire: 'Fire! The house two doors down is alight, and the brigade’s engine has not come.', quarrel: 'The family through the wall rows every night, and the man has started on you.' },
+  russia: { place: 'the courtyard', healer: 'the doctor — or the old woman with herbs', diviner: 'a gypsy fortune-teller', lender: 'the pawnshop', judge: 'the justice of the peace', grain: 'Bread', fire: 'Fire! The wooden houses on the next street are burning, and the fire brigade’s horses are galloping down the Liteiny.', quarrel: 'The family through the wall have taken over your half of the kitchen.' },
   qing: { place: 'the street', healer: 'a doctor who reads the pulse', diviner: 'a fortune-teller with bamboo sticks at the temple', lender: 'the pawnshop', judge: 'the magistrate’s yamen', grain: 'Rice', fire: 'Fire! The shops on the next street are burning, and the fire guild’s men are coming with their pumps.', quarrel: 'Your neighbour has built a wall that spoils the fengshui of your front door.' },
   ottoman: { place: 'the mahalle', healer: 'a hekim — or one of the new doctors from the medical school', diviner: 'a hoca who writes amulets', lender: 'a banker in Galata', judge: 'the kadı', grain: 'Bread', fire: 'Yangın var! The watchman on the Beyazıt tower is signalling fire, and the wooden houses of the next street are going up one after another.', quarrel: 'Your neighbour’s new upper storey looks straight into your courtyard, where the women of the house sit.' },
   meiji: { place: 'the neighbourhood', healer: 'a doctor of Chinese medicine — or one of the new Western doctors', diviner: 'a fortune-teller at the shrine gate', lender: 'the pawnbroker', judge: 'the police magistrate', grain: 'Rice', fire: 'Fire! The fire bell is ringing fast, and the wind is carrying sparks over the rooftops towards your house.', quarrel: 'Your neighbour has put up a Western-style fence a foot onto your land.' },
@@ -460,6 +464,22 @@ const QG_EVENTS: EventDef[] = [
   ] }),
 ];
 
+// St Petersburg
+const RU_EVENTS: EventDef[] = [
+  ev({ id: 'rs_bloodysunday', era: ['russia'], title: 'Bloody Sunday', min: 14, weight: 8, cooldown: 10, when: (c) => c.s.year === 1905 && c.s.rus?.history === 'historical' && c.s.rus?.place === 'St Petersburg', text: () => 'Sunday, January 9th. Father Gapon is leading the workers to the Winter Palace with icons, portraits of the Tsar and a petition: an eight-hour day, a constituent assembly, an end to the war. “Sire, we have come to you to seek justice and protection.”', choices: [
+    { label: 'March with them', run: (c) => { if (c.rng.chance(0.1) && !c.s.cheats?.on?.immortal) { stat(c.p, 'health', -30); return 'The Guards fired. You were hit in the shoulder and carried away by strangers.'; } c.p.flags.rsBloodySunday = 1; stat(c.p, 'happiness', -10); stand(c, 2); return 'At the Narva Gate the soldiers fired into the crowd. You lay flat in the snow while the bullets went over. You will never believe in the Tsar again.'; } },
+    { label: 'Stay at home', run: (c) => { stat(c.p, 'happiness', -4); return 'You heard the volleys from across the river.'; } },
+  ] }),
+  ev({ id: 'rs_october', era: ['russia'], title: 'October 25th', min: 16, weight: 8, cooldown: 10, when: (c) => c.s.year === 1917 && c.s.rus?.history === 'historical' && c.s.rus?.place === 'St Petersburg', text: () => 'Night. The cruiser Aurora has fired a blank shot. Red Guards are gathering in the Palace Square for the Winter Palace, where the Provisional Government sits defended by cadets and a women’s battalion.', choices: [
+    { label: 'Go in with the Red Guards', run: (c) => { c.p.flags.rsWinterPalace = 1; stand(c, 3); return 'Through a side door, up the Jordan staircase, and into the room where the ministers sat waiting to be arrested.'; } },
+    { label: 'Stay away from the streets', run: () => 'In the morning the trams were running, and the world had changed.' },
+  ] }),
+  ev({ id: 'rs_whitenights', era: ['russia'], title: 'The White Nights', min: 12, weight: 0.9, cooldown: 4, when: (c) => c.s.rus?.place === 'St Petersburg', text: () => 'June: the sun barely sets, and half the city is out on the embankments at midnight, watching the bridges open for the ships.', choices: [
+    { label: 'Walk the embankments all night', run: (c) => { stat(c.p, 'happiness', 5); ext(c.p, 'stress', -3); return 'You were caught on the wrong side of the river when the bridges rose, and did not mind.'; } },
+    { label: (c) => `Take a boat on the Neva (${M(c, 0.01)})`, lock: afford(0.01), run: (c) => { spend(c, 0.01, 'A boat on the Neva'); stat(c.p, 'happiness', 6); return 'The palaces glowing pink in the light that never quite went.'; } },
+  ] }),
+];
+
 // Rome, Empire and Republic
 const ROME_EVENTS: EventDef[] = [
   ev({ id: 'ro_salutatio', era: ['roman'], title: 'The Morning Call', min: 18, weight: 0.9, cooldown: 4, text: () => 'Before dawn, the clients are gathering at a great man’s door for the morning greeting. He gives a little money to those who come, and remembers those who do not.', choices: [
@@ -493,5 +513,5 @@ const NORSE_EVENTS: EventDef[] = [
   ] }),
 ];
 
-export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...MJ_EVENTS, ...OT_EVENTS, ...QG_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...MJ_EVENTS, ...OT_EVENTS, ...QG_EVENTS, ...RU_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
 export const HIST_ERAS: Era[] = HIST;

@@ -376,6 +376,15 @@ export function fmtTael(fen: number): string {
   return `${neg ? '−' : ''}${body} ${t === 1 ? 'tael' : 'taels'}`;
 }
 
+/** Rubles of a hundred kopecks: 45 kopecks, 3.5 rubles, 1 ruble, 1,200 rubles. */
+export function fmtRuble(k: number): string {
+  const neg = k < 0; const c = Math.abs(Math.round(k));
+  if (c < 100) return `${neg ? '−' : ''}${c} kopeck${c === 1 ? '' : 's'}`;
+  const r = c / 100;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 100) / 100);
+  return `${neg ? '−' : ''}${body} ${r === 1 ? 'ruble' : 'rubles'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -393,6 +402,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'YEN') return fmtYen(cents);
   if (currency === 'KURUS') return fmtKurus(cents);
   if (currency === 'TAEL') return fmtTael(cents);
+  if (currency === 'RUBLE') return fmtRuble(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.42.0 — 2026-12-08 — St Petersburg
+- **A new era: St Petersburg from 1861** (src/content/russia.ts, src/engine/russia/, src/ui/screens/russia.ts; “St Petersburg — 1861” on the title screen). Live a year at a time from the emancipation of the serfs through the reforms and the bombs, the pogroms, Bloody Sunday and the Duma, the Great War, the revolutions of 1917, the civil war, the Five-Year Plans and the Terror, the siege of Leningrad and victory, to 1953. The city is St Petersburg, then Petrograd (1914), then Leningrad (1924). Money is rubles and kopecks. Surnames change with gender (Ivanov, Ivanova; Obolensky, Obolenskaya).
+- **Five estates and four faiths.**
+  - The families are peasants (serfs until the spring of 1861, with an allotment and forty-nine years of redemption payments, cancelled in 1907), townsfolk, merchants, the clergy (with their seminary surnames) and the nobility.
+  - You can be Russian Orthodox, Jewish (in Vilna, inside the Pale of Settlement), Lutheran (a Baltic German family) or Catholic (a Polish family).
+  - Jews may live outside the Pale only as first-guild merchants or graduates, cannot enter state service or become officers, and from 1887 face a university quota. After 1917, nobles, merchants and priests become “former people”: no vote, no Party, no university for their children until 1936.
+- **The Putilov works, played as cards:** the whistle, the fines book, the drive belt, a leaflet in your locker, payday by the tavern, the strike vote.
+- **The revolutionary underground, played as cards:** the hectograph in the cellar, the tail in the bowler hat, a trunk with a false bottom, the May Day meeting in the woods, the provocateur, the night search. The Okhrana’s heat builds into arrest and Siberian exile — and in October 1917 the underground becomes the government.
+- **War, played as cards:** the Shipka Pass, Liaoyang and Mukden, Tannenberg, the Great Retreat, the Brusilov offensive, Perekop, the Mannerheim Line, the Neva bridgehead, Bagration and Berlin. Conscription by lot from 1874 and mobilisation in wartime; officers from the military schools.
+- **Careers:** the army, the Table of Ranks (Collegiate Registrar to minister; Actual State Counsellor is “Your Excellency”), the Duma (1906–1917), and the Communist Party — whose members, officers and Old Bolsheviks are the Terror’s first targets in 1937.
+- **The great turns:** 1917 nationalises the banks and abolishes the ranks and estates; collectivisation takes the peasants’ land in 1930 and deports those called kulaks; the Terror arrests at night and sends people to Kolyma; the siege of 1941–44 starves the city, and in 1942 you can evacuate across the ice.
+- **The vote:** for the Duma, men of twenty-five (1906–1912); for the Constituent Assembly in 1917, every man and woman; and in Soviet elections, one candidate.
+- **20 kinds of work,** from peasant farmer and seasonal labourer to cabman, yard-keeper, factory hand, priest, feldsher, typist, barrister and engineer; the Bestuzhev Courses for women from 1878; emigration to America from 1881.
+- **History in 41 dated events.**
+- **Also new:** ten achievements (one hidden), Russian conversation lines, the shared life events, and three of the city’s own: Bloody Sunday, the night of October 25th, and the White Nights.
+- **Money** is shown as 45 kopecks, 3.5 rubles or 1,200 rubles (`fmtRuble` in src/engine/core.ts).
+
 ## 0.41.0 — 2026-12-08 — Qing Canton
 - **A new era: Canton from 1840** (src/content/qing.ts, src/engine/qing/, src/ui/screens/qing.ts; “Qing Canton — 1840” on the title screen). Live a year at a time from the eve of the Opium War through the Taiping Heavenly Kingdom, the clan wars of the Delta, emigration, the end of the examinations, the revolution of 1911, the Republic, the war with Japan and the land reform of 1950. Money is silver taels, with the runaway inflation of the 1940s. Names are family name first.
 - **Five kinds of family and three peoples.**

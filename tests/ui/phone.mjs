@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// St Petersburg: the city, a factory shift, the year turning
+await step('russia', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /St Petersburg/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('female');
+  await page.locator('.modal select').nth(1).selectOption('townsman');
+  await page.locator('.modal select').nth(2).selectOption('orthodox');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.rus.trade = { id: 'factory', skill: 30, since: 1861 }; a.screen = 'petersburg'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.rus-hero').count())) throw new Error('no Petersburg screen');
+  const hero = await page.locator('.rus-hero').innerText();
+  if (!/1861/.test(hero) || !/Alexander II/.test(hero) || !/St Petersburg/.test(hero)) errors.push('russia: the screen should show 1861, Alexander II and St Petersburg');
+  await snap(`${k++}-ru-city`);
+  await page.locator('.btn', { hasText: /Work a shift at the Putilov works/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-ru-factory`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the shift never began');
+  await page.locator('.btn', { hasText: /^End 1861/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-ru-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-ru-people`);
+});
 // Cusco: the city, a chasqui run, the year turning
 await step('inca', async () => {
   await closeModals();
