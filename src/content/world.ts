@@ -84,6 +84,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'kaifeng1100', name: 'Song China', demonym: 'Song', currency: 'CASH', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'song', cities: ['Kaifeng', 'Lin’an', 'the Bian canal by the Rainbow Bridge', 'the Xiangguo temple market', 'outside the Song Gate', 'the shore of West Lake', 'the Imperial Way'] },
   { id: 'edo1700', name: 'Japan', demonym: 'Japanese', currency: 'RYO', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'edo', cities: ['Nihonbashi', 'Kanda', 'Asakusa', 'Fukagawa', 'Shitaya', 'Honjo', 'Shiba', 'the samurai quarter at Banchō', 'a village at Nerima'] },
   { id: 'tenochtitlan1500', name: 'The Mexica empire', demonym: 'Mexica', currency: 'CACAO', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 52, retireAge: 99, pool: 'nahua', cities: ['Moyotlan', 'Teopan', 'Atzacoalco', 'Cuepopan', 'Tlatelolco', 'San Juan Moyotlan', 'San Pablo Teopan', 'San Sebastián Atzacoalco', 'Santa María Cuepopan', 'Santiago Tlatelolco'] },
+  { id: 'cusco1500', name: 'Tawantinsuyu', demonym: 'Inca', currency: 'CLOTH', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'quechua', cities: ['Hanan Cusco', 'Hurin Cusco', 'Cayaucachi', 'Carmenca', 'Colcampata', 'Toctocachi'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -99,6 +100,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   kaifeng1100: { skin: [1, 3], hair: [0, 0], eyes: [4, 4, 0] },
   edo1700: { skin: [1, 2], hair: [0, 0], eyes: [4, 4, 0] },
   tenochtitlan1500: { skin: [3, 5], hair: [0, 0], eyes: [4, 4, 0] },
+  cusco1500: { skin: [3, 5], hair: [0, 0], eyes: [4, 4, 0] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -126,6 +128,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Quechua personal names; people belonged to an ayllu (the game shows it as the family name)
+  quechua: {
+    m: s('Amaru Kusi Waman Titu Sayri Yupanki Inti Wayna Paukar Rumi Kuntur Atuq Puma Sinchi Chalco Qhispi Mayta Rimachi Wallpa Apaza Kunturi Tupaq'),
+    f: s('Chuqi Qori Sisa Ima Killa Urma Rawa Ocllo Paqari Tika Kantu Asiri Wayta Illa Pilpintu Chaska Qoyllur Mama_Kuka Kusi_Qoyllur'),
+    last: s('of_Cayaucachi of_Carmenca of_Colcampata of_Toctocachi'),
   },
   // Nahua names: day-signs, animals, flowers and stars; no family names (the game shows the calpulli instead)
   nahua: {

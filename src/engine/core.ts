@@ -337,6 +337,14 @@ export function fmtCacao(b: number): string {
   const q = Math.floor(a / 100); const rest = a % 100;
   return `${neg}${q.toLocaleString('en-GB')} cloak${q === 1 ? '' : 's'}${q < 10 && rest >= 10 ? ` ${Math.floor(rest / 10) * 10} beans` : ''}`;
 }
+/** Inca wealth (there was no money): measures of maize, twenty to the bolt of cloth. */
+export function fmtCloth(m: number): string {
+  const neg = m < 0 ? '−' : '';
+  const a = Math.abs(Math.round(m));
+  if (a < 20) return `${neg}${a} measure${a === 1 ? '' : 's'} of maize`;
+  const b = Math.floor(a / 20); const rest = a % 20;
+  return b < 10 && rest ? `${neg}${b} bolt${b === 1 ? '' : 's'}, ${rest} measures` : `${neg}${b.toLocaleString('en-GB')} bolt${b === 1 ? '' : 's'} of cloth`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -349,6 +357,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'CASH') return fmtCash(cents);
   if (currency === 'RYO') return fmtRyo(cents);
   if (currency === 'CACAO') return fmtCacao(cents);
+  if (currency === 'CLOTH') return fmtCloth(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

@@ -2381,6 +2381,92 @@ c('az_ball', 'crowd', 'The Crowd', 'The gallery is chanting your name.', [
   safe('Keep your mind on the ball', 'Steady.', { valour: 1 }),
 ]);
 
+// ------------------------------------------------------------ Cusco, 1500–1536 (0.34.0)
+c('ic_march', 'road', 'The Royal Road', 'Stone steps up the mountainside, rope bridges over the gorges, and a storehouse full of food every day’s march. The army moves like a river.', [
+  ch('Keep your ten together on the climb', 'discipline', 45, 'Not one of them fell behind.', { valour: 1 }, 'Two fell sick with the height and had to be left at a way station.', {}),
+  safe('Walk and chew coca', 'The coca kept the cold and the hunger away.', {}),
+]);
+c('ic_march', 'bridge', 'The Bridge', 'A rope bridge over a gorge so deep you cannot hear the river. It sways with every step.', [
+  ch('Cross it carrying a load for a man who is afraid', 'confidence', 50, 'You crossed twice. He will not forget it.', { valour: 2, karma: 2 }, 'Halfway across you froze.', {}),
+  safe('Cross without looking down', 'You crossed.', {}),
+]);
+c('ic_march', 'storehouse', 'The Storehouse', 'At the way station, the storehouse-keeper counts out maize, dried llama meat and new sandals for every man, checking each against his quipu.', [
+  safe('Take your share', 'Fed and shod.', { hp: 3 }),
+  ch('Talk him into a little extra for your ten', 'confidence', 45, 'He gave it, and wrote it down.', { valour: 1 }, 'He reported you.', {}),
+]);
+c('ic_battle', 'slings', 'The Slings', 'The two armies face each other across a valley. The slingers go first: stones the size of eggs, hard enough to break a shield.', [
+  ch('Stand in the front rank of slingers', 'discipline', 55, 'Your stones broke their line before the clubs met.', { valour: 2 }, 'A stone caught you on the head.', { hp: -14, slain: 0.03 }),
+  safe('Keep behind your shield', 'The stones rattled off.', { valour: 1, hp: -2 }),
+]);
+c('ic_battle', 'mace', 'The Mace', 'The lines have met. It is clubs and star-headed maces now.', [
+  ch('Push forward through the press', 'fitness', 55, 'Their line broke where you pushed.', { valour: 2 }, 'A mace caught your shoulder.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The line held.', { valour: 1, hp: -3 }),
+]);
+c('ic_battle', 'fortress', 'The Fortress', 'They are holding a hilltop fortress with three walls.', [
+  ch('Climb the wall under the stones', 'confidence', 60, 'You were over the first wall.', { valour: 3, plunder: 1 }, 'A stone knocked you off the wall.', { hp: -16, slain: 0.05 }),
+  safe('Wait for their water to run out', 'It ran out.', { valour: 1 }),
+]);
+const icnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('ic_named', id, title, text, choices);
+icnamed('forest', 'The Cloud Forest', 'The Chachapoyas fight from the trees and the mists, and know every path. Men from the mountains sicken in the wet heat.', [
+  ch('Hunt them through the forest', 'fitness', 55, 'You found their village before they found you.', { valour: 2, plunder: 2 }, 'An ambush in the mist.', { hp: -14, slain: 0.04 }),
+  safe('Hold the road', 'The road held.', { plunder: 1 }),
+]);
+icnamed('north', 'Pasto', 'Cold, wet, rough country at the edge of the world, and people who will not stay conquered.', [
+  ch('Lead the night attack', 'confidence', 55, 'Their fortress fell before dawn.', { valour: 3, plunder: 2 }, 'They were waiting.', { hp: -16, slain: 0.05 }),
+  safe('Build the new fort', 'The fort went up.', { plunder: 1 }),
+]);
+icnamed('carangui', 'Yahuarcocha', 'The Carangui have been driven down to the lake shore. Huayna Capac has ordered no mercy.', [
+  ch('Spare the ones who surrender', 'confidence', 50, 'You sent a few dozen away alive, and nobody stopped you.', { valour: 1, karma: 5 }, 'Your captain saw.', { karma: 3 }),
+  safe('Follow orders', 'The lake ran red.', { valour: 2, plunder: 2, karma: -5 }),
+]);
+icnamed('brothers', 'The Apurímac', 'Inca against Inca: Huáscar’s army against Atahualpa’s veterans from the north, at the crossing of the great river.', [
+  ch('Hold the bridge', 'discipline', 60, 'You held it while your army crossed.', { valour: 2 }, 'They broke through.', { hp: -18, slain: 0.06 }),
+  safe('Fall back towards Cusco', 'A long retreat.', {}),
+]);
+icnamed('siege', 'Sacsayhuamán', 'The great fortress above Cusco is ours, and the Spaniards are trapped in the city below. Their horsemen are coming up the slope to take it back.', [
+  ch('Hold the walls against the horses', 'confidence', 60, 'They broke against the zigzag walls, and their captain fell.', { valour: 3 }, 'They took the tower.', { hp: -18, slain: 0.07 }),
+  safe('Sling red-hot stones onto the roofs below', 'The thatch of the city burned.', { valour: 1 }),
+]);
+icnamed('alt', 'Battle', 'Two armies in a high valley.', [
+  ch('Fight in the front rank', 'fitness', 50, 'The enemy broke.', { valour: 2, plunder: 2 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { plunder: 1 }),
+]);
+c('ic_after', 'feast', 'The Victory Feast', 'The Sapa Inca gives a feast for the army: chicha, meat, and bolts of fine cloth for the brave.', [
+  safe('Drink with your ten', 'The best night of the campaign.', {}),
+]);
+c('ic_after', 'wounded', 'The Wounded', 'The healers are setting bones and packing wounds with herbs. One is drilling a hole in a man’s skull to let out the pressure.', [
+  safe('Help them', 'The man with the hole in his head lived.', { karma: 3 }),
+  safe('Rest', 'You slept two days.', { hp: 4 }),
+]);
+c('ic_after', 'colonists', 'The Colonists', 'The conquered land is being resettled with loyal families from elsewhere. Your captain asks if you want to stay as a colonist, with land.', [
+  safe('Go home', 'Home to your ayllu.', {}),
+  safe('Ask for land here, but go home first', 'He wrote it on a quipu.', { plunder: 1 }),
+]);
+c('ic_chasqui', 'handoff', 'The Handoff', 'You hear the conch shell of the runner coming up the path. He will shout the message once, and you must have it word for word, with the quipu.', [
+  ch('Run alongside and take it at full speed', 'confidence', 55, 'Word for word, without breaking stride.', { valour: 2 }, 'You mixed up two words, and had to run back to ask.', {}),
+  safe('Stop him and hear it twice', 'Slower, but right.', { valour: 1 }),
+]);
+c('ic_chasqui', 'pass', 'The High Pass', 'Your stretch crosses a pass above the clouds. The air is thin and the wind is full of ice.', [
+  ch('Run it without stopping', 'fitness', 60, 'You came over the pass like a deer.', { valour: 2 }, 'You had to stop, gasping, behind a rock.', { hp: -4 }),
+  safe('Walk the steepest part', 'Steady.', { valour: 1 }),
+]);
+c('ic_chasqui', 'fish', 'Fresh Fish', 'The bundle you are carrying is fish from the sea, for the Sapa Inca’s table in Cusco. It must arrive in two days or it will spoil.', [
+  ch('Run faster than you have ever run', 'fitness', 55, 'It reached Cusco with the eyes still bright.', { valour: 3 }, 'You twisted an ankle.', { hp: -6 }),
+  safe('Keep a steady pace', 'It arrived. Fresh enough.', { valour: 1 }),
+]);
+c('ic_chasqui', 'bridge', 'The Bridge in the Storm', 'The rope bridge on your stretch is swinging wildly in a storm.', [
+  ch('Cross anyway', 'confidence', 55, 'You crossed, soaked and shaking.', { valour: 2 }, 'You slipped, and hung on by your hands.', { hp: -8 }),
+  safe('Wait for a lull', 'You lost a little time.', { valour: 1 }),
+]);
+c('ic_chasqui', 'stranger', 'A Traveller', 'A man on the road with no sign of permission from the Inca’s officials. Nobody travels the royal road without leave.', [
+  safe('Report him at the next post', 'The road wardens took him.', { valour: 1 }),
+  safe('Let him be', 'Not your business.', { karma: 1 }),
+]);
+c('ic_chasqui', 'night', 'The Night Run', 'An urgent message: the relay is running through the night by torchlight.', [
+  ch('Run your stretch in the dark', 'discipline', 55, 'The torch never went out.', { valour: 2 }, 'You lost the path and wasted an hour.', {}),
+  safe('Run with a second man', 'Slower, but safe.', { valour: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2420,6 +2506,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  ic_march: '🏔️', ic_battle: '🪨', ic_named: '⚔️', ic_after: '🎉', ic_chasqui: '🏃',
   az_march: '🥾', az_battle: '🛡️', az_named: '🦅', az_after: '🔥', az_ball: '⚫',
   ed_fire: '🔥', ed_stage: '🎭',
   sg_march: '🥾', sg_battle: '🏹', sg_named: '⚔️', sg_after: '🏮', sg_exam: '📜',

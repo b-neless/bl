@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.34.0 — 2026-12-08 — The Inca empire
+- **A new era: Cusco from 1500** (src/content/inca.ts, src/engine/inca/, src/ui/screens/inca.ts; “The Inca empire — 1500” on the title screen). Live a year at a time in the Inca capital, through Huayna Capac’s northern wars, the plague, the war of the brothers, Cajamarca, the siege of Cusco and the colonial world.
+- **There was no money.** Every household owed labour to the state, and the state’s storehouses fed the people in bad years. The game counts wealth in bolts of cloth and measures of maize, twenty measures to the bolt. In a hungry year before the conquest, the storehouses open and the harvest failure costs far less.
+- **Five kinds of family:**
+  - Terrace farmers, llama herders, craftsmen, kuraka (local lords) and Inca nobles.
+  - Quechua names were personal names, so you are known by your ayllu. After the conquest you can be baptised and take a Christian name.
+- **War, played as cards:** five campaigns. They run from the Chachapoyas cloud forest and Yahuarcocha to the war of the brothers at the Apurímac and the siege of Cusco from Sacsayhuamán. Rank goes from warrior to leader of ten and of a hundred, and to general, which was almost always for the royal kin.
+- **The chasqui, played as cards.** Run your stretch of the royal road with knotted-cord messages, or fresh fish for the Sapa Inca: over high passes, across rope bridges in storms, and through the night.
+- **Other careers:**
+  - **Quipu-keeper:** keep the knotted-cord records, rising to royal quipu-keeper.
+  - **Aclla:** be chosen as one of the chosen women who weave fine cloth for the state, rising to mamacona.
+  - **Trades:** thirteen, from terrace farming and the salt pans at Maras to metalwork and coca. Muleteer and market trader only exist after the conquest.
+- **History in 22 dated events,** among them:
+  - The strangers seen at Tumbes, and the smallpox that kills Huayna Capac before they arrive.
+  - Atahualpa’s ransom, the siege, Vilcabamba and Potosí.
+  - Taki Unquy, Toledo’s new towns, the death of Túpac Amaru, and Huaynaputina.
+- **From 1574, the Potosí mita** can send a commoner man to the silver mines for a year.
+- **Also new:** nine achievements (one hidden), Inca conversation lines, the shared life events, and three of Cusco’s own: the first haircut, the coca leaves, and the extirpator of idolatries.
+
 ## 0.33.0 — 2026-12-08 — The Aztec empire
 - **A new era: Tenochtitlan from 1500** (src/content/aztec.ts, src/engine/aztec/, src/ui/screens/aztec.ts; “The Aztec empire — 1500” on the title screen). Live a year at a time in the Mexica capital on its island in the lake, through Moctezuma’s reign, the coming of the Spaniards, the smallpox and the siege of 1521, and on into colonial Mexico City. Money is cacao beans and quachtli cotton cloaks, about a hundred beans to the cloak.
 - **Five kinds of family:**

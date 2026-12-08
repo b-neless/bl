@@ -306,6 +306,37 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Cusco: the city, a chasqui run, the year turning
+await step('inca', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Inca empire/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('herder');
+  await page.locator('.modal select').nth(2).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'inca'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.inca-hero').count())) throw new Error('no Cusco screen');
+  const hero = await page.locator('.inca-hero').innerText();
+  if (!/1500/.test(hero) || !/Huayna Capac/.test(hero)) errors.push('inca: the screen should show 1500 and Huayna Capac');
+  await snap(`${k++}-inca-city`);
+  await page.locator('.btn', { hasText: /Run your turn as a chasqui/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-inca-road`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the run never began');
+  await page.locator('.btn', { hasText: /^End 1500/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-inca-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-inca-people`);
+});
 // Tenochtitlan: the city, a campaign, the year turning
 await step('aztec', async () => {
   await closeModals();

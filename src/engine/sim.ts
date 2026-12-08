@@ -280,7 +280,7 @@ function legacyOf(s: GameState, p: Person, worthUsd: number): { legacy: string; 
 }
 
 /** Era modules register what happens when a life continues through an heir (avoids import cycles). */
-export const ERA_HOOKS: { romeHeir?: (s: GameState, h: Person) => void; norseHeir?: (s: GameState, h: Person) => void; greekHeir?: (s: GameState, h: Person) => void; byzHeir?: (s: GameState, h: Person) => void; abbHeir?: (s: GameState, h: Person) => void; maliHeir?: (s: GameState, h: Person) => void; vijHeir?: (s: GameState, h: Person) => void; songHeir?: (s: GameState, h: Person) => void; edoHeir?: (s: GameState, h: Person) => void; azHeir?: (s: GameState, h: Person) => void } = {};
+export const ERA_HOOKS: { romeHeir?: (s: GameState, h: Person) => void; norseHeir?: (s: GameState, h: Person) => void; greekHeir?: (s: GameState, h: Person) => void; byzHeir?: (s: GameState, h: Person) => void; abbHeir?: (s: GameState, h: Person) => void; maliHeir?: (s: GameState, h: Person) => void; vijHeir?: (s: GameState, h: Person) => void; songHeir?: (s: GameState, h: Person) => void; edoHeir?: (s: GameState, h: Person) => void; azHeir?: (s: GameState, h: Person) => void; incaHeir?: (s: GameState, h: Person) => void } = {};
 
 export function playerDies(s: GameState, cause: string): void {
   const p = player(s);
@@ -331,6 +331,12 @@ export function continueAs(s: GameState, heirId: string): string {
   s.pending = [];
   delete s.death;
   const age = ageOf(s, h);
+  if (s.era === 'inca') {
+    ERA_HOOKS.incaHeir?.(s, h);
+    log(s, `I am ${fullName(h)}, age ${age}. I am the head of the household now.`, 'big');
+    checkAchievements(s);
+    return `Now playing as ${fullName(h)}.`;
+  }
   if (s.era === 'aztec') {
     ERA_HOOKS.azHeir?.(s, h);
     log(s, `I am ${fullName(h)}, age ${age}. I am the head of the family now.`, 'big');
