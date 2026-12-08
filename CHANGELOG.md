@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.36.0 — 2026-12-08 — Choices in Rome and the Viking Age
+- **Life events with choices now come up in Imperial Rome, the Roman Republic and the Viking Age too.** Every year-by-year era has them now (eleven in all). Medieval England is played day by day and keeps its own events.
+- **The twenty shared situations are written for Rome and the North:**
+  - In Rome: the vigiles with their buckets, the neighbour upstairs who throws his slops out of the window, the Saturnalia, the praetor’s court, and a Greek doctor.
+  - In the North: Yule, or Christmas kept with the old Yule ale; the Thing; a seeress; and the neighbour’s sheep in your hayfield.
+  - Choices that raise or lower your standing change your dignitas in Rome and your honour in the North.
+- **Six new events:**
+  - **Rome:** the morning call at a great man’s door, a share in a grain ship to Alexandria, and lightning read by a haruspex.
+  - **The North:** a whale on the shore between two farms, the seeress at the winter feast, and a mocking verse to answer at the Thing.
+- **The year in Rome and the North now waits** until this year’s choices are made, as in the other eras.
+- **The phone tour’s zoo step** now tries again when a late dialog beats the purchase window to the screen.
+
 ## 0.35.0 — 2026-12-08 — Victorian London
 - **A new era: London from 1840** (src/content/victorian.ts, src/engine/victorian/, src/ui/screens/victorian.ts; “Victorian London — 1840” on the title screen). Live a year at a time from the Queen’s wedding through cholera and the Great Exhibition, the Crimea, the Great Stink, the Underground and the Ripper, to the Great War, the Spanish flu and votes for women. Money is pounds, shillings and pence, counted in farthings, as in the medieval game.
 - **Five kinds of family and four faiths.**

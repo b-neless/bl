@@ -12,6 +12,12 @@ import { newAbbGame, abbYear } from '../src/engine/abbasid/life.js';
 import { newMaliGame, maliYear } from '../src/engine/mali/life.js';
 import { newVijGame, vijYear } from '../src/engine/vijayanagara/life.js';
 import { newSongGame, songYear } from '../src/engine/song/life.js';
+import { newEdoGame, edoYear } from '../src/engine/edo/life.js';
+import { newAztecGame, azYear } from '../src/engine/aztec/life.js';
+import { newIncaGame, incaYear } from '../src/engine/inca/life.js';
+import { newVicGame, vicYear } from '../src/engine/victorian/life.js';
+import { newRomanGame, romeYear } from '../src/engine/rome/life.js';
+import { newNorseGame, norseYear } from '../src/engine/norse/life.js';
 import type { GameState } from '../src/engine/types.js';
 
 test('historical events are registered, belong to their eras, and never happen in modern life', () => {
@@ -28,6 +34,13 @@ const ERAS: [string, () => GameState, (s: GameState) => string[]][] = [
   ['mali', () => newMaliGame({ seed: 3, start: 'adult' }), maliYear],
   ['vijayanagara', () => newVijGame({ seed: 3, start: 'adult' }), vijYear],
   ['song', () => newSongGame({ seed: 3, start: 'adult' }), songYear],
+  ['edo', () => newEdoGame({ seed: 3, start: 'adult' }), edoYear],
+  ['aztec', () => newAztecGame({ seed: 3, start: 'adult' }), azYear],
+  ['inca', () => newIncaGame({ seed: 3, start: 'adult' }), incaYear],
+  ['victorian', () => newVicGame({ seed: 3, start: 'adult' }), vicYear],
+  ['roman empire', () => newRomanGame({ seed: 3, start: 'adult' }), romeYear],
+  ['roman republic', () => newRomanGame({ seed: 3, start: 'adult', period: 'republic' }), romeYear],
+  ['viking', () => newNorseGame({ seed: 3, start: 'adult' }), norseYear],
 ];
 
 for (const [name, make, year] of ERAS) {

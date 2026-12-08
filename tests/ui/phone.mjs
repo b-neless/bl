@@ -122,8 +122,15 @@ await step('zoo', async () => {
   await page.evaluate(() => { const a = window.__bl; const p = a.s.people[a.s.playerId]; p.cash += 1e12; if (p.justice.prison) { delete p.justice.prison; p.home = { kind: 'rent', rent: 0, label: 'Flat' }; } a.screen = 'business'; a.query.biz = ''; a.render(); });
   await page.waitForTimeout(200);
   await page.evaluate(() => { const d = document.querySelector('details.collapsible'); if (d) d.open = true; });
-  await page.locator('.gcard', { hasText: 'Zoo & Wildlife Park' }).first().click(); await page.waitForTimeout(250);
-  await page.locator('.modal-wrap:not(.closing) .btn', { hasText: /in cash/ }).first().click(); await page.waitForTimeout(300); await closeModals();
+  // the buy dialog can be beaten to the screen by a toast or a late modal: try again if it does not appear
+  const buy = page.locator('.modal-wrap:not(.closing) .btn', { hasText: /in cash/ }).first();
+  for (let i = 0; i < 3 && !(await buy.isVisible().catch(() => false)); i++) {
+    await closeModals();
+    await page.evaluate(() => { const d = document.querySelector('details.collapsible'); if (d) d.open = true; });
+    await page.locator('.gcard', { hasText: 'Zoo & Wildlife Park' }).first().click(); await page.waitForTimeout(400);
+  }
+  if (!(await buy.isVisible().catch(() => false))) await snap('46-zoo-no-dialog');
+  await buy.click(); await page.waitForTimeout(300); await closeModals();
   await page.evaluate(() => { const a = window.__bl; a.query.biz = Object.keys(a.s.businesses).find((id) => a.s.businesses[id].industry === 'zoo' && a.s.businesses[id].ownerId === a.s.playerId); a.render(); });
   await page.waitForTimeout(250);
   if (!(await page.locator('.venue-panel').count())) throw new Error('no venue panel');

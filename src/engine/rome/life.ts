@@ -9,6 +9,7 @@ import { clamp } from '../rng.js';
 import { R, player, person, ageOf, log, fullName, relate, pay, stat, ext, feel, money, use, useCount } from '../core.js';
 import { makePerson } from '../people.js';
 import { emptyState, playerDies, checkAchievements, ERA_HOOKS } from '../sim.js';
+import { rollEraEvents } from '../events.js';
 import { snapshot } from '../chrono.js';
 import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
@@ -587,6 +588,7 @@ export function romeYear(s: GameState): string[] {
   if (!p.alive) return r.news;
   milestones(s, p);
   capDignitas(s);
+  rollEraEvents(s);
   checkAchievements(s);
   return r.news;
 }

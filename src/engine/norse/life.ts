@@ -10,6 +10,7 @@ import { clamp } from '../rng.js';
 import { R, player, person, ageOf, log, fullName, relate, pay, stat, ext, money, use, useCount } from '../core.js';
 import { makePerson } from '../people.js';
 import { emptyState, playerDies, checkAchievements, ERA_HOOKS } from '../sim.js';
+import { rollEraEvents } from '../events.js';
 import { snapshot } from '../chrono.js';
 import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
@@ -500,6 +501,7 @@ export function norseYear(s: GameState): string[] {
   if (!p.alive) return n.news;
   if (n.outlaw && n.outlaw < s.year) { delete n.outlaw; news(s, 'My outlawry is over. I may come home.', 'good'); }
   milestones(s, p);
+  rollEraEvents(s);
   checkAchievements(s);
   return n.news;
 }
