@@ -26,6 +26,7 @@ import { songScreen, songPeopleScreen } from './screens/song.js';
 import { edoScreen, edoPeopleScreen } from './screens/edo.js';
 import { azScreen, azPeopleScreen } from './screens/aztec.js';
 import { incaScreen, incaPeopleScreen } from './screens/inca.js';
+import { vicScreen, vicPeopleScreen } from './screens/victorian.js';
 import { playShift } from './screens/shift.js';
 import { characterScreen } from './screens/character.js';
 import { occupationScreen } from './screens/occupation.js';
@@ -50,7 +51,7 @@ function screen(): HTMLElement {
   switch (app.screen) {
     case 'character': return characterScreen();
     case 'work': return occupationScreen();
-    case 'people': return app.s?.era === 'medieval' ? medPeopleScreen() : app.s?.era === 'roman' ? romePeopleScreen() : app.s?.era === 'greek' ? greekPeopleScreen() : app.s?.era === 'byzantine' ? byzPeopleScreen() : app.s?.era === 'abbasid' ? abbPeopleScreen() : app.s?.era === 'mali' ? maliPeopleScreen() : app.s?.era === 'vijayanagara' ? vijPeopleScreen() : app.s?.era === 'song' ? songPeopleScreen() : app.s?.era === 'edo' ? edoPeopleScreen() : app.s?.era === 'aztec' ? azPeopleScreen() : app.s?.era === 'inca' ? incaPeopleScreen() : app.s?.era === 'viking' ? norsePeopleScreen() : peopleScreen();
+    case 'people': return app.s?.era === 'medieval' ? medPeopleScreen() : app.s?.era === 'roman' ? romePeopleScreen() : app.s?.era === 'greek' ? greekPeopleScreen() : app.s?.era === 'byzantine' ? byzPeopleScreen() : app.s?.era === 'abbasid' ? abbPeopleScreen() : app.s?.era === 'mali' ? maliPeopleScreen() : app.s?.era === 'vijayanagara' ? vijPeopleScreen() : app.s?.era === 'song' ? songPeopleScreen() : app.s?.era === 'edo' ? edoPeopleScreen() : app.s?.era === 'aztec' ? azPeopleScreen() : app.s?.era === 'inca' ? incaPeopleScreen() : app.s?.era === 'victorian' ? vicPeopleScreen() : app.s?.era === 'viking' ? norsePeopleScreen() : peopleScreen();
     case 'tree': return treeScreen();
     case 'activities': return activitiesScreen();
     case 'health': return healthScreen();
@@ -87,6 +88,7 @@ function screen(): HTMLElement {
     case 'edo': return edoScreen();
     case 'aztec': return azScreen();
     case 'inca': return incaScreen();
+    case 'london': return vicScreen();
     default: return app.settings.ui === 'phone' ? phoneLife() : journalScreen();
   }
 }
@@ -98,12 +100,13 @@ function render(): void {
   setNavEra(app.s.era);
   if (!shellMounted(root) || shellEra() !== `${app.s.era}|${app.settings.ui}`) mountShell(root);
   if (app.s.era === 'medieval' && ['work', 'activities', 'health', 'money', 'assets', 'business', 'world', 'challenges', 'town', 'auctions', 'today', 'phone', 'justice', 'travel', 'fame', 'build'].includes(app.screen)) app.screen = 'day';
-  if (app.s.era === 'modern' && ['day', 'farm', 'village', 'forum', 'hall', 'agora', 'city', 'baghdad', 'mali', 'vijaya', 'song', 'edo', 'aztec', 'inca'].includes(app.screen)) app.screen = 'life';
+  if (app.s.era === 'modern' && ['day', 'farm', 'village', 'forum', 'hall', 'agora', 'city', 'baghdad', 'mali', 'vijaya', 'song', 'edo', 'aztec', 'inca', 'london'].includes(app.screen)) app.screen = 'life';
   if (app.s.era === 'vijayanagara' && !['vijaya', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'vijaya';
   if (app.s.era === 'song' && !['song', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'song';
   if (app.s.era === 'edo' && !['edo', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'edo';
   if (app.s.era === 'aztec' && !['aztec', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'aztec';
   if (app.s.era === 'inca' && !['inca', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'inca';
+  if (app.s.era === 'victorian' && !['london', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'london';
   if (app.s.era === 'mali' && !['mali', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'mali';
   if (app.s.era === 'abbasid' && !['baghdad', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'baghdad';
   if (app.s.era === 'byzantine' && !['city', 'people', 'life', 'character', 'tree', 'achievements', 'infinity', 'time', 'settings', 'death'].includes(app.screen)) app.screen = 'city';

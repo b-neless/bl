@@ -15,7 +15,7 @@ import { addFact } from './worldtick.js';
 import { deckCards } from './content.js';
 
 /** Shifts that are finished by an era module’s hook rather than a job: campaigns, races, juries… */
-export const CAMP_KINDS: ActiveShift['kind'][] = ['campaign', 'legion', 'arena', 'venue', 'raid', 'phalanx', 'polis', 'tagma', 'circus', 'ghazwa', 'majlis', 'kele', 'audience', 'yuddha', 'sabha', 'zhanyi', 'keju', 'hikeshi', 'butai', 'yaoyotl', 'ollama', 'awqa', 'chasqui'];
+export const CAMP_KINDS: ActiveShift['kind'][] = ['campaign', 'legion', 'arena', 'venue', 'raid', 'phalanx', 'polis', 'tagma', 'circus', 'ghazwa', 'majlis', 'kele', 'audience', 'yuddha', 'sabha', 'zhanyi', 'keju', 'hikeshi', 'butai', 'yaoyotl', 'ollama', 'awqa', 'chasqui', 'redcoat', 'beat'];
 
 export const SHIFTS_PER_YEAR = 6;
 export const MATCHES_PER_YEAR = 8;
@@ -217,7 +217,7 @@ function applyFx(s: GameState, p: Person, sh: ActiveShift, fx: Fx, ok: boolean):
   const camp = sh.camp;
   if (fx.cash) {
     // campaign cards are priced in pence; the medieval purse counts farthings
-    const amt = camp ? Math.abs(fx.cash) * (s.era === 'viking' ? 1 : s.era === 'greek' ? 6 : s.era === 'byzantine' ? 30 : s.era === 'abbasid' ? 60 : s.era === 'mali' ? 100 : s.era === 'vijayanagara' ? 2 : s.era === 'song' ? 600 : s.era === 'edo' ? 300 : s.era === 'aztec' ? 120 : s.era === 'inca' ? 4 : 4) : price(s, p.country, Math.abs(fx.cash));
+    const amt = camp ? Math.abs(fx.cash) * (s.era === 'viking' ? 1 : s.era === 'greek' ? 6 : s.era === 'byzantine' ? 30 : s.era === 'abbasid' ? 60 : s.era === 'mali' ? 100 : s.era === 'vijayanagara' ? 2 : s.era === 'song' ? 600 : s.era === 'edo' ? 300 : s.era === 'aztec' ? 120 : s.era === 'inca' ? 4 : s.era === 'victorian' ? 960 : 4) : price(s, p.country, Math.abs(fx.cash));
     if (fx.cash > 0) { pay(s, p, amt, camp ? 'War' : 'Job', camp ? 'Earned on campaign' : sh.kind === 'match' ? 'Match bonus' : /kitchen|service/.test(sh.decks.join()) ? 'Tips' : 'Bonus & commission'); sh.earned += amt; out.push(`+${money(s, amt)}`); }
     else { const take = Math.min(amt, Math.max(0, p.cash)); if (take) pay(s, p, -take, 'Job', 'Out of my own pocket at work'); sh.earned -= take; out.push(`−${money(s, take)}`); }
   }

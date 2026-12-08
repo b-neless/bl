@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.35.0 — 2026-12-08 — Victorian London
+- **A new era: London from 1840** (src/content/victorian.ts, src/engine/victorian/, src/ui/screens/victorian.ts; “Victorian London — 1840” on the title screen). Live a year at a time from the Queen’s wedding through cholera and the Great Exhibition, the Crimea, the Great Stink, the Underground and the Ripper, to the Great War, the Spanish flu and votes for women. Money is pounds, shillings and pence, counted in farthings, as in the medieval game.
+- **Five kinds of family and four faiths.**
+  - The families are labourers, skilled tradesmen, shopkeepers, professionals and gentry.
+  - You can be Church of England, Methodist, Catholic (an Irish family in St Giles) or Jewish (an East End family in Spitalfields).
+- **The police beat, played as cards:** fog, pickpockets, Saturday night outside the gin palace, a body in the river, a publican’s bribe, and a crowd with stones. You rise from constable to superintendent.
+- **The army, played as cards.** Eleven wars, from the Crimea and Lucknow to Rorke’s Drift, Omdurman, the Boer War and the Western Front.
+  - Officers buy their commissions until 1871 and pass Sandhurst after it. A sergeant can sometimes be commissioned from the ranks.
+  - Great valour can win the Victoria Cross. In the Great War, men can volunteer, and from 1916 they are called up.
+- **Careers:** the City office (office boy to partner, and from the 1880s women typists), domestic service (maid of all work to housekeeper, hall boy to butler), nursing (from 1860), and Parliament.
+  - To enter Parliament you stand at a general election, which costs £500. MPs are unpaid until 1911, and Jews cannot take their seats until 1858.
+  - The top of the ladder is Prime Minister.
+- **The vote widens year by year,** as it did. In 1841 only £10 householders have it. From 1867 any householder does, and in 1918 every man and women over thirty. Before 1872 there is no secret ballot. From 1903 women can march with the suffragettes, and risk Holloway and hunger strikes.
+- **The workhouse.** A family that falls too far into debt goes into the workhouse for the winter. Old-age pensions arrive in 1909, and aged parents bring in a little from odd jobs and parish relief.
+- **Fourteen trades,** from costermonger, docker and seamstress to compositor, engineer, governess and photographer.
+- **Around town:** the music hall, the seaside by train, a photograph, the pub, church, chapel, mass or synagogue, and the Great Exhibition in 1851.
+- **History in 44 dated events.**
+- **Also new:** ten achievements (one hidden), Victorian conversation lines, the shared life events, and three of London’s own: the pea-souper, the penny dreadful, and a letter from Australia.
+
 ## 0.34.0 — 2026-12-08 — The Inca empire
 - **A new era: Cusco from 1500** (src/content/inca.ts, src/engine/inca/, src/ui/screens/inca.ts; “The Inca empire — 1500” on the title screen). Live a year at a time in the Inca capital, through Huayna Capac’s northern wars, the plague, the war of the brothers, Cajamarca, the siege of Cusco and the colonial world.
 - **There was no money.** Every household owed labour to the state, and the state’s storehouses fed the people in bad years. The game counts wealth in bolts of cloth and measures of maize, twenty measures to the bolt. In a hungry year before the conquest, the storehouses open and the harvest failure costs far less.

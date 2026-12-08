@@ -306,6 +306,38 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Victorian London: the city, a beat, the year turning
+await step('victorian', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Victorian London/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('artisan');
+  await page.locator('.modal select').nth(2).selectOption('anglican');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; delete a.s.vic.trade; a.s.vic.career = { track: 'police', rank: 0, since: 1840 }; a.screen = 'london'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.vic-hero').count())) throw new Error('no London screen');
+  const hero = await page.locator('.vic-hero').innerText();
+  if (!/1840/.test(hero) || !/Queen Victoria/.test(hero)) errors.push('victorian: the screen should show 1840 and Queen Victoria');
+  await snap(`${k++}-vic-city`);
+  await page.locator('.btn', { hasText: /Walk your beat/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-vic-beat`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the beat never began');
+  await page.locator('.btn', { hasText: /^End 1840/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-vic-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-vic-people`);
+});
 // Cusco: the city, a chasqui run, the year turning
 await step('inca', async () => {
   await closeModals();

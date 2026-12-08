@@ -2467,6 +2467,115 @@ c('ic_chasqui', 'night', 'The Night Run', 'An urgent message: the relay is runni
   safe('Run with a second man', 'Slower, but safe.', { valour: 1 }),
 ]);
 
+// ------------------------------------------------------------ Victorian London, 1840–1918 (0.35.0)
+c('vc_march', 'troopship', 'The Troopship', 'Weeks at sea, packed below decks, seasick and bored, with the sergeant-major finding work for idle hands.', [
+  ch('Keep your section fit with drill on deck', 'discipline', 45, 'Your men landed fit to march.', { valour: 1 }, 'Half of them were too sick to stand.', {}),
+  safe('Play cards and wait', 'You lost your pay at crown and anchor.', {}),
+]);
+c('vc_march', 'fever', 'The Fever Camp', 'More men are dying of fever and cholera in camp than the enemy will ever kill.', [
+  ch('Boil your water, whatever the others say', 'discipline', 50, 'You stayed well while the tents emptied around you.', { valour: 1 }, 'You caught it anyway.', { hp: -14, slain: 0.03 }),
+  safe('Trust to luck', 'Luck held.', { hp: -4 }),
+]);
+c('vc_march', 'inspection', 'The Inspection', 'The colonel is inspecting the battalion: buttons, pipeclay, rifles.', [
+  ch('Turn out perfectly', 'discipline', 45, 'The colonel stopped in front of you and nodded.', { valour: 1 }, 'A speck of rust. Extra fatigues.', {}),
+  safe('Turn out well enough', 'Passed.', {}),
+]);
+c('vc_battle', 'line', 'The Thin Red Line', 'Enemy cavalry is coming on at the charge. The order is to stand in two ranks and fire volleys.', [
+  ch('Hold your fire until the order', 'discipline', 55, 'The volley stopped them dead twenty yards off.', { valour: 2 }, 'You fired too soon, and they came on.', { hp: -14, slain: 0.04 }),
+  safe('Fire with the rest', 'The line held.', { valour: 1, hp: -3 }),
+]);
+c('vc_battle', 'square', 'The Square', 'Form square! The enemy is coming at you from every side.', [
+  ch('Close the gap in the corner', 'fitness', 55, 'The square held, because you held.', { valour: 3 }, 'They broke into the corner.', { hp: -16, slain: 0.05 }),
+  safe('Keep your place in the rank', 'The square held.', { valour: 1 }),
+]);
+c('vc_battle', 'wounded', 'The Wounded Officer', 'Your officer is down between the lines, under fire.', [
+  ch('Go out and bring him in', 'confidence', 60, 'You carried him back through the fire. Men are already saying you should have the Cross.', { valour: 4 }, 'You were hit going out.', { hp: -18, slain: 0.06 }),
+  safe('Stay in cover', 'The stretcher-bearers got him after dark.', {}),
+]);
+const vcnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('vc_named', id, title, text, choices);
+vcnamed('crimea', 'The Crimea', 'The heights above the Alma; then the winter before Sevastopol, in summer uniforms, in the mud and the snow, with the supplies rotting in the harbour at Balaclava.', [
+  ch('Storm the Russian redoubt at the Alma', 'confidence', 60, 'Over the earthworks and into the guns.', { valour: 3, plunder: 1 }, 'The grapeshot swept the slope.', { hp: -18, slain: 0.06 }),
+  safe('Dig in for the winter', 'You survived the winter. Many did not.', { hp: -8 }),
+]);
+vcnamed('lucknow', 'Lucknow', 'The relief column is fighting its way through the streets to the Residency, where the garrison has held out for months.', [
+  ch('Go through the breach in the Secundra Bagh', 'confidence', 60, 'Through, and on to the Residency.', { valour: 3, plunder: 2 }, 'Shot in the breach.', { hp: -18, slain: 0.06 }),
+  safe('Hold the street behind', 'The column got through.', { valour: 1 }),
+]);
+vcnamed('china', 'The Taku Forts', 'Mud flats, ditches full of spikes, and the forts at the mouth of the river to Peking.', [
+  ch('Wade the ditches under fire', 'fitness', 55, 'Into the fort.', { valour: 2, plunder: 2 }, 'Stuck in the mud under the guns.', { hp: -14, slain: 0.04 }),
+  safe('Cover the assault', 'The forts fell.', { plunder: 1 }),
+]);
+vcnamed('abyssinia', 'Magdala', 'Four hundred miles of mountains, with elephants carrying the guns, to free the prisoners of the Emperor Tewodros.', [
+  ch('Lead the climb up to the fortress gate', 'fitness', 55, 'You were first through the gate.', { valour: 3, plunder: 2 }, 'You fell on the rocks.', { hp: -12 }),
+  safe('Bring up the guns', 'Magdala fell.', { plunder: 1 }),
+]);
+vcnamed('zulu', 'Zululand', 'The Zulu army moves faster than horses, in the shape of a bull’s horns. Isandlwana was lost; at Rorke’s Drift a hundred and fifty men behind mealie bags held off four thousand.', [
+  ch('Hold the mealie-bag wall', 'discipline', 60, 'You held through the night. At dawn they were gone.', { valour: 4 }, 'They came over the wall.', { hp: -18, slain: 0.06 }),
+  safe('Pass ammunition from the store', 'The rounds never ran out.', { valour: 2 }),
+]);
+vcnamed('afghan', 'The March to Kandahar', 'Three hundred miles in twenty days, in the Afghan summer, to relieve Kandahar.', [
+  ch('Keep up the pace', 'fitness', 55, 'You arrived in time.', { valour: 2, plunder: 1 }, 'You collapsed with heat.', { hp: -10 }),
+  safe('March and endure', 'You arrived.', { plunder: 1 }),
+]);
+vcnamed('egypt', 'Tel el-Kebir', 'A night march across the desert, guided by the stars, to attack the Egyptian trenches at dawn.', [
+  ch('Go over the trench with the bayonet', 'confidence', 55, 'It was over in an hour.', { valour: 3, plunder: 2 }, 'A bullet in the first rush.', { hp: -14, slain: 0.04 }),
+  safe('Follow the second line', 'The trenches fell.', { plunder: 1 }),
+]);
+vcnamed('sudan', 'Up the Nile', 'Whaleboats and camels up the cataracts of the Nile to save General Gordon in Khartoum.', [
+  ch('Push the boats up the rapids', 'fitness', 55, 'You reached Khartoum two days too late. Gordon was dead.', { valour: 2 }, 'Your boat overturned.', { hp: -12 }),
+  safe('Ride with the Camel Corps', 'Too late.', {}),
+]);
+vcnamed('omdurman', 'Omdurman', 'Fifty thousand Dervishes charging across the open plain into Maxim guns.', [
+  ch('Ride with the Lancers', 'confidence', 60, 'The charge went into a hidden gully full of men, and came out the other side.', { valour: 3, plunder: 1 }, 'Unhorsed in the gully.', { hp: -16, slain: 0.05 }),
+  safe('Stay in the zariba and fire', 'It was not a battle. It was an execution.', { valour: 1, karma: -2 }),
+]);
+vcnamed('boer', 'South Africa', 'Boer farmers on horseback with Mauser rifles, who shoot from cover at a mile and are gone before you can reach them.', [
+  ch('Rush the kopje', 'confidence', 60, 'You took the hill. They were already gone.', { valour: 3 }, 'Cut down on the open veldt.', { hp: -16, slain: 0.05 }),
+  safe('Advance by rushes, the new way', 'Slow, and alive.', { valour: 1 }),
+]);
+vcnamed('flanders', 'The Western Front', 'The whistle blows. Over the top, across no man’s land, towards the wire.', [
+  ch('Go forward to the wire', 'confidence', 65, 'You reached their trench and held it until night.', { valour: 4 }, 'The machine guns.', { hp: -22, slain: 0.12 }),
+  safe('Go to ground in a shell hole', 'You crawled back after dark.', { hp: -6 }),
+]);
+vcnamed('alt', 'Battle', 'A frontier battle at the edge of the empire.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3, plunder: 2 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { plunder: 1 }),
+]);
+c('vc_after', 'letter', 'The Letter Home', 'A quiet evening, a stub of pencil, and a page to send home.', [
+  safe('Write it all down', 'Your mother kept that letter all her life.', { karma: 1 }),
+  safe('Write that everything is fine', 'She did not believe you.', {}),
+]);
+c('vc_after', 'hospital', 'The Field Hospital', 'Nurses in grey, carbolic and clean sheets — not like the old days.', [
+  safe('Rest', 'Two weeks between clean sheets.', { hp: 6 }),
+]);
+c('vc_after', 'medal', 'The Medal Parade', 'The campaign medal, with a clasp for each battle.', [
+  safe('Polish it for the parade', 'It shines.', {}),
+]);
+c('lo_beat', 'fog', 'The Fog', 'A pea-souper: you cannot see your own hand. Somewhere ahead, someone is running.', [
+  ch('Go after the footsteps', 'fitness', 50, 'You caught a burglar with a bag of silver.', { valour: 2 }, 'You ran into a lamp-post.', { hp: -4 }),
+  safe('Spring your rattle and stay put', 'Help came. The footsteps were gone.', { valour: 1 }),
+]);
+c('lo_beat', 'pickpocket', 'The Pickpocket', 'A boy in a man’s coat lifts a gentleman’s watch on the Strand.', [
+  ch('Collar him', 'fitness', 50, 'Caught. The magistrate gave him a month.', { valour: 2 }, 'Gone into the crowd.', {}),
+  ch('Follow him back to his den', 'discipline', 55, 'You found a room full of stolen handkerchiefs and an old man teaching boys.', { valour: 3 }, 'They spotted you.', { hp: -4 }),
+]);
+c('lo_beat', 'drunk', 'Saturday Night', 'A drunk is fighting everyone outside the gin palace, and the crowd is cheering him on.', [
+  ch('Talk him down', 'confidence', 50, 'He went home quietly. The crowd booed you.', { valour: 1 }, 'He hit you.', { hp: -6 }),
+  safe('Take him in on a wheelbarrow', 'The traditional method.', { valour: 1 }),
+]);
+c('lo_beat', 'river', 'The River', 'A body in the Thames at Wapping Stairs, caught on a mooring rope.', [
+  ch('Ask questions along the wharves', 'discipline', 50, 'You found out who she was, and who had last seen her.', { valour: 2 }, 'Nobody saw anything.', {}),
+  safe('Report it to the station', 'Another unknown, buried by the parish.', {}),
+]);
+c('lo_beat', 'bribe', 'The Publican', 'The publican on your beat offers you a little something to forget his late hours.', [
+  safe('Refuse', 'He looked at you like you were mad.', { karma: 2 }),
+  ch('Take it', 'confidence', 50, 'A few shillings a week. Nobody knows.', { cash: 2, karma: -4 }, 'The sergeant saw.', { karma: -4 }),
+]);
+c('lo_beat', 'crowd', 'The Crowd', 'A crowd has gathered outside a baker’s accused of selling short weight. Stones are being picked up.', [
+  ch('Stand in front of the shop and talk', 'confidence', 55, 'You got them to send for the inspector of weights instead.', { valour: 2 }, 'A stone hit you.', { hp: -8 }),
+  safe('Send for more constables', 'They came, and the crowd broke up.', { valour: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2506,6 +2615,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  vc_march: '🚢', vc_battle: '🎖️', vc_named: '⚔️', vc_after: '✉️', lo_beat: '🔦',
   ic_march: '🏔️', ic_battle: '🪨', ic_named: '⚔️', ic_after: '🎉', ic_chasqui: '🏃',
   az_march: '🥾', az_battle: '🛡️', az_named: '🦅', az_after: '🔥', az_ball: '⚫',
   ed_fire: '🔥', ed_stage: '🎭',

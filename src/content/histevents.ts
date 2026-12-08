@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic } as Record<string, { standing: number } | undefined>)[c.s.era];
 const stand = (c: EvCtx, d: number) => { const g = ES(c); if (g) g.standing = Math.max(0, Math.min(100, g.standing + d)); };
 const bond = (c: EvCtx, d: number) => { const r = c.o ? c.p.rels[c.o.id] : undefined; if (r) r.aff = Math.max(0, Math.min(100, r.aff + d)); };
 function rel(c: EvCtx, kinds: RelKind[], f?: (o: Person) => boolean): Person | undefined {
@@ -42,6 +42,7 @@ function faith(c: EvCtx): string {
     case 'edo': return c.s.edo?.faith ?? 'pureland';
     case 'aztec': return c.s.year >= 1522 ? 'christian' : 'mexica';
     case 'inca': return c.s.year >= 1534 ? 'christian' : 'andean';
+    case 'victorian': return c.s.vic?.faith === 'jewish' ? 'jewish' : 'christian';
     case 'byzantine': return 'christian';
     default: return 'pagan';
   }
@@ -49,6 +50,7 @@ function faith(c: EvCtx): string {
 function god(c: EvCtx): string {
   const f = faith(c);
   if (era(c) === 'greek') return 'the gods';
+  if (era(c) === 'victorian') return 'God';
   if (era(c) === 'inca') return c.s.year >= 1534 ? 'God and the saints — and the huacas, quietly' : 'Inti and the huacas';
   if (era(c) === 'aztec') return c.s.year >= 1522 ? 'God and the saints — and, quietly, the old gods' : 'Tlaloc and Huitzilopochtli';
   if (era(c) === 'edo') return f === 'hidden' ? 'God and the Virgin, in secret' : 'the Buddha and the kami';
@@ -69,6 +71,7 @@ function festival(c: EvCtx): string {
     case 'mali': return f === 'muslim' ? 'Tabaski: a ram for every family that can afford one, and the whole town at prayer' : 'The harvest festival: masks, drums, and the first millet given to the ancestors';
     case 'vijayanagara': return f === 'muslim' ? 'Eid: new clothes, prayers in the Muslim quarter, and sweets sent to the neighbours' : 'Deepavali: lamps on every wall and roof, fireworks, and new clothes';
     case 'song': return 'The New Year: firecrackers, door gods pasted on the gates, and three days of visiting';
+    case 'victorian': return f === 'jewish' ? 'Passover: the house turned upside down for leaven, and the whole family at the Seder' : 'Christmas: a goose from the goose club, a pudding boiled in a cloth, and a tree in the window like the Queen’s';
     case 'inca': return c.s.year >= 1534 ? 'Corpus Christi in Cusco: the saints of every parish carried through the square, and the old dances in front of them' : 'Inti Raymi, the feast of the sun at midwinter: the Sapa Inca in the square at dawn, and chicha for everyone';
     case 'aztec': return c.s.year >= 1522 ? 'Corpus Christi: the streets strewn with flowers, and dancers in feathers from every barrio in front of the procession' : 'Panquetzaliztli, the raising of the banners: paper flags on every house and fruit tree, and the whole city at the Great Temple';
     case 'edo': return 'O-bon: lanterns lit to guide the ancestors home, and the whole ward dancing in the street';
@@ -80,6 +83,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   abbasid: { place: 'the quarter', healer: 'a physician from the bimaristan', diviner: 'an interpreter of dreams', lender: 'a jahbadh, a banker', judge: 'the qadi', grain: 'Bread', fire: 'Fire in the suq! The reed roofs of the stalls are burning one after another down the street.', quarrel: 'Your neighbour has opened a window that looks straight into your courtyard, where the women of the house sit.' },
   mali: { place: 'the town', healer: 'a healer who knows the leaves and the roots', diviner: 'a diviner who reads the sand', lender: 'a Wangara trader', judge: 'the elders', grain: 'Millet', fire: 'Fire! A spark from a cooking fire has caught the thatch, and the dry harmattan is carrying it from roof to roof.', quarrel: 'Your neighbour’s goats have eaten half your garden again.' },
   vijayanagara: { place: 'the street', healer: 'a vaidya', diviner: 'an astrologer', lender: 'a moneylender in the bazaar', judge: 'the elders of the street', grain: 'Rice', fire: 'Fire in the bazaar! The palm-leaf roofs are going up one after another.', quarrel: 'Your neighbour has dug a channel that takes your share of the water from the canal.' },
+  victorian: { place: 'the street', healer: 'the doctor', diviner: 'a gypsy fortune-teller at the fair', lender: 'the pawnbroker', judge: 'the magistrate', grain: 'Bread', fire: 'Fire! The house two doors down is alight, and the brigade’s engine has not come.', quarrel: 'The family through the wall rows every night, and the man has started on you.' },
   inca: { place: 'the ayllu', healer: 'a healer who reads coca leaves', diviner: 'a diviner who reads coca leaves and the fat of a llama', lender: 'the kuraka', judge: 'the kuraka', grain: 'Maize', fire: 'Fire! The thatch of the kancha next to yours is burning, and the wind is carrying the sparks over the wall.', quarrel: 'Your neighbour’s llamas have broken down the wall of your terrace and eaten the young maize.' },
   aztec: { place: 'the calpulli', healer: 'a ticitl, a healer with herbs and steam', diviner: 'a reader of the day-signs', lender: 'a pochteca trader', judge: 'the calpulli elders', grain: 'Maize', fire: 'Fire! The thatch on the houses next to yours has caught, and the wind off the lake is driving the sparks.', quarrel: 'Your neighbour has moved the willow stakes at the edge of his chinampa into the canal you share.' },
   edo: { place: 'the ward', healer: 'a doctor of Chinese medicine', diviner: 'a fortune-teller at the shrine gate', lender: 'a rice broker', judge: 'the ward headman', grain: 'Rice', fire: 'Fire! The bell on the fire tower is ringing fast, and the wind is blowing sparks over the rooftops towards your row-house.', quarrel: 'Your neighbour on the other side of the paper wall plays the shamisen until the small hours, badly.' },
@@ -322,5 +326,21 @@ const INCA_EVENTS: EventDef[] = [
   ] }),
 ];
 
-export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS];
+// Victorian London
+const VIC_EVENTS: EventDef[] = [
+  ev({ id: 'vc_fog', era: ['victorian'], title: 'A London Particular', min: 10, weight: 1, cooldown: 4, text: () => 'A yellow fog has come down so thick that the gas lamps are lit at noon, and people are walking into the river.', choices: [
+    { label: 'Stay in by the fire', run: (c) => { stat(c.p, 'happiness', 1); return 'Three days indoors, coughing.'; } },
+    { label: 'Go out anyway — there is work', run: (c) => { if (c.rng.chance(0.25)) { stat(c.p, 'health', -8); return 'You came home with a cough that lasted till spring.'; } return 'You felt your way along the railings.'; } },
+  ] }),
+  ev({ id: 'vc_dreadful', era: ['victorian'], title: 'The Penny Dreadful', min: 10, weight: 0.8, cooldown: 5, text: () => 'A new penny dreadful: Sweeney Todd, the Demon Barber of Fleet Street. Everyone is reading it.', choices: [
+    { label: (c) => `Buy every number (${money(c.s, 4)} a week)`, run: (c) => { if (c.p.cash >= 200) pay(c.s, c.p, -200, 'Living', 'Penny dreadfuls'); stat(c.p, 'happiness', 4); return 'You read them all, and will never eat a meat pie again.'; } },
+    { label: 'Read over someone’s shoulder', run: (c) => { stat(c.p, 'happiness', 2); return 'You got most of it.'; } },
+  ] }),
+  ev({ id: 'vc_emigrate', era: ['victorian'], title: 'A Letter from Australia', min: 18, weight: 0.7, once: true, when: (c) => c.s.vic?.cls === 'labourer' || c.s.vic?.cls === 'artisan', text: () => 'A cousin writes from Melbourne: there is gold, and work, and a man is as good as his master. He says to come.', choices: [
+    { label: 'Stay in London', run: (c) => { stat(c.p, 'happiness', -1); return 'You kept the letter in a drawer, and took it out sometimes.'; } },
+    { label: (c) => `Send him money to keep a place for you (${M(c, 0.2)})`, lock: afford(0.2), run: (c) => { spend(c, 0.2, 'Sent to Australia'); return 'He wrote back to thank you. That was the last you heard.'; } },
+  ] }),
+];
+
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS];
 export const HIST_ERAS: Era[] = HIST;

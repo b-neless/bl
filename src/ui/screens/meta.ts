@@ -15,6 +15,7 @@ import { songNewLifeDialog } from './song.js';
 import { edoNewLifeDialog } from './edo.js';
 import { azNewLifeDialog } from './aztec.js';
 import { incaNewLifeDialog } from './inca.js';
+import { vicNewLifeDialog } from './victorian.js';
 import { cardRow } from './phone.js';
 import { logoMark } from '../art.js';
 import { jobTitle } from '../../engine/career.js';
@@ -75,6 +76,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
           cardRow('🛕', 'Vijayanagara', '1509 — Krishnadevaraya, the City of Victory, horses, diamonds and poets', () => vijNewLifeDialog()),
           cardRow('🦅', 'The Aztec empire', '1500 — Tenochtitlan, warriors and captives, the ball game, and the fall', () => azNewLifeDialog()),
           cardRow('🏔️', 'The Inca empire', '1500 — Cusco, the royal road, the quipus, and the coming of the strangers', () => incaNewLifeDialog()),
+          cardRow('🎩', 'Victorian London', '1840 — fog and gaslight, the workhouse and the Empire, the vote and the Great War', () => vicNewLifeDialog()),
           cardRow('🏯', 'Edo Japan', '1700 — the shogun’s capital, kabuki, fires and the black ships', () => edoNewLifeDialog()),
           cardRow('🛶', 'Viking Life', 'Norway, AD 860 — raids, feuds and the voyages west', () => norseNewLifeDialog()),
           cardRow('💾', 'Saved Lives', saves.length ? `${saves.length} saved` : 'No saved lives yet', () => savesDialog(saves), undefined, saves.length ? undefined : 'No saved lives yet'),
@@ -105,6 +107,7 @@ export async function titleScreen(root: HTMLElement): Promise<void> {
         btn('Vijayanagara — 1509', () => vijNewLifeDialog(), { cls: 'big block', icon: svg(I.building) }),
         btn('The Aztec empire — 1500', () => azNewLifeDialog(), { cls: 'big block', icon: svg(I.sun) }),
         btn('The Inca empire — 1500', () => incaNewLifeDialog(), { cls: 'big block', icon: svg(I.moon) }),
+        btn('Victorian London — 1840', () => vicNewLifeDialog(), { cls: 'big block', icon: svg(I.building) }),
         btn('Edo Japan — 1700', () => edoNewLifeDialog(), { cls: 'big block', icon: svg(I.fire) }),
         btn('Viking Life — Norway, AD 860', () => norseNewLifeDialog(), { cls: 'big block', icon: svg(I.plane) }),
         btn('Challenges', () => challengesDialog(), { cls: 'big block', icon: svg(I.target) }),
@@ -122,7 +125,7 @@ export async function loadSlot(slot: string): Promise<void> {
     app.tmKey = `${slot}:${app.s.chrono.seq}:${app.s.chrono.snaps.length}`;
     app.slot = slot;
     app.saveName = f.meta.name;
-    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : app.s.era === 'mali' ? 'mali' : app.s.era === 'vijayanagara' ? 'vijaya' : app.s.era === 'song' ? 'song' : app.s.era === 'edo' ? 'edo' : app.s.era === 'aztec' ? 'aztec' : app.s.era === 'inca' ? 'inca' : 'life';
+    app.screen = app.s.era === 'medieval' ? 'day' : app.s.era === 'roman' ? 'forum' : app.s.era === 'viking' ? 'hall' : app.s.era === 'greek' ? 'agora' : app.s.era === 'byzantine' ? 'city' : app.s.era === 'abbasid' ? 'baghdad' : app.s.era === 'mali' ? 'mali' : app.s.era === 'vijayanagara' ? 'vijaya' : app.s.era === 'song' ? 'song' : app.s.era === 'edo' ? 'edo' : app.s.era === 'aztec' ? 'aztec' : app.s.era === 'inca' ? 'inca' : app.s.era === 'victorian' ? 'london' : 'life';
     sfx('confirm');
     app.render();
   } catch (e) {
@@ -237,7 +240,7 @@ export function startGame(s: GameState): void {
   app.slot = newSlot();
   app.saveName = fullName(player(s));
   app.tmKey = '';
-  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : s.era === 'mali' ? 'mali' : s.era === 'vijayanagara' ? 'vijaya' : s.era === 'song' ? 'song' : s.era === 'edo' ? 'edo' : s.era === 'aztec' ? 'aztec' : s.era === 'inca' ? 'inca' : 'life';
+  app.screen = s.era === 'medieval' ? 'day' : s.era === 'roman' ? 'forum' : s.era === 'viking' ? 'hall' : s.era === 'greek' ? 'agora' : s.era === 'byzantine' ? 'city' : s.era === 'abbasid' ? 'baghdad' : s.era === 'mali' ? 'mali' : s.era === 'vijayanagara' ? 'vijaya' : s.era === 'song' ? 'song' : s.era === 'edo' ? 'edo' : s.era === 'aztec' ? 'aztec' : s.era === 'inca' ? 'inca' : s.era === 'victorian' ? 'london' : 'life';
   app.profileId = '';
   sfx('birth');
   app.render();
