@@ -104,6 +104,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'rio1850', name: 'Brazil', demonym: 'Brazilian', currency: 'REIS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'rio', cities: ['Rio de Janeiro', 'a coffee fazenda in the Paraíba valley', 'a quilombo in the hills', 'Petrópolis'] },
   { id: 'mongol1206', name: 'The Mongol Empire', demonym: 'Mongol', currency: 'SUKHE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mongol', cities: ['the steppe by the Onon', 'Karakorum', 'Khanbaliq', 'Samarkand'] },
   { id: 'amsterdam1620', name: 'The Dutch Republic', demonym: 'Dutch', currency: 'GULDEN', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'amsterdam', cities: ['the Jordaan', 'the Herengracht', 'the Vlooienburg', 'Waterland'] },
+  { id: 'babylon1792', name: 'Babylon', demonym: 'Babylonian', currency: 'SHEKEL', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'babylon', cities: ['Babylon', 'Sippar', 'Larsa', 'a village on the Euphrates'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -139,6 +140,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   rio1850: { skin: [1, 5], hair: [0, 2], eyes: [0, 0, 1, 2] },
   mongol1206: { skin: [1, 2], hair: [0, 0], eyes: [0, 0, 0, 1] },
   amsterdam1620: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3] },
+  babylon1792: { skin: [1, 3], hair: [0, 0], eyes: [0, 0, 1, 2] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -166,6 +168,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Old Babylon (names by family in src/engine/babylon/life.ts)
+  babylon: {
+    m: s('Sin-iddinam Awil-Marduk Ibni-Amurrum Warad-Sin Ilshu-ibni Apil-Sin Belshunu'),
+    f: s('Amat-Shamash Beltani Iltani Lamassani Huzalatum Ahassunu'),
+    last: s('Sin-magir Ilshu-bani Balmunamhe Ea-nasir Ahuni Nabi-ilishu'),
   },
   // Golden Age Amsterdam (names by family in src/engine/amsterdam/life.ts)
   amsterdam: {

@@ -1,7 +1,7 @@
 // Project Infinity data model (save format v3). Plain JSON like the rest of
 // the state. Every persistent thing has a stable id.
 
-export type Era = 'modern' | 'medieval' | 'roman' | 'viking' | 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'ottoman' | 'qing' | 'russia' | 'mughal' | 'florence' | 'joseon' | 'persia' | 'tudor' | 'egypt' | 'boston' | 'paris' | 'rio' | 'mongol' | 'amsterdam';
+export type Era = 'modern' | 'medieval' | 'roman' | 'viking' | 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'ottoman' | 'qing' | 'russia' | 'mughal' | 'florence' | 'joseon' | 'persia' | 'tudor' | 'egypt' | 'boston' | 'paris' | 'rio' | 'mongol' | 'amsterdam' | 'babylon';
 
 export type ItemCat =
   | 'food' | 'drink' | 'ingredient' | 'produce' | 'seed' | 'clothing' | 'shoes' | 'accessory'

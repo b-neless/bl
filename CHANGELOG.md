@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.54.0 — 2026-12-08 — Old Babylon
+- **A new era: Babylon from 1792 BC** (src/content/babylon.ts, src/engine/babylon/, src/ui/screens/babylon.ts; “Old Babylon — 1792 BC” on the title screen).
+  - Live a year at a time from Hammurabi’s first year to the Hittite sack of 1595 BC: the misharum of his second year, Uruk and Isin, the canal called Hammurabi-is-abundance, the death of Shamshi-Adad, the Elamite invasion, the fall of Larsa and old Rim-Sin, Eshnunna and Mari, the burning of Zimri-Lim’s palace, the stele of the laws, Samsu-iluna, the Kassites, the revolt of the south, the Sealand, the emptying of Nippur, the dam on the Tigris, Ammi-saduqa’s edict, the Venus tablet and Mursili’s Hittites.
+  - Money is silver by weight: 30 grains, 3.5 shekels, 1.5 minas (180 grains to the shekel, 60 shekels to the mina).
+  - Babylonians had no family names: you are “son of” or “daughter of” your father.
+- **Five families:** awilum (free landowners), mushkenum (commoners on the palace’s land), slaves of a merchant’s house, the king’s merchants, and scribes. Each worships its own god: Marduk, Shamash, Ishtar, Sin or Enlil.
+- **The laws of the time:**
+  - a man who cannot pay his debts goes into his creditor’s house for three years, as the laws allow — unless the creditor agrees to wait another year;
+  - a king’s misharum cancels debts and sends the debt-slaves home (1791, 1749 and 1646 BC);
+  - a slave keeps part of what he earns, cannot leave or go to the tablet house, and can buy freedom before witnesses;
+  - a naditu of Shamash lives in the cloister at Sippar on her own dowry, and may not marry;
+  - a soldier holds a field from the king, and may not send a hireling to war in his place;
+  - women do not serve in the army or the palace;
+  - Larsa is the enemy’s until 1763 BC, and empties after 1720.
+- **The tablet house, played as cards:** the signs, Sumerian, the sums in base sixty, the stick, the gift to the master, the model letter. Four good years make you a scribe.
+- **The caravan, played as cards:** the partner, the tin, the toll, the Suteans, the market at Mari, the river. Six caravans make you overseer of the merchants.
+- **War, played as cards:** 12 campaigns, from Uruk and Isin, Elam, Larsa, Eshnunna and Mari to the Kassites, the revolt of the south, the Sealand and the Hittites at the walls of Babylon.
+- **Careers:** the army (from soldier to general of the Amorites) and the palace (from scribe to judge, governor and sukkal). 14 kinds of work, from tenant farmer, weaver and tavern-keeper to builder, physician, diviner, merchant and naditu.
+- **Also new:**
+  - 10 achievements (409 in all, 56 hidden), including The Stele of the Laws, The Fall of Larsa, Son of the Tablet House, Naditu of Shamash, Freedom Before Witnesses, Justice in the Land and the hidden The River Decides;
+  - three life events of its own — reading the stele, the river ordeal and the Akitu festival — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.53.0 — 2026-12-08 — Golden Age Amsterdam
 - **A new era: Amsterdam from 1620** (src/content/amsterdam.ts, src/engine/amsterdam/, src/ui/screens/amsterdam.ts; “Golden Age Amsterdam — 1620” on the title screen).
   - Live a year at a time from the end of the truce with Spain to the Batavian Republic: the West India Company, Piet Heyn’s silver fleet, the wreck of the Batavia, the tulips and their crash, the Night Watch, the Peace of Münster, the town hall on the Dam, the plague years, Spinoza’s cherem, New Amsterdam lost, the disaster year of 1672, the great synagogue, the Glorious Revolution, the Great Frost, the wind trade of 1720, the shipworm in the dikes, the tax-farmers’ riot, the crash of 1763, John Adams’s loan, the Prussians, the French and the end of the East India Company.

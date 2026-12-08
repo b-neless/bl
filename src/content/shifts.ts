@@ -4959,6 +4959,145 @@ c('am_after', 'home', 'Home', 'The Texel, the Zuiderzee, the IJ, and the city’
   safe('To the tavern on the Zeedijk first', 'You told the story twenty times.', { hap: 3 }),
 ]);
 
+// Old Babylon: the tablet house, the caravan, and the king's wars
+c('bb_edubba', 'signs', 'The Signs', 'Six hundred signs, and every one with three readings. The big brother checks your tablet before the master sees it.', [
+  ch('Copy them again and again until they are right', 'discipline', 50, 'Your wedges are straight and deep.', { valour: 2 }, 'Crooked. The big brother rubbed it out.', {}),
+  safe('Copy them once and hope', 'Passable.', { valour: 1 }),
+]);
+c('bb_edubba', 'sumerian', 'The Dead Language', 'Proverbs in Sumerian — a language nobody has spoken for three hundred years, and the language of the gods.', [
+  ch('Learn the proverbs by heart', 'smarts', 55, '“A scribe who does not know Sumerian — what kind of scribe is he?” Not you.', { valour: 3 }, 'You mixed up the words, and everyone laughed.', {}),
+  safe('Learn the ones you need', 'Enough.', { valour: 1 }),
+]);
+c('bb_edubba', 'sums', 'The Sums', 'Base sixty: the area of a field shaped like a trapezium, the bricks for a ramp, the barley for forty workers for nine days.', [
+  ch('Work it out from the tables of reciprocals', 'smarts', 60, 'Right to the last sixtieth.', { valour: 3 }, 'Wrong, and you had used all your clay.', {}),
+  safe('Copy your neighbour’s answer', 'The master noticed. He always notices.', { hp: -2 }),
+]);
+c('bb_edubba', 'stick', 'The Stick', '“Who told you to speak?” — the man in charge of quiet. “Who told you to stand up?” — the man in charge of the gate.', [
+  ch('Keep quiet and keep your head down', 'discipline', 55, 'Not beaten today.', { valour: 2 }, 'Beaten anyway.', { hp: -3 }),
+  safe('Answer back', 'Beaten.', { hp: -4 }),
+]);
+c('bb_edubba', 'gift', 'The Gift', 'Your father has invited the master home, sat him in the place of honour, given him a new garment and a ring.', [
+  ch('Recite your best tablet for him', 'confidence', 50, '“May your pen be a good pen,” he said, and kissed you.', { valour: 3 }, 'You forgot the middle.', {}),
+  safe('Serve the beer and stay quiet', 'He drank a great deal of it.', { valour: 1 }),
+]);
+c('bb_edubba', 'letter', 'The Model Letter', 'A letter to copy: “To my lord, say: thus says your servant…” — the forms every scribe must know by heart.', [
+  ch('Write it as if it were real', 'smarts', 50, 'It could be sent to the king.', { valour: 2 }, 'You forgot the greeting to the gods.', {}),
+  safe('Copy it sign by sign', 'Neat, at least.', { valour: 1 }),
+]);
+c('bb_harranum', 'partner', 'The Partner', 'Your partner will travel; you put up the silver. Profit halved, losses halved — unless he lies about them.', [
+  ch('Write everything down and seal it', 'smarts', 50, 'Every shekel on the tablet, and witnesses.', { valour: 2 }, 'He found a gap in the wording.', { cash: -1 }),
+  safe('Trust him — he is your cousin', 'He was honest. This time.', { valour: 1 }),
+]);
+c('bb_harranum', 'tin', 'The Tin', 'Tin from Elam, by way of Eshnunna, for the bronze-smiths of Mari and the coast.', [
+  ch('Buy all of it before the others hear', 'confidence', 55, 'The price at Mari doubled.', { valour: 2, plunder: 2 }, 'The price at Mari halved.', { cash: -2 }),
+  safe('Buy what you can sell', 'A fair profit.', { plunder: 1 }),
+]);
+c('bb_harranum', 'toll', 'The Toll', 'A city on the river wants a tenth at the quay — and the king’s letter says you pay nothing.', [
+  ch('Show the king’s letter and argue', 'confidence', 50, 'They let you through, with bad grace.', { valour: 2 }, 'They kept a tenth and the letter.', { cash: -1 }),
+  safe('Pay it', 'Cheaper than a quarrel.', { cash: -1 }),
+]);
+c('bb_harranum', 'robbers', 'The Suteans', 'Nomads on the steppe road: forty of them, and your donkeys are slow.', [
+  ch('Fight them off with the drivers', 'fitness', 55, 'They wanted easy pickings.', { valour: 3 }, 'They took two donkeys and a man.', { hp: -10, slain: 0.03 }),
+  safe('Pay them to escort you', 'The best guards on the road are the robbers.', { cash: -1 }),
+]);
+c('bb_harranum', 'market', 'The Market at Mari', 'Cloth from Babylon is fashionable this year, and the palace’s buyer is in the market himself.', [
+  ch('Sell to the palace, at the palace’s price', 'smarts', 50, 'The king’s steward paid in silver, at once.', { plunder: 2 }, 'The palace pays when the palace pleases.', {}),
+  safe('Sell in the market, by the piece', 'Slow, and sure.', { plunder: 1 }),
+]);
+c('bb_harranum', 'river', 'The River', 'The boats coming down the Euphrates with the spring flood, loaded to the gunwales.', [
+  ch('Run the rapids to be home first', 'confidence', 55, 'First home, and the best prices.', { valour: 2, plunder: 1 }, 'A boat overturned.', { hp: -6, cash: -1 }),
+  safe('Wait for the water to fall', 'Late, and whole.', { valour: 1 }),
+]);
+c('bb_march', 'list', 'The List of the Troops', 'Your name read out from the tablet, your field checked against it, and the laputtum counting heads.', [
+  ch('Answer smartly, armour on', 'discipline', 45, 'The laputtum noticed.', { valour: 1 }, 'Your spear was missing its point.', {}),
+  safe('Answer', 'Present.', {}),
+]);
+c('bb_march', 'rations', 'The Rations', 'Bread and beer for the march, carried by donkeys — and the donkeys are behind.', [
+  ch('Make your rations last', 'discipline', 50, 'You were never hungry.', { valour: 1 }, 'Hungry for three days.', { hp: -4 }),
+  safe('Eat when you can', 'Some days more, some days less.', { hp: -2 }),
+]);
+c('bb_march', 'canal', 'The Canals', 'Every field cut by canals, every canal a moat, and the enemy has broken the dikes behind you.', [
+  ch('Find a ford by night', 'smarts', 55, 'Over before dawn.', { valour: 2 }, 'Into the mud up to your waist.', { hp: -5 }),
+  safe('Wait for the engineers to bridge it', 'Slow, but dry.', {}),
+]);
+c('bb_battle', 'siege', 'The Siege Ramp', 'Earth heaped against the wall, and a battering ram with a roof of hides being pushed up it.', [
+  ch('Push the ram', 'fitness', 60, 'The wall cracked.', { valour: 3, plunder: 1 }, 'Boiling oil, or stones — you did not see which.', { hp: -14, slain: 0.05 }),
+  safe('Carry earth for the ramp', 'Basket after basket.', { valour: 1 }),
+]);
+c('bb_battle', 'archers', 'The Archers', 'Arrows from the wall, and your shield-bearer beside you.', [
+  ch('Shoot back from behind the big shields', 'skill', 55, 'The wall went quiet.', { valour: 2 }, 'An arrow in the arm.', { hp: -10 }),
+  safe('Keep your head down', 'Nobody hit you.', {}),
+]);
+c('bb_battle', 'field', 'The Open Field', 'Spearmen in a line, axes, and the enemy king’s chariot coming at you behind its asses.', [
+  ch('Hold the line', 'discipline', 60, 'They broke against you.', { valour: 3, plunder: 1 }, 'A wheel went over you.', { hp: -16, slain: 0.05 }),
+  safe('Let the line hold you', 'You held.', { valour: 1 }),
+]);
+const bbnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('bb_named', id, title, text, choices);
+bbnamed('uruk', 'Uruk and Isin', 'The great old cities of the south, held by Rim-Sin of Larsa.', [
+  ch('Scale the walls of Uruk', 'confidence', 55, 'Uruk, the city of Gilgamesh, is the king’s.', { valour: 3, plunder: 2 }, 'Thrown down from the wall.', { hp: -12, slain: 0.03 }),
+  safe('Take the villages around', 'The cities opened their gates.', { plunder: 1 }),
+]);
+bbnamed('rapiqum', 'Rapiqum', 'Up the Euphrates, a fortress between Babylon and the lands of Eshnunna.', [
+  ch('Storm the gate', 'confidence', 55, 'Rapiqum is taken.', { valour: 3, plunder: 1 }, 'Wounded at the gate.', { hp: -12, slain: 0.03 }),
+  safe('Blockade it', 'It surrendered.', { valour: 1 }),
+]);
+bbnamed('elam', 'The Army of Elam', 'The Elamites and their allies from Subartu, Gutium and Eshnunna, with Zimri-Lim’s men from Mari on your flank.', [
+  ch('Break the Elamite centre', 'confidence', 60, 'The sukkalmah’s army is running for the mountains.', { valour: 4, plunder: 1 }, 'The Elamite archers found you.', { hp: -14, slain: 0.05 }),
+  safe('Guard the baggage', 'The Elamites went home.', { valour: 1 }),
+]);
+bbnamed('larsa', 'Larsa', 'The siege of Larsa: six months, and old Rim-Sin behind the walls.', [
+  ch('Dam the river to cut off the city’s water', 'smarts', 55, 'Larsa surrendered, and Rim-Sin was led out.', { valour: 4, plunder: 2 }, 'The dam broke and flooded the camp.', { hp: -6 }),
+  safe('Hold the siege lines', 'Larsa fell.', { valour: 1, plunder: 1 }),
+]);
+bbnamed('eshnunna', 'Eshnunna', 'The armies of Eshnunna, Subartu and Gutium on the Tigris.', [
+  ch('Ford the Tigris and attack', 'confidence', 60, 'They broke.', { valour: 3, plunder: 1 }, 'The river was deeper than it looked.', { hp: -12, slain: 0.04 }),
+  safe('Hold the river line', 'They never crossed.', { valour: 1 }),
+]);
+bbnamed('mari', 'Mari', 'Mari: Zimri-Lim, who fought beside us against Elam, and his palace of three hundred rooms.', [
+  ch('Be first into the palace', 'confidence', 55, 'You walked through the court of the palms, past the painted walls, into the archive.', { valour: 3, plunder: 2 }, 'His guard fought to the last.', { hp: -12, slain: 0.04 }),
+  safe('Guard the prisoners', 'The scribes counted the tablets for the king.', { plunder: 1 }),
+]);
+bbnamed('subartu', 'Subartu', 'North into the hills, against the kings of Subartu and their mountain forts.', [
+  ch('Climb to the fort by night', 'fitness', 60, 'The fort is taken.', { valour: 3, plunder: 1 }, 'You fell in the dark.', { hp: -12, slain: 0.03 }),
+  safe('Burn the villages below', 'The kings submitted.', { plunder: 1 }),
+]);
+bbnamed('kassites', 'The Kassites', 'A people from the mountains of the east, with horses — and the king has sent you to drive them back.', [
+  ch('Stand against their chariots', 'confidence', 60, 'They went back to the mountains. For now.', { valour: 3 }, 'A horse is faster than a man.', { hp: -14, slain: 0.04 }),
+  safe('Hold the walls', 'They took the cattle and left.', { valour: 1 }),
+]);
+bbnamed('rimsin', 'The Revolt of the South', 'A new Rim-Sin in Larsa, and Ur, Uruk and Isin with him.', [
+  ch('Storm Ur', 'confidence', 60, 'The walls of Ur are down.', { valour: 3, plunder: 2 }, 'Hit by a sling-stone.', { hp: -12, slain: 0.04 }),
+  safe('Cut the canals that feed the cities', 'The cities starved into submission.', { valour: 1, plunder: 1 }),
+]);
+bbnamed('sealand', 'The Sealand', 'Into the marshes after Iluma-ilum: reeds taller than a man, and boats that know every channel.', [
+  ch('Pursue them into the reeds', 'fitness', 60, 'You caught a raiding party, and lost the rest.', { valour: 3 }, 'They were waiting.', { hp: -14, slain: 0.05 }),
+  safe('Hold the dry ground', 'The Sealanders melted away.', { valour: 1 }),
+]);
+bbnamed('tigris', 'The Dam on the Tigris', 'The king has dammed the Tigris to trap Iluma-ilum.', [
+  ch('Hold the dam while the water rises', 'discipline', 55, 'The water rose. Iluma-ilum was not there.', { valour: 2 }, 'The dam gave way under you.', { hp: -12, slain: 0.03 }),
+  safe('Watch the riverbank', 'Nothing came.', {}),
+]);
+bbnamed('hittites', 'The Hittites', 'Mursili’s army at the walls: iron-hard soldiers from the north, and the city gate not strong enough.', [
+  ch('Hold the gate', 'confidence', 65, 'You held it for a day. Then they came over the wall behind you.', { valour: 4 }, 'You fell at the gate.', { hp: -18, slain: 0.08 }),
+  safe('Get your family out through the canal gate', 'You lived. The city did not.', {}),
+]);
+bbnamed('alt', 'Battle', 'An enemy army across the canal, and the king’s order to attack.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('bb_after', 'booty', 'The Booty', 'Silver, cattle, captives and the enemy’s gods, counted by the scribes for the king.', [
+  safe('Take your share', 'The king’s scribes counted it out.', { karma: 1 }),
+  safe('Give a share to Marduk', 'The priests were grateful.', { karma: 2 }),
+]);
+c('bb_after', 'wounds', 'The Physician', 'An asu with a bronze lancet and a jar of salve — and a diviner who says it is the hand of a god.', [
+  ch('Let the physician clean and bind it', 'fitness', 45, 'It healed.', { hp: 8 }, 'It festered.', { hp: -8 }),
+  safe('Pray to Gula, the healer', 'It healed slowly.', { hp: 2 }),
+]);
+c('bb_after', 'home', 'Home', 'Back to your field and your house, and the barley ready to cut.', [
+  safe('Straight home', 'Your family ran out to the gate.', { hap: 5 }),
+  safe('To the tavern first', 'You told the story twenty times.', { hap: 3 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4998,6 +5137,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  bb_edubba: '📜', bb_harranum: '⚖️', bb_march: '🏺', bb_battle: '🏹', bb_named: '🛡️', bb_after: '🔥',
   am_retour: '⛵', am_schilder: '🎨', am_sail: '⛵', am_fight: '💥', am_named: '🚢', am_after: '⚓',
   mn_yam: '🐎', mn_bokh: '🤼', mn_march: '🐎', mn_battle: '🏹', mn_named: '🛡️', mn_after: '🔥',
   rj_ganho: '🧺', rj_roda: '🪘', rj_march: '🥾', rj_battle: '⚔️', rj_named: '🎖️', rj_after: '✉️',

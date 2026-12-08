@@ -476,6 +476,15 @@ export function fmtGulden(st: number): string {
   return `${neg}${Math.round(a / 20).toLocaleString('en-US')} guilders`;
 }
 
+/** Silver by weight, counted in grains: 30 grains, 3.5 shekels, 1.5 minas (a mina is sixty shekels of 180 grains). */
+export function fmtShekel(g: number): string {
+  const neg = g < 0 ? '−' : ''; const a = Math.abs(Math.round(g));
+  if (a < 180) return `${neg}${a} grain${a === 1 ? '' : 's'}`;
+  if (a < 10800) { const sh = Math.round((a / 180) * 10) / 10; return `${neg}${sh} shekel${sh === 1 ? '' : 's'}`; }
+  const m = a / 10800;
+  return `${neg}${m >= 10 ? Math.round(m).toLocaleString('en-US') : String(Math.round(m * 10) / 10)} mina${m === 1 ? '' : 's'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -504,6 +513,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'REIS') return fmtReis(cents);
   if (currency === 'SUKHE') return fmtSukhe(cents);
   if (currency === 'GULDEN') return fmtGulden(cents);
+  if (currency === 'SHEKEL') return fmtShekel(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

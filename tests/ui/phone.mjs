@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Old Babylon: the city, a caravan to Mari, the year turning
+await step('babylon', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Old Babylon/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('tamkarum');
+  await page.locator('.modal select').nth(2).selectOption('shamash');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'babylon'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.bab-hero').count())) throw new Error('no city screen');
+  const hero = await page.locator('.bab-hero').innerText();
+  if (!/1792 BC/.test(hero) || !/Hammurabi/.test(hero) || !/Sippar/.test(hero) || !/Shamash/.test(hero)) errors.push('babylon: the screen should show 1792 BC, Hammurabi, Sippar and the god');
+  await snap(`${k++}-bb-city`);
+  await page.locator('.btn', { hasText: /Lead a caravan/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-bb-caravan`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the caravan never left');
+  await page.locator('.btn', { hasText: /^End 1792 BC/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-bb-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-bb-people`);
+});
 // Golden Age Amsterdam: the city, a voyage to Batavia, the year turning
 await step('amsterdam', async () => {
   await closeModals();
