@@ -431,6 +431,24 @@ export function fmtDeben(k: number): string {
   return `${neg ? '−' : ''}${body} deben`;
 }
 
+/** Livres of twenty sous (counted in sous): 12 sous, 3 livres 5 sous, 1,200 livres. */
+export function fmtLivre(k: number): string {
+  const neg = k < 0 ? '−' : ''; const a = Math.abs(Math.round(k));
+  if (a < 20) return `${neg}${a} sou${a === 1 ? '' : 's'}`;
+  const l = Math.floor(a / 20); const so = a % 20;
+  if (a < 200) return `${neg}${l} livre${l === 1 ? '' : 's'}${so ? ` ${so} sou${so === 1 ? '' : 's'}` : ''}`;
+  return `${neg}${Math.round(a / 20).toLocaleString('en-US')} livres`;
+}
+
+/** Francs (counted in sous of five centimes): 12 sous, 3.25 francs, 1,200 francs. */
+export function fmtFranc(k: number): string {
+  const neg = k < 0 ? '−' : ''; const a = Math.abs(Math.round(k));
+  if (a < 20) return `${neg}${a} sou${a === 1 ? '' : 's'}`;
+  const r = a / 20;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 100) / 100);
+  return `${neg}${body} franc${r === 1 ? '' : 's'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -454,6 +472,8 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'NYANG') return fmtNyang(cents);
   if (currency === 'TUMAN') return fmtTuman(cents);
   if (currency === 'DEBEN') return fmtDeben(cents);
+  if (currency === 'LIVRE') return fmtLivre(cents);
+  if (currency === 'FRANC') return fmtFranc(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

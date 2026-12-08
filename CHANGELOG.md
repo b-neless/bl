@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.50.0 — 2026-12-08 — Revolutionary Paris
+- **A new era: Paris from 1780** (src/content/paris.ts, src/engine/paris/, src/ui/screens/paris.ts; “Revolutionary Paris — 1780” on the title screen).
+  - Live a year at a time from Louis XVI to the amnesty of 1880: the diamond necklace, the hailstorm of 1788, the Estates-General, the Bastille, the night of August 4th, the Civil Constitution of the Clergy, the end of the guilds, Varennes, the Republic, the Terror, Thermidor, the famine of 1795, Brumaire, the Concordat, the Code and the Empire, Moscow, the Restoration, the Three Glorious Days, the cholera, 1848, the coup of 1851, Haussmann, the siege of 1870 and the Commune.
+  - Money is livres of twenty sous; from 1795, francs. Everyone still counts in sous.
+  - **The price of bread** is shown every year — nine sous for a four-pound loaf in a good year, fourteen and a half in July 1789 — and it is most of a poor family’s costs.
+- **Five families:** the menu peuple of the Faubourg Saint-Antoine, a master cabinetmaker’s, a lawyer’s, a noble family of the Faubourg Saint-Germain, and peasants of the Île-de-France. Catholic, Protestant (with a civil status from 1787) or Jewish (citizens from 1791).
+- **The rules of the time:**
+  - until 1791 only a master of the guild may keep a shop: buy the mastership, with a masterpiece and fees (Jews are not admitted);
+  - until 1789 only nobles may hold a commission (the Ségur ordinance); the Republic has no marshals;
+  - no elections under the King; manhood suffrage in 1792 and from 1848; a property franchise between; under the Empire the Senate chooses the deputies;
+  - peasants pay the taille, the tithe and the lord’s dues until 1789;
+  - the conscription: draw a number, march — or pay a man to go in your place, or hide;
+  - the churches are shut from 1794 until the Concordat; priests must swear the oath of 1791 or become refractory.
+- **The Revolution:** storm the Bastille, march to Versailles with the women, join the Jacobins or the Revolutionary Republican Women, speak at your section, watch the guillotine. Nobles can emigrate to Koblenz (and lose their lands) and come home after 1802. In the Terror nobles, refractory priests and others are arrested as suspects; some go to the guillotine, the rest walk out after Thermidor.
+- **The barricades, played as cards:** the paving stones, the National Guard, the cannon, the windows, the flag and the night — in 1792, 1830, 1832, 1848 and 1871. Lose, and you may be shot, sent to Sainte-Pélagie, transported to Algeria or deported to New Caledonia.
+- **The kitchen, played as cards** (restaurants from 1782): the menu, the sauce, the gourmand, the fire, Les Halles at dawn and the rush. From 1803, be written up in the Almanach des Gourmands.
+- **War, played as cards:** 18 battles, from Valmy, the Vendée, Fleurus, Arcole, the Pyramids and Marengo to Austerlitz, Jena, Eylau, Spain, Wagram, Borodino and the Berezina, Leipzig and Waterloo — then Algiers, the Malakoff, Solferino and Sedan. The Legion of Honour for the brave.
+- **Careers:** the army, from soldier to Marshal of France; politics, from your section to a minister; the Church, from curate to Archbishop of Paris; the law, from student to the Court of Cassation.
+- **The town:** the cafés of the Palais-Royal, the melodramas of the Boulevard du Temple, the guinguettes outside the walls, salons, Les Halles, and teaching dancing in exile.
+- **Also new:**
+  - 10 achievements (369 in all, 52 hidden), including Vainqueur de la Bastille, The Sun of Austerlitz, The Berezina, A Baton in the Knapsack, The Time of Cherries and the hidden Thermidor;
+  - four life events of its own — the Bastille, the march to Versailles, the clergy’s oath and the conscription — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.49.0 — 2026-12-08 — Colonial Boston
 - **A new era: Boston from 1760** (src/content/boston.ts, src/engine/boston/, src/ui/screens/boston.ts; “Colonial Boston — 1760” on the title screen).
   - Live a year at a time from the Great Fire of 1760 to the steamships of 1840: the writs of assistance, the Stamp Act and the Liberty Tree, the redcoats on the Common, the Massacre, the Tea Party, the closing of the port, Lexington and Concord, Bunker Hill, the evacuation, independence, the constitution of 1780, the end of slavery in Massachusetts, Shays’ Rebellion, the China trade, the Embargo, Old Ironsides, the year without a summer, the mills of Lowell, the Liberator, and the Panic of 1837.

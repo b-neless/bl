@@ -99,6 +99,8 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'london1530', name: 'Tudor England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'tudor', cities: ['the City of London', 'Southwark', 'a farm in Middlesex', 'Geneva', 'Massachusetts'] },
   { id: 'thebes1350', name: 'New Kingdom Egypt', demonym: 'Egyptian', currency: 'DEBEN', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'egypt', cities: ['Thebes', 'Set Maat, the village of the tomb-builders', 'a village in the Thebaid', 'Akhetaten', 'Memphis', 'Pi-Ramesses'] },
   { id: 'boston1760', name: 'Massachusetts', demonym: 'New Englander', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'boston', cities: ['Boston', 'a farm in Middlesex County', 'Nantucket', 'Halifax, Nova Scotia', 'Lowell'] },
+  { id: 'paris1780', name: 'France', demonym: 'French', currency: 'LIVRE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'paris', cities: ['Paris', 'a village in the Île-de-France', 'Koblenz, in exile'] },
+  { id: 'paris1795', name: 'France', demonym: 'French', currency: 'FRANC', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'paris', cities: ['Paris', 'a village in the Île-de-France', 'Koblenz, in exile'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -129,6 +131,8 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   london1530: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3] },
   thebes1350: { skin: [2, 4], hair: [0, 0], eyes: [0, 0, 1, 2] },
   boston1760: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3] },
+  paris1780: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3] },
+  paris1795: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -156,6 +160,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Revolutionary Paris (names by family in src/engine/paris/life.ts)
+  paris: {
+    m: s('Jean Pierre Jacques Louis François Antoine Nicolas Michel'),
+    f: s('Marie Marguerite Jeanne Catherine Anne Geneviève Madeleine Louise'),
+    last: s('Martin Bernard Durand Petit Lefèvre Moreau Roux Fournier'),
   },
   // Colonial Boston (names by family in src/engine/boston/life.ts)
   boston: {

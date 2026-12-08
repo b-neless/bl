@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Revolutionary Paris: the faubourg, a dinner cooked as cards, the year turning
+await step('paris', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Revolutionary Paris/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('female');
+  await page.locator('.modal select').nth(1).selectOption('menu');
+  await page.locator('.modal select').nth(2).selectOption('catholic');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.par.trade = { id: 'cook', skill: 30, since: 1780 }; a.screen = 'paris'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.par-hero').count())) throw new Error('no Paris screen');
+  const hero = await page.locator('.par-hero').innerText();
+  if (!/1780/.test(hero) || !/Louis XVI/.test(hero) || !/Paris/.test(hero) || !/bread at 9 sous/.test(hero)) errors.push('paris: the screen should show 1780, Louis XVI, Paris and the price of bread');
+  await snap(`${k++}-pa-faubourg`);
+  await page.locator('.btn', { hasText: /Cook a great dinner/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-pa-cuisine`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the dinner never began');
+  await page.locator('.btn', { hasText: /^End 1780/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-pa-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-pa-people`);
+});
 // Colonial Boston: the town, a whaling voyage out of Nantucket, the year turning
 await step('boston', async () => {
   await closeModals();

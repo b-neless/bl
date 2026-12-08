@@ -4337,6 +4337,167 @@ c('bs_after', 'home', 'Home', 'The road home, and the steeples of Boston across 
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Revolutionary Paris, 1780– (0.50.0)
+c('pa_barricade', 'paving', 'The Paving Stones', 'Prising up the cobbles with crowbars, passing them hand to hand, and piling them across the street with an overturned cart.', [
+  ch('Build it high and solid', 'fitness', 55, 'Head-high, two carts thick, and a gap at the side for retreat.', { valour: 3 }, 'A cobble on your foot.', { hp: -5 }),
+  safe('Carry stones', 'Hours of it.', { valour: 1 }),
+]);
+c('pa_barricade', 'guard', 'The National Guard', 'A company of the National Guard at the end of the street, muskets loaded — men from your own quarter.', [
+  ch('Call to them to come over to the people', 'confidence', 60, 'They lowered their muskets, and came over with their cartridges.', { valour: 4 }, 'Their officer gave the order to fire.', { hp: -14, slain: 0.04 }),
+  safe('Keep your head down behind the stones', 'They fired over your heads.', {}),
+]);
+c('pa_barricade', 'cannon', 'The Cannon', 'The troops have brought up a cannon to the end of the street.', [
+  ch('Rush it before they can load', 'confidence', 65, 'The gunners ran. You have a cannon now.', { valour: 4 }, 'Grapeshot.', { hp: -20, slain: 0.08 }),
+  safe('Fall back to the next barricade', 'The barricade went up in splinters behind you.', { hp: -4 }),
+]);
+c('pa_barricade', 'windows', 'The Windows', 'Women at the upper windows, with paving stones, furniture and boiling water, waiting for the troops.', [
+  ch('Organise them, floor by floor', 'smarts', 55, 'The troops came down the street, and did not come back up it.', { valour: 3 }, 'A chair fell on the wrong side.', {}),
+  safe('Let them do as they like', 'They did.', { valour: 1 }),
+]);
+c('pa_barricade', 'flag', 'The Flag', 'Someone must climb to the top of the barricade with the flag.', [
+  ch('Climb up with it', 'confidence', 60, 'The whole street cheered. Somebody will paint this.', { valour: 4 }, 'A sharpshooter.', { hp: -16, slain: 0.06 }),
+  safe('Hold the ladder', 'Someone braver went up.', {}),
+]);
+c('pa_barricade', 'night', 'The Night', 'Night on the barricade: fires in braziers, wine passed round, songs, and the sound of troops moving in the next street.', [
+  ch('Keep watch until dawn', 'discipline', 55, 'You saw them coming, and raised the alarm in time.', { valour: 3 }, 'You fell asleep.', {}),
+  safe('Sleep in a doorway', 'Two hours, and a cold dawn.', { hp: 2 }),
+]);
+c('pa_cuisine', 'menu', 'The Menu', 'A printed menu: a hundred dishes, every price marked, and a diner who wants what is not on it.', [
+  ch('Make it anyway', 'smarts', 55, 'He sent his compliments, and came back the next night with friends.', { valour: 3 }, 'It was not what he meant.', {}),
+  safe('Recommend the turbot', 'He had the turbot.', { valour: 1 }),
+]);
+c('pa_cuisine', 'sauce', 'The Sauce', 'The espagnole has been reducing since dawn. One minute too long and it is glue.', [
+  ch('Judge it by eye', 'discipline', 60, 'Glossy, deep, perfect.', { valour: 3 }, 'Glue.', {}),
+  safe('Start a quicker sauce', 'Adequate.', { valour: 1 }),
+]);
+c('pa_cuisine', 'critic', 'The Gourmand', 'A fat man with a napkin tucked into his collar, eating alone, writing notes between courses.', [
+  ch('Send out your best, course by course', 'confidence', 60, 'He ate everything, and asked to see you.', { valour: 4 }, 'He sent back the soup.', {}),
+  safe('Treat him like anyone else', 'He paid and left.', {}),
+]);
+c('pa_cuisine', 'fire', 'The Fire', 'A pan of goose fat has caught on the range.', [
+  ch('Smother it with a lid', 'discipline', 55, 'Out, in a second.', { valour: 2 }, 'You burned your arm.', { hp: -8 }),
+  safe('Shout for sand', 'The kitchen boy had it ready.', {}),
+]);
+c('pa_cuisine', 'market', 'Les Halles at Dawn', 'The market at four in the morning: the best fish go to whoever gets there first.', [
+  ch('Beat the other cooks to the turbot', 'fitness', 50, 'The finest turbot in Paris.', { valour: 3 }, 'Beaten by the cook from the Rocher de Cancale.', {}),
+  safe('Buy what is left', 'Mackerel. Mackerel can be good.', { valour: 1 }),
+]);
+c('pa_cuisine', 'rush', 'The Rush', 'Eight o’clock, every table full, and the waiters shouting orders.', [
+  ch('Run the stove like a general', 'discipline', 60, 'Not a plate late all night.', { valour: 3, cash: 1 }, 'Chaos. Two tables walked out.', {}),
+  safe('Do one table at a time', 'Slow, but nothing burned.', { valour: 1 }),
+]);
+c('pa_march', 'boots', 'The Boots', 'Thirty miles a day, and boots made by a contractor who should be shot.', [
+  ch('Steal a pair from the supply wagon', 'confidence', 50, 'Good leather, and they fit.', { valour: 1 }, 'The sergeant caught you.', {}),
+  safe('Wrap your feet in rags', 'You kept up. Just.', { hp: -3 }),
+]);
+c('pa_march', 'forage', 'Living off the Country', 'No supply train: the army eats what it finds.', [
+  ch('Forage the farms ahead of the column', 'smarts', 50, 'Chickens, bread and a cask of wine.', { valour: 1, plunder: 0.5 }, 'The peasants had hidden everything — or fought back.', { hp: -4 }),
+  safe('Share what the squad has', 'Thin soup.', {}),
+]);
+c('pa_march', 'typhus', 'The Typhus', 'Lice, and the fever that comes with them.', [
+  ch('Boil your shirt', 'smarts', 55, 'You stayed well.', { valour: 1 }, 'You did not.', { hp: -12, slain: 0.03 }),
+  safe('Endure', 'A week of fever.', { hp: -5 }),
+]);
+c('pa_battle', 'square', 'The Square', 'Cavalry — cuirassiers, coming at the trot. “Form square!”', [
+  ch('Hold your place in the front rank', 'discipline', 60, 'The horses would not face the bayonets.', { valour: 3 }, 'A sabre cut across your shoulder.', { hp: -14, slain: 0.04 }),
+  safe('Load and pass muskets forward', 'The square held.', { valour: 1 }),
+]);
+c('pa_battle', 'column', 'The Column', 'The attack in column, drums beating the pas de charge, and the enemy line ahead.', [
+  ch('March at the head of the column', 'confidence', 60, 'Their line broke before you reached it.', { valour: 3 }, 'A volley at fifty paces.', { hp: -16, slain: 0.05 }),
+  safe('Keep in the ranks', 'Forward, and through.', { valour: 1 }),
+]);
+c('pa_battle', 'guns', 'The Guns', 'The enemy battery on the ridge, and the order to take it.', [
+  ch('Charge the guns', 'confidence', 65, 'The battery is yours.', { valour: 4, plunder: 1 }, 'Canister.', { hp: -18, slain: 0.06 }),
+  safe('Advance with the skirmishers', 'You picked off the gunners.', { valour: 2 }),
+]);
+const panamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('pa_named', id, title, text, choices);
+panamed('valmy', 'Valmy', 'The Prussians in the fog on the heights of Valmy, the finest army in Europe, against volunteers in clogs.', [
+  ch('Shout “Vive la Nation!” with Kellermann, hat on his sword', 'confidence', 55, 'The Prussians halted, and turned back. Goethe was there, and said a new era began.', { valour: 3 }, 'A Prussian round shot.', { hp: -12, slain: 0.03 }),
+  safe('Stand in the ranks', 'They never charged.', { valour: 1 }),
+]);
+panamed('vendee', 'The Vendée', 'The Catholic and Royal Army in the bocage: hedges, sunken lanes, and peasants with scythes.', [
+  ch('Clear the hedgerows ahead of the column', 'smarts', 60, 'Through the bocage without an ambush.', { valour: 3 }, 'Ambushed in a sunken lane.', { hp: -16, slain: 0.05 }),
+  safe('Stay with the column', 'The infernal columns burned their way through. You will not forget it.', { karma: -2 }),
+]);
+panamed('fleurus', 'Fleurus', 'Jourdan’s army against the Austrians, and a balloon over the battlefield to watch them.', [
+  ch('Hold the line through the fourth attack', 'discipline', 60, 'The Austrians withdrew. Belgium is French.', { valour: 3 }, 'Hit in the fourth attack.', { hp: -14, slain: 0.04 }),
+  safe('Keep your place', 'The day was won.', { valour: 1 }),
+]);
+panamed('arcole', 'Arcole', 'A narrow bridge over the Alpone, swept by Austrian fire, and General Bonaparte with a flag in his hand.', [
+  ch('Follow him onto the bridge', 'confidence', 65, 'On the third day the bridge was taken, and the Army of Italy has a legend.', { valour: 4 }, 'Hit on the bridge.', { hp: -18, slain: 0.06 }),
+  safe('Cross the marsh below', 'Waist-deep, and round the flank.', { valour: 2 }),
+]);
+panamed('pyramids', 'The Pyramids', 'The Mamluk cavalry, glittering, coming at the gallop across the sand. “Soldiers, forty centuries look down upon you.”', [
+  ch('Hold the divisional square', 'discipline', 60, 'The Mamluks broke on the squares. Cairo is taken.', { valour: 3, plunder: 1 }, 'A scimitar.', { hp: -14, slain: 0.04 }),
+  safe('Fire from the square’s corner', 'The square held.', { valour: 1 }),
+]);
+panamed('marengo', 'Marengo', 'Beaten by three o’clock, and then Desaix arriving with fresh troops at five.', [
+  ch('Turn and attack with Desaix', 'confidence', 60, 'A defeat became a victory in an hour. Desaix is dead.', { valour: 4 }, 'Hit in the counter-attack.', { hp: -16, slain: 0.05 }),
+  safe('Retreat in good order', 'The day was saved anyway.', { valour: 1 }),
+]);
+panamed('austerlitz', 'Austerlitz', 'December 2nd, the anniversary of the coronation. The fog lifts off the Pratzen Heights, and the sun comes out.', [
+  ch('Storm the Pratzen with Soult', 'confidence', 60, 'The allied centre broke in two. The Emperor says it is enough to say “I was at Austerlitz” to be called a brave man.', { valour: 4, plunder: 1 }, 'Hit on the heights.', { hp: -16, slain: 0.05 }),
+  safe('Hold the line at Telnitz', 'You held, all morning.', { valour: 2 }),
+]);
+panamed('jena', 'Jena', 'The Prussian army, still drilling like Frederick the Great, on the plateau above Jena.', [
+  ch('Advance through the fog', 'discipline', 55, 'The Prussian army was destroyed in a day. Berlin in two weeks.', { valour: 3, plunder: 1 }, 'Hit in the fog.', { hp: -12, slain: 0.03 }),
+  safe('Keep in step', 'The day was won.', { valour: 1 }),
+]);
+panamed('eylau', 'Eylau', 'A snowstorm in East Prussia, the Russians in front, and the corps of Augereau lost in the blizzard.', [
+  ch('Ride with Murat’s great cavalry charge', 'confidence', 65, 'Eighty squadrons through the Russian centre. The field was ours — and the dead lay in heaps in the snow.', { valour: 4 }, 'Hit in the charge.', { hp: -20, slain: 0.08 }),
+  safe('Hold the churchyard', 'All day, in the snow, under fire.', { hp: -8 }),
+]);
+panamed('spain', 'Spain', 'The Spanish war: guerrillas in the mountains, the siege of Saragossa, and the English under Wellington.', [
+  ch('Escort the convoy through the pass', 'discipline', 60, 'Through, with every wagon.', { valour: 3 }, 'Ambushed by guerrillas.', { hp: -16, slain: 0.05 }),
+  safe('Garrison the town', 'A year of sentry duty, and nobody to trust.', { hp: -4 }),
+]);
+panamed('wagram', 'Wagram', 'Across the Danube by night, and the biggest battle the world has seen: three hundred thousand men, and Macdonald’s great column.', [
+  ch('March in Macdonald’s column', 'discipline', 65, 'The Austrian centre broke.', { valour: 4 }, 'The column was cut to pieces around you.', { hp: -18, slain: 0.07 }),
+  safe('Hold the island', 'You held.', { valour: 1 }),
+]);
+panamed('borodino', 'Borodino and the Retreat', 'Borodino: the great redoubt, eighty thousand dead in a day. Then Moscow burning, and the long road back in the snow, with the Cossacks behind.', [
+  ch('Keep your musket and your discipline to the Berezina', 'discipline', 70, 'Across the Berezina on the engineers’ bridges, before they burned. One of the few.', { valour: 4 }, 'Frostbite, hunger and Cossacks.', { hp: -25, slain: 0.15 }),
+  safe('Every man for himself', 'You staggered into Vilnius in a woman’s fur coat, alive.', { hp: -20, slain: 0.05 }),
+]);
+panamed('leipzig', 'Leipzig', 'The Battle of the Nations: all Europe against the Emperor, and one bridge over the Elster to retreat across.', [
+  ch('Hold the rearguard at the bridge', 'confidence', 65, 'You held long enough. Then the bridge was blown — with Poniatowski still on the far side.', { valour: 4 }, 'Trapped when the bridge went up.', { hp: -18, slain: 0.08 }),
+  safe('Cross early', 'You got over.', { hp: -4 }),
+]);
+panamed('waterloo', 'Waterloo', 'The Old Guard, going up the slope at the end of the day, and the British rising from the corn.', [
+  ch('Go up with the Guard', 'confidence', 70, '“The Guard dies, it does not surrender.” You did not die. You did not surrender either.', { valour: 4 }, 'A volley at thirty paces.', { hp: -22, slain: 0.1 }),
+  safe('Fall back with the army', 'The road to Paris, and the end of everything.', { hp: -6 }),
+]);
+panamed('algiers', 'Algiers', 'The landing at Sidi Ferruch, and the march on the Dey’s city.', [
+  ch('Storm the fort of the Emperor', 'confidence', 55, 'Algiers has surrendered.', { valour: 3, plunder: 1 }, 'Hit at the walls.', { hp: -12, slain: 0.03 }),
+  safe('Hold the beachhead', 'Heat, flies and dysentery.', { hp: -5 }),
+]);
+panamed('sebastopol', 'The Malakoff', 'The Crimea: a year in the trenches before Sebastopol, and then the assault on the Malakoff at noon.', [
+  ch('Go in with MacMahon’s Zouaves', 'confidence', 65, '“J’y suis, j’y reste.” The Malakoff is taken, and Sebastopol with it.', { valour: 4 }, 'Hit in the ditch.', { hp: -18, slain: 0.06 }),
+  safe('Dig in the trenches', 'Cholera, cold and mud — but alive.', { hp: -8 }),
+]);
+panamed('solferino', 'Solferino', 'The Austrians on the hills of Lombardy, and a Swiss businessman watching the wounded die in their thousands.', [
+  ch('Storm the tower of Solferino', 'confidence', 60, 'The Austrians are falling back to Venice.', { valour: 3 }, 'Hit on the hill.', { hp: -14, slain: 0.04 }),
+  safe('Hold the plain', 'A thunderstorm ended it.', { valour: 1 }),
+]);
+panamed('sedan', 'Sedan', 'The army trapped in a bowl of hills by the Meuse, and the Prussian guns on every side.', [
+  ch('Charge with Margueritte’s cavalry', 'confidence', 65, '“Ah, the brave men!” said the King of Prussia, watching. It changed nothing.', { valour: 4 }, 'Cut down in the charge.', { hp: -20, slain: 0.08 }),
+  safe('Hold the village of Bazeilles', 'The marines held to the last cartridge. The Emperor surrendered.', { hp: -8 }),
+]);
+panamed('alt', 'Battle', 'A battle somewhere in France’s wars.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('pa_after', 'letter', 'The Letter Home', 'A letter home, in pencil, on the back of an order.', [
+  safe('Tell them everything', 'Your mother had the curé read it twice.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('pa_after', 'larrey', 'The Surgeon', 'Baron Larrey’s flying ambulances: the wounded taken off the field during the battle, and amputations in under a minute.', [
+  safe('Rest', 'Two weeks in a convent hospital.', { hp: 6 }),
+]);
+c('pa_after', 'home', 'Home', 'The road home, and the dome of the Invalides over the rooftops.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4376,6 +4537,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  pa_barricade: '🚩', pa_cuisine: '🍳', pa_march: '🥾', pa_battle: '🎖️', pa_named: '🦅', pa_after: '✉️',
   bs_whaler: '🐋', bs_loom: '🧵', bs_march: '🥾', bs_battle: '🎖️', bs_named: '🦅', bs_after: '✉️',
   eg_tomb: '⛏️', eg_barge: '⛵', eg_march: '🏜️', eg_battle: '🏹', eg_named: '🛡️', eg_after: '✉️',
   td_playhouse: '🎭', td_voyage: '⛵', td_march: '🥾', td_battle: '⚔️', td_named: '🏰', td_after: '✉️',
