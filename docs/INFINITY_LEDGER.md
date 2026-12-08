@@ -97,7 +97,7 @@ point is in `docs/baseline.json`.
 
 - **Other historical periods**: Late Antiquity, Abbasid, West African, South Asian and East Asian eras, and later periods. Medieval England (1340), Imperial Rome (AD 54, since 0.13.0), the Roman Republic (133 BC, since 0.21.0) the Viking Age (AD 860, since 0.16.0) and Classical Athens (480 BC, since 0.22.0) exist besides modern life; arena management is not built.
 - **Kingdom & nobility as a ruler**: royal court, councils, taxes as a ruler, commanding armies, conquest, dynamic borders, usurpation, factions, dynastic claims. (Modern royalty from 0.2 still exists; a medieval villager can serve in the king’s campaigns and be knighted since 0.12.0.)
-- **Content volume**: started in 0.23.0 (247 written events, up from 126) 0.24.0 (341 careers and 1,038 job titles, up from 162 and 556) and 0.25.0 (650 modern items, up from 228), but the 10× targets (5,000 items, 1,000 occupations, 10,000 events…) are not met. See docs/content-counts.json for the real numbers.
+- **Content volume**: started in 0.23.0 (247 written events, up from 126), 0.24.0 (341 careers and 1,038 job titles, up from 162 and 556) and 0.25.0 (650 modern items, up from 228), but the 10× targets (5,000 items, 1,000 occupations, 10,000 events…) are not met. See docs/content-counts.json for the real numbers.
 
 ## Test & performance record (0.4.0)
 
