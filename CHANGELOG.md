@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.41.0 — 2026-12-08 — Qing Canton
+- **A new era: Canton from 1840** (src/content/qing.ts, src/engine/qing/, src/ui/screens/qing.ts; “Qing Canton — 1840” on the title screen). Live a year at a time from the eve of the Opium War through the Taiping Heavenly Kingdom, the clan wars of the Delta, emigration, the end of the examinations, the revolution of 1911, the Republic, the war with Japan and the land reform of 1950. Money is silver taels, with the runaway inflation of the 1940s. Names are family name first.
+- **Five kinds of family and three peoples.**
+  - The families are Tanka boat people, Delta farmers, craftsmen, merchants and the gentry.
+  - You can be Cantonese, Hakka, or a Manchu bannerman of the Canton garrison, on a stipend that stops with the dynasty in 1912 (bannermen may not trade until 1865).
+- **The civil examinations, played as cards:** the cell, the eight-legged essay, a neighbour selling a crib, the guttering candle, a scream in the night, the rain. The county examination makes you a licentiate; the provincial examination (every third year, in Canton) a juren; the metropolitan examination in Beijing a jinshi, and a magistracy. Or buy a jiansheng degree, and from 1851 to 1905 a magistracy for silver. The Tanka boat people and women may not sit; the examinations end in 1905.
+- **The Pearl River, played as cards:** typhoons, pirates, the flower boats, opium smugglers, a foreign steamer, the shad run.
+- **War, played as cards:** the Bogue forts, the militia of Sanyuanli (1841), the Taiping war on either side, the fall of Canton (1857), the siege of Nanjing, Zhennan Pass, Pyongyang, the Northern Expedition, Shanghai and Kunlun Pass — and, for revolutionaries, the attack on the viceroy’s yamen in April 1911. Press gangs in the war with Japan.
+- **Careers:** the army and the officials’ ladder from county magistrate to Viceroy of Liangguang (titles change in the Republic); Western medicine from 1866; Whampoa from 1924.
+- **The rules of the time:** men wear the queue on pain of death until 1911; many Cantonese girls of respectable families have their feet bound, and may unbind them from the 1890s; silk-filature women can take the vow of the self-combed women and never marry; opium can become a habit.
+- **Going abroad:** Gold Mountain (1849–1882) and the Nanyang.
+- **21 kinds of work,** from sampan rower, coolie and silk weaver to Hong merchant (until 1842), comprador, tutor, doctor and journalist.
+- **History in 38 dated events,** including the Red Turbans and Viceroy Ye’s executions, the Punti–Hakka wars, the plague of 1894, the Shakee massacre, the Canton Commune and the land reform.
+- **Also new:** ten achievements (one hidden), Cantonese conversation lines, the shared life events, and three of Canton’s own: the dragon boats, the plague of 1894, and a letter from Gold Mountain.
+- **Money** is shown as 3.5 taels or 1,200 taels (`fmtTael` in src/engine/core.ts).
+
 ## 0.40.0 — 2026-12-08 — Ottoman Istanbul
 - **A new era: Istanbul from 1850** (src/content/ottoman.ts, src/engine/ottoman/, src/ui/screens/ottoman.ts; “Ottoman Istanbul — 1850” on the title screen). Live a year at a time from the Tanzimat reforms through the Crimean War, the bankruptcy, the constitution and Abdülhamid, the Young Turk revolution, the Balkan Wars, the Great War, the occupation and the Republic, and on to 1955. Money is the kuruş, a hundred to the lira, with the inflation of the Great War.
 - **Five kinds of family and four communities.**

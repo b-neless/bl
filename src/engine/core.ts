@@ -369,6 +369,13 @@ export function fmtKurus(k: number): string {
   return `${neg ? '−' : ''}${body}`;
 }
 
+/** Silver taels of a hundred fen: 0.45 taels, 3.5 taels, 1 tael, 1,200 taels. */
+export function fmtTael(fen: number): string {
+  const neg = fen < 0; const t = Math.abs(Math.round(fen)) / 100;
+  const body = t >= 10 ? Math.round(t).toLocaleString('en-US') : String(Math.round(t * 100) / 100);
+  return `${neg ? '−' : ''}${body} ${t === 1 ? 'tael' : 'taels'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -385,6 +392,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'DOLLAR') return fmtDollar(cents);
   if (currency === 'YEN') return fmtYen(cents);
   if (currency === 'KURUS') return fmtKurus(cents);
+  if (currency === 'TAEL') return fmtTael(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

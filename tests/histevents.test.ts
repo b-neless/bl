@@ -20,6 +20,7 @@ import { newWestGame, westYear } from '../src/engine/frontier/life.js';
 import { newChiGame, chiYear } from '../src/engine/chicago/life.js';
 import { newMjGame, mjYear } from '../src/engine/meiji/life.js';
 import { newOtGame, otYear } from '../src/engine/ottoman/life.js';
+import { newQgGame, qgYear } from '../src/engine/qing/life.js';
 import { newRomanGame, romeYear } from '../src/engine/rome/life.js';
 import { newNorseGame, norseYear } from '../src/engine/norse/life.js';
 import type { GameState } from '../src/engine/types.js';
@@ -49,6 +50,8 @@ const ERAS: [string, () => GameState, (s: GameState) => string[]][] = [
   ['meiji', () => newMjGame({ seed: 3, start: 'adult' }), mjYear],
   ['ottoman', () => newOtGame({ seed: 3, start: 'adult' }), otYear],
   ['ottoman, born 1850', () => newOtGame({ seed: 4, start: 'born', millet: 'greek' }), otYear],
+  ['qing', () => newQgGame({ seed: 3, start: 'adult' }), qgYear],
+  ['qing, born 1840', () => newQgGame({ seed: 4, start: 'born', cls: 'boat' }), qgYear],
   ['meiji, silk mill', () => { const g = newMjGame({ seed: 4, start: 'youth', cls: 'farmer', gender: 'female' }); g.meiji!.trade = { id: 'silk', skill: 20, since: 1868 }; return g; }, mjYear],
   ['roman empire', () => newRomanGame({ seed: 3, start: 'adult' }), romeYear],
   ['roman republic', () => newRomanGame({ seed: 3, start: 'adult', period: 'republic' }), romeYear],

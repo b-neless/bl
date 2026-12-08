@@ -3059,6 +3059,144 @@ c('ot_after', 'home', 'Home', 'The ferry to the city, and the domes and minarets
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Qing Canton, 1840– (0.41.0)
+c('qg_exam', 'cell', 'The Cell', 'A brick cell a metre wide, open to the alley, with two planks for a desk and a bed. You will not leave it for three days.', [
+  ch('Pace yourself: sleep the first night, write by day', 'discipline', 50, 'You were fresh when the others were wilting.', { valour: 2 }, 'You could not sleep for the coughing all around you.', { hp: -3 }),
+  safe('Write through the night', 'You finished early, exhausted.', { valour: 1, hp: -2 }),
+]);
+c('qg_exam', 'theme', 'The Theme', 'The theme is posted: a line from Mencius. The essay must be in eight parts, balanced like a pair of scales.', [
+  ch('Write the eight legs perfectly', 'smarts', 60, 'Every leg balanced, every allusion in its place.', { valour: 3 }, 'Your fourth leg wandered.', {}),
+  safe('Write a safe, correct essay', 'Correct, and dull.', { valour: 1 }),
+]);
+c('qg_exam', 'crib', 'The Crib', 'The man in the next cell whispers that he has the whole commentary written on the lining of his robe, and will share it for ten taels.', [
+  ch('Refuse, and write from memory', 'smarts', 55, 'You remembered it all.', { valour: 2, karma: 2 }, 'You remembered half.', {}),
+  safe('Pay him', 'The guards searched his cell an hour later. You burned your copy in the candle just in time.', { cash: -10, karma: -2 }),
+]);
+c('qg_exam', 'candle', 'The Candle', 'Your last candle is guttering, and the essay is only half copied out in fair hand.', [
+  ch('Finish by feel in the dark', 'discipline', 55, 'Not one blot.', { valour: 2 }, 'A blot on the fair copy: disqualification for untidiness.', {}),
+  safe('Beg a candle from a neighbour', 'He gave you a stub.', { valour: 1 }),
+]);
+c('qg_exam', 'ghost', 'The Scream', 'In the night a candidate in your row screams — they say the ghosts of those he wronged come for a man in the examination cells.', [
+  ch('Keep writing', 'discipline', 50, 'You never looked up.', { valour: 2 }, 'You could not get the sound out of your head.', { hap: -3 }),
+  safe('Go and see', 'They carried him out raving.', {}),
+]);
+c('qg_exam', 'rain', 'The Rain', 'A downpour, and the roof of your cell leaks onto the paper.', [
+  ch('Shelter the paper with your own body', 'fitness', 45, 'The paper stayed dry; you did not.', { valour: 2, hp: -3 }, 'The ink ran.', {}),
+  safe('Stretch your oilcloth across the cell', 'It held.', { valour: 1 }),
+]);
+c('qg_river', 'typhoon', 'The Typhoon', 'The typhoon signal has gone up, and the sky over the estuary is yellow.', [
+  ch('Run for the typhoon shelter at Shamian', 'fitness', 55, 'You made it in before the wind.', { valour: 3 }, 'The wind caught you on the open river.', { hp: -14, slain: 0.03 }),
+  safe('Lash the boat to the others and pray', 'The boats rode it out together.', { valour: 1, hp: -3 }),
+]);
+c('qg_river', 'pirates', 'Pirates', 'A long boat with too many oars is coming up the channel at dusk.', [
+  ch('Pull for the shallows where they cannot follow', 'fitness', 55, 'They gave up.', { valour: 3 }, 'They took your catch and your cooking pot.', { cash: -2 }),
+  safe('Hand over what you have', 'They took the fish and left you the boat.', { cash: -1 }),
+]);
+c('qg_river', 'flowerboat', 'The Flower Boats', 'A party of young gentlemen want rowing out to the flower boats, and back again before the city gates close.', [
+  ch('Row hard and make the gates', 'fitness', 45, 'They made the gates, and tipped you well.', { valour: 2, cash: 1 }, 'They missed the gates and blamed you.', {}),
+  safe('Row at your own pace', 'A fair fare.', { valour: 1 }),
+]);
+c('qg_river', 'smugglers', 'The Smugglers', 'Men from a fast opium boat want you to carry six chests up a side creek tonight. They are offering more than you make in a month.', [
+  ch('Refuse politely', 'confidence', 50, 'They found someone else.', { valour: 1, karma: 2 }, 'They were not pleased.', { hp: -5 }),
+  safe('Do it', 'The customs cruiser passed you by in the dark.', { cash: 3, karma: -3 }),
+]);
+c('qg_river', 'ship', 'The Foreign Ship', 'A foreign steamer is coming up the river and not slowing down for the sampans.', [
+  ch('Scull clear of its wake', 'skill', 50, 'You rode the wake like a duck.', { valour: 2 }, 'You were swamped.', { hp: -6, cash: -1 }),
+  safe('Pull hard for the bank', 'You got clear.', { valour: 1 }),
+]);
+c('qg_river', 'catch', 'The Catch', 'The shad are running in the estuary.', [
+  ch('Go out before dawn with the whole family', 'discipline', 45, 'The best catch of the year.', { valour: 3, cash: 2 }, 'The tide turned against you.', {}),
+  safe('Fish the usual places', 'An ordinary catch.', { valour: 1 }),
+]);
+c('qg_march', 'march', 'The March', 'Weeks on foot along the paths between the paddies, with the baggage on carrying poles.', [
+  ch('Keep your squad together', 'discipline', 50, 'Your squad arrived whole.', { valour: 1 }, 'Three men slipped away in the night.', {}),
+  safe('March and endure', 'You arrived.', { hp: -3 }),
+]);
+c('qg_march', 'pay', 'The Pay', 'The officers have kept the men’s pay again. The men are talking of looting the next town.', [
+  ch('Talk them out of it', 'confidence', 55, 'The town was spared.', { valour: 2, karma: 3 }, 'They looted it anyway.', { karma: -2 }),
+  safe('Keep out of it', 'You took nothing.', {}),
+]);
+c('qg_march', 'fever', 'Fever', 'Malaria in the southern hills, and no quinine.', [
+  ch('Sleep under a net, and boil everything', 'discipline', 50, 'You stayed well.', { valour: 1 }, 'The fever came every third day for a month.', { hp: -12 }),
+  safe('Trust to luck', 'You were sick for a week.', { hp: -5 }),
+]);
+c('qg_battle', 'cannon', 'The Guns', 'The enemy’s guns outrange yours by half a mile.', [
+  ch('Rush the guns through the dead ground', 'fitness', 60, 'You reached the battery.', { valour: 3 }, 'Grapeshot.', { hp: -16, slain: 0.06 }),
+  safe('Lie in the paddy and wait for dark', 'You crawled back after dark.', { hp: -4 }),
+]);
+c('qg_battle', 'wall', 'The Wall', 'Scaling ladders against the town wall.', [
+  ch('Be first up the ladder', 'confidence', 60, 'Over the wall.', { valour: 4 }, 'Thrown down from the ladder.', { hp: -16, slain: 0.06 }),
+  safe('Hold the ladder', 'Others went up.', { valour: 1 }),
+]);
+c('qg_battle', 'rout', 'The Rout', 'The line has broken and men are running.', [
+  ch('Rally them around the banner', 'confidence', 60, 'They stopped, and turned.', { valour: 4 }, 'You were swept away with them.', { hp: -8 }),
+  safe('Run', 'You lived.', {}),
+]);
+const qgnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('qg_named', id, title, text, choices);
+qgnamed('humen', 'The Bogue Forts', 'The British warships are anchored off the forts at the mouth of the river, and their guns can reach you when yours cannot reach them.', [
+  ch('Stand by your gun', 'discipline', 60, 'You fired until the gun burst. The forts fell, but not to you.', { valour: 3 }, 'A shell burst in the battery.', { hp: -18, slain: 0.07 }),
+  safe('Fall back to the second line', 'The forts fell.', { hp: -4 }),
+]);
+qgnamed('sanyuanli', 'Sanyuanli', 'Thousands of villagers from a hundred villages, with hoes, spears and the banner of the Sanyuanli temple, surrounding a British column in a downpour that has soaked their muskets.', [
+  ch('Close in while their guns will not fire', 'confidence', 55, 'The British had to send for marines to get their men out.', { valour: 4 }, 'A bayonet.', { hp: -12, slain: 0.03 }),
+  safe('Beat the gongs and hold the ring', 'The column was trapped until nightfall.', { valour: 2 }),
+]);
+qgnamed('taiping', 'The Taiping War', 'Long-haired rebels by the tens of thousands, fighting as if they cannot die — they believe they will go to Heaven if they do.', [
+  ch('Hold the line', 'discipline', 60, 'The rebels fell back.', { valour: 3 }, 'You were overrun.', { hp: -16, slain: 0.06 }),
+  safe('Garrison the city walls', 'The walls held.', { valour: 1 }),
+]);
+qgnamed('canton1857', 'The Fall of Canton', 'British and French guns are shelling the city from the river, and their infantry are climbing the walls.', [
+  ch('Defend the north gate', 'discipline', 60, 'You held the gate for an hour.', { valour: 3 }, 'Wounded on the wall.', { hp: -14, slain: 0.05 }),
+  safe('Get your family out through the back streets', 'You got them out.', { karma: 2 }),
+]);
+qgnamed('jinling', 'The Siege of Nanjing', 'Two years of siege around the Heavenly Capital. In July the sappers blow the wall.', [
+  ch('Go through the breach', 'confidence', 60, 'The city fell. What came after, you will not speak of.', { valour: 3, karma: -2 }, 'Killed in the breach.', { hp: -18, slain: 0.07 }),
+  safe('Hold the siege lines', 'The city fell.', { valour: 1 }),
+]);
+qgnamed('tianjing', 'The Heavenly Capital', 'The imperial armies are closing on Nanjing. Inside the walls, the Heavenly King promises that God will send angels.', [
+  ch('Hold the wall', 'discipline', 60, 'You held — this time.', { valour: 3 }, 'Wounded on the wall.', { hp: -16, slain: 0.06 }),
+  safe('Forage outside the walls', 'There is less food every month.', { hp: -6 }),
+]);
+qgnamed('zhennan', 'Zhennan Pass', 'Old General Feng Zicai, nearly seventy, draws his sword and leads the charge on foot against the French.', [
+  ch('Follow him over the wall', 'confidence', 60, 'The French broke and ran back to Lang Son.', { valour: 4 }, 'Hit in the charge.', { hp: -14, slain: 0.05 }),
+  safe('Hold the wall', 'The pass was held.', { valour: 1 }),
+]);
+qgnamed('pyongyang', 'Pyongyang', 'The Japanese are attacking the city from three sides, and the general has fled.', [
+  ch('Hold the walls', 'discipline', 60, 'You held until the order to retreat.', { valour: 3 }, 'Wounded on the walls.', { hp: -16, slain: 0.05 }),
+  safe('Retreat with the army in the rain', 'A rout, all the way to the Yalu.', { hp: -8 }),
+]);
+qgnamed('huanghuagang', 'The Viceroy’s Yamen', 'A hundred and thirty men with bombs and pistols, charging the viceroy’s headquarters in broad daylight.', [
+  ch('Throw your bomb at the gate', 'confidence', 65, 'The gate went up — but the viceroy had escaped over the back wall.', { valour: 4 }, 'The guards’ volley.', { hp: -20, slain: 0.15 }),
+  safe('Cover the retreat', 'You held the street for the others.', { valour: 2, hp: -8 }),
+]);
+qgnamed('northern', 'The Northern Expedition', 'The National Revolutionary Army, marching north through Hunan towards the Yangzi.', [
+  ch('Lead the attack on Wuchang’s walls', 'confidence', 60, 'Wuchang fell.', { valour: 3 }, 'Wounded at the wall.', { hp: -14, slain: 0.04 }),
+  safe('March with the column', 'The warlords fled before you.', { valour: 1 }),
+]);
+qgnamed('shanghai', 'Shanghai', 'Three months in the rubble of Shanghai, against Japanese naval guns, tanks and aircraft.', [
+  ch('Hold the warehouse', 'discipline', 65, 'You held to the last order.', { valour: 4 }, 'Killed in the rubble.', { hp: -22, slain: 0.12 }),
+  safe('Fall back to the next line', 'The city fell in November.', { hp: -8 }),
+]);
+qgnamed('kunlun', 'Kunlun Pass', 'The mountain pass in Guangxi: Chinese troops against a Japanese brigade.', [
+  ch('Storm the pass', 'fitness', 60, 'The pass was taken.', { valour: 3 }, 'Wounded in the assault.', { hp: -16, slain: 0.05 }),
+  safe('Hold the flank', 'The pass was taken.', { valour: 1 }),
+]);
+qgnamed('alt', 'Battle', 'A battle in the south.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your position', 'The day was won.', { valour: 1 }),
+]);
+c('qg_after', 'letter', 'The Letter Home', 'A letter-writer in the camp will write home for you.', [
+  safe('Tell them the truth', 'Your mother had it read to her three times.', { karma: 1 }),
+  safe('Tell them you are well', 'You are alive, at least.', {}),
+]);
+c('qg_after', 'dead', 'The Dead', 'The dead must be sent home to be buried with their ancestors.', [
+  safe('Carry a friend’s bones home', 'His family bowed to you.', { karma: 3 }),
+  safe('Burn paper money for them', 'The smoke went up.', { karma: 1 }),
+]);
+c('qg_after', 'home', 'Home', 'The river, and the city’s smoke on the horizon.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3098,6 +3236,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  qg_exam: '📜', qg_river: '🛶', qg_march: '🥾', qg_battle: '🏯', qg_named: '⚔️', qg_after: '🏮',
   ot_fire: '🔥', ot_bazaar: '🧿', ot_march: '🥾', ot_battle: '🛡️', ot_named: '🌙', ot_after: '✉️',
   mj_mill: '🧵', mj_rick: '🏃', mj_march: '🥾', mj_battle: '🎌', mj_named: '⚔️', mj_after: '🏮',
   cg_run: '🚚', cg_gig: '🎺', gi_march: '🥾', gi_battle: '🪖', gi_named: '⚔️', gi_after: '✉️',

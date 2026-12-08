@@ -478,6 +478,40 @@ await step('ottoman', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-ot-people`);
 });
+// Qing Canton: the city, the county examination, the year turning
+await step('qing', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Qing Canton/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('gentry');
+  await page.locator('.modal select').nth(2).selectOption('punti');
+  await page.locator('.modal select').nth(3).selectOption('youth');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'canton'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.qing-hero').count())) throw new Error('no Canton screen');
+  const hero = await page.locator('.qing-hero').innerText();
+  if (!/1840/.test(hero) || !/Daoguang/.test(hero) || !/Canton/.test(hero)) errors.push('qing: the screen should show 1840, the Daoguang Emperor and Canton');
+  await snap(`${k++}-qg-city`);
+  await page.locator('.btn', { hasText: /Sit the county examination/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-qg-exam`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the examination never began');
+  const ex = await page.evaluate(() => window.__bl.s.qing.exams);
+  if (ex !== 1) errors.push('qing: the examination should count, got ' + ex);
+  await page.locator('.btn', { hasText: /^End 1840/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-qg-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
+});
 // Cusco: the city, a chasqui run, the year turning
 await step('inca', async () => {
   await closeModals();

@@ -90,6 +90,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'chicago1920', name: 'The United States', demonym: 'American', currency: 'DOLLAR', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'chicago', cities: ['Bridgeport', 'Back of the Yards', 'Little Italy', 'Bronzeville', 'Maxwell Street', 'Hyde Park', 'the Gold Coast'] },
   { id: 'tokyo1868', name: 'Japan', demonym: 'Japanese', currency: 'YEN', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'meiji', cities: ['Tokyo', 'Osaka', 'Kagoshima', 'Hagi', 'Aizu-Wakamatsu', 'Suwa', 'Hokkaidō', 'Hawaii', 'California'] },
   { id: 'istanbul1850', name: 'The Ottoman Empire', demonym: 'Ottoman', currency: 'KURUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'ottoman', cities: ['Fatih', 'Fener', 'Kumkapı', 'Balat', 'Pera', 'Galata', 'Üsküdar', 'Kandilli, on the Bosphorus', 'New York'] },
+  { id: 'canton1840', name: 'Qing China', demonym: 'Chinese', currency: 'TAEL', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'qing', cities: ['Canton', 'the old city', 'the western suburbs', 'a village in Nanhai', 'the river at Shamian', 'the Manchu quarter', 'Gold Mountain', 'the Nanyang', 'the Heavenly Capital'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -111,6 +112,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   chicago1920: { skin: [0, 2], hair: [0, 4], eyes: [0, 0, 1, 1, 2, 3, 4, 4] },
   tokyo1868: { skin: [1, 2], hair: [0, 0], eyes: [4, 4, 0] },
   istanbul1850: { skin: [0, 3], hair: [0, 2], eyes: [0, 0, 4, 4, 2, 3] },
+  canton1840: { skin: [1, 3], hair: [0, 0], eyes: [4, 4, 0] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -138,6 +140,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Qing Canton (each people has its own names in src/engine/qing/life.ts)
+  qing: {
+    m: s('Sing Wing Shing Hon Kam Ping Tak Yiu'),
+    f: s('Lan Mui Yuk Lai Sum Yuet Fong Ngan'),
+    last: s('Chan Wong Lee Leung Lau Cheung Ho Lam'),
   },
   // Ottoman Istanbul (each community has its own names in src/engine/ottoman/life.ts)
   ottoman: {
