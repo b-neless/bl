@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.25.0 adds 422 modern items (src/content/items.ts, tests/items2.test.ts), 44 technology dates (src/engine/tech.ts) and eight shop types (src/engine/shops.ts). Older towns gain the new shop types. Alcohol is gated by tag and by the content switch (src/engine/shops.ts, src/engine/items.ts). Unique items are stocked one at a time, and brand-new stock carries no history until it is sold.
+
 > Version 0.24.0 adds 179 career tracks (src/content/careers.ts, tests/careers.test.ts): 341 in all, with 1,038 job titles. `from`/`until` years apply to the job board, applying and other people’s jobs (src/engine/career.ts, src/engine/people.ts). Every new track has a shift deck (src/content/shifts.ts BY_TRACK).
 
 > Version 0.23.0 adds 121 written life events (src/content/events3.ts, tests/events3.test.ts), bringing the total to 247 with 621 choices. Each one is gated by year, the content switches, prison and whether the person it is about exists. A drawn event with nobody to bind now gives its slot to another event (src/engine/events.ts). Savings interest is tiered so centuries of compounding stay bounded (src/engine/finance.ts).

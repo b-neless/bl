@@ -8,6 +8,7 @@ import { itemAllowed } from './tech.js';
 import { newId, price, stat, ext, money, log, fullName, feel, player, R, ageOf, currencyOf, fmtMoney } from './core.js';
 import { country } from '../content/world.js';
 import { clamp } from './rng.js';
+import { substancesOn } from './content.js';
 
 export const SLOTS: Slot[] = ['head', 'body', 'outer', 'legs', 'feet', 'hands', 'acc', 'bag', 'tool'];
 export const SLOT_NAME: Record<Slot, string> = { head: 'Head', body: 'Body', outer: 'Outerwear', legs: 'Legs', feet: 'Feet', hands: 'Hands', acc: 'Accessory', bag: 'Bag', tool: 'In hand' };
@@ -207,7 +208,9 @@ export function useLock(s: GameState, p: Person, it: Item): string | undefined {
     if (spoiled) return 'It has gone off.';
   }
   if (!d.use.consume && s.era === 'modern' && (s.yearUse['use:' + it.def] ?? 0) >= 2) return 'You already did that twice this year.';
-  if (s.era === 'modern' && ageOf(s, p) < 12 && ['drink'].includes(d.cat) && /wine|beer|whisky|champagne/.test(it.def)) return 'You are too young.';
+  const alcohol = d.cat === 'drink' && (/wine|beer|whisky|champagne/.test(it.def) || !!d.tags?.includes('alcohol'));
+  if (alcohol && s.era === 'modern' && !substancesOn(s)) return 'Alcohol is off in your content settings.';
+  if (alcohol && s.era === 'modern' && ageOf(s, p) < 12) return 'You are too young.';
   return undefined;
 }
 

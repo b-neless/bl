@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.25.0 — 2026-12-08 — Content volume: 422 new things to own
+- **422 new modern items** (src/content/items.ts): 650 in all, up from 228. Prices are typical 2026 US retail, converted for each country. They cover:
+  - **Food and drink:** groceries, meat and fish, fruit and vegetables, soft drinks, six new spirits and beers, bakery goods and takeaways.
+  - **Pharmacy and home:** pharmacy products, kitchen appliances, white goods and household things, baby equipment.
+  - **Technology:** monitors, gaming PCs, earbuds, action cameras, record players, cassette players and video recorders.
+  - **Clothes and shoes:** about forty clothes, shoes and accessories, including a wedding dress, a sari and a kilt.
+  - **Jewellery and furniture:** a pearl necklace and a tiara; furniture and garden furniture.
+  - **Sport and music:** about thirty pieces of sports kit, from kayaks to dartboards; nine new instruments plus an amp and sheet music.
+  - **Hobbies and garden:** craft kits, a pottery wheel, garden tools and plants.
+  - **Books, toys and collectables:** twenty-two kinds of book, toys and games, twenty-four collectables and antiques, eight kinds of artwork.
+  - **Tools, pets and stationery:** tools and building materials, pet supplies, stationery and flowers.
+  - **Usable items:** about a hundred and fifty of them can be used, for exercise, hobbies, reading, cooking or relaxing.
+- **Eight new kinds of shop in every town:** a bakery, a takeaway, a florist, a stationer, a homeware store, a baby shop, an art gallery and a charity shop. Charity shops sell second-hand, donated goods cheaply. Existing shops carry the new lines too. Towns in older saves gain the new shops the next time you visit.
+- **Things arrive in their own years, and some leave.** 44 new technology dates decide when items go on sale:
+  - Fridges from 1930, washing machines from 1950, calculators from 1972, the Walkman from 1979, energy drinks from 1987, DVD players from 1997, wireless earbuds from 2016, and so on.
+  - Cassette players stop being sold new after 2010, video recorders after 2008, and MP3 players after 2015.
+- **Alcohol follows your content settings.** With substances off, shops don’t stock or sell it and you can’t drink it. New drinks are recognised as alcohol by a tag rather than by name.
+- **Leaner shop stock.** Shops keep one of each unique item (two of the cheap ones) and restock yearly. Brand-new stock carries no history until someone buys it, since the purchase records where it came from. This keeps saves close to their previous size despite the much larger catalogue.
+
 ## 0.24.0 — 2026-12-07 — Content volume: 179 new jobs
 - **179 new career tracks** (src/content/careers.ts): 341 in all, up from 162. They have **1,038 distinct job titles**, up from 556. The new jobs cover all fifteen families:
   - **Healthcare:** anaesthetists, paediatricians, emergency physicians, radiologists, speech therapists, audiologists, lab scientists, porters and veterinary nurses.

@@ -1,11 +1,11 @@
 {
- "version": "0.24.0",
+ "version": "0.25.0",
  "counts": {
-  "Persistent item definitions (modern)": 228,
+  "Persistent item definitions (modern)": 650,
   "Persistent item definitions (medieval)": 165,
-  "Shop types (each a business with owner, till and stock)": 23,
+  "Shop types (each a business with owner, till and stock)": 31,
   "Infinity Mode switches and actions": 43,
-  "Technologies in the era registry": 29,
+  "Technologies in the era registry": 72,
   "Medieval crops": 9,
   "Medieval livestock species": 8,
   "Medieval recipes (cooking, brewing, dairy, textiles, crafts)": 30,
