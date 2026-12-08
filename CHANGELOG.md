@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.44.0 — 2026-12-08 — Renaissance Florence
+- **A new era: Florence from 1490** (src/content/florence.ts, src/engine/florence/, src/ui/screens/florence.ts; “Renaissance Florence — 1490” on the title screen).
+  - Live a year at a time from Lorenzo the Magnificent to Florence as the capital of Italy: the French invasion and the fall of the Medici, Savonarola and the Bonfire of the Vanities, Soderini’s republic and Machiavelli, the David, two Medici popes, the siege of 1529–30, the dukes and grand dukes, Galileo, the Lorraine reformers who abolished the death penalty, Napoleon, and Italy.
+  - Money is lire of twenty soldi (shown as 15 soldi, 3.5 lire or 1,200 lire).
+- **Five families and two faiths.**
+  - The families are sharecroppers in the Mugello, wool workers with no guild of their own, craftsmen with a guild, merchants of the Arte della Lana, and the old patrician houses. You can be Catholic or Jewish.
+  - The rules of the time:
+    - only guildsmen sit in the councils, and women hold no office;
+    - a daughter needs a dowry to marry, or a smaller one to take the veil;
+    - Jews cannot join the guilds, may lend at interest under licence, and live in the ghetto from 1571 until Italy makes them citizens in 1861.
+- **The bottega, played as cards:** ultramarine worth more than gold, the day’s plaster drying under your brush, the patron who wants his whole family in the altarpiece, the rival apprentice, the master’s drawing, the flaw in the marble. Painters, sculptors and goldsmiths who reach skill 80 become masters.
+- **The bank, played as cards:** the letter of exchange, the cardinal’s debt, the confessor and usury, the galley from Alexandria, the run on the bank, and the ledger that will not balance.
+- **War, played as cards:** 12 wars, from the walls of Pisa, the sack of Prato and the siege of Florence through Montemurlo and Marciano to Lepanto, Bona and the Barbary corsairs with the Knights of St Stephen, the retreat from Moscow, Curtatone, Solferino and Custoza.
+- **The parties (1490–1537):** join the palleschi, the piagnoni or the arrabbiati.
+  - Each turn of fortune — 1494, 1498, 1512, 1527, 1530 — rewards one side and punishes the others, with lost posts, banishment and, until 1786, the rope in the Bargello.
+  - In exile, you can write a book about how princes rule.
+- **Careers:**
+  - the councils and the Signoria (Prior, the Ten of War, Gonfaloniere of Justice — the Duke’s Senate and secretaries after 1532);
+  - the chancery, from notary to First Chancellor;
+  - the Church, from priest to cardinal;
+  - for women, the convent, from novice to abbess;
+  - the army and the militia;
+  - the Knights of St Stephen (from 1562).
+- **Also new:**
+  - 22 kinds of work;
+  - Latin with a humanist;
+  - Livorno, the free port, from 1593;
+  - Galileo’s spyglass (1610–1641);
+  - calcio in Santa Croce and the feast of San Giovanni;
+  - the 1860 plebiscite and Italian elections;
+  - 54 dated events;
+  - eleven achievements, one of them hidden;
+  - conversation lines of the time;
+  - three new life events: the Bonfire of the Vanities, moving the David, and a calcio match.
+
 ## 0.43.0 — 2026-12-08 — Mughal Agra
 - **A new era: Mughal Agra from 1600** (src/content/mughal.ts, src/engine/mughal/, src/ui/screens/mughal.ts; “Mughal Agra — 1600” on the title screen).
   - Live a year at a time from the last years of Akbar to the end of the dynasty in 1858: Jahangir and Nur Jahan, the Taj Mahal and the Peacock Throne, the new city at Delhi, the war of succession, Aurangzeb’s fifty years, the Marathas, Nadir Shah’s sack of Delhi, the East India Company, and the rising of 1857.

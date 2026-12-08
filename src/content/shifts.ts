@@ -3479,6 +3479,143 @@ c('mg_after', 'home', 'Home', 'The road home, and the dome of the mosque above t
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Florence, 1490– (0.44.0)
+c('fl_bottega', 'pigments', 'Ultramarine', 'Lapis from Afghanistan, worth more than gold, to be ground and washed for the Virgin’s robe — and the contract says exactly how many florins’ worth must go on.', [
+  ch('Grind it fine and wash it three times', 'discipline', 55, 'A blue like the sky at evening. The master looked at it a long time.', { valour: 3 }, 'You ground it too fine, and it went grey.', { cash: -2 }),
+  safe('Do as you are told', 'Good enough blue.', { valour: 1 }),
+]);
+c('fl_bottega', 'fresco', 'The Giornata', 'Fresh plaster on the wall this morning: whatever is not painted before it dries must be cut out and done again.', [
+  ch('Paint the whole face before the light goes', 'confidence', 55, 'Done at dusk, and the face looks back at you.', { valour: 3 }, 'The plaster dried under your brush.', {}),
+  safe('Paint the drapery, which is easier', 'Steady work.', { valour: 1 }),
+]);
+c('fl_bottega', 'patron', 'The Patron', 'The patron has come to see the altarpiece, and wants his whole family put in, kneeling — and more gold.', [
+  ch('Talk him into something better', 'smarts', 55, 'He left pleased, and has ordered a second panel.', { valour: 4, cash: 3 }, 'He left angry, and the master blamed you.', {}),
+  safe('Agree to everything', 'More gold, more relatives, same price.', {}),
+]);
+c('fl_bottega', 'rival', 'The Rival', 'Another apprentice has been saying your drawings are his.', [
+  ch('Draw against him in front of the master', 'confidence', 55, 'The master tore up his drawing and pinned yours on the wall.', { valour: 3 }, 'His was better.', {}),
+  safe('Ignore him', 'He found someone else to bother.', {}),
+]);
+c('fl_bottega', 'drawing', 'The Master’s Drawing', 'The master has left you his drawing of a hand to copy, again and again, until you understand it.', [
+  ch('Draw until midnight by the lamp', 'discipline', 50, 'By morning your hand was his hand.', { valour: 2 }, 'You fell asleep on the paper.', {}),
+  safe('Copy it carefully once', 'A fair copy.', { valour: 1 }),
+]);
+c('fl_bottega', 'marble', 'The Flaw', 'Deep in the block of Carrara marble, a vein of grey, where the shoulder should be.', [
+  ch('Change the pose to go around it', 'smarts', 60, 'The figure turns now, as if it had always meant to.', { valour: 4 }, 'The vein cracked under the chisel.', { cash: -3 }),
+  safe('Ask the master', 'He knew what to do. You watched.', { valour: 1 }),
+]);
+c('fl_banco', 'exchange', 'The Letter of Exchange', 'A letter of exchange from Bruges, payable in Florence at sight, and the exchange rate has moved since it was written.', [
+  ch('Hold it until the rate turns', 'smarts', 55, 'The rate turned. A handsome difference.', { valour: 3 }, 'The rate went the other way.', { cash: -2 }),
+  safe('Pay it out at once', 'A small, honest profit.', { valour: 1 }),
+]);
+c('fl_banco', 'cardinal', 'The Cardinal’s Debt', 'A cardinal’s steward is asking for a loan — the third — against revenues from a bishopric in France.', [
+  ch('Lend, at a good rate, with a pledge of plate', 'confidence', 60, 'The pledge was worth twice the loan, and the cardinal paid.', { valour: 4 }, 'The cardinal died, and his heirs dispute everything.', { cash: -3 }),
+  safe('Politely decline', 'He went to the Strozzi.', {}),
+]);
+c('fl_banco', 'usury', 'The Confessor', 'Your confessor asks whether your “exchange” contracts are really loans at interest, which is usury, which is a sin.', [
+  ch('Explain the risk of the exchange', 'smarts', 55, 'He was satisfied — and asked for a donation to the friars.', { valour: 2, cash: -1 }, 'He refused you absolution until you make restitution.', { cash: -2 }),
+  safe('Promise a chapel in your will', 'That is what everyone does.', { karma: 1 }),
+]);
+c('fl_banco', 'galley', 'The Galley from Alexandria', 'The galleys from Alexandria are a month late, with your pepper aboard.', [
+  ch('Buy insurance from a Genoese underwriter, now', 'smarts', 55, 'The galleys came in, and the premium was cheap.', { valour: 2 }, 'The underwriter has gone bankrupt.', { cash: -2 }),
+  safe('Wait and pray', 'They came in.', {}),
+]);
+c('fl_banco', 'run', 'The Run', 'Rumour in the Mercato Nuovo: your bank has lost a fortune in Lyon. Depositors are queuing at the counter.', [
+  ch('Pay everyone at once, in gold, from the strongbox', 'confidence', 60, 'The queue melted away when they saw the gold.', { valour: 4 }, 'The strongbox was not full enough.', { cash: -4 }),
+  safe('Close the shutters for the day', 'The rumour grew overnight.', { cash: -1 }),
+]);
+c('fl_banco', 'ledger', 'The Ledger', 'The books do not balance: debit and credit, a hundred florins apart.', [
+  ch('Go through every entry yourself', 'discipline', 55, 'A clerk had written a 7 for a 1. Found.', { valour: 2 }, 'You never found it.', { cash: -1 }),
+  safe('Leave it to the clerk', 'He found it, eventually.', {}),
+]);
+c('fl_march', 'roads', 'The Roads', 'Mud, mountains and a supply train that never arrives.', [
+  ch('Forage ahead of the column', 'fitness', 50, 'Bread and wine for your company.', { valour: 1 }, 'The peasants had hidden everything.', {}),
+  safe('Endure', 'You arrived, hungry.', { hp: -3 }),
+]);
+c('fl_march', 'pay', 'No Pay', 'Four months without pay. The men are talking about going over to the other side.', [
+  ch('Keep them together until the money comes', 'confidence', 55, 'The paymaster came, late, and you still had a company.', { valour: 2 }, 'Half of them deserted in the night.', {}),
+  safe('Say nothing', 'The money came in the end.', {}),
+]);
+c('fl_march', 'fever', 'Fever', 'Fever in the camp, from the marshes.', [
+  ch('Camp on high ground', 'smarts', 50, 'You stayed well.', { valour: 1 }, 'Three weeks of fever.', { hp: -14, slain: 0.03 }),
+  safe('Endure', 'A week of fever.', { hp: -6 }),
+]);
+c('fl_battle', 'pikes', 'Push of Pike', 'The pike squares close, eighteen feet of ash and steel, and the front ranks push.', [
+  ch('Hold the front rank', 'fitness', 60, 'Their square broke first.', { valour: 3 }, 'A pike-head in the shoulder.', { hp: -16, slain: 0.05 }),
+  safe('Hold the third rank', 'Your square held.', { valour: 1, hp: -3 }),
+]);
+c('fl_battle', 'guns', 'The Guns', 'Artillery: the new way of war, iron balls skipping through the ranks.', [
+  ch('Rush the guns before they reload', 'confidence', 60, 'The gunners ran, and you spiked the guns.', { valour: 4 }, 'They had reloaded.', { hp: -18, slain: 0.06 }),
+  safe('Lie flat', 'The guns fell silent.', { hp: -3 }),
+]);
+c('fl_battle', 'horse', 'The Men-at-Arms', 'Armoured horsemen, coming at the gallop.', [
+  ch('Set your pike and stand', 'discipline', 60, 'The horses would not face the pikes.', { valour: 3 }, 'You were ridden down.', { hp: -16, slain: 0.05 }),
+  safe('Run for the hedge', 'You lived. Others did not.', { hp: -2, karma: -1 }),
+]);
+const flnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('fl_named', id, title, text, choices);
+flnamed('pisa', 'The Walls of Pisa', 'The breach is made, and the order is to storm — but the Pisans, men and women both, have built a second wall behind it.', [
+  ch('Go into the breach', 'confidence', 60, 'You held the breach an hour before the order came to fall back. Pisa will be starved out instead.', { valour: 3 }, 'Stones and boiling oil from the second wall.', { hp: -16, slain: 0.05 }),
+  safe('Hold the siege lines', 'Months in the trenches.', { hp: -4 }),
+]);
+flnamed('prato', 'The Sack of Prato', 'Spanish veterans against the militia, at the walls of Prato.', [
+  ch('Stand on the wall', 'discipline', 60, 'You held your stretch of wall, until the Spanish came through somewhere else. You got out.', { valour: 3 }, 'The Spanish came through the breach.', { hp: -20, slain: 0.08 }),
+  safe('Run with the others', 'Prato was sacked for three weeks. You were not there to see it.', { hp: -4, karma: -1 }),
+]);
+flnamed('siege', 'San Miniato', 'The hill of San Miniato, with Michelangelo’s bastions, and the Emperor’s guns firing at the bell tower — which he has hung with mattresses.', [
+  ch('Make a night sortie against the camp', 'confidence', 60, 'In white shirts over your armour so you would know each other in the dark, you burned their tents and came back.', { valour: 4 }, 'Caught in the open at dawn.', { hp: -18, slain: 0.06 }),
+  safe('Man the bastion', 'Ten months on the walls.', { hp: -6 }),
+]);
+flnamed('montemurlo', 'Montemurlo', 'Dawn: the exiles’ army, led by the Strozzi, is camped at Montemurlo, not expecting the Duke’s men.', [
+  ch('Storm the castle', 'confidence', 55, 'The exiles were captured to a man. Filippo Strozzi among them.', { valour: 3 }, 'Wounded at the gate.', { hp: -14, slain: 0.04 }),
+  safe('Cut off the road', 'The fleeing exiles ran into you.', { valour: 1 }),
+]);
+flnamed('marciano', 'Marciano', 'The Sienese and the French under Piero Strozzi, in the valley of the Chiana.', [
+  ch('Charge with the Duke’s horse', 'confidence', 60, 'The French cavalry fled, and the Sienese infantry was cut to pieces.', { valour: 4 }, 'Unhorsed in the charge.', { hp: -16, slain: 0.05 }),
+  safe('Hold the line', 'The day was won.', { valour: 1 }),
+]);
+flnamed('lepanto', 'Lepanto', 'Two hundred galleys on each side, line abreast, in the gulf at dawn — the greatest battle at sea since antiquity.', [
+  ch('Board the Turkish galley', 'confidence', 60, 'Across the bows and onto their deck. The Turkish line broke by afternoon.', { valour: 4 }, 'Hit by an arrow as you jumped.', { hp: -18, slain: 0.06 }),
+  safe('Work the bow gun', 'The gun did terrible work.', { valour: 2 }),
+]);
+flnamed('bona', 'Bona', 'A night landing at Bona on the Barbary coast, to storm the fortress and free the Christian slaves.', [
+  ch('Blow in the gate with a petard', 'confidence', 60, 'The gate went in, and the fortress fell before dawn. Fifteen hundred captives.', { valour: 4 }, 'The petard went off early.', { hp: -18, slain: 0.06 }),
+  safe('Guard the boats', 'The galleys came back loaded.', { valour: 1 }),
+]);
+flnamed('corsairs', 'The Corsairs', 'A cruise along the Barbary coast, hunting the corsairs who raid the Tuscan shore for slaves.', [
+  ch('Chase the corsair galliot', 'fitness', 55, 'Caught, boarded and taken, with Christian slaves at the oars set free.', { valour: 3 }, 'They turned and fought.', { hp: -14, slain: 0.04 }),
+  safe('Escort the merchant ships', 'An uneventful cruise.', { valour: 1 }),
+]);
+flnamed('russia', 'The Retreat from Moscow', 'November: Moscow is burnt, and the Grand Army is walking home through the snow, with the Cossacks behind.', [
+  ch('Keep your section together, whatever it takes', 'discipline', 65, 'A handful of you crossed the Berezina, and lived.', { valour: 4 }, 'The cold.', { hp: -24, slain: 0.15 }),
+  safe('March, and do not stop', 'You walked home to Florence in the spring.', { hp: -14 }),
+]);
+flnamed('curtatone', 'Curtatone and Montanara', 'May: a few thousand Tuscan volunteers — students and professors among them — against the Austrian army, to hold it while the Piedmontese come up.', [
+  ch('Hold the barricade', 'discipline', 60, 'You held for six hours, long enough. Then the Austrians took the position.', { valour: 4 }, 'Hit at the barricade.', { hp: -18, slain: 0.06 }),
+  safe('Fall back in order', 'You lived to fight another day.', { hp: -4 }),
+]);
+flnamed('solferino', 'Solferino', 'June: three hundred thousand men in the hills south of Lake Garda, French, Italians and Austrians, all day in the heat.', [
+  ch('Storm the heights of San Martino', 'confidence', 60, 'The Austrians fell back. The day is won.', { valour: 4 }, 'Wounded on the slope.', { hp: -18, slain: 0.06 }),
+  safe('Carry the wounded', 'There were thousands.', { valour: 1 }),
+]);
+flnamed('custoza', 'Custoza', 'The army has crossed the Mincio in confusion, and the Austrians are on the hills.', [
+  ch('Hold your hill', 'discipline', 55, 'You held, until the order to retreat.', { valour: 3 }, 'Wounded on the hill.', { hp: -14, slain: 0.04 }),
+  safe('Retreat in order', 'Back over the river.', { hp: -4 }),
+]);
+flnamed('alt', 'Battle', 'A battle in the hills of Tuscany.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('fl_after', 'letter', 'The Letter Home', 'A letter home, carried by a friar going your way.', [
+  safe('Tell them everything', 'Your mother read it aloud to the whole street.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('fl_after', 'surgeon', 'The Barber-Surgeon', 'A barber-surgeon with a saw and a pot of hot oil.', [
+  safe('Rest', 'Two weeks in a hospital run by nuns.', { hp: 6 }),
+]);
+c('fl_after', 'home', 'Home', 'The road home, and Brunelleschi’s dome over the hills.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3518,6 +3655,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  fl_bottega: '🎨', fl_banco: '💰', fl_march: '🥾', fl_battle: '⚔️', fl_named: '🏰', fl_after: '✉️',
   mg_karkhana: '🏛️', mg_kafila: '🐫', mg_march: '🐘', mg_battle: '⚔️', mg_named: '🏰', mg_after: '✉️',
   ru_factory: '🏭', ru_underground: '🕯️', ru_march: '🥾', ru_battle: '🪖', ru_named: '⚔️', ru_after: '✉️',
   qg_exam: '📜', qg_river: '🛶', qg_march: '🥾', qg_battle: '🏯', qg_named: '⚔️', qg_after: '🏮',

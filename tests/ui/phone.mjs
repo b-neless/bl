@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Florence: the city, a day in the bottega, the year turning
+await step('florence', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Renaissance Florence/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('artisan');
+  await page.locator('.modal select').nth(2).selectOption('catholic');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.flo.trade = { id: 'painter', skill: 30, since: 1490 }; a.screen = 'florence'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.flo-hero').count())) throw new Error('no Florence screen');
+  const hero = await page.locator('.flo-hero').innerText();
+  if (!/1490/.test(hero) || !/Lorenzo/.test(hero) || !/Florence/.test(hero)) errors.push('florence: the screen should show 1490, Lorenzo and Florence');
+  await snap(`${k++}-fl-city`);
+  await page.locator('.btn', { hasText: /Work in the bottega/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-fl-bottega`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the day in the bottega never began');
+  await page.locator('.btn', { hasText: /^End 1490/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-fl-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-fl-people`);
+});
 // Mughal Agra: the city, a day in the workshops, the year turning
 await step('mughal', async () => {
   await closeModals();

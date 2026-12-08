@@ -395,6 +395,15 @@ export function fmtRupee(c: number): string {
   return `${neg ? '−' : ''}${body} ${r === 1 ? 'rupee' : 'rupees'}`;
 }
 
+/** Lire of twenty soldi (counted in hundredths): 15 soldi, 3.5 lire, 1 lira, 1,200 lire. */
+export function fmtLira(c: number): string {
+  const neg = c < 0; const a = Math.abs(Math.round(c));
+  if (a < 100) { const d = Math.round(a / 5); return `${neg ? '−' : ''}${d} sold${d === 1 ? 'o' : 'i'}`; }
+  const r = a / 100;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 100) / 100);
+  return `${neg ? '−' : ''}${body} ${r === 1 ? 'lira' : 'lire'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -414,6 +423,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'TAEL') return fmtTael(cents);
   if (currency === 'RUBLE') return fmtRuble(cents);
   if (currency === 'MRUPEE') return fmtRupee(cents);
+  if (currency === 'LIRA') return fmtLira(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

@@ -93,6 +93,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'canton1840', name: 'Qing China', demonym: 'Chinese', currency: 'TAEL', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'qing', cities: ['Canton', 'the old city', 'the western suburbs', 'a village in Nanhai', 'the river at Shamian', 'the Manchu quarter', 'Gold Mountain', 'the Nanyang', 'the Heavenly Capital'] },
   { id: 'petersburg1861', name: 'The Russian Empire', demonym: 'Russian', currency: 'RUBLE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'russia', cities: ['St Petersburg', 'a village near Novgorod', 'Vilna', 'Siberia', 'Kolyma', 'Tashkent', 'New York'] },
   { id: 'agra1600', name: 'The Mughal Empire', demonym: 'Mughal', currency: 'MRUPEE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mughal', cities: ['Agra', 'Delhi', 'a village near Agra', 'Surat', 'Gwalior fort', 'the Andaman Islands'] },
+  { id: 'florence1490', name: 'Florence', demonym: 'Florentine', currency: 'LIRA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'florence', cities: ['Florence', 'a farm in the Mugello', 'Livorno', 'in exile'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -117,6 +118,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   canton1840: { skin: [1, 3], hair: [0, 0], eyes: [4, 4, 0] },
   petersburg1861: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3, 4] },
   agra1600: { skin: [2, 5], hair: [0, 1], eyes: [4, 4, 4, 0, 2] },
+  florence1490: { skin: [0, 2], hair: [0, 3], eyes: [0, 0, 1, 2, 4, 4] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -144,6 +146,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Florence (each family and faith has its own names in src/engine/florence/life.ts)
+  florence: {
+    m: s('Giovanni Lorenzo Piero Francesco Antonio Niccolò Bernardo Filippo'),
+    f: s('Caterina Lucrezia Maria Ginevra Alessandra Bianca Lisa Margherita'),
+    last: s('Strozzi Rucellai Bardi Martelli Neri Lippi Bruni Poggi'),
   },
   // Mughal Agra (each faith and family has its own names in src/engine/mughal/life.ts)
   mughal: {
