@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.28.0 — 2026-12-08 — The Mali empire
+- **A new era: the Mali empire from 1312** (src/content/mali.ts, src/engine/mali/, src/ui/screens/mali.ts; “The Mali empire — 1312” on the title screen). Live a year at a time in Niani, Timbuktu, Djenné, Gao or Walata, from Mansa Musa’s accession to Songhai’s capture of Timbuktu. Money is counted in cowrie shells for the market and mithqals of gold dust for everything else (about 1,000 cowries to the mithqal; Ibn Battuta found 1,150 at Gao).
+- **Five kinds of family, two faiths, Mande clan names.**
+  - The families are farmers, nyamakala, Wangara traders, Timbuktu scholars, and noble horsemen.
+  - Nyamakala families are smiths, griots and leatherworkers by birth. Their crafts are theirs alone, and nobody else may take them up.
+  - You can be Muslim (the Friday prayer, study, the Hajj) or follow the old religion of the ancestors (the shrine, the diviner, the Komo society).
+- **Gold and salt.** Dig at Bure in the dry season, where a nugget is rare and belongs to the Mansa by law. Or send a camel-load of salt south from Walata for twice its price, if the caravan arrives.
+- **Go to Mecca with Mansa Musa in 1324.** If you’re a Muslim adult that year, you can join the golden caravan. It is the greatest caravan anyone has seen, and the Mansa pays.
+- **History in 24 dated events:**
+  - Abubakari’s voyage into the Atlantic, the Hajj, and the taking of Gao.
+  - Al-Sahili and the Djinguereber mosque, the scholars of Sankore, and the Mossi sack of Timbuktu.
+  - Ibn Battuta’s visit, Queen Qasa, and Mari Djata II.
+  - The Catalan Atlas, the Tuareg in Timbuktu (1433), the Portuguese on the Gambia, and Sunni Ali (1468).
+- **Serving the Mansa:**
+  - **The army:** from archer to farari. Campaigns from Gao to the desert edge are played as cards.
+  - **The court:** from servant to councillor. The Mansa’s audience is played as cards: dust on your head, everything said through the griot, and gold for those who please him.
+  - **Learning:** from student at Sankore to qadi of Timbuktu.
+- **Thirteen trades.** Farming, fishing and herding, weaving and indigo dyeing, boatmen and mud masons, copyists, traders, and the nyamakala crafts. In Mali a wife’s work also feeds the household.
+- **Also new:** nine achievements (one hidden), and Mali conversation lines.
+- **Long money words now fit.** Amounts like “40 mithqals of gold” shrink to fit the cash card instead of being cut off. Faith chips now show the right symbol for each faith in Baghdad.
+
 ## 0.27.0 — 2026-12-08 — The Abbasid caliphate: Baghdad
 - **A new era: Baghdad from AD 786** (src/content/abbasid.ts, src/engine/abbasid/, src/ui/screens/abbasid.ts; “Abbasid Baghdad — AD 786” on the title screen). Live a year at a time in the City of Peace, from Harun al-Rashid to the Buyids. Money is counted in silver dirhams and danaqs, and fortunes in gold dinars.
 - **Five kinds of family and three faiths.** Families range from porters and water-carriers to the notables of the Sawad. You can be Muslim, Christian or Jewish, and the rules of the time apply plainly:

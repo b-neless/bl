@@ -64,7 +64,7 @@ export function baghdadScreen(): HTMLElement {
       h('div', { class: 'panel-head' }, h('span', { class: 'rb-emo' }, '🌙'), h('div', { style: 'flex:1' }, h('h3', null, `${v.year} · Baghdad`), h('div', { class: 'muted small' }, `The caliphate of ${v.caliph}${v.court !== 'Baghdad' ? ` (the court is at ${v.court})` : ''} · ${v.cls.split(' — ')[0]}`))),
       h('div', { class: 'row wrap' },
         h('span', { class: 'chip' }, `📍 ${v.quarter}`),
-        h('span', { class: 'chip' }, `🕌 ${v.faith.split(' (')[0]}`),
+        h('span', { class: 'chip' }, `${/Christian/.test(v.faith) ? '✝️' : /Jewish/.test(v.faith) ? '✡️' : '🕌'} ${v.faith.split(' (')[0]}`),
         v.farms ? h('span', { class: 'chip' }, `🌴 ${v.farms} farm${v.farms === 1 ? '' : 's'} on the Sawad`) : null,
         v.trade ? h('span', { class: 'chip' }, `🔨 ${v.trade.name} · skill ${Math.round(v.trade.skill)}`) : null,
         v.career ? h('span', { class: 'chip' }, `📜 ${v.career}`) : null,

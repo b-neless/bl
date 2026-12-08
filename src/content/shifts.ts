@@ -1936,6 +1936,97 @@ c('ab_majlis', 'wine', 'Late in the Evening', 'The cups are going round and the 
   safe('Slip away early', 'You were home before the trouble started.', {}),
 ]);
 
+// ------------------------------------------------------------ the Mali empire, 1312–1470 (0.28.0)
+c('ml_march', 'river', 'Along the River', 'The army moves along the Niger: archers on foot, horsemen ahead, canoes carrying the grain.', [
+  ch('Keep up with the horsemen', 'fitness', 50, 'You were first into camp.', { valour: 1 }, 'Your feet are bleeding.', { hp: -5 }),
+  safe('March with your village’s men', 'A long, hot day. Songs to keep the pace.', {}),
+]);
+c('ml_march', 'water', 'The Dry Stretch', 'Two days between wells on the edge of the desert.', [
+  ch('Ration your water', 'discipline', 45, 'You had water to share at the end.', { valour: 1, karma: 1 }, 'You ran dry.', { hp: -8 }),
+  safe('Trust the Tuareg guides', 'They knew every well.', {}),
+]);
+c('ml_march', 'griot', 'The Griot’s Song', 'At night the griots sing of Sundiata and the battle of Kirina, to put courage into the men.', [
+  ch('Stand and boast of what you will do', 'confidence', 45, 'The men cheered. Now you must do it.', { valour: 1 }, 'They laughed.', {}),
+  safe('Listen', 'You fell asleep to the kora.', {}),
+]);
+c('ml_battle', 'arrows', 'Poisoned Arrows', 'The archers of Mali are feared for their poisoned arrows. The enemy is charging your line.', [
+  ch('Shoot steadily into the charge', 'skill', 50, 'The charge broke on your arrows.', { valour: 2 }, 'They reached you.', { hp: -12, slain: 0.03 }),
+  safe('Shoot and fall back', 'You lived to shoot again.', {}),
+]);
+c('ml_battle', 'horse', 'The Horsemen', 'The Mansa’s heavy horsemen, in quilted armour, are going in.', [
+  ch('Ride with them', 'fitness', 55, 'You rode through them.', { valour: 2, slain: 0.03 }, 'Your horse was speared.', { hp: -16, slain: 0.06 }),
+  safe('Guard the flank', 'The flank held.', { valour: 1 }),
+]);
+c('ml_battle', 'walls', 'The Town Walls', 'A walled town of mud brick. The gates are shut.', [
+  ch('Climb the walls at night', 'fitness', 55, 'You opened the gate from inside.', { valour: 2, plunder: 2 }, 'You were seen.', { hp: -14, slain: 0.04 }),
+  safe('Starve them out', 'After a month they opened the gates.', { plunder: 1 }),
+]);
+const mnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('ml_named', id, title, text, choices);
+mnamed('gao', 'Gao, 1325', 'Sagmandia has brought the army to Gao, the Songhai capital on the river. The Songhai fight from canoes as well as on land.', [
+  ch('Attack from the canoes', 'fitness', 50, 'You took the river front. Gao surrendered.', { valour: 2, plunder: 2 }, 'Your canoe was overturned.', { hp: -14, slain: 0.04 }),
+  safe('Hold the landward side', 'The city fell.', { plunder: 1 }),
+]);
+mnamed('mossi', 'The Mossi Raiders', 'The Mossi horsemen strike fast and are gone before the army can catch them. Timbuktu is burning.', [
+  ch('Chase them into the bush', 'fitness', 55, 'You caught their rearguard.', { valour: 2 }, 'They turned on you.', { hp: -14, slain: 0.05 }),
+  safe('Help put out the fires', 'You saved a street.', { karma: 2 }),
+]);
+mnamed('succession', 'The Fight for the Throne', 'Two princes, two armies, and the same people on both sides. Your captain has chosen Mari Djata.', [
+  ch('Fight hard for your captain', 'confidence', 50, 'Mari Djata won. Your captain will remember you.', { valour: 2 }, 'You were wounded fighting your own cousins.', { hp: -12, slain: 0.03 }),
+  safe('Keep your head down', 'You were on the winning side, as it turned out.', {}),
+]);
+mnamed('takedda', 'Takedda, 1370s', 'The minister Mari Djata has marched east to win back Takedda and its copper mines.', [
+  ch('Lead the storming party', 'fitness', 55, 'The copper town is the Mansa’s again.', { valour: 2, plunder: 2 }, 'A spear in the thigh.', { hp: -14, slain: 0.04 }),
+  safe('Guard the baggage', 'The town fell without you.', { plunder: 1 }),
+]);
+mnamed('tuareg', 'The Desert Edge', 'Tuareg raiders on camels strike the caravans and the towns along the desert edge, then vanish into the sand.', [
+  ch('Ride out after them', 'fitness', 55, 'You recovered the stolen camels.', { valour: 2, plunder: 1 }, 'They led you into an ambush.', { hp: -14, slain: 0.05 }),
+  safe('Guard the town', 'The raiders went elsewhere.', {}),
+]);
+mnamed('songhai', 'Sunni Ali’s Army', 'Sunni Ali’s Songhai army is the fastest in the land; he has never lost a battle.', [
+  ch('Stand and fight', 'confidence', 60, 'You held them for a day.', { valour: 2 }, 'The line broke.', { hp: -18, slain: 0.08 }),
+  safe('Fall back to the south', 'You lived. The north is lost.', { hp: -6 }),
+]);
+mnamed('alt', 'Battle', 'Two armies in the field.', [
+  ch('Fight in the front rank', 'fitness', 50, 'The enemy broke.', { valour: 2, plunder: 2 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { plunder: 1 }),
+]);
+c('ml_after', 'spoils', 'The Spoils', 'Horses, cloth and copper from the enemy camp.', [
+  ch('Grab what you can', 'fitness', 40, 'A good horse.', { plunder: 2, karma: -1 }, 'Your captain took it.', {}),
+  safe('Wait for the Mansa’s share to be taken first', 'Fair shares.', { plunder: 1 }),
+]);
+c('ml_after', 'captives', 'The Captives', 'Prisoners are being led away. Some captains will sell them north across the desert.', [
+  safe('Speak for letting them go home', 'Your captain listened, this time.', { karma: 4 }),
+  safe('Say nothing', 'It is not your place.', { karma: -2 }),
+]);
+c('ml_after', 'praise', 'Praise', 'Back in camp, the griots are singing the deeds of the day.', [
+  ch('Make sure they sing about you', 'confidence', 45, 'Your name was in the song.', { fame: 2 }, 'They sang about someone else.', {}),
+  safe('Let them sing', 'A fine song.', {}),
+]);
+c('ml_court', 'dust', 'Before the Mansa', 'The Mansa sits under a silk dome with a golden bird on top. Everyone who speaks to him must first throw dust on their head.', [
+  ch('Throw the dust with perfect grace', 'discipline', 45, 'The Mansa’s eyes rested on you approvingly.', { valour: 1 }, 'You got dust in your eyes and sneezed.', {}),
+  safe('Do it as the others do', 'Nobody noticed you.', {}),
+]);
+c('ml_court', 'spokesman', 'The Spokesman', 'The Mansa does not speak directly; everything goes through his griot. {opp} is twisting your words.', [
+  ch('Correct him politely', 'smarts', 55, 'The Mansa heard your true meaning.', { valour: 2 }, 'You made an enemy.', {}),
+  safe('Let it pass', 'Safer.', {}),
+]);
+c('ml_court', 'gift', 'The Gift', 'You have brought a gift for the Mansa. Everyone is watching to see how he receives it.', [
+  ch('Present it with a speech', 'confidence', 50, 'He accepted it and the griots praised your family.', { valour: 2 }, 'It looked small next to the others.', {}),
+  safe('Hand it to the servant', 'Received.', {}),
+]);
+c('ml_court', 'question', 'A Question', 'The Mansa asks your opinion about the salt prices at Walata.', [
+  ch('Give a clear and honest answer', 'smarts', 55, 'He nodded and asked another.', { valour: 2 }, 'Your answer wandered.', {}),
+  safe('Agree with what the farba said', 'Prudent.', {}),
+]);
+c('ml_court', 'praise', 'The Praise Song', 'The griots are singing the Mansa’s ancestors back to Sundiata. You know the song.', [
+  ch('Join the chorus at the right moment', 'skill', 45, 'The Mansa smiled.', { valour: 1, fame: 1 }, 'You came in at the wrong moment.', {}),
+  safe('Listen respectfully', 'Respectful.', {}),
+]);
+c('ml_court', 'envoy', 'The Envoy', 'An envoy from the Sultan of Morocco has arrived. The court is showing off its gold.', [
+  ch('Talk with the envoy', 'smarts', 50, 'He was impressed. So was the Mansa.', { valour: 2 }, 'You said too much about the gold fields.', {}),
+  safe('Stand in your place', 'The envoy was dazzled anyway.', {}),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1976,7 +2067,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', ab_march: '🐪', ab_battle: '⚔️', ab_named: '🌙', ab_after: '🏺', ab_majlis: '📜', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', ab_march: '🐪', ab_battle: '⚔️', ab_named: '🌙', ab_after: '🏺', ab_majlis: '📜', ml_march: '🏹', ml_battle: '⚔️', ml_named: '🐎', ml_after: '🥁', ml_court: '👑', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.28.0 adds the Mali empire from 1312 (src/content/mali.ts, src/engine/mali/, src/ui/screens/mali.ts, the ml_* decks in src/content/shifts.ts, tests/mali.test.ts, the Mali step in tests/ui/phone.mjs). It has five kinds of family with hereditary crafts, two faiths, five cities, 24 dated events, 6 wars, the Mansa’s audience played as cards, gold and salt, the Hajj of 1324, careers in the army, the court and learning, and heirs. Long money amounts shrink to fit the wallet cards (src/ui/shell.ts, web/styles.css).
+
 > Version 0.27.0 adds Abbasid Baghdad from AD 786 (src/content/abbasid.ts, src/engine/abbasid/, src/ui/screens/abbasid.ts, the ab_* decks in src/content/shifts.ts, tests/abbasid.test.ts, the Baghdad step in tests/ui/phone.mjs). It has five kinds of family, three faiths under the rules of the time, 33 dated events, 7 wars, the House of Wisdom, the majlis played as cards, the Mihna as a choice, careers in the diwans, the army and the law, trades, farms, voyages, pilgrimage and heirs.
 
 > Version 0.26.0 adds Constantinople from AD 527 (src/content/byzantine.ts, src/engine/byzantine/, src/ui/screens/byzantine.ts, the bz_* decks in src/content/shifts.ts, tests/byzantine.test.ts, the Constantinople step in tests/ui/phone.mjs). It has five kinds of family, 42 dated events, 11 wars with battle cards, the Hippodrome factions and chariot racing, careers in the imperial service, the army and the Church, trades, estates, marriage and heirs. Era-module shift kinds are listed once, in CAMP_KINDS (src/engine/shifts.ts).
@@ -97,7 +99,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 247 hand-written events, 621 choices, gated by year, content settings and who is in your life, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 166 achievements (31 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 175 achievements (32 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

@@ -306,6 +306,39 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// The Mali empire: home, the Mansa’s audience, the year turning
+await step('mali', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /The Mali empire/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('noble');
+  await page.locator('.modal select').nth(2).selectOption('muslim');
+  await page.locator('.modal select').nth(3).selectOption('Niani');
+  await page.locator('.modal select').nth(4).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'mali'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.mali-hero').count())) throw new Error('no Mali screen');
+  const hero = await page.locator('.mali-hero').innerText();
+  if (!/AD 1312/.test(hero) || !/Musa/.test(hero) || !/Niani/.test(hero)) errors.push('mali: the screen should show AD 1312, Mansa Musa and Niani');
+  await snap(`${k++}-mali-home`);
+  await page.locator('.btn', { hasText: /Attend the Mansa’s audience/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-mali-audience`); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the audience never opened');
+  await page.locator('.btn', { hasText: /^End AD 1312/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-mali-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-mali-people`);
+});
 // Abbasid Baghdad: the city, an evening at the majlis, the year turning
 await step('baghdad', async () => {
   await closeModals();

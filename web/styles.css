@@ -373,6 +373,8 @@ input[type="range"] { accent-color: var(--coral); width: 100%; }
 .wallet small .icon { width: 13px; height: 13px; }
 .wallet strong { display: block; font: 900 1.08rem/1.25 var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wallet .cash strong { color: var(--sun); }
+.wallet strong.long { font-size: .92rem; }
+.wallet strong.xlong { font-size: .8rem; white-space: normal; line-height: 1.15; }
 .wallet .neg strong { color: var(--tomato); }
 .wallet .float-delta { top: 8px; left: auto; right: 8px; animation-name: floatUpR; }
 .hud-meters { background: var(--bg2); border-radius: 16px; padding: 8px 12px; }

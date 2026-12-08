@@ -295,6 +295,14 @@ export function fmtDirham(d: number): string {
   if (dh >= 400) return `${neg}${Math.round(dh / 20).toLocaleString('en-GB')} dinars`;
   return `${neg}${dh.toLocaleString('en-GB')} dirham${dh === 1 ? '' : 's'}${dh < 50 && dq ? ` ${dq} dq` : ''}`;
 }
+/** Mali’s money: cowrie shells for the market, gold dust (about 1,000 cowries to the mithqal) for everything else. */
+export function fmtCowrie(c: number): string {
+  const neg = c < 0 ? '−' : '';
+  const a = Math.abs(Math.round(c));
+  if (a < 1000) return `${neg}${a.toLocaleString('en-GB')} cowries`;
+  const mq = a / 1000;
+  return `${neg}${mq >= 100 ? Math.round(mq).toLocaleString('en-GB') : mq.toFixed(1).replace(/\.0$/, '')} mithqal${mq >= 1.05 ? 's' : ''} of gold`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -302,6 +310,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'DRACHMA') return fmtDrachma(cents);
   if (currency === 'SOLIDUS') return fmtSolidus(cents);
   if (currency === 'DIRHAM') return fmtDirham(cents);
+  if (currency === 'COWRIE') return fmtCowrie(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
