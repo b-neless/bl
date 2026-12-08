@@ -83,6 +83,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'hampi1509', name: 'Vijayanagara', demonym: 'Vijayanagaran', currency: 'VARAHA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'vijaya', cities: ['the Krishna bazaar', 'the Hampi bazaar', 'the royal centre', 'Kamalapura', 'Anegondi across the river', 'Hospet', 'the Muslim quarter', 'the Jain temples quarter', 'Penukonda'] },
   { id: 'kaifeng1100', name: 'Song China', demonym: 'Song', currency: 'CASH', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'song', cities: ['Kaifeng', 'Lin’an', 'the Bian canal by the Rainbow Bridge', 'the Xiangguo temple market', 'outside the Song Gate', 'the shore of West Lake', 'the Imperial Way'] },
   { id: 'edo1700', name: 'Japan', demonym: 'Japanese', currency: 'RYO', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'edo', cities: ['Nihonbashi', 'Kanda', 'Asakusa', 'Fukagawa', 'Shitaya', 'Honjo', 'Shiba', 'the samurai quarter at Banchō', 'a village at Nerima'] },
+  { id: 'tenochtitlan1500', name: 'The Mexica empire', demonym: 'Mexica', currency: 'CACAO', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 52, retireAge: 99, pool: 'nahua', cities: ['Moyotlan', 'Teopan', 'Atzacoalco', 'Cuepopan', 'Tlatelolco', 'San Juan Moyotlan', 'San Pablo Teopan', 'San Sebastián Atzacoalco', 'Santa María Cuepopan', 'Santiago Tlatelolco'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -97,6 +98,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   mali1312: { skin: [5, 7], hair: [0, 0], eyes: [4, 4, 0] },
   kaifeng1100: { skin: [1, 3], hair: [0, 0], eyes: [4, 4, 0] },
   edo1700: { skin: [1, 2], hair: [0, 0], eyes: [4, 4, 0] },
+  tenochtitlan1500: { skin: [3, 5], hair: [0, 0], eyes: [4, 4, 0] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -124,6 +126,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Nahua names: day-signs, animals, flowers and stars; no family names (the game shows the calpulli instead)
+  nahua: {
+    m: s('Cuauhtli Ocelotl Tochtli Mazatl Itzcoatl Yaotl Chimalli Cuetlachtli Mixcoatl Ehecatl Tenoch Huitzilin Acamapich Cipactli Xolotl Tlacotzin Matlal Coyotl Tecuani Acatl Cuauhtemoc Tezcatl Ozomatli Calli'),
+    f: s('Xochitl Citlalli Papalotl Quiahuitl Atotoztli Malinalli Miahuaxihuitl Ayauhcihuatl Tlazohtzin Necahual Centehua Yohualli Cuicatl Chalchiuhnenetl Izel Xiuhtonal Quetzalxochitl Atl Coatl Metztli'),
+    last: s('of_Moyotlan of_Teopan of_Atzacoalco of_Cuepopan of_Tlatelolco'),
   },
   // Edo Japan: men’s names of the time; women were called with the polite O- before a short name
   edo: {

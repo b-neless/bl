@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.33.0 — 2026-12-08 — The Aztec empire
+- **A new era: Tenochtitlan from 1500** (src/content/aztec.ts, src/engine/aztec/, src/ui/screens/aztec.ts; “The Aztec empire — 1500” on the title screen). Live a year at a time in the Mexica capital on its island in the lake, through Moctezuma’s reign, the coming of the Spaniards, the smallpox and the siege of 1521, and on into colonial Mexico City. Money is cacao beans and quachtli cotton cloaks, about a hundred beans to the cloak.
+- **Five kinds of family:**
+  - Chinampa farmers, fishers of the lake, craftsmen working feathers, gold and jade, pochteca merchants, and nobles.
+  - Nahua names had no family name, so you are known by your calpulli (“Acatl of Atzacoalco”). After the friars come you can be baptised and take a Christian name.
+- **War, played as cards.** A Mexica warrior rose by the captives he took, not by birth. You go from a young warrior with no captive to seasoned warrior, eagle warrior and general across nine campaigns:
+  - Xoconochco and the Mixteca.
+  - The flower wars with Tlaxcala and Huexotzinco.
+  - The Night of Sorrows in 1520, and the siege of 1521.
+- **The ball game, played as cards:** hips only, through the stone ring if the gods allow, with lords betting jade in the gallery.
+- **The pochteca guild and the temples.** Lead caravans south to Xicalanco, some of them in disguise for the emperor, and rise from apprentice to principal merchant of Tlatelolco. Or enter the temple as a priest or priestess.
+- **Thirteen trades,** from chinampa farming and salt making to featherwork, goldsmithing, painting books and healing. Weaving is women’s work, as it was. You can also build chinampas.
+- **History in 27 dated events,** among them:
+  - The flood from Ahuitzotl’s aqueduct, the New Fire of 1507, and the omens.
+  - The strangers, Toxcatl, the smallpox and the fall.
+  - The twelve Franciscans, Guadalupe, the Colegio de Santa Cruz at Tlatelolco, the first printing press, the cocoliztli epidemics, and the floods.
+- **When the city falls in 1521,** you walk out across the causeway with what you can carry. The family comes back to a barrio of Mexico City. The armies and the temples are gone, and noble boys can study Latin at the Colegio.
+- **Also new:** nine achievements (two hidden), Mexica conversation lines, the shared life events, and three of the city’s own: the day-sign, pulque, and the friar’s questions.
+
 ## 0.32.0 — 2026-12-08 — Edo Japan
 - **A new era: Edo from 1700** (src/content/edo.ts, src/engine/edo/, src/ui/screens/edo.ts; “Edo Japan — 1700” on the title screen). Live a year at a time in the shogun’s capital, from the Dog Shogun through the famines and reforms, Perry’s black ships and the end of the shogunate, into Meiji Tokyo. Money is gold ryō, bu and copper mon, about four thousand mon to the ryō.
 - **Five kinds of family and three faiths.**

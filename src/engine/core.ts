@@ -329,6 +329,14 @@ export function fmtRyo(m: number): string {
   const ryo = Math.floor(a / 4000); const bu = Math.floor((a % 4000) / 1000);
   return `${neg}${ryo.toLocaleString('en-GB')} ryō${ryo < 10 && bu ? ` ${bu} bu` : ''}`;
 }
+/** Mexica money: cacao beans, about a hundred to the quachtli (a standard cotton cloak). */
+export function fmtCacao(b: number): string {
+  const neg = b < 0 ? '−' : '';
+  const a = Math.abs(Math.round(b));
+  if (a < 100) return `${neg}${a} cacao bean${a === 1 ? '' : 's'}`;
+  const q = Math.floor(a / 100); const rest = a % 100;
+  return `${neg}${q.toLocaleString('en-GB')} cloak${q === 1 ? '' : 's'}${q < 10 && rest >= 10 ? ` ${Math.floor(rest / 10) * 10} beans` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -340,6 +348,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'VARAHA') return fmtVaraha(cents);
   if (currency === 'CASH') return fmtCash(cents);
   if (currency === 'RYO') return fmtRyo(cents);
+  if (currency === 'CACAO') return fmtCacao(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

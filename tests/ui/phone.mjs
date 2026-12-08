@@ -306,6 +306,37 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Tenochtitlan: the city, a campaign, the year turning
+await step('aztec', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Aztec empire/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('farmer');
+  await page.locator('.modal select').nth(2).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; delete a.s.az.trade; a.s.az.career = { track: 'warrior', rank: 0, since: 1500 }; a.screen = 'aztec'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.az-hero').count())) throw new Error('no Tenochtitlan screen');
+  const hero = await page.locator('.az-hero').innerText();
+  if (!/1500/.test(hero) || !/Ahuitzotl/.test(hero)) errors.push('aztec: the screen should show 1500 and Ahuitzotl');
+  await snap(`${k++}-aztec-city`);
+  await page.locator('.btn', { hasText: /March with the army/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-aztec-war`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the campaign never began');
+  await page.locator('.btn', { hasText: /^End 1500/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-aztec-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-aztec-people`);
+});
 // Edo Japan: the city, the fire brigade at a fire, the year turning
 await step('edo', async () => {
   await closeModals();

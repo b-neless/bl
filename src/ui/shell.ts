@@ -9,6 +9,8 @@ import { maliAgeUI, maliHeader } from './screens/mali.js';
 import { vijAgeUI, vijHeader } from './screens/vijayanagara.js';
 import { songAgeUI, songHeader } from './screens/song.js';
 import { edoAgeUI, edoHeader } from './screens/edo.js';
+import { azAgeUI, azHeader } from './screens/aztec.js';
+import { occupation as azOccupation } from '../engine/aztec/life.js';
 import { occupation as edoOccupation } from '../engine/edo/life.js';
 import { occupation as songOccupation } from '../engine/song/life.js';
 import { occupation as vijOccupation } from '../engine/vijayanagara/life.js';
@@ -129,10 +131,14 @@ const EDO_NAV: NavItem[] = [
   { id: 'edo', label: 'Edo', title: 'Edo', icon: I.fire, c: '#1E3A8A', group: 0, desc: 'This year: work, careers, the fire brigade and the floating world' },
   ...GREEK_NAV.slice(1),
 ];
+const AZ_NAV: NavItem[] = [
+  { id: 'aztec', label: 'City', title: 'The city', icon: I.sun, c: '#0F766E', group: 0, desc: 'This year: work, war, temples, the ball court and the city' },
+  ...GREEK_NAV.slice(1),
+];
 /** The live navigation list (switched in place when the era changes). */
 export const NAV: NavItem[] = [...MODERN_NAV];
 let navEra = 'modern';
-export function setNavEra(era: string): void { if (era === navEra) return; navEra = era; NAV.splice(0, NAV.length, ...(era === 'medieval' ? MED_NAV : era === 'roman' ? ROME_NAV : era === 'viking' ? NORSE_NAV : era === 'greek' ? GREEK_NAV : era === 'byzantine' ? BYZ_NAV : era === 'abbasid' ? ABB_NAV : era === 'mali' ? MALI_NAV : era === 'vijayanagara' ? VIJ_NAV : era === 'song' ? SONG_NAV : era === 'edo' ? EDO_NAV : MODERN_NAV)); }
+export function setNavEra(era: string): void { if (era === navEra) return; navEra = era; NAV.splice(0, NAV.length, ...(era === 'medieval' ? MED_NAV : era === 'roman' ? ROME_NAV : era === 'viking' ? NORSE_NAV : era === 'greek' ? GREEK_NAV : era === 'byzantine' ? BYZ_NAV : era === 'abbasid' ? ABB_NAV : era === 'mali' ? MALI_NAV : era === 'vijayanagara' ? VIJ_NAV : era === 'song' ? SONG_NAV : era === 'edo' ? EDO_NAV : era === 'aztec' ? AZ_NAV : MODERN_NAV)); }
 export function shellEra(): string { return shellMountedEra; }
 let shellMountedEra = '';
 export const navOf = (id: string): NavItem => NAV.find((n) => n.id === id) ?? (id === 'death' ? { id, label: 'Legacy', title: 'Legacy', icon: I.tomb, c: 'var(--violet-d)', group: 9, desc: '' } : NAV[0]!);
@@ -242,6 +248,7 @@ function ageAction(): void {
   if (s.era === 'vijayanagara') { vijAgeUI(); return; }
   if (s.era === 'song') { songAgeUI(); return; }
   if (s.era === 'edo') { edoAgeUI(); return; }
+  if (s.era === 'aztec') { azAgeUI(); return; }
   if (s.pending.length) showPending(); else ageUp();
 }
 
@@ -271,12 +278,13 @@ export function mountShell(root: HTMLElement): void {
   const vj = navEra === 'vijayanagara';
   const sg = navEra === 'song';
   const ed = navEra === 'edo';
-  const rom = navEra === 'roman' || vik || grk || bz || ab || ml || vj || sg || ed;
+  const az = navEra === 'aztec';
+  const rom = navEra === 'roman' || vik || grk || bz || ab || ml || vj || sg || ed || az;
   const ff = rom ? h('div', { class: 'ff' }) : med
     ? h('div', { class: 'ff' }, h('span', { class: 'ff-label' }, 'Days'), ([[7, '7'], [30, '30'], [90, '90']] as const).map(([n, l]) => h('button', { class: 'ff-btn', title: `Let ${n} days pass on your routine — stops at anything that needs you`, onclick: () => medSkipUI(n) }, svg(I.forward), l)))
     : h('div', { class: 'ff' }, h('span', { class: 'ff-label' }, 'Skip'), [3, 5, 10].map((n) => h('button', { class: 'ff-btn', title: `Advance up to ${n} years — stops at anything that needs you`, onclick: () => skipAhead(n) }, svg(I.forward), String(n))));
   const dock = h('div', { class: 'dock' }, ff, ageBtn,
-    h('div', { class: 'quick' }, (vik ? [['hall', I.home, '#8B5A2B', 'Hall'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Saga']] : grk ? [['agora', I.building, '#2F6FB5', 'Agora'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : bz ? [['city', I.building, '#7A3E9D', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : ab ? [['baghdad', I.building, '#1F7A6E', 'Baghdad'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : ml ? [['mali', I.home, '#B8860B', 'Home'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : vj ? [['vijaya', I.building, '#9A3412', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : sg ? [['song', I.book, '#B91C1C', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : ed ? [['edo', I.fire, '#1E3A8A', 'Edo'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : rom ? [['forum', I.building, 'var(--coral)', 'Forum'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : med ? [['farm', I.leaf, '#5E8C31', 'Fields & beasts'], ['people', I.heart, 'var(--rose)', 'People'], ['village', I.store, 'var(--amber)', 'Village']] : [['activities', I.spark, 'var(--violet)', 'Activities'], ['people', I.heart, 'var(--rose)', 'Relationships'], ['work', I.work, 'var(--amber)', 'Occupation']]).map(([id, ic, c, t]) => h('button', { class: 'qa', style: `--c:${c}`, title: t!, 'aria-label': t!, onclick: () => { app.profileId = ''; go(id!); } }, svg(ic!)))));
+    h('div', { class: 'quick' }, (vik ? [['hall', I.home, '#8B5A2B', 'Hall'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Saga']] : grk ? [['agora', I.building, '#2F6FB5', 'Agora'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : bz ? [['city', I.building, '#7A3E9D', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : ab ? [['baghdad', I.building, '#1F7A6E', 'Baghdad'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : ml ? [['mali', I.home, '#B8860B', 'Home'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : vj ? [['vijaya', I.building, '#9A3412', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : sg ? [['song', I.book, '#B91C1C', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : ed ? [['edo', I.fire, '#1E3A8A', 'Edo'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : az ? [['aztec', I.sun, '#0F766E', 'City'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : rom ? [['forum', I.building, 'var(--coral)', 'Forum'], ['people', I.heart, 'var(--rose)', 'People'], ['life', I.book, 'var(--violet)', 'Story']] : med ? [['farm', I.leaf, '#5E8C31', 'Fields & beasts'], ['people', I.heart, 'var(--rose)', 'People'], ['village', I.store, 'var(--amber)', 'Village']] : [['activities', I.spark, 'var(--violet)', 'Activities'], ['people', I.heart, 'var(--rose)', 'Relationships'], ['work', I.work, 'var(--amber)', 'Occupation']]).map(([id, ic, c, t]) => h('button', { class: 'qa', style: `--c:${c}`, title: t!, 'aria-label': t!, onclick: () => { app.profileId = ''; go(id!); } }, svg(ic!)))));
   const stage = h('section', { class: 'stage' },
     h('header', { class: 'stage-head' }, headIcon, h('div', { class: 'sh-text' }, headTitle, headSub),
       h('button', { class: 'search-btn', onclick: () => openSearchHook(), 'aria-label': 'Search (Ctrl+K)' }, svg(I.search), h('span', null, 'Search'), h('kbd', null, 'Ctrl K')),
@@ -316,16 +324,16 @@ export function mountShell(root: HTMLElement): void {
     h('button', { class: 'nav-item', 'data-nav': 'more-m', style: '--c:var(--slate-d)', onclick: openSheet }, h('span', { class: 'nav-ic' }, svg(I.grid)), h('span', null, 'More')));
   let game: HTMLElement;
   if (app.settings.ui === 'phone') {
-    const back = h('button', { class: 'ph-back', 'aria-label': 'Back', onclick: () => { app.profileId = ''; go(med ? 'day' : vik ? 'hall' : grk ? 'agora' : bz ? 'city' : ab ? 'baghdad' : ml ? 'mali' : vj ? 'vijaya' : sg ? 'song' : ed ? 'edo' : rom ? 'forum' : 'life'); } }, svg(I.back));
+    const back = h('button', { class: 'ph-back', 'aria-label': 'Back', onclick: () => { app.profileId = ''; go(med ? 'day' : vik ? 'hall' : grk ? 'agora' : bz ? 'city' : ab ? 'baghdad' : ml ? 'mali' : vj ? 'vijaya' : sg ? 'song' : ed ? 'edo' : az ? 'aztec' : rom ? 'forum' : 'life'); } }, svg(I.back));
     const phStage = h('section', { class: 'stage' }, h('header', { class: 'stage-head ph-sh' }, back, h('div', { class: 'ph-sh-t' }, headIcon, headTitle), h('span', { class: 'ph-sh-sp' })), main);
     const menuBtn = h('button', { class: 'ph-pill', onclick: openSheet, 'aria-label': 'Menu' }, 'Menu ☰');
-    const bal = h('div', { class: 'ph-bal' }, cash, h('small', null, med ? 'Purse' : vik ? 'Silver' : grk ? 'Drachmas' : bz ? 'Solidi' : ab ? 'Dirhams' : ml ? 'Gold & cowries' : vj ? 'Varahas' : sg ? 'Strings of cash' : ed ? 'Ryō and mon' : rom ? 'Strongbox' : 'Bank Balance'));
+    const bal = h('div', { class: 'ph-bal' }, cash, h('small', null, med ? 'Purse' : vik ? 'Silver' : grk ? 'Drachmas' : bz ? 'Solidi' : ab ? 'Dirhams' : ml ? 'Gold & cowries' : vj ? 'Varahas' : sg ? 'Strings of cash' : ed ? 'Ryō and mon' : az ? 'Cloaks and cacao' : rom ? 'Strongbox' : 'Bank Balance'));
     const head = h('header', { class: 'ph-head' },
       h('button', { class: 'ph-logo', 'aria-label': 'Menu', title: 'Menu', onclick: openSheet, html: logoMark(46) }),
       h('span', { class: 'ph-word' }, 'BL LIFE'), h('span', { class: 'grow' }), menuBtn, bal);
     const tab = (id: string, emo: string, label: string) => h('button', { class: 'ph-tab', 'data-nav': id, onclick: () => { app.profileId = ''; closeMenus(); go(id); } }, h('span', { class: 'ph-tab-e', 'aria-hidden': 'true' }, emo), h('span', null, label));
     const bar = h('nav', { class: 'ph-bar', 'aria-label': 'Main navigation' },
-      ...(vik ? [tab('hall', '🛶', 'Hall'), tab('life', '📜', 'Saga')] : grk ? [tab('agora', '🏛️', 'Agora'), tab('life', '📜', 'Story')] : bz ? [tab('city', '☦️', 'City'), tab('life', '📜', 'Story')] : ab ? [tab('baghdad', '🌙', 'Baghdad'), tab('life', '📜', 'Story')] : ml ? [tab('mali', '🌾', 'Home'), tab('life', '📜', 'Story')] : vj ? [tab('vijaya', '🛕', 'City'), tab('life', '📜', 'Story')] : sg ? [tab('song', '🏮', 'City'), tab('life', '📜', 'Story')] : ed ? [tab('edo', '🏯', 'Edo'), tab('life', '📜', 'Story')] : rom ? [tab('forum', '🏛️', 'Forum'), tab('life', '📜', 'Story')] : med ? [tab('farm', '🌾', 'Farm'), tab('village', '🏘️', 'Village')] : [tab('work', '💼', 'Job'), tab('assets', '🏠', 'Assets')]),
+      ...(vik ? [tab('hall', '🛶', 'Hall'), tab('life', '📜', 'Saga')] : grk ? [tab('agora', '🏛️', 'Agora'), tab('life', '📜', 'Story')] : bz ? [tab('city', '☦️', 'City'), tab('life', '📜', 'Story')] : ab ? [tab('baghdad', '🌙', 'Baghdad'), tab('life', '📜', 'Story')] : ml ? [tab('mali', '🌾', 'Home'), tab('life', '📜', 'Story')] : vj ? [tab('vijaya', '🛕', 'City'), tab('life', '📜', 'Story')] : sg ? [tab('song', '🏮', 'City'), tab('life', '📜', 'Story')] : ed ? [tab('edo', '🏯', 'Edo'), tab('life', '📜', 'Story')] : az ? [tab('aztec', '🦅', 'City'), tab('life', '📜', 'Story')] : rom ? [tab('forum', '🏛️', 'Forum'), tab('life', '📜', 'Story')] : med ? [tab('farm', '🌾', 'Farm'), tab('village', '🏘️', 'Village')] : [tab('work', '💼', 'Job'), tab('assets', '🏠', 'Assets')]),
       h('span', { class: 'ph-notch' }, fab),
       ...(rom ? [tab('people', '❤️', 'People'), tab('character', '🧑', 'Me')] : med ? [tab('people', '❤️', 'People'), tab('bag', '🎒', 'Stuff')] : [tab('people', '❤️', 'People'), tab('activities', '⭐', 'Activities')]));
     game = h('div', { class: 'game ph' }, h('div', { class: 'ph-card' }, h('div', { class: 'ph-band' }), head, phStage, bar));
@@ -351,6 +359,7 @@ function occupation(s: GameState, p: Person, age: number): string {
   if (s.era === 'vijayanagara') return vijOccupation(s, p);
   if (s.era === 'song') return songOccupation(s, p);
   if (s.era === 'edo') return edoOccupation(s, p);
+  if (s.era === 'aztec') return azOccupation(s, p);
   if (p.home.kind === 'prison') return 'Inmate';
   if (p.fameCareer && !(p.fameCareer.kind === 'creator' && p.job)) return p.fameCareer.title;
   const j = jobTitle(p);
@@ -394,6 +403,7 @@ export function updateShell(): void {
   else if (s.era === 'vijayanagara') sh.head.sub.replaceChildren(h('span', null, `${fullName(p)} · ${age} · ${vijHeader()}`));
   else if (s.era === 'song') sh.head.sub.replaceChildren(h('span', null, `${fullName(p)} · ${age} · ${songHeader()}`));
   else if (s.era === 'edo') sh.head.sub.replaceChildren(h('span', null, `${fullName(p)} · ${age} · ${edoHeader()}`));
+  else if (s.era === 'aztec') sh.head.sub.replaceChildren(h('span', null, `${fullName(p)} · ${age} · ${azHeader()}`));
   else sh.head.sub.replaceChildren(h('span', { html: flagSvg(p.country, 18) }), h('span', null, app.screen === 'life' ? `${stg.name} · ${p.city}, ${c.name} · ${s.year}` : `${fullName(p)} · age ${age} · ${s.year}`));
   // portrait
   const mood = exprFor(p.stats.happiness, !p.alive);
@@ -459,12 +469,12 @@ export function updateShell(): void {
   sh.ageBtn.className = `age-btn ${dead ? 'legacy' : pend ? 'respond' : ''}`;
   sh.ageBtn.replaceChildren(
     h('span', { class: 'age-plus' }, dead ? svg(I.star) : pend ? svg(I.chat) : ['+1', h('i', { class: 'flame' })]),
-    h('span', { class: 'age-txt' }, h('span', { class: 'age-label' }, dead ? 'Legacy' : pend ? 'Respond' : s.era === 'medieval' ? 'Sleep' : s.era === 'roman' || s.era === 'greek' || s.era === 'byzantine' || s.era === 'abbasid' || s.era === 'mali' || s.era === 'vijayanagara' || s.era === 'song' || s.era === 'edo' ? 'End year' : s.era === 'viking' ? 'Winter' : 'Age up'), h('span', { class: 'age-sub' }, dead ? 'See how you are remembered' : pend ? `${pend} ${pend > 1 ? 'events need' : 'event needs'} you` : s.era === 'medieval' ? 'End the day' : `Turn ${age + 1} · ${s.year + 1 > 0 ? s.year + 1 : `${-s.year} BC`}`)),
+    h('span', { class: 'age-txt' }, h('span', { class: 'age-label' }, dead ? 'Legacy' : pend ? 'Respond' : s.era === 'medieval' ? 'Sleep' : s.era === 'roman' || s.era === 'greek' || s.era === 'byzantine' || s.era === 'abbasid' || s.era === 'mali' || s.era === 'vijayanagara' || s.era === 'song' || s.era === 'edo' || s.era === 'aztec' ? 'End year' : s.era === 'viking' ? 'Winter' : 'Age up'), h('span', { class: 'age-sub' }, dead ? 'See how you are remembered' : pend ? `${pend} ${pend > 1 ? 'events need' : 'event needs'} you` : s.era === 'medieval' ? 'End the day' : `Turn ${age + 1} · ${s.year + 1 > 0 ? s.year + 1 : `${-s.year} BC`}`)),
     ...[!dead && !pend ? h('kbd', null, 'Space') : null, h('span', { class: 'ring' }), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   sh.ageBtn.setAttribute('aria-label', dead ? 'View life summary' : pend ? `Respond to ${pend} events` : `Age up to ${age + 1}`);
   sh.fab.className = `age-fab ${dead ? 'legacy' : pend ? 'respond' : ''}`;
   const phone = app.settings.ui === 'phone';
-  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : phone ? '+' : s.era === 'medieval' ? '☾' : '+1'), h('small', null, dead ? (phone ? 'Legacy' : 'LEGACY') : pend ? (phone ? 'Event' : 'EVENT') : phone ? (s.era === 'roman' || s.era === 'viking' || s.era === 'greek' || s.era === 'byzantine' || s.era === 'abbasid' || s.era === 'mali' || s.era === 'vijayanagara' || s.era === 'song' || s.era === 'edo' ? 'Year' : s.era === 'medieval' ? 'Day' : 'Age') : s.era === 'medieval' ? 'SLEEP' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
+  sh.fab.replaceChildren(...[h('b', null, dead ? '★' : pend ? '!' : phone ? '+' : s.era === 'medieval' ? '☾' : '+1'), h('small', null, dead ? (phone ? 'Legacy' : 'LEGACY') : pend ? (phone ? 'Event' : 'EVENT') : phone ? (s.era === 'roman' || s.era === 'viking' || s.era === 'greek' || s.era === 'byzantine' || s.era === 'abbasid' || s.era === 'mali' || s.era === 'vijayanagara' || s.era === 'song' || s.era === 'edo' || s.era === 'aztec' ? 'Year' : s.era === 'medieval' ? 'Day' : 'Age') : s.era === 'medieval' ? 'SLEEP' : 'AGE'), pend && !dead ? h('span', { class: 'count' }, String(pend)) : null].filter((x): x is HTMLElement => !!x));
   for (const b of sh.ff.querySelectorAll<HTMLButtonElement>('.ff-btn')) b.disabled = dead || pend > 0;
   sh.ff.style.visibility = dead ? 'hidden' : '';
   sh.last.id = p.id; sh.last.age = age; sh.last.cash = p.cash; sh.last.worth = worth;

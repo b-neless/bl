@@ -2291,6 +2291,96 @@ c('ed_stage', 'ghost', 'The Ghost', 'You are playing a ghost tonight, rising thr
   safe('Play it as the old actors did', 'Spooky enough.', { valour: 1 }),
 ]);
 
+// ------------------------------------------------------------ Tenochtitlan, 1500–1521 (0.33.0)
+c('az_march', 'road', 'The Road', 'Twenty days’ march, each calpulli’s company behind its banner, the porters behind with toasted maize and bean cakes. Every town on the way must feed the army.', [
+  ch('Keep your young men in line', 'discipline', 50, 'Your company arrived together and fit to fight.', { valour: 1 }, 'Two of them were caught stealing turkeys. The commander was not pleased.', {}),
+  safe('March and keep quiet', 'Sore feet.', {}),
+]);
+c('az_march', 'scouts', 'The Scouts', 'The scouts have gone ahead in the night to count the enemy’s fires.', [
+  ch('Go with them', 'fitness', 50, 'You crept close enough to hear them talk, and came back with their numbers.', { valour: 2 }, 'A dog barked. You ran.', { hp: -4 }),
+  safe('Stay in camp', 'You slept.', {}),
+]);
+c('az_march', 'veteran', 'The Veteran', 'An old warrior with a jaguar skin is showing the young men how to take a man alive: strike the legs, never the head.', [
+  ch('Practise with him until dark', 'discipline', 45, 'He nodded at you once. That was enough.', { valour: 1 }, 'You were too tired to learn anything.', {}),
+  safe('Listen from the back', 'You heard most of it.', {}),
+]);
+c('az_battle', 'charge', 'The Charge', 'The conch shells sound. The two armies run at each other shouting, and the slings and darts come first.', [
+  ch('Run ahead to find a man of your own', 'confidence', 55, 'You picked your man, and he was yours.', { valour: 2 }, 'A sling stone caught you on the head.', { hp: -14, slain: 0.03 }),
+  safe('Stay with your company', 'The line held, and you held with it.', { valour: 1, hp: -3 }),
+]);
+c('az_battle', 'capture', 'The Captive', 'You have beaten a warrior to his knees. He still has his club, and he is looking at you.', [
+  ch('Take him alive', 'fitness', 55, 'You twisted the club out of his hand and tied him with your sash. Your captive.', { valour: 3 }, 'He fought you off and was gone in the crowd.', { hp: -8 }),
+  safe('Leave him and keep going', 'You let him go.', {}),
+]);
+c('az_battle', 'outnumbered', 'Outnumbered', 'Three of them have cut you off from your company.', [
+  ch('Fight your way back', 'fitness', 55, 'You broke through.', { valour: 2 }, 'They nearly had you.', { hp: -16, slain: 0.05 }),
+  safe('Run for it', 'You ran. Nobody saw — you hope.', { hp: -4 }),
+]);
+const aznamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('az_named', id, title, text, choices);
+aznamed('soconusco', 'Xoconochco', 'Hot coast country, cacao trees, and towns that will not pay tribute. Ahuitzotl wants their quetzal feathers and their cacao.', [
+  ch('Go over the palisade first', 'confidence', 55, 'The town fell, and you were the first in.', { valour: 3 }, 'You were wounded on the stakes.', { hp: -14, slain: 0.03 }),
+  safe('Hold the road behind', 'The town surrendered and agreed to pay.', { valour: 1 }),
+]);
+aznamed('mixteca', 'The Mountain Towns', 'Mixtec towns on steep hills, with walls. Their warriors are good, and they know the paths.', [
+  ch('Climb the back path at night', 'fitness', 55, 'You were inside the walls before they woke.', { valour: 3 }, 'You fell on the rocks.', { hp: -14, slain: 0.03 }),
+  safe('Wait for the siege to work', 'They came out to talk in the end.', { valour: 1 }),
+]);
+aznamed('flower', 'The Flower War', 'A war arranged by both sides, on a set day, on an open field — not to conquer, but to take captives and show courage.', [
+  ch('Seek out the best warrior on their side', 'confidence', 60, 'You fought him in front of both armies, and took him.', { valour: 4 }, 'He was better than you.', { hp: -16, slain: 0.04 }),
+  safe('Take what comes to you', 'A long day of fighting.', { valour: 2 }),
+]);
+aznamed('tlaxcala', 'Tlaxcala', 'The Tlaxcalans have never been conquered, and they are fighting on their own ground with everything they have.', [
+  ch('Stand your ground', 'discipline', 60, 'You held, while others broke.', { valour: 2 }, 'The rout swept you away.', { hp: -18, slain: 0.07 }),
+  safe('Fall back in good order', 'A hard retreat.', {}),
+]);
+aznamed('triste', 'The Night of Sorrows', 'Rain at midnight, and the Spaniards are slipping out along the Tlacopan causeway with a portable bridge and their gold. A woman fetching water has seen them and raised the cry.', [
+  ch('Go after them in a war canoe', 'confidence', 55, 'The canal was full of drowned men and horses and gold. They are gone from the city.', { valour: 3 }, 'A crossbow bolt found you in the dark.', { hp: -16, slain: 0.05 }),
+  safe('Hold the causeway gap', 'They could not cross. Not many did.', { valour: 2 }),
+]);
+aznamed('siege', 'The Siege', 'The Spaniards’ boats with sails and cannon are on the lake, and their Tlaxcalan allies are filling the canals with the rubble of our houses. There is no water but the salt lake, and no food.', [
+  ch('Fight at the barricade in Tlatelolco', 'confidence', 60, 'You held the barricade another day.', { valour: 2 }, 'The cannon fired into the barricade.', { hp: -20, slain: 0.1 }),
+  safe('Get the old and the children across in canoes', 'You got some of them out.', { karma: 4 }),
+]);
+aznamed('alt', 'Battle', 'Two armies on the plain.', [
+  ch('Find a man of your own', 'confidence', 55, 'You took him.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.03 }),
+  safe('Hold the line', 'The day was won.', { valour: 1 }),
+]);
+c('az_after', 'insignia', 'The Insignia', 'Back in the city, the tlatoani gives out cloaks and insignia to the warriors who took captives.', [
+  safe('Stand in line with the others', 'The cloaks were painted with the designs only brave men may wear.', {}),
+]);
+c('az_after', 'wounded', 'The Wounded', 'The healers are cleaning wounds with herbs and binding them with maguey fibre.', [
+  safe('Help them', 'You held men while the healers worked.', { karma: 3 }),
+  safe('Rest', 'You slept two days.', { hp: 4 }),
+]);
+c('az_after', 'songs', 'The Songs', 'The men of your company are singing the songs of war around the fire.', [
+  ch('Sing your own song', 'confidence', 45, 'They took it up. It will be sung in the house of youth.', { fame: 1 }, 'Your voice cracked.', {}),
+  safe('Listen', 'The fire burned down.', {}),
+]);
+c('az_ball', 'serve', 'The Serve', 'The heavy rubber ball comes at you fast and low. Hands and feet are forbidden: hips, thighs and elbows only.', [
+  ch('Throw yourself down and hip it back', 'fitness', 55, 'A perfect return, skidding across the court.', { valour: 2 }, 'It got past you. Your hip is skinned raw.', { hp: -4 }),
+  safe('Let your partner take it', 'He took it.', { valour: 1 }),
+]);
+c('az_ball', 'ring', 'The Stone Ring', 'The ball is high and coming towards you — and above you, the stone ring set in the wall. Nobody has put it through in years.', [
+  ch('Go for the ring', 'confidence', 65, 'Through the ring! The game is over, and by custom you may take the cloaks of every spectator.', { valour: 4 }, 'It hit the stone and bounced away.', {}),
+  safe('Play it safe', 'A good point.', { valour: 1 }),
+]);
+c('az_ball', 'bets', 'The Bets', 'Lords in the gallery are betting jade, slaves and houses on the game. One of them catches your eye and nods.', [
+  safe('Ignore him and play to win', 'You played your game.', { valour: 1 }),
+  ch('Play a little worse, for a gift', 'discipline', 50, 'Your side lost by one point. A bundle of fine cloaks arrived at your house.', { cash: 6, karma: -4 }, 'You lost by too much. People noticed.', { karma: -4 }),
+]);
+c('az_ball', 'tired', 'The Long Game', 'The game has gone on all afternoon. Your legs are shaking.', [
+  ch('Find one more effort', 'discipline', 55, 'You outlasted them.', { valour: 2 }, 'You collapsed on the court.', { hp: -6 }),
+  safe('Slow the game down', 'You got your breath back.', { valour: 1 }),
+]);
+c('az_ball', 'elbow', 'The Elbow', 'A rival player keeps catching you with his elbow when the judges are not looking.', [
+  ch('Pay him back', 'fitness', 50, 'He stopped.', { valour: 1 }, 'The judges saw you, not him.', {}),
+  safe('Play around him', 'You went round him all day.', { valour: 1 }),
+]);
+c('az_ball', 'crowd', 'The Crowd', 'The gallery is chanting your name.', [
+  ch('Play to them', 'confidence', 50, 'A spectacular save, right under the gallery.', { valour: 2, fame: 1 }, 'You showed off and lost the point.', {}),
+  safe('Keep your mind on the ball', 'Steady.', { valour: 1 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2330,6 +2420,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  az_march: '🥾', az_battle: '🛡️', az_named: '🦅', az_after: '🔥', az_ball: '⚫',
   ed_fire: '🔥', ed_stage: '🎭',
   sg_march: '🥾', sg_battle: '🏹', sg_named: '⚔️', sg_after: '🏮', sg_exam: '📜',
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',

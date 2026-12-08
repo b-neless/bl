@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az } as Record<string, { standing: number } | undefined>)[c.s.era];
 const stand = (c: EvCtx, d: number) => { const g = ES(c); if (g) g.standing = Math.max(0, Math.min(100, g.standing + d)); };
 const bond = (c: EvCtx, d: number) => { const r = c.o ? c.p.rels[c.o.id] : undefined; if (r) r.aff = Math.max(0, Math.min(100, r.aff + d)); };
 function rel(c: EvCtx, kinds: RelKind[], f?: (o: Person) => boolean): Person | undefined {
@@ -40,6 +40,7 @@ function faith(c: EvCtx): string {
     case 'vijayanagara': return c.s.vij?.faith ?? 'hindu';
     case 'song': return c.s.song?.faith ?? 'buddhist';
     case 'edo': return c.s.edo?.faith ?? 'pureland';
+    case 'aztec': return c.s.year >= 1522 ? 'christian' : 'mexica';
     case 'byzantine': return 'christian';
     default: return 'pagan';
   }
@@ -47,6 +48,7 @@ function faith(c: EvCtx): string {
 function god(c: EvCtx): string {
   const f = faith(c);
   if (era(c) === 'greek') return 'the gods';
+  if (era(c) === 'aztec') return c.s.year >= 1522 ? 'God and the saints — and, quietly, the old gods' : 'Tlaloc and Huitzilopochtli';
   if (era(c) === 'edo') return f === 'hidden' ? 'God and the Virgin, in secret' : 'the Buddha and the kami';
   if (era(c) === 'byzantine' || f === 'christian') return 'God and the saints';
   if (f === 'muslim' || f === 'jewish') return 'God';
@@ -65,6 +67,7 @@ function festival(c: EvCtx): string {
     case 'mali': return f === 'muslim' ? 'Tabaski: a ram for every family that can afford one, and the whole town at prayer' : 'The harvest festival: masks, drums, and the first millet given to the ancestors';
     case 'vijayanagara': return f === 'muslim' ? 'Eid: new clothes, prayers in the Muslim quarter, and sweets sent to the neighbours' : 'Deepavali: lamps on every wall and roof, fireworks, and new clothes';
     case 'song': return 'The New Year: firecrackers, door gods pasted on the gates, and three days of visiting';
+    case 'aztec': return c.s.year >= 1522 ? 'Corpus Christi: the streets strewn with flowers, and dancers in feathers from every barrio in front of the procession' : 'Panquetzaliztli, the raising of the banners: paper flags on every house and fruit tree, and the whole city at the Great Temple';
     case 'edo': return 'O-bon: lanterns lit to guide the ancestors home, and the whole ward dancing in the street';
   }
 }
@@ -74,6 +77,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   abbasid: { place: 'the quarter', healer: 'a physician from the bimaristan', diviner: 'an interpreter of dreams', lender: 'a jahbadh, a banker', judge: 'the qadi', grain: 'Bread', fire: 'Fire in the suq! The reed roofs of the stalls are burning one after another down the street.', quarrel: 'Your neighbour has opened a window that looks straight into your courtyard, where the women of the house sit.' },
   mali: { place: 'the town', healer: 'a healer who knows the leaves and the roots', diviner: 'a diviner who reads the sand', lender: 'a Wangara trader', judge: 'the elders', grain: 'Millet', fire: 'Fire! A spark from a cooking fire has caught the thatch, and the dry harmattan is carrying it from roof to roof.', quarrel: 'Your neighbour’s goats have eaten half your garden again.' },
   vijayanagara: { place: 'the street', healer: 'a vaidya', diviner: 'an astrologer', lender: 'a moneylender in the bazaar', judge: 'the elders of the street', grain: 'Rice', fire: 'Fire in the bazaar! The palm-leaf roofs are going up one after another.', quarrel: 'Your neighbour has dug a channel that takes your share of the water from the canal.' },
+  aztec: { place: 'the calpulli', healer: 'a ticitl, a healer with herbs and steam', diviner: 'a reader of the day-signs', lender: 'a pochteca trader', judge: 'the calpulli elders', grain: 'Maize', fire: 'Fire! The thatch on the houses next to yours has caught, and the wind off the lake is driving the sparks.', quarrel: 'Your neighbour has moved the willow stakes at the edge of his chinampa into the canal you share.' },
   edo: { place: 'the ward', healer: 'a doctor of Chinese medicine', diviner: 'a fortune-teller at the shrine gate', lender: 'a rice broker', judge: 'the ward headman', grain: 'Rice', fire: 'Fire! The bell on the fire tower is ringing fast, and the wind is blowing sparks over the rooftops towards your row-house.', quarrel: 'Your neighbour on the other side of the paper wall plays the shamisen until the small hours, badly.' },
   song: { place: 'the ward', healer: 'a physician who reads the pulse', diviner: 'a fortune-teller with a pot of bamboo sticks', lender: 'the pawnshop', judge: 'the magistrate', grain: 'Rice', fire: 'Fire! The drums are beating on the fire watchtower, and the flames are two streets away.', quarrel: 'Your neighbour has built his new wall a foot onto your side of the lane.' },
 };
@@ -282,5 +286,21 @@ const PLACES: EventDef[] = [
   ] }),
 ];
 
-export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES];
+// Tenochtitlan
+const AZ_EVENTS: EventDef[] = [
+  ev({ id: 'az_daysign', era: ['aztec'], title: 'The Day-Sign', min: 16, weight: 1, cooldown: 6, when: (c) => c.s.year < 1522 && c.p.children.some((id) => { const k = person(c.s, id); return !!k && k.alive && ageOf(c.s, k) === 0; }), text: () => 'Your baby was born on a bad day — One Rabbit, the reader of the day-signs says, and that means a drunkard.', choices: [
+    { label: (c) => `Pay him to find a better day for the naming (${M(c, 0.1)})`, lock: afford(0.1), run: (c) => { spend(c, 0.1, 'A reader of day-signs'); stat(c.p, 'happiness', 3); return 'Four days later, under a good sign, the baby was bathed and named. The bad day no longer counts.'; } },
+    { label: 'Name the baby on the day of birth anyway', run: (c) => { ext(c.p, 'stress', 3); return 'Your mother is very unhappy about it.'; } },
+  ] }),
+  ev({ id: 'az_pulque', era: ['aztec'], title: 'Pulque', min: 18, weight: 0.8, cooldown: 6, text: (c) => c.s.year < 1522 ? 'A friend has a jar of pulque hidden in his house. Drinking it is for the old and for feast days; a young man found drunk in the street can be beaten, or worse.' : 'The pulque shops are open on every corner now. The Spaniards tax it and do not care who drinks.', choices: [
+    { label: 'Drink with him', run: (c) => { stat(c.p, 'happiness', 4); if (c.s.year < 1522 && c.rng.chance(0.25)) { stand(c, -5); stat(c.p, 'health', -6); return 'You were found singing in the street. The elders had your head shaved in public.'; } return 'Sour, white and strong. You slept well.'; } },
+    { label: 'Leave it', run: (c) => { stand(c, 1); return 'You left them to it.'; } },
+  ] }),
+  ev({ id: 'az_friars', era: ['aztec'], title: 'The Friar’s Questions', min: 30, weight: 0.8, once: true, when: (c) => c.s.year >= 1540, text: () => 'A friar from Tlatelolco is going house to house asking the old people about the way things were done before — the gods, the feasts, the herbs, the songs — and writing it all down.', choices: [
+    { label: 'Tell him everything you remember', run: (c) => { ext(c.p, 'fame', 2); stat(c.p, 'happiness', 3); return 'He wrote for three days. Your words will be in his great book, in Nahuatl, with paintings.'; } },
+    { label: 'Say you remember nothing', run: (c) => { ext(c.p, 'stress', -2); return 'Some things are better not written down where priests can read them.'; } },
+  ] }),
+];
+
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS];
 export const HIST_ERAS: Era[] = HIST;
