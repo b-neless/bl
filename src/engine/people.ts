@@ -3,6 +3,7 @@ import { clamp } from './rng.js';
 import type { GameState, Person, Gender, Appearance, Job } from './types.js';
 import { R, newId, relate, wage, ageOf, price } from './core.js';
 import { country, NAME_POOLS, COMPANY_WORDS_A, COMPANY_WORDS_B } from '../content/world.js';
+import type { Country } from '../content/world.js';
 import { TRAITS, TRAIT_BY_ID } from '../content/catalog.js';
 import { TRACKS, track, trackExists } from '../content/careers.js';
 
@@ -25,6 +26,19 @@ export function pickName(s: GameState, countryId: string, gender: Gender): strin
   if (gender === 'nonbinary') return rng.pick(rng.chance(0.5) ? pool.m : pool.f);
   return rng.pick(gender === 'male' ? pool.m : pool.f);
 }
+/** a child is not given the name of a parent or of a living brother or sister */
+export function takenNames(s: GameState, parents: readonly Person[]): Set<string> {
+  const taken = new Set<string>();
+  for (const par of parents) { taken.add(par.first); for (const cid of par.children) { const c = s.people[cid]; if (c?.alive) taken.add(c.first); } }
+  return taken;
+}
+function babyName(s: GameState, countryId: string, gender: Gender, parents: readonly Person[]): string {
+  let n = pickName(s, countryId, gender);
+  if (!parents.length) return n;
+  const taken = takenNames(s, parents);
+  for (let i = 0; i < 8 && taken.has(n); i++) n = pickName(s, countryId, gender);
+  return n;
+}
 export function pickSurname(s: GameState, countryId: string): string {
   const pool = NAME_POOLS[country(countryId).pool] ?? NAME_POOLS.anglo!;
   return R(s).pick(pool.last);
@@ -45,7 +59,7 @@ export function randomTraits(s: GameState, n: number, inherit: string[] = []): s
   return out;
 }
 
-function appearance(s: GameState, parents: Person[]): Appearance {
+function appearance(s: GameState, parents: Person[], where?: Country['look']): Appearance {
   const rng = R(s);
   const fromParent = <K extends keyof Appearance>(k: K, fallback: () => Appearance[K]): Appearance[K] => {
     if (parents.length && rng.chance(0.85)) {
@@ -56,7 +70,7 @@ function appearance(s: GameState, parents: Person[]): Appearance {
     }
     return fallback();
   };
-  let skin = rng.int(0, 7);
+  let skin = where ? rng.int(where.skin[0], where.skin[1]) : rng.int(0, 7);
   if (parents.length === 2) {
     const a = parents[0]!.look.skin, b = parents[1]!.look.skin;
     skin = Math.round(clamp((a + b) / 2 + rng.float(-0.6, 0.6), 0, 7));
@@ -64,8 +78,8 @@ function appearance(s: GameState, parents: Person[]): Appearance {
   return {
     skin,
     hairStyle: rng.int(0, 7),
-    hairColor: fromParent('hairColor', () => rng.int(0, 4)),
-    eyes: fromParent('eyes', () => rng.int(0, 4)),
+    hairColor: fromParent('hairColor', () => where ? rng.int(where.hair[0], where.hair[1]) : rng.int(0, 4)),
+    eyes: fromParent('eyes', () => where ? rng.pick(where.eyes) : rng.int(0, 4)),
     face: rng.int(0, 3),
     glasses: rng.chance(0.15),
     freckles: fromParent('freckles', () => rng.chance(0.12)),
@@ -90,7 +104,7 @@ export function makePerson(s: GameState, o: PersonOpts): Person {
   const id = newId(s);
   const p: Person = {
     id,
-    first: o.first ?? pickName(s, o.country, gender),
+    first: o.first ?? babyName(s, o.country, gender, parents),
     last: o.last ?? (parents[0]?.last ?? pickSurname(s, o.country)),
     gender,
     birthYear: o.birthYear,
@@ -100,7 +114,7 @@ export function makePerson(s: GameState, o: PersonOpts): Person {
     stats: { happiness: rng.int(60, 100), health: gen('health'), smarts: gen('smarts'), looks: gen('looks') },
     ext: { fitness: rng.int(20, 55), stress: rng.int(5, 25), fame: 0, karma: rng.int(40, 70), discipline: rng.int(25, 70), confidence: rng.int(30, 70) },
     traits: o.traits ?? randomTraits(s, 3, inherit),
-    look: appearance(s, parents),
+    look: appearance(s, parents, c.look),
     rels: {},
     parents: parents.map((x) => x.id),
     children: [],

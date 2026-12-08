@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.29.0 — 2026-12-08 — Vijayanagara
+- **A new era: Vijayanagara from 1509** (src/content/vijayanagara.ts, src/engine/vijayanagara/, src/ui/screens/vijayanagara.ts; “Vijayanagara — 1509” on the title screen). Live a year at a time in the City of Victory, from Krishnadevaraya’s coronation through Talikota and the move to Penukonda. Money is counted in gold varahas (pagodas) and fanams, about ten fanams to the varaha.
+- **Five kinds of family and three faiths.**
+  - The families are farmers, artisans, merchants, Brahmins, and nayaka warrior households.
+  - You can be Hindu, Jain or Muslim. The Raya kept Muslim cavalry and archers with their own mosque, and Jain merchants had their own temples quarter.
+  - Family names follow the household: Gowda and Reddi farmers, Achari smiths, Setti merchants, Bhatta and Sharma Brahmins, Nayaka warriors.
+- **History in 21 dated events,** among them:
+  - Krishnadevaraya’s coronation, the Gajapati war, Raichur (1520) and the Portuguese at the court.
+  - Achyuta Deva Raya and Aliya Rama Raya’s regency.
+  - Talikota (1565) and the sack of the city: your family flees to Penukonda, and life carries on there under the last Rayas.
+- **The court of poets.** Compose verses in Telugu, Kannada or Sanskrit, then recite at the Bhuvana Vijaya, played as cards. A good verse can win a gold anklet, or a whole village granted as an agrahara.
+- **Serving the Raya:**
+  - **The army:** from foot soldier to amaranayaka, who holds villages from the Raya to keep his troops. A war horse from Goa makes you a horseman. Seven wars are played as cards, from Ummattur and Raichur to Talikota.
+  - **The royal accounts:** from clerk to pradhani, the chief minister.
+  - **The temple:** for Brahmin men, from student of the Vedas to royal guru.
+- **Thirteen trades,** from weavers, stone carvers and oil pressers to diamond dealers and Arab-horse traders. You can also own canal land, wrestle in the arena, and watch the Mahanavami festival. A husband or wife earns too.
+- **Also new:** eight achievements (one hidden), and Vijayanagara conversation lines.
+- **People in historical eras now look like they come from there.** Skin tone, natural hair colour and eye colour are drawn from a range for each historical country (England, Rome, Athens, Constantinople, Baghdad, Mali, Vijayanagara, Norway) instead of from every possible look. Modern countries are unchanged.
+- **Children are no longer named after a parent or a living brother or sister.** In eras with small name pools, a family could have two Gangas or a son with his father’s name. This applies in every era.
+
 ## 0.28.0 — 2026-12-08 — The Mali empire
 - **A new era: the Mali empire from 1312** (src/content/mali.ts, src/engine/mali/, src/ui/screens/mali.ts; “The Mali empire — 1312” on the title screen). Live a year at a time in Niani, Timbuktu, Djenné, Gao or Walata, from Mansa Musa’s accession to Songhai’s capture of Timbuktu. Money is counted in cowrie shells for the market and mithqals of gold dust for everything else (about 1,000 cowries to the mithqal; Ibn Battuta found 1,150 at Gao).
 - **Five kinds of family, two faiths, Mande clan names.**

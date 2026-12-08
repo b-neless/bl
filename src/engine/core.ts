@@ -303,6 +303,14 @@ export function fmtCowrie(c: number): string {
   const mq = a / 1000;
   return `${neg}${mq >= 100 ? Math.round(mq).toLocaleString('en-GB') : mq.toFixed(1).replace(/\.0$/, '')} mithqal${mq >= 1.05 ? 's' : ''} of gold`;
 }
+/** Vijayanagara’s money, counted in fanams: 10 to the gold varaha (the Portuguese “pagoda”). */
+export function fmtVaraha(f: number): string {
+  const neg = f < 0 ? '−' : '';
+  const a = Math.abs(Math.round(f));
+  if (a < 10) return `${neg}${a} fanam${a === 1 ? '' : 's'}`;
+  const v = Math.floor(a / 10); const fn = a % 10;
+  return `${neg}${v.toLocaleString('en-GB')} varaha${v === 1 ? '' : 's'}${v < 20 && fn ? ` ${fn} fn` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -311,6 +319,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'SOLIDUS') return fmtSolidus(cents);
   if (currency === 'DIRHAM') return fmtDirham(cents);
   if (currency === 'COWRIE') return fmtCowrie(cents);
+  if (currency === 'VARAHA') return fmtVaraha(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

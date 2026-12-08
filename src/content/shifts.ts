@@ -2027,6 +2027,101 @@ c('ml_court', 'envoy', 'The Envoy', 'An envoy from the Sultan of Morocco has arr
   safe('Stand in your place', 'The envoy was dazzled anyway.', {}),
 ]);
 
+// ------------------------------------------------------------ Vijayanagara, 1509–1610 (0.29.0)
+c('vj_march', 'column', 'The Great Column', 'The army stretches for miles: foot soldiers, horsemen, elephants with towers, and behind them the camp followers, the merchants and the bazaars that move with the army.', [
+  ch('Keep your company together', 'discipline', 45, 'Your captain noticed.', { valour: 1 }, 'Half your men were found in the camp bazaar.', {}),
+  safe('March and sing', 'A long day in the dust.', {}),
+]);
+c('vj_march', 'river', 'The River Crossing', 'The Krishna is in flood. Basket boats are carrying the army across a few dozen men at a time.', [
+  ch('Swim the horses across', 'fitness', 55, 'You were across first.', { valour: 2 }, 'The current took you downstream.', { hp: -12, slain: 0.02 }),
+  safe('Wait for the boats', 'A day’s wait on the bank.', {}),
+]);
+c('vj_march', 'camp', 'The Camp at Night', 'Fires as far as you can see. Somewhere a wrestler is challenging all comers.', [
+  ch('Take him on', 'fitness', 50, 'You threw him. The camp cheered.', { valour: 1 }, 'He threw you.', { hp: -4 }),
+  safe('Sleep', 'You slept well.', {}),
+]);
+c('vj_battle', 'elephants', 'The Elephants', 'The war elephants go forward with swords tied to their trunks. The enemy is shooting at their drivers.', [
+  ch('Run beside them and protect the drivers', 'confidence', 55, 'Your elephant broke their line.', { valour: 2 }, 'An elephant turned in panic.', { hp: -16, slain: 0.05 }),
+  safe('Follow behind', 'You went in through the gap they made.', { valour: 1 }),
+]);
+c('vj_battle', 'guns', 'The Guns', 'The enemy has cannon and Turkish gunners. Their first volley tore through the front ranks.', [
+  ch('Charge before they reload', 'fitness', 55, 'You were on the guns before they could fire again.', { valour: 2 }, 'They fired again.', { hp: -18, slain: 0.06 }),
+  safe('Take cover behind the bank', 'The guns fell silent in the end.', {}),
+]);
+c('vj_battle', 'horse', 'The Cavalry', 'The Deccani horse archers wheel and shoot.', [
+  ch('Ride them down', 'skill', 50, 'You scattered them.', { valour: 2, slain: 0.02 }, 'An arrow found you.', { hp: -12 }),
+  safe('Hold with the infantry', 'The line held.', { hp: -3 }),
+]);
+const vjnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('vj_named', id, title, text, choices);
+vjnamed('ummattur', 'Sivasamudram', 'The rebellious chief of Ummattur has shut himself in the island fortress of Sivasamudram, between the arms of the Kaveri.', [
+  ch('Cross to the island at night', 'fitness', 55, 'You were inside the walls by dawn.', { valour: 2, plunder: 2 }, 'The river was faster than it looked.', { hp: -12, slain: 0.03 }),
+  safe('Hold the siege lines', 'After a year the fort surrendered.', { plunder: 1 }),
+]);
+vjnamed('kondavidu', 'Kondavidu', 'The hill fort of Kondavidu, held for the Gajapati king. The Raya has had stairs cut into the rock.', [
+  ch('Climb with the assault party', 'fitness', 55, 'The fort fell. The Gajapati prince was captured.', { valour: 2, plunder: 2 }, 'Rocks came down on you.', { hp: -14, slain: 0.04 }),
+  safe('Bring up the supplies', 'The fort fell after months.', { plunder: 1 }),
+]);
+vjnamed('raichur', 'Raichur, 1520', 'The Sultan of Bijapur has come with cannon and horsemen. The Raya’s first line has broken. He has taken off his ring and given it to a servant, and is riding forward himself.', [
+  ch('Ride with the Raya', 'confidence', 55, 'The army rallied behind him. The Sultan fled on an elephant. Raichur is ours.', { valour: 3, plunder: 3 }, 'You were wounded in the rally.', { hp: -14, slain: 0.04 }),
+  safe('Rally your own company', 'Your men held; the day was won.', { valour: 1, plunder: 2 }),
+]);
+vjnamed('doab', 'The Raichur Doab', 'Bijapur wants the rich land between the rivers back.', [
+  ch('Lead the raid across the river', 'fitness', 50, 'You burned their supply camp.', { valour: 2, plunder: 1 }, 'You were caught crossing.', { hp: -12, slain: 0.03 }),
+  safe('Guard the fort', 'They did not come.', {}),
+]);
+vjnamed('deccan', 'Rama Raya’s Wars', 'Rama Raya is fighting one sultan with another’s help. Your army is plundering the country around Ahmadnagar.', [
+  ch('Stop your men from plundering the temples and mosques', 'confidence', 50, 'They listened to you.', { karma: 4 }, 'They did not listen.', { karma: -2 }),
+  safe('Take your share', 'Rich pickings.', { plunder: 2, karma: -2 }),
+]);
+vjnamed('talikota', 'Talikota, 1565', 'The armies of four sultans against Vijayanagara. The battle was going well — until two of the Raya’s own generals, with their men, turned against him. Rama Raya has been dragged from his litter. The army is breaking.', [
+  ch('Fight your way out', 'fitness', 60, 'You got clear of the rout and made it south.', { valour: 1 }, 'You were cut down in the rout.', { hp: -20, slain: 0.15 }),
+  safe('Hide among the baggage', 'You lived. Many did not.', { hp: -8 }),
+]);
+vjnamed('penukonda', 'Penukonda', 'Bijapur is besieging the new capital at Penukonda.', [
+  ch('Sally out against the siege lines', 'fitness', 55, 'You broke the siege.', { valour: 2, plunder: 1 }, 'Wounded in the sally.', { hp: -14, slain: 0.04 }),
+  safe('Hold the walls', 'The siege was lifted.', {}),
+]);
+vjnamed('alt', 'Battle', 'Two armies in the field.', [
+  ch('Fight in the front rank', 'fitness', 50, 'The enemy broke.', { valour: 2, plunder: 2 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { plunder: 1 }),
+]);
+c('vj_after', 'spoils', 'The Spoils', 'The enemy camp is full of horses, tents and silver.', [
+  ch('Take a horse', 'fitness', 40, 'A fine Deccani horse.', { plunder: 2 }, 'Your captain took it.', {}),
+  safe('Wait for the Raya’s share-out', 'Fair shares.', { plunder: 1 }),
+]);
+c('vj_after', 'hero', 'The Hero Stone', 'One of your company fell. His family will set up a hero stone in his village, carved with his last fight.', [
+  safe('Carry word to his family yourself', 'They thanked you and fed you for three days.', { karma: 3 }),
+  safe('Send word with the messengers', 'Word was sent.', {}),
+]);
+c('vj_after', 'prisoners', 'The Prisoners', 'Prisoners from the enemy army are waiting to be ransomed.', [
+  ch('Hold an officer for ransom', 'smarts', 45, 'His family paid well.', { cash: 10 }, 'Nobody came.', {}),
+  safe('Let the poor ones go home', 'They blessed you.', { karma: 3 }),
+]);
+c('vj_sabha', 'samasya', 'The Challenge Line', '{boss} gives a line of verse and asks the poets to complete the stanza around it.', [
+  ch('Complete it brilliantly', 'smarts', 55, 'The hall applauded.', { valour: 2 }, 'Your lines limped.', {}),
+  safe('Let the masters go first', 'Wise.', {}),
+]);
+c('vj_sabha', 'tenali', 'The Jester', '{opp} has made the whole hall laugh at your expense.', [
+  ch('Answer with a better joke', 'smarts', 55, 'Even he laughed.', { valour: 2 }, 'He topped it.', {}),
+  safe('Laugh with them', 'Gracious.', {}),
+]);
+c('vj_sabha', 'languages', 'In Three Languages', 'The Raya asks for a verse in Telugu, then the same in Kannada, then Sanskrit.', [
+  ch('Do it', 'smarts', 60, 'Astonishing. The Raya clapped.', { valour: 3 }, 'You stumbled in Sanskrit.', {}),
+  safe('Offer it in one', 'Accepted.', {}),
+]);
+c('vj_sabha', 'praise', 'Praise of the Raya', 'Every poet praises the king. How will you make yours different?', [
+  ch('Praise his poetry, not his wars', 'confidence', 50, 'He was touched — he thinks of himself as a poet first.', { valour: 2 }, 'He looked bored.', {}),
+  safe('Praise his victories', 'Conventional.', {}),
+]);
+c('vj_sabha', 'debate', 'The Philosophers', 'Scholars of the Dvaita and Advaita schools are debating before the Raya, and one turns to you.', [
+  ch('Make a clever point', 'smarts', 60, 'Both sides claimed you.', { valour: 2 }, 'Both sides attacked you.', {}),
+  safe('Defer to the elders', 'Safe.', {}),
+]);
+c('vj_sabha', 'gift', 'The Gift', 'You have brought a palm-leaf manuscript of your poems, bound in silk, as a gift.', [
+  ch('Present it with a short speech', 'confidence', 45, 'It was received warmly.', { valour: 1 }, 'The Raya passed it to a servant without looking.', {}),
+  safe('Leave it with the chamberlain', 'Delivered.', {}),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2067,7 +2162,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', ab_march: '🐪', ab_battle: '⚔️', ab_named: '🌙', ab_after: '🏺', ab_majlis: '📜', ml_march: '🏹', ml_battle: '⚔️', ml_named: '🐎', ml_after: '🥁', ml_court: '👑', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', ab_march: '🐪', ab_battle: '⚔️', ab_named: '🌙', ab_after: '🏺', ab_majlis: '📜', ml_march: '🏹', ml_battle: '⚔️', ml_named: '🐎', ml_after: '🥁', ml_court: '👑', vj_march: '🐘', vj_battle: '⚔️', vj_named: '🛕', vj_after: '🪨', vj_sabha: '📜', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';

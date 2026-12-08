@@ -19,6 +19,8 @@ export interface Country {
   pool: string;
   cities: string[];
   demonym: string;
+  /** historical eras: the range of skin tones (0–7), natural hair colours (0–4) and eye colours of people born there without known parents */
+  look?: { skin: [number, number]; hair: [number, number]; eyes: number[] };
 }
 
 const T_LOW: [number, number][] = [[0, 0], [12000, 0.15], [50000, 0.25], [150000, 0.35]];
@@ -78,12 +80,24 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'eng1340', name: 'Kingdom of England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'medieval_en', cities: ['Ashby Parva', 'Kingsford', 'Wexcombe', 'Little Holme'] },
   { id: 'rome54', name: 'Roman Empire', demonym: 'Roman', currency: 'HS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'roman', cities: ['Rome', 'Ostia', 'Puteoli', 'Capua'] },
   { id: 'athens480', name: 'Athens', demonym: 'Athenian', currency: 'DRACHMA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'athenian', cities: ['Acharnae', 'Marathon', 'Eleusis', 'Piraeus', 'Kerameikos', 'Kollytos', 'Melite', 'Sounion', 'Alopeke', 'Kydathenaion', 'Cholargos', 'Thorikos'] },
+  { id: 'hampi1509', name: 'Vijayanagara', demonym: 'Vijayanagaran', currency: 'VARAHA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'vijaya', cities: ['the Krishna bazaar', 'the Hampi bazaar', 'the royal centre', 'Kamalapura', 'Anegondi across the river', 'Hospet', 'the Muslim quarter', 'the Jain temples quarter', 'Penukonda'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
   { id: 'norse860', name: 'Norway', demonym: 'Norse', currency: 'SILVER', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'norse', cities: ['Sogn', 'Hordaland', 'Rogaland', 'Trøndelag', 'Vestfold', 'Iceland', 'Greenland'] },
 ];
-for (const hc of HIST_COUNTRIES) COUNTRY_BY_ID[hc.id] = hc;
+// eyes: 0 brown, 1 blue, 2 green, 3 grey, 4 dark brown; hair: 0 black, 1 dark brown, 2 brown, 3 red, 4 blond
+const LOOKS: Record<string, NonNullable<Country['look']>> = {
+  eng1340: { skin: [0, 2], hair: [0, 4], eyes: [0, 1, 1, 2, 3, 4] },
+  rome54: { skin: [1, 5], hair: [0, 3], eyes: [0, 0, 4, 4, 2, 3, 1] },
+  athens480: { skin: [1, 3], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
+  hampi1509: { skin: [3, 6], hair: [0, 1], eyes: [0, 4, 4] },
+  mali1312: { skin: [5, 7], hair: [0, 0], eyes: [4, 4, 0] },
+  baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
+  cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
+  norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
+};
+for (const hc of HIST_COUNTRIES) { const l = LOOKS[hc.id]; if (l) hc.look = l; COUNTRY_BY_ID[hc.id] = hc; }
 
 export function country(id: string): Country {
   const k = COUNTRY_BY_ID[id];
@@ -100,6 +114,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Ragnar Bjorn Thorstein Olaf Harald Sigurd Erik Leif Gunnar Ketil Hrolf Halfdan Ivar Ulf Thorkel Ingolf Egil Grim Hakon Arne Sven Asbjorn Thorvald Hallbjorn Orm Skeggi Floki Sten Toki Kolbein'),
     f: s('Astrid Gudrun Ingrid Sigrid Thora Helga Ragnhild Freydis Aud Gunnhild Thorgerd Hallgerd Bergthora Ingunn Asa Ylva Signy Thordis Vigdis Ragna Gyda Sæunn Jorunn Ulfhild Alfhild'),
     last: s('Ketilsson Bjornsson Thorsteinsson Olafsson Haraldsson Sigurdsson Eriksson Gunnarsson Hrolfsson Ivarsson Ulfsson Egilsson Grimsson Hakonarson Svensson Asbjornsson Ormsson Kolbeinsson'),
+  },
+  // Vijayanagara: Kannada and Telugu given names; family and title names (Nayaka, Setti, Achari, Bhatta, Gowda, Reddi)
+  vijaya: {
+    m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
+    f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
+    last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
   },
   // The Mali empire: Mande and Muslim given names; the clan name (jamu) is the surname
   mande: {
