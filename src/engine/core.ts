@@ -495,6 +495,15 @@ export function fmtRupeeAnna(pc: number): string {
   return `${neg}${Math.round(a / 64).toLocaleString('en-IN')} rupees`;
 }
 
+/** Rice, counted in shō: 6 shō, 3.5 to, 12 koku (a koku is ten to, a to ten shō). */
+export function fmtKoku(sho: number): string {
+  const neg = sho < 0 ? '−' : ''; const a = Math.abs(Math.round(sho));
+  if (a < 10) return `${neg}${a} shō`;
+  if (a < 100) { const t = Math.round(a / 10 * 10) / 10; return `${neg}${t} to`; }
+  const k = a / 100;
+  return `${neg}${k >= 10 ? Math.round(k).toLocaleString('en-US') : String(Math.round(k * 10) / 10)} koku`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -525,6 +534,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'GULDEN') return fmtGulden(cents);
   if (currency === 'SHEKEL') return fmtShekel(cents);
   if (currency === 'ANNA') return fmtRupeeAnna(cents);
+  if (currency === 'KOKU') return fmtKoku(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

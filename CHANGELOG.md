@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.57.0 — 2026-12-08 — Heian-kyō
+- **A new era: Heian-kyō from AD 990** (src/content/heian.ts, src/engine/heian/, src/ui/screens/heian.ts; “Heian-kyō — AD 990” on the title screen).
+  - Live a year at a time from the reign of the boy emperor Ichijō to the retired emperors: the Empress Teishi and her ladies, the epidemic of 994–995 and the seven-day regent, Korechika’s exile, the Empress Shōshi, the burning of the palace, The Tale of Genji, Michinaga’s full moon, the Toi pirates, the Hōjōji, Tadatsune’s rising in the east, the Former Nine Years’ War, the Latter Day of the Law in 1052, the Phoenix Hall, Kuriyagawa, an emperor without a Fujiwara mother, Shirakawa’s cloistered rule, the Later Three Years’ War, and the monks of Mount Hiei in the streets.
+  - Money is rice: 6 shō, 3.5 to, 12 koku.
+- **Five families:** a Fujiwara noble family, a family of the middle rank (scholars, provincial governors and clever daughters), a warrior family of the east, craftsmen of the capital, and farmers on a noble’s estate. Tendai, Shingon, the Pure Land of Amida, or the kami.
+- **The rules of the time:**
+  - rank is birth: the Third Rank and above are for the great houses, and the middle rank stops at the Fourth;
+  - only men hold office — women serve in the empresses’ salons as ladies-in-waiting;
+  - letters belong to the families of rank (Chinese for the men, kana and poems for the women);
+  - every year the yin-yang masters close one direction, and you cannot move that way;
+  - a Fujiwara does not ride with the warriors.
+- **The Spring Appointments:** court rank rises at the appointments, and a courtier of the Fifth Rank can petition for a provincial governorship — four years in a province, and a governor comes home rich.
+- **Poetry contests, played as cards:** the topic, the opponent, the judge, the hand, the sleeves behind the blinds, the moon.
+- **Kemari, played as cards:** the ball, the cry, the wind, the great man, the robes, the count to a hundred.
+- **War, played as cards:** six battles — the Toi pirates, Tadatsune, Kawasaki in the snow, Kuriyagawa, Numa and Kanazawa — with the archery duel, the stockade and the charge.
+- **Careers:** the court (from the Sixth Rank to Major Counsellor and Minister of the Right) and the warriors (from retainer to Pacification General of the North). 12 kinds of work, from rice farmer, lacquerer and dyer to copyist, monk, yin-yang master, physician and lady-in-waiting.
+- **Faith:** chant to Amida, retreat to Ishiyama temple, and at forty take the tonsure and leave the world.
+- **Also new:**
+  - 10 achievements (439 in all, 59 hidden), including A Senior Noble, The Poetry Contest, A Hundred Kicks, The Snow on Kōro Peak, The Tale of Genji, Governor of a Province and the hidden Leave the World;
+  - three life events of its own — the snow on Kōro Peak, reading the tale, and a possessing spirit — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.56.0 — 2026-12-08 — Bombay
 - **A new era: Bombay from 1896** (src/content/bombay.ts, src/engine/bombay/, src/ui/screens/bombay.ts; “Bombay — 1896” on the title screen) — the first era of the twentieth century before modern life.
   - Live a year at a time from the plague to independence: the segregation camps and the shooting of Rand, the Improvement Trust, the Taj Hotel, swadeshi, Tilak’s sentence and the first political strike, the King at Apollo Bunder, Raja Harishchandra, the Great War, Gandhi’s return, the influenza of 1918, the Rowlatt hartal, Tilak’s funeral, the bonfire of foreign cloth, the Gateway of India, Mahad, the great strike of 1928, salt at Wadala, Alam Ara, the Poona Pact, the Congress ministry, Quit India, the docks explosion, the naval mutiny, the midnight of 15 August 1947, and Gandhi’s death.

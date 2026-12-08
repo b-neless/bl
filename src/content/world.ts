@@ -107,6 +107,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'babylon1792', name: 'Babylon', demonym: 'Babylonian', currency: 'SHEKEL', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'babylon', cities: ['Babylon', 'Sippar', 'Larsa', 'a village on the Euphrates'] },
   { id: 'tikal682', name: 'Tikal', demonym: 'Maya', currency: 'CACAO', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'maya', cities: ['Tikal', 'Uaxactun', 'a hamlet among the milpas'] },
   { id: 'bombay1896', name: 'Bombay', demonym: 'Bombayite', currency: 'ANNA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'bombay', cities: ['Girangaon', 'the Fort', 'Kalbadevi', 'a village in the Konkan'] },
+  { id: 'heian990', name: 'Heian Japan', demonym: 'Japanese', currency: 'KOKU', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'heian', cities: ['the Left Capital', 'the Right Capital', 'an estate near the capital', 'a province in the east'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -145,6 +146,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   babylon1792: { skin: [1, 3], hair: [0, 0], eyes: [0, 0, 1, 2] },
   tikal682: { skin: [3, 5], hair: [0, 0], eyes: [4, 4, 0] },
   bombay1896: { skin: [2, 5], hair: [0, 1], eyes: [4, 4, 4, 0, 2] },
+  heian990: { skin: [0, 2], hair: [0, 0], eyes: [0, 0, 1] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -172,6 +174,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Heian Japan (names by family in src/engine/heian/life.ts)
+  heian: {
+    m: s('Michitsuna Kintō Yukinari Tadanobu Takaie Sanesuke Tarō Jirō'),
+    f: s('Ukon Saishō Kodayū Izumi Akazome Koshikibu Otome Tamame'),
+    last: s('Fujiwara Minamoto Taira Kiyohara Tachibana Sugawara Ōe'),
   },
   // Bombay (names by community in src/engine/bombay/life.ts)
   bombay: {

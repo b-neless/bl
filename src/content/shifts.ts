@@ -5328,6 +5328,121 @@ c('bo_after', 'home', 'Home', 'Back to the chawl, and the neighbours all wanting
   safe('Sleep', 'Twelve hours.', { hap: 3 }),
 ]);
 
+// Heian-kyō: the poetry contest, kemari, and the warriors' wars
+c('hn_utaawase', 'topic', 'The Topic', 'The topic is announced: “The cuckoo heard at dawn.” You have until the incense burns down.', [
+  ch('Allude to an old poem in the Kokinshū', 'smarts', 55, 'The judge caught the allusion and smiled.', { valour: 3 }, 'Nobody caught it. Or they caught it and thought it clumsy.', {}),
+  safe('Write what you hear', 'Plain, and true.', { valour: 1 }),
+]);
+c('hn_utaawase', 'opponent', 'The Opponent', 'Your opponent on the Right is a Major Counsellor’s son, and his poem is very good.', [
+  ch('Answer his image with a better one', 'smarts', 60, 'The Left cheered.', { valour: 3 }, 'The Right cheered louder.', {}),
+  safe('Praise his poem graciously', 'Everyone noticed your manners.', { valour: 1 }),
+]);
+c('hn_utaawase', 'judge', 'The Judge', 'The judge is reading his verdict aloud, and he does not like your third line.', [
+  ch('Defend it with a precedent', 'confidence', 55, 'He conceded. A draw.', { valour: 2 }, 'He did not concede.', { hap: -2 }),
+  safe('Bow', 'A gentleman does not argue.', { valour: 1 }),
+]);
+c('hn_utaawase', 'hand', 'The Hand', 'The poems are copied out to be judged — and your calligraphy will be seen by everyone.', [
+  ch('Write it in a flowing grass hand', 'skill', 55, 'Ladies asked to keep the paper.', { valour: 2 }, 'A blot.', {}),
+  safe('Write it carefully', 'Neat.', { valour: 1 }),
+]);
+c('hn_utaawase', 'sleeves', 'The Sleeves', 'The ladies are watching from behind the blinds, their sleeves arranged to show under the hem — twelve colours, layered.', [
+  ch('Address a poem to the blinds', 'confidence', 50, 'A sleeve moved. A reply came out on a fan.', { valour: 2 }, 'Silence behind the blinds. Then laughter.', {}),
+  safe('Keep to the contest', 'Proper.', {}),
+]);
+c('hn_utaawase', 'moon', 'The Moon', 'Late in the evening, the moon over the garden pond, and one more round: “Love never spoken.”', [
+  ch('Write a poem that could be about the moon or about someone', 'smarts', 60, 'Everyone wondered who it was about.', { valour: 4 }, 'Everyone knew who it was about.', { hap: -3 }),
+  safe('Write about the moon', 'Lovely, and safe.', { valour: 1 }),
+]);
+c('hn_kemari', 'ball', 'The Ball', 'The deerskin ball, the four trees — cherry, willow, maple, pine — and eight players in a circle.', [
+  ch('Kick it high and true', 'fitness', 55, 'It rose straight up and fell to the next man’s foot.', { valour: 2 }, 'Into the pond.', {}),
+  safe('Keep it low and safe', 'Not pretty, but it stayed up.', { valour: 1 }),
+]);
+c('hn_kemari', 'cry', 'The Cry', 'Each kick with a cry — “ari!”, “ya!”, “ō!” — and the rhythm must never break.', [
+  ch('Keep the rhythm for the whole circle', 'discipline', 55, 'Forty kicks, perfect time.', { valour: 2 }, 'You shouted on the wrong beat.', {}),
+  safe('Just kick', 'Fine.', { valour: 1 }),
+]);
+c('hn_kemari', 'wind', 'The Wind', 'A gust off the eastern hills, and the ball drifting toward the cherry tree.', [
+  ch('Chase it into the branches', 'fitness', 60, 'You saved it with your heel. The host applauded.', { valour: 3 }, 'You tore your trousers and the ball fell.', {}),
+  safe('Let the man by the tree take it', 'He did.', { valour: 1 }),
+]);
+c('hn_kemari', 'rank', 'The Great Man', 'A Minister has joined the game. He is not very good.', [
+  ch('Pass to him so gently he cannot miss', 'smarts', 55, 'He kicked it well. He was delighted. He will remember you.', { valour: 3 }, 'He missed anyway, and looked at you.', {}),
+  safe('Play as usual', 'He missed. Nobody said anything.', {}),
+]);
+c('hn_kemari', 'robes', 'The Robes', 'You are playing in court robes, with sleeves to the ground and a tall hat.', [
+  ch('Play with your sleeves tied back', 'fitness', 50, 'Free to move.', { valour: 2 }, 'Your hat fell off.', { hap: -2 }),
+  safe('Play as you are', 'Dignified, and slow.', { valour: 1 }),
+]);
+c('hn_kemari', 'count', 'The Count', 'The host is counting aloud: eighty, eighty-one…', [
+  ch('Take every hard ball yourself', 'confidence', 60, 'A hundred! The ball never touched the ground.', { valour: 4 }, 'You lunged and it fell at ninety.', {}),
+  safe('Trust the others', 'It fell at eighty-five.', { valour: 1 }),
+]);
+c('hn_march', 'road', 'The Road North', 'The Tōsandō road, a month on horseback, and the mountains closing in.', [
+  ch('Ride ahead with the scouts', 'fitness', 50, 'You found the river crossing.', { valour: 2 }, 'You found an ambush.', { hp: -8 }),
+  safe('Keep with the column', 'Long days.', { hp: -2 }),
+]);
+c('hn_march', 'snow', 'The Snow', 'Winter in the north: snow to the horses’ bellies, and no rice coming up from the south.', [
+  ch('Keep your men together', 'discipline', 55, 'Not one lost.', { valour: 2 }, 'Two men froze in the night.', { hp: -4 }),
+  safe('Huddle in the stockade', 'Cold, and alive.', { hp: -3 }),
+]);
+c('hn_march', 'oath', 'The Oath', 'Your lord asks the warriors to swear on their swords.', [
+  ch('Swear first, and loudest', 'confidence', 45, 'Your lord noticed.', { valour: 1 }, 'You fumbled the words.', {}),
+  safe('Swear with the others', 'Done.', {}),
+]);
+c('hn_battle', 'archery', 'The Archery Duel', 'An enemy warrior rides out and calls his name and his ancestors’ names, and challenges any man to shoot with him.', [
+  ch('Ride out and answer him', 'skill', 60, 'Your arrow found the gap in his armour.', { valour: 4, plunder: 1 }, 'His found yours.', { hp: -14, slain: 0.05 }),
+  safe('Let an older man answer', 'He won.', { valour: 1 }),
+]);
+c('hn_battle', 'stockade', 'The Stockade', 'A palisade on a hill, a ditch, and arrows from the towers.', [
+  ch('Fire the palisade', 'confidence', 60, 'It burned, and they came out.', { valour: 3, plunder: 1 }, 'Rocks from the tower.', { hp: -12, slain: 0.04 }),
+  safe('Shoot at the towers', 'They kept their heads down.', { valour: 1 }),
+]);
+c('hn_battle', 'charge', 'The Charge', 'Mounted bowmen against mounted bowmen, wheeling and shooting.', [
+  ch('Close and grapple', 'fitness', 60, 'You took his head.', { valour: 4, plunder: 1 }, 'Pulled from your horse.', { hp: -16, slain: 0.05 }),
+  safe('Shoot from a distance', 'Arrows, and more arrows.', { valour: 1 }),
+]);
+const hnnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('hn_named', id, title, text, choices);
+hnnamed('toi', 'The Pirates', 'Fifty ships of the Toi off the coast of Chikuzen, and the warriors of Dazaifu on the shore.', [
+  ch('Shoot into the landing boats', 'skill', 55, 'They turned back to their ships.', { valour: 3, plunder: 1 }, 'They came ashore anyway.', { hp: -12, slain: 0.03 }),
+  safe('Guard the villages', 'The captives you could save, you saved.', { valour: 1 }),
+]);
+hnnamed('tadatsune', 'Tadatsune', 'Taira no Tadatsune in the marshes of the Bōsō peninsula, where no army can follow.', [
+  ch('Ride into the marshes after him', 'confidence', 60, 'You found his camp, empty.', { valour: 2 }, 'The marsh took your horse.', { hp: -10 }),
+  safe('Burn the rice he needs', 'The province starved. So did he.', { valour: 1, karma: -1 }),
+]);
+hnnamed('kawasaki', 'Kawasaki', 'Yoriyoshi’s army against the Abe in a blizzard, at Kawasaki.', [
+  ch('Stand by Yoriyoshi and his son Yoshiie', 'confidence', 65, 'Six men brought them out alive. You were one.', { valour: 4 }, 'The snow, and the Abe archers.', { hp: -18, slain: 0.08 }),
+  safe('Fall back in order', 'Most of the army was lost. You were not.', { valour: 1 }),
+]);
+hnnamed('kuriyagawa', 'Kuriyagawa', 'The Abe stockade at Kuriyagawa, on its river, and the Kiyohara riding with you.', [
+  ch('Dam the river and fire the stockade', 'smarts', 55, 'The stockade burned. The Abe are finished.', { valour: 4, plunder: 2 }, 'The defenders sallied out.', { hp: -14, slain: 0.05 }),
+  safe('Hold the river bank', 'Nobody escaped your way.', { valour: 1, plunder: 1 }),
+]);
+hnnamed('numa', 'Numa', 'Yoshiie’s first attempt on the Kiyohara at Numa, as winter comes.', [
+  ch('Assault the stockade', 'confidence', 60, 'You reached the wall, and had to fall back.', { valour: 3 }, 'The cold was worse than the arrows.', { hp: -14, slain: 0.04 }),
+  safe('Hold the siege lines', 'The army withdrew in the snow.', { hp: -4 }),
+]);
+hnnamed('kanazawa', 'Kanazawa', 'The Kiyohara stockade at Kanazawa: a long siege, and Yoshiie reading the flight of wild geese for an ambush.', [
+  ch('Spring the ambush the geese warned of', 'smarts', 60, 'The ambushers were taken. Kanazawa fell.', { valour: 4, plunder: 2 }, 'You walked into it.', { hp: -14, slain: 0.05 }),
+  safe('Starve the stockade out', 'It fell in the snow.', { valour: 1, plunder: 1 }),
+]);
+hnnamed('alt', 'Battle', 'An enemy band, and your lord’s order to ride.', [
+  ch('Ride at their leader', 'confidence', 55, 'Their leader fell.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Shoot from your place', 'The day was won.', { valour: 1 }),
+]);
+c('hn_after', 'heads', 'The Heads', 'The enemy’s heads displayed for your lord, each with a label of who took it.', [
+  safe('Claim only what you took', 'Your lord trusts you.', { karma: 1 }),
+  safe('Claim a head you did not take', 'Nobody argued. Yet.', { karma: -2 }),
+]);
+c('hn_after', 'wounds', 'The Wound', 'An arrow wound, and a priest who says a spirit is keeping it from healing.', [
+  ch('Have it cleaned and dressed', 'fitness', 45, 'It healed.', { hp: 8 }, 'It festered.', { hp: -8 }),
+  safe('Pay for a rite', 'It healed slowly.', { hp: 2 }),
+]);
+c('hn_after', 'home', 'Home', 'Back east, to your own house and your own horses.', [
+  safe('Straight home', 'Your family met you at the gate.', { hap: 5 }),
+  safe('Stop at the capital to see the sights', 'The capital people laughed at your accent.', { hap: 2 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -5367,6 +5482,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  hn_utaawase: '🖌️', hn_kemari: '⚽', hn_march: '🏹', hn_battle: '🐎', hn_named: '⛩️', hn_after: '🔥',
   bo_girni: '🏭', bo_studio: '🎬', bo_march: '🇮🇳', bo_clash: '🛡️', bo_named: '✊', bo_after: '🕊️',
   my_kol: '🌽', my_tzib: '🖌️', my_march: '🐆', my_battle: '🗡️', my_named: '🛡️', my_after: '🔥',
   bb_edubba: '📜', bb_harranum: '⚖️', bb_march: '🏺', bb_battle: '🏹', bb_named: '🛡️', bb_after: '🔥',

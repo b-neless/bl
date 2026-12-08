@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Heian-kyō: the capital, a poetry contest, the year turning
+await step('heian', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Heian-kyō/ }).first().click();
+  await page.locator('.modal select').nth(0).selectOption('female');
+  await page.locator('.modal select').nth(1).selectOption('zuryo');
+  await page.locator('.modal select').nth(2).selectOption('tendai');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'heian'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.hn-hero').count())) throw new Error('no capital screen');
+  const hero = await page.locator('.hn-hero').innerText();
+  if (!/AD 990/.test(hero) || !/Ichijō/.test(hero) || !/Left Capital/.test(hero) || !/Tendai/.test(hero)) errors.push('heian: the screen should show AD 990, the Emperor Ichijō, the Left Capital and the faith');
+  await snap(`${k++}-hn-capital`);
+  await page.locator('.btn', { hasText: /Compete in a poetry contest/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-hn-poetry`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the poetry contest never began');
+  await page.locator('.btn', { hasText: /^End AD 990/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-hn-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-hn-people`);
+});
 // Bombay: the city, a mill shift, the year turning
 await step('bombay', async () => {
   await closeModals();

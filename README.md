@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.56.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.57.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.57.0 — Heian-kyō, AD 990
+
+A new era: **the Heian court from the boy emperor Ichijō to the retired emperors**. You can be born a Fujiwara, into a family of the middle rank, a warrior family of the east, a craftsman’s family or on a noble’s estate. You can:
+- Compete in poetry contests and play kemari. Both are played as cards.
+- Serve in the Empress Teishi’s salon, read The Tale of Genji as it comes out, and climb the court ranks at the Spring Appointments — or win a governorship and come home rich.
+- Ride with the Minamoto to Kuriyagawa, mind the closed directions, and at forty leave the world.
+
+Money is counted in rice: shō, to and koku.
+
+![Heian-kyō, AD 990](docs/screenshots/heian-990.png)
 
 ## New in 0.56.0 — Bombay, 1896
 
