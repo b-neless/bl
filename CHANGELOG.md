@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.49.0 — 2026-12-08 — Colonial Boston
+- **A new era: Boston from 1760** (src/content/boston.ts, src/engine/boston/, src/ui/screens/boston.ts; “Colonial Boston — 1760” on the title screen).
+  - Live a year at a time from the Great Fire of 1760 to the steamships of 1840: the writs of assistance, the Stamp Act and the Liberty Tree, the redcoats on the Common, the Massacre, the Tea Party, the closing of the port, Lexington and Concord, Bunker Hill, the evacuation, independence, the constitution of 1780, the end of slavery in Massachusetts, Shays’ Rebellion, the China trade, the Embargo, Old Ironsides, the year without a summer, the mills of Lowell, the Liberator, and the Panic of 1837.
+  - Money is pounds, shillings and pence, lawful money of Massachusetts.
+- **Five families:** a North End sailor’s, a silversmith’s, a Long Wharf merchant’s, a Middlesex farmer’s — or a Black family held in slavery in a merchant’s house.
+- **Slavery and freedom:** serve in the house, be hired out and keep a little, sue your master for your freedom (far likelier to win after the constitution of 1780), buy it, or run away to sea. Slavery ends in Massachusetts in 1783. Black loyalists who sail with the British in 1776 go free. From 1792 the militia takes only white men.
+- **The rules of the time:**
+  - only boys go to the Latin School and Harvard; from 1837 women can go to Mount Holyoke;
+  - only freeholders — men with land or forty pounds — speak at town meeting (until Boston becomes a city in 1822);
+  - everyone pays the minister’s rate until 1833, whatever their church;
+  - the port is closed in 1774, and the ships tied up by the Embargo of 1808.
+- **Choosing a side:** in 1774–75 join the Sons of Liberty or stand with the King. Loyalists sail for Halifax in 1776, lose their property, and are shut out of the courts and the town meeting; they may come home after 1784.
+- **Whaling, played as cards:** there she blows, the Nantucket sleighride, the stove boat, cutting in, the try-works and the gam.
+- **The Lowell looms, played as cards** (from 1823): the bell, the speed-up, the overseer, the boarding house, the shuttle kiss, and the wages sent home.
+- **War, played as cards:** 13 battles, including Bunker Hill, Long Island, Saratoga, Rhode Island, Penobscot Bay, Yorktown, the Springfield arsenal, and Queenston Heights, the Guerriere, the Shannon, the Thames, Lundy’s Lane and the Cyane in the War of 1812.
+- **Careers:**
+  - the town, from freeholder and selectman to the General Court, the Senate and Governor (from 1780);
+  - the ministry, from candidate to President of Harvard College;
+  - the law, from reading law to Chief Justice;
+  - the army and the navy, with prize money.
+- **The town:** the Green Dragon tavern, the Common, the Thursday lecture, the Liberty Tree, Pope’s Day, the British Coffee House, the widow’s walk on Nantucket, and the Lowell Offering.
+- **Also new:**
+  - 10 achievements (359 in all, 51 hidden), including A Teapot of Salt Water, The Shot Heard Round the World, Free and Equal, Veritas, Greasy Luck and Old Ironsides;
+  - four life events of its own — the Massacre, the Tea Party, the alarm of April 19th and the Lowell turnout — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.48.0 — 2026-12-08 — New Kingdom Egypt
 - **A new era: Thebes from 1350 BC** (src/content/egypt.ts, src/engine/egypt/, src/ui/screens/egypt.ts; “New Kingdom Egypt — 1350 BC” on the title screen).
   - Live a year at a time from Akhenaten’s third year to the end of the New Kingdom: the Aten and the city of Akhetaten, the closing of Amun’s temples, Tutankhamun and the restoration, Horemheb, Seti and Ramesses the Great, Kadesh and the silver peace treaty, the sea peoples, the tomb-builders’ strike, the murder of Ramesses III, the tomb-robbery trials, the war of the High Priest, and the end of the Ramessides.

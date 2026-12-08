@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.48.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.49.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.49.0 — Colonial Boston, 1760
+
+A new era: **Boston from the Great Fire of 1760 to the steamships of 1840**. You can be born into a sailor’s, silversmith’s, merchant’s or farmer’s family — or held in slavery, and sue for your freedom. You can:
+- Go whaling out of Nantucket and work the looms at Lowell. Both are played as cards.
+- Throw the tea in the harbour, turn out on April 19th, hold the line at Bunker Hill — or stand with the King and sail for Halifax.
+- Go from the Latin School to Harvard, and rise to Governor, Chief Justice or President of Harvard College.
+
+Money is counted in pounds, lawful money of Massachusetts.
+
+![Colonial Boston, 1760](docs/screenshots/boston-1760.png)
 
 ## New in 0.48.0 — New Kingdom Egypt, 1350 BC
 

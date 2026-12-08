@@ -512,6 +512,39 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Colonial Boston: the town, a whaling voyage out of Nantucket, the year turning
+await step('boston', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Colonial Boston/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('sailor');
+  await page.locator('.modal select').nth(2).selectOption('congregational');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.people[a.s.playerId].cash += 9600; a.screen = 'boston'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.bos-hero').count())) throw new Error('no Boston screen');
+  const hero = await page.locator('.bos-hero').innerText();
+  if (!/1760/.test(hero) || !/King George/.test(hero) || !/Boston/.test(hero)) errors.push('boston: the screen should show 1760, King George III and Boston');
+  await snap(`${k++}-bs-town`);
+  await page.locator('.btn', { hasText: /Go to Nantucket/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.locator('.btn', { hasText: /Ship out on a whaling voyage/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-bs-whaler`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the whaling voyage never began');
+  await page.locator('.btn', { hasText: /^End 1760/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-bs-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-bs-people`);
+});
 // New Kingdom Egypt: Set Maat, a season in the Valley of the Kings, the year turning
 await step('egypt', async () => {
   await closeModals();

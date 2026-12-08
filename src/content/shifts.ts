@@ -4196,6 +4196,147 @@ c('eg_after', 'home', 'Home', 'The boat upriver, and the pylons of Karnak on the
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Colonial Boston, 1760– (0.49.0)
+c('bs_whaler', 'blows', 'There She Blows', 'From the masthead: a spout, low and bushy, leaning forward — a sperm whale.', [
+  ch('Pull for her first', 'fitness', 55, 'Your boat was on her before the others, and the harpooner struck.', { valour: 3 }, 'Another boat got there first.', {}),
+  safe('Pull with the others', 'You were in at the kill.', { valour: 1 }),
+]);
+c('bs_whaler', 'sleighride', 'The Nantucket Sleighride', 'The harpoon is fast, and the whale has run, towing the boat through the waves faster than a horse.', [
+  ch('Hold on and let her run', 'confidence', 55, 'She tired at last, and the mate lanced her.', { valour: 3 }, 'The line fouled and the boat went over.', { hp: -10, slain: 0.03 }),
+  safe('Cut the line', 'You lost her, and your harpoon.', {}),
+]);
+c('bs_whaler', 'stove', 'The Stove Boat', 'The whale has turned, and is coming at the boat with its jaw open.', [
+  ch('Back water, hard', 'fitness', 60, 'The jaw closed on empty sea.', { valour: 3 }, 'The boat was smashed to kindling.', { hp: -14, slain: 0.05 }),
+  safe('Jump', 'Into the sea, and hauled out by the next boat.', { hp: -4 }),
+]);
+c('bs_whaler', 'cuttingin', 'Cutting In', 'The whale alongside, and the blubber coming off in great strips, hoisted by the windlass.', [
+  ch('Work on the cutting stage', 'discipline', 55, 'Fast, clean work, and the sharks kept their distance.', { valour: 2 }, 'You slipped on the blubber and went in among the sharks.', { hp: -10 }),
+  safe('Work the windlass', 'Hours of heaving.', { valour: 1 }),
+]);
+c('bs_whaler', 'tryworks', 'The Try-Works', 'The try-pots boiling all night, the smoke black and greasy, and the oil running into the casks.', [
+  ch('Tend the fires right through', 'discipline', 55, 'A hundred barrels, and not one scorched.', { valour: 2 }, 'You were burned by spitting oil.', { hp: -6 }),
+  safe('Take your watch', 'Sleep, greasy, and back to it.', { valour: 1 }),
+]);
+c('bs_whaler', 'gam', 'The Gam', 'Another whaler, homeward bound, heaves to for a gam: news, letters, and a swap of books.', [
+  ch('Trade for news of the whaling grounds', 'smarts', 50, 'They told you where the whales were thick. They were right.', { valour: 3 }, 'They lied, to keep the grounds to themselves.', {}),
+  safe('Write a letter home for them to carry', 'Your letter will be home in six months.', { hap: 4 }),
+]);
+c('bs_loom', 'bell', 'The Bell', 'The bell at a quarter to five. Ten minutes to dress, and the gates shut at five sharp.', [
+  ch('Run for it', 'fitness', 50, 'In through the gate as it swung.', { valour: 2 }, 'Locked out, and docked a quarter-day.', { cash: -1 }),
+  safe('Get up earlier', 'Tired, but on time.', { valour: 1 }),
+]);
+c('bs_loom', 'speedup', 'The Speed-Up', 'The overseer has speeded up the machinery, and given you a fourth loom.', [
+  ch('Keep all four running', 'discipline', 60, 'Not one broken thread all day.', { valour: 3 }, 'A shuttle flew out and struck your temple.', { hp: -8 }),
+  safe('Do what you can', 'Two looms stood idle half the day.', {}),
+]);
+c('bs_loom', 'overseer', 'The Overseer', 'The overseer is watching you. He likes girls who are quick — and not too quick to complain.', [
+  ch('Be quick and say nothing', 'discipline', 55, 'A premium for good cloth.', { valour: 3, cash: 1 }, 'He found a fault anyway.', {}),
+  safe('Keep your head down', 'Another day.', { valour: 1 }),
+]);
+c('bs_loom', 'boardinghouse', 'The Boarding House', 'Six girls to a bedroom, two to a bed, a curfew at ten, and church compulsory on Sunday.', [
+  ch('Start a reading circle', 'smarts', 50, 'Shakespeare and Byron by candlelight, after the bell.', { valour: 2, hap: 4 }, 'The keeper reported you for the candles.', {}),
+  safe('Sleep', 'Sleep is what you need.', { hp: 2 }),
+]);
+c('bs_loom', 'kiss', 'The Shuttle Kiss', 'To thread the shuttle you suck the thread through the eye — and a mouthful of cotton dust and dye with it.', [
+  ch('Rig a hook to thread it instead', 'smarts', 55, 'The other girls copied it.', { valour: 3 }, 'The overseer said it was too slow.', {}),
+  safe('Do it the usual way', 'The cough is getting worse.', { hp: -3 }),
+]);
+c('bs_loom', 'letter', 'The Letter Home', 'Your wages are going home: to pay off the farm’s mortgage, or send a brother to college.', [
+  safe('Send it all home', 'Your mother wrote back in tears.', { karma: 2 }),
+  safe('Keep some for a new bonnet', 'A bonnet from Boston, and the other girls’ envy.', { hap: 4 }),
+]);
+c('bs_march', 'snow', 'The Snow', 'Winter quarters: no shoes, no blankets, and the snow on the road marked with blood.', [
+  ch('Keep your men together', 'discipline', 55, 'Your company came through.', { valour: 2 }, 'Half your men deserted.', {}),
+  safe('Endure', 'You came through.', { hp: -5 }),
+]);
+c('bs_march', 'pay', 'The Pay', 'Pay in Continental paper — “not worth a Continental”.', [
+  ch('Spend it at once, before it is worth less', 'smarts', 50, 'Boots and a blanket.', { valour: 1 }, 'The sutler would not take it.', {}),
+  safe('Send it home', 'Your family will make what they can of it.', { karma: 1 }),
+]);
+c('bs_march', 'fever', 'Camp Fever', 'Typhus in the camp.', [
+  ch('Keep clean and sleep apart', 'smarts', 55, 'You stayed well.', { valour: 1 }, 'You did not.', { hp: -12, slain: 0.03 }),
+  safe('Endure', 'A week of fever.', { hp: -5 }),
+]);
+c('bs_battle', 'volley', 'The Volley', 'The enemy’s line, fifty yards off, levelling their muskets.', [
+  ch('Hold your fire, then give it to them', 'discipline', 60, 'Your volley broke their line.', { valour: 3 }, 'A ball in the shoulder.', { hp: -14, slain: 0.04 }),
+  safe('Fire and load, fire and load', 'You came through the smoke.', { valour: 1 }),
+]);
+c('bs_battle', 'bayonet', 'The Bayonets', 'The redcoats are coming on with the bayonet, and half your men have none.', [
+  ch('Stand and club your musket', 'confidence', 60, 'They fell back.', { valour: 3 }, 'A bayonet in the thigh.', { hp: -16, slain: 0.05 }),
+  safe('Fall back to the next wall', 'You lived to fight again.', {}),
+]);
+c('bs_battle', 'broadside', 'The Broadside', 'Yardarm to yardarm, and the enemy’s guns run out.', [
+  ch('Serve your gun as fast as you can', 'discipline', 55, 'Three broadsides to their two.', { valour: 3 }, 'A splinter the size of your arm.', { hp: -14, slain: 0.04 }),
+  safe('Carry powder from the magazine', 'Barefoot, running, all afternoon.', { valour: 1 }),
+]);
+const bsnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('bs_named', id, title, text, choices);
+bsnamed('bunker', 'Bunker Hill', 'A redoubt dug in one night on Breed’s Hill, and the regulars coming up the slope in lines. “Don’t fire until you see the whites of their eyes.”', [
+  ch('Hold your fire until they are close', 'discipline', 60, 'Two assaults broken. On the third your powder was gone, and you fell back over Charlestown Neck — but the King has paid dear for one hill.', { valour: 4 }, 'Shot at the redoubt.', { hp: -18, slain: 0.06 }),
+  safe('Fire from the rail fence', 'The fence held, and covered the retreat.', { valour: 2 }),
+]);
+bsnamed('longisland', 'Long Island', 'Outflanked on Long Island, the army trapped against the East River — and Glover’s Marblehead fishermen rowing it across in the fog, all night.', [
+  ch('Row the boats', 'fitness', 55, 'By dawn the whole army was across, and the fog lifted on empty trenches.', { valour: 4 }, 'Your boat was swamped.', { hp: -10, slain: 0.02 }),
+  safe('Wait your turn in silence', 'The fog saved you.', { valour: 1 }),
+]);
+bsnamed('saratoga', 'Saratoga', 'Burgoyne’s army in the woods by the Hudson, trying to break through.', [
+  ch('Charge Breymann’s redoubt with Arnold', 'confidence', 60, 'The redoubt fell, and a week later Burgoyne surrendered his whole army.', { valour: 4 }, 'Hit at the redoubt.', { hp: -16, slain: 0.05 }),
+  safe('Shoot from the trees', 'The riflemen thinned their ranks.', { valour: 2 }),
+]);
+bsnamed('rhodeisland', 'Rhode Island', 'The army retreating from Newport, and the Hessians attacking — and the 1st Rhode Island Regiment of Black and Indian soldiers holding the line.', [
+  ch('Hold beside the Rhode Island regiment', 'discipline', 60, 'Three Hessian charges, three times thrown back.', { valour: 4 }, 'Hit in the third charge.', { hp: -14, slain: 0.04 }),
+  safe('Cover the retreat', 'The army got away to the mainland.', { valour: 1 }),
+]);
+bsnamed('penobscot', 'Penobscot Bay', 'Forty ships against a half-built British fort — and now a British squadron coming up the bay.', [
+  ch('Fight your ship', 'confidence', 60, 'You held them off long enough for the boats to get away.', { valour: 4 }, 'Hit on the quarterdeck.', { hp: -16, slain: 0.05 }),
+  safe('Run her up the river and burn her', 'You walked home through the Maine woods.', { hp: -8 }),
+]);
+bsnamed('yorktown', 'Yorktown', 'The siege lines, the French guns, and a night assault on Redoubt No. 10.', [
+  ch('Go in with Hamilton, bayonets only', 'confidence', 60, 'The redoubt fell in ten minutes. Two days later, Cornwallis asked for terms.', { valour: 4 }, 'Hit on the abatis.', { hp: -14, slain: 0.04 }),
+  safe('Dig the second parallel', 'All night with a spade.', { valour: 1 }),
+]);
+bsnamed('springfield', 'The Springfield Arsenal', 'Shays’ Regulators, farmers and old soldiers, marching on the federal arsenal through the snow.', [
+  ch('Fire the warning shots over their heads', 'discipline', 55, 'The grapeshot came next. They broke and ran, and the rebellion with them.', { valour: 2 }, 'One of them was a man from your own town.', { karma: -2 }),
+  safe('Stand in the ranks', 'It was over in minutes.', {}),
+]);
+bsnamed('queenston', 'Queenston Heights', 'Across the Niagara into Canada — and the New York militia on the far bank refusing to follow.', [
+  ch('Hold the heights', 'confidence', 60, 'You held until your ammunition ran out, and surrendered with your honour.', { valour: 3 }, 'Hit on the heights.', { hp: -16, slain: 0.05 }),
+  safe('Get back across the river', 'Some of the boats made it.', { hp: -6 }),
+]);
+bsnamed('guerriere', 'The Guerriere', 'HMS Guerriere off Nova Scotia, and the Constitution closing.', [
+  ch('Hold fire until we are close', 'discipline', 60, 'At half pistol-shot, in half an hour, the Guerriere was a hulk. The British shot bounced off our sides: “Old Ironsides”!', { valour: 4 }, 'A splinter through your arm.', { hp: -12, slain: 0.03 }),
+  safe('Work your gun', 'Thunder, smoke, and victory.', { valour: 2 }),
+]);
+bsnamed('chesapeake', 'The Shannon', 'The Chesapeake out of Boston to meet HMS Shannon, with a raw crew, in sight of the crowds on the headlands.', [
+  ch('Repel the boarders', 'confidence', 65, 'You fought on the deck to the last. Captain Lawrence, dying: “Don’t give up the ship!”', { valour: 4 }, 'Cut down on the deck.', { hp: -18, slain: 0.07 }),
+  safe('Fight from below', 'In fifteen minutes it was over, and you were a prisoner.', { hp: -4 }),
+]);
+bsnamed('thames', 'The Thames', 'Harrison’s Kentucky riders against the British and Tecumseh’s warriors in Upper Canada.', [
+  ch('Charge with the mounted men', 'confidence', 55, 'The British line broke at the first charge. Tecumseh is dead.', { valour: 3 }, 'Thrown from your horse.', { hp: -12, slain: 0.03 }),
+  safe('Hold the line', 'The day was won.', { valour: 1 }),
+]);
+bsnamed('lundy', 'Lundy’s Lane', 'Near Niagara Falls, fighting in the dark until midnight, and the guns taken and retaken.', [
+  ch('Take the British guns on the hill', 'confidence', 65, 'You took them. In the dark, nobody could say who had won.', { valour: 4 }, 'Hit in the dark.', { hp: -18, slain: 0.06 }),
+  safe('Hold the line', 'A long, terrible night.', { hp: -6 }),
+]);
+bsnamed('cyane', 'The Cyane and the Levant', 'Off Madeira, at dusk, two British ships against the Constitution — and the peace already signed, though nobody here knows it.', [
+  ch('Rake them both by moonlight', 'smarts', 60, 'Both struck their colours. Old Ironsides again.', { valour: 4 }, 'Hit at your gun.', { hp: -12, slain: 0.03 }),
+  safe('Work your gun', 'Both ships taken.', { valour: 2 }),
+]);
+bsnamed('alt', 'Battle', 'A battle somewhere in the country’s wars.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('bs_after', 'letter', 'The Letter Home', 'A letter home, in your own hand or a friend’s.', [
+  safe('Tell them everything', 'Your mother read it aloud at meeting.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('bs_after', 'surgeon', 'The Surgeon', 'A surgeon with his sleeves rolled up, a saw, and a bullet to bite.', [
+  safe('Rest', 'Two weeks in a barn.', { hp: 6 }),
+]);
+c('bs_after', 'home', 'Home', 'The road home, and the steeples of Boston across the Back Bay.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4235,6 +4376,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  bs_whaler: '🐋', bs_loom: '🧵', bs_march: '🥾', bs_battle: '🎖️', bs_named: '🦅', bs_after: '✉️',
   eg_tomb: '⛏️', eg_barge: '⛵', eg_march: '🏜️', eg_battle: '🏹', eg_named: '🛡️', eg_after: '✉️',
   td_playhouse: '🎭', td_voyage: '⛵', td_march: '🥾', td_battle: '⚔️', td_named: '🏰', td_after: '✉️',
   pr_zurkhaneh: '💪', pr_silk: '🐪', pr_march: '🥾', pr_battle: '⚔️', pr_named: '🏰', pr_after: '✉️',
