@@ -6,7 +6,7 @@ import { AS, abbActions, abbAct, abbYear, abbView, newAbbGame, yearLabel, type A
 import { ABB_CLASS_NAME, FAITH_NAME, type AbbClass, type Faith } from '../../content/abbasid.js';
 import { h, btn, svg, ti, meter } from '../dom.js';
 import { I } from '../icons.js';
-import { app, S, P, act, modal, go } from '../app.js';
+import { app, S, P, act, modal, go, showPending } from '../app.js';
 import { playShift } from './shift.js';
 import { talkDialog } from './world2.js';
 import { avatarSvg } from '../avatar.js';
@@ -32,6 +32,8 @@ function doAct(a: AbbAction): void {
 /** The year turns. */
 export function abbAgeUI(): void {
   const s = S();
+  // the year waits until this year’s choices are made
+  if (s.pending.length) { showPending(); return; }
   let news: string[] = [];
   act(() => { news = abbYear(s); return ''; }, { quiet: true });
   if (!P().alive) { go('death'); return; }
@@ -39,7 +41,7 @@ export function abbAgeUI(): void {
     title: `${yearLabel(s.year)} · age ${ageOf(s, P())}`,
     emoji: '🌙',
     body: news.length ? h('div', { class: 'stack' }, news.slice(0, 8).map((n) => h('p', { class: 'event-text' }, n))) : h('p', { class: 'event-text' }, 'A quiet year in Baghdad.'),
-    actions: [{ label: 'Continue', cls: 'primary' }],
+    actions: [{ label: 'Continue', cls: 'primary', onClick: () => setTimeout(() => { if (S().pending.length) showPending(); }, 80) }],
   });
 }
 

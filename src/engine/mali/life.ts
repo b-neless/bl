@@ -18,6 +18,7 @@ import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
 import { cheatOn } from '../cheatflags.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
+import { rollEraEvents } from '../events.js';
 import { deckCards } from '../content.js';
 import {
   MQ, MALI_START, MALI_C, MALI_CLASS_NAME, MALI_FAITH_NAME, mansaOf, MALI_CHRONICLE, maliWarIn, MALI_TRADES, MALI_TRADE_BY_ID,
@@ -425,6 +426,7 @@ export function maliYear(s: GameState): string[] {
   if (g.away && g.away.until < s.year) { news(s, `I am home in ${g.city}.`, 'good'); delete g.away; p.trade = occupation(s, p); }
   if (ageOf(s, p) === 7 || ageOf(s, p) === 14) p.trade = occupation(s, p);
   if (ageOf(s, p) === 14 && g.cls === 'nyamakala' && !g.trade) { const t = startTrade('nyamakala', man(p), R(s))!; g.trade = { id: t, skill: 25, since: s.year }; p.trade = occupation(s, p); news(s, `I work at my family’s craft now: ${MALI_TRADE_BY_ID[t]!.name.toLowerCase()}.`, 'neutral'); }
+  rollEraEvents(s);
   checkAchievements(s);
   return g.news;
 }

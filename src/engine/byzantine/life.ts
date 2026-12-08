@@ -17,6 +17,7 @@ import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
 import { cheatOn } from '../cheatflags.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
+import { rollEraEvents } from '../events.js';
 import { deckCards, substancesOn } from '../content.js';
 import {
   SOL, BYZ_START, BYZ_C, BYZ_CLASS_NAME, FACTION_NAME, rulerOf, PLAGUE_YEARS, BYZ_CHRONICLE, byzWarIn, BYZ_TRADES, BYZ_TRADE_BY_ID,
@@ -438,6 +439,7 @@ export function byzYear(s: GameState): string[] {
   if (!p.alive) return g.news;
   if (g.exile && g.exile.until < s.year) { news(s, 'My banishment is over. I am home in the City.', 'good'); delete g.exile; }
   milestones(s, p);
+  rollEraEvents(s);
   checkAchievements(s);
   return g.news;
 }

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.31.0 — 2026-12-08 — Choices in the historical eras
+- **Life events with choices now come up in six historical eras:** Athens, Constantinople, Baghdad, Mali, Vijayanagara and Song China (src/content/histevents.ts). Most years bring one, and sometimes two. You answer them the way you answer events in modern life, and the year doesn’t turn until you have.
+- **Twenty everyday situations are written for each place.** The healer, the judge, the diviner, the festival and the god you pray to all fit the city and your family’s faith. The situations include:
+  - A fire in the quarter, a thief in the night, and a child’s fever.
+  - A parent growing frail, and an inheritance to divide with a brother or sister.
+  - A purse in the street, a quarrel with the neighbour, and a stranger at the door.
+  - A friend who needs a loan, a strange dream, the festival, sickness in the city, and prices rising.
+  - A wedding, a teacher, an accident at work, gossip, a beggar, an old friend, and a stray dog or cat.
+- **Eighteen more belong to one place each:**
+  - **Athens:** a comic poet puts you in his play; a symposium (Socrates is there in the right years); the olive harvest.
+  - **Constantinople:** a relic for sale; the holy man on the pillar; the tax collector.
+  - **Baghdad:** a rare book from the House of Wisdom; a voyage to China; the storyteller and the jinn.
+  - **Mali:** the griot’s praise song; a hippo in the fields; the salt caravan.
+  - **Vijayanagara:** a cobra under the granary; the horoscope; the temple car.
+  - **Song China:** a forged paper note; the clerk and your deed; a printed book.
+- **Money in these events scales with each era’s cost of living.** A fire costs the same share of a household’s means in Athens as in Kaifeng. Events can hurt you, but they never kill.
+- **Under the hood:** events can now name the eras they belong to (the `era` field in src/engine/events.ts). Modern events stay in modern life.
+
 ## 0.30.0 — 2026-12-08 — Song China
 - **A new era: Song China from AD 1100** (src/content/song.ts, src/engine/song/, src/ui/screens/song.ts; “Song China — AD 1100” on the title screen). Live a year at a time in Kaifeng, the Eastern Capital, from Huizong’s accession through the fall of the north, the Southern Song at Hangzhou, the Mongol conquest and the Yuan. Money is bronze cash, strung a thousand to the string.
 - **Five kinds of family and three faiths.**

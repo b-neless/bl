@@ -1,0 +1,54 @@
+// Life events with choices in the year-by-year historical eras (0.31.0).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { newGame } from '../src/engine/sim.js';
+import { allEvents, isEligible, resolveEvent } from '../src/engine/events.js';
+import { player } from '../src/engine/core.js';
+import { applyPreset } from '../src/engine/cheats.js';
+import { HIST_EVENTS } from '../src/content/histevents.js';
+import { newGreekGame, greekYear } from '../src/engine/greek/life.js';
+import { newByzGame, byzYear } from '../src/engine/byzantine/life.js';
+import { newAbbGame, abbYear } from '../src/engine/abbasid/life.js';
+import { newMaliGame, maliYear } from '../src/engine/mali/life.js';
+import { newVijGame, vijYear } from '../src/engine/vijayanagara/life.js';
+import { newSongGame, songYear } from '../src/engine/song/life.js';
+import type { GameState } from '../src/engine/types.js';
+
+test('historical events are registered, belong to their eras, and never happen in modern life', () => {
+  const ids = new Set(allEvents().map((d) => d.id));
+  for (const d of HIST_EVENTS) { assert.ok(ids.has(d.id), d.id); assert.ok(d.era, d.id); assert.ok(d.choices.length >= 2, d.id); }
+  const s = newGame({ seed: 1 });
+  for (const d of HIST_EVENTS) assert.equal(isEligible(s, d), false, d.id);
+});
+
+const ERAS: [string, () => GameState, (s: GameState) => string[]][] = [
+  ['greek', () => newGreekGame({ seed: 3, start: 'adult' }), greekYear],
+  ['byzantine', () => newByzGame({ seed: 3, start: 'adult' }), byzYear],
+  ['abbasid', () => newAbbGame({ seed: 3, start: 'adult' }), abbYear],
+  ['mali', () => newMaliGame({ seed: 3, start: 'adult' }), maliYear],
+  ['vijayanagara', () => newVijGame({ seed: 3, start: 'adult' }), vijYear],
+  ['song', () => newSongGame({ seed: 3, start: 'adult' }), songYear],
+];
+
+for (const [name, make, year] of ERAS) {
+  test(`${name}: forty years of choices, every one resolves cleanly`, () => {
+    const s = make();
+    applyPreset(s, 'Immortal Life');
+    const seen = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      year(s);
+      for (let k = 0; k < 6 && s.pending.length; k++) {
+        const ev = s.pending[0]!;
+        seen.add(ev.tid);
+        assert.ok(ev.text.length > 10 && !/undefined|NaN/.test(ev.text), `${ev.tid}: ${ev.text}`);
+        const open = ev.choices.map((c, j) => (c.locked ? -1 : j)).filter((j) => j >= 0);
+        const r = resolveEvent(s, ev.uid, open.length ? open[i % open.length]! : 0);
+        if (r) assert.ok(!/undefined|NaN/.test(r.text), `${ev.tid}: ${r.text}`);
+        if (s.pending[0]?.uid === ev.uid) s.pending.shift();
+      }
+      assert.ok(Number.isFinite(player(s).cash));
+    }
+    assert.ok(seen.size >= 8, `${name}: only ${seen.size} different events in forty years`);
+    for (const id of seen) assert.ok(HIST_EVENTS.some((d) => d.id === id) || !id.startsWith('h_'), id);
+  });
+}

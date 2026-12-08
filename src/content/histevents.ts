@@ -1,0 +1,268 @@
+// Life events with choices for the year-by-year historical eras (0.31.0): Athens,
+// Constantinople, Baghdad, Mali, Vijayanagara and Song China. Twenty everyday
+// situations are shared, written for each city and faith; three more belong to
+// each place alone. Money is counted in "keeps": what one person costs to feed,
+// clothe and house for a year in that era, so a fire costs the same share of a
+// household’s means in Athens as in Kaifeng. Events never kill; they hurt.
+import type { EventDef, EvCtx } from '../engine/events.js';
+import type { Person, RelKind } from '../engine/types.js';
+import type { Era } from '../engine/itypes.js';
+import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
+
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song'];
+
+/** One person’s keep for a year, in each era’s smallest coin. */
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000 };
+const era = (c: EvCtx) => c.s.era as HistEra;
+const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
+const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
+function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
+function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
+const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song } as Record<string, { standing: number } | undefined>)[c.s.era];
+const stand = (c: EvCtx, d: number) => { const g = ES(c); if (g) g.standing = Math.max(0, Math.min(100, g.standing + d)); };
+const bond = (c: EvCtx, d: number) => { const r = c.o ? c.p.rels[c.o.id] : undefined; if (r) r.aff = Math.max(0, Math.min(100, r.aff + d)); };
+function rel(c: EvCtx, kinds: RelKind[], f?: (o: Person) => boolean): Person | undefined {
+  const opts = Object.entries(c.p.rels).filter(([, r]) => kinds.includes(r.kind)).map(([id]) => c.s.people[id]).filter((o): o is Person => !!o && o.alive && (!f || f(o)));
+  return opts.length ? c.rng.pick(opts) : undefined;
+}
+const O = (c: EvCtx) => c.o!;
+const they = (o: Person) => (o.gender === 'male' ? 'he' : 'she');
+const them = (o: Person) => (o.gender === 'male' ? 'him' : 'her');
+const man = (c: EvCtx) => c.p.gender === 'male';
+
+// ------------------------------------------------------------ the flavour of each place
+function faith(c: EvCtx): string {
+  switch (era(c)) {
+    case 'abbasid': return c.s.abb?.faith ?? 'muslim';
+    case 'mali': return c.s.mali?.faith ?? 'muslim';
+    case 'vijayanagara': return c.s.vij?.faith ?? 'hindu';
+    case 'song': return c.s.song?.faith ?? 'buddhist';
+    case 'byzantine': return 'christian';
+    default: return 'pagan';
+  }
+}
+function god(c: EvCtx): string {
+  const f = faith(c);
+  if (era(c) === 'greek') return 'the gods';
+  if (era(c) === 'byzantine' || f === 'christian') return 'God and the saints';
+  if (f === 'muslim' || f === 'jewish') return 'God';
+  if (f === 'traditional') return 'the ancestors';
+  if (f === 'jain') return 'the Jinas';
+  if (f === 'daoist') return 'the immortals';
+  if (f === 'buddhist') return 'the Buddha and Guanyin';
+  return 'the gods';
+}
+function festival(c: EvCtx): string {
+  const f = faith(c);
+  switch (era(c)) {
+    case 'greek': return 'The Panathenaia: the procession up to the Acropolis with the new robe for Athena, and a hundred cattle sacrificed';
+    case 'byzantine': return 'Easter: candles in every church, and lamb and red eggs on every table';
+    case 'abbasid': return f === 'christian' ? 'Palm Sunday: the Christians of Baghdad walk in procession to the monasteries with olive branches' : f === 'jewish' ? 'Passover: the house swept for leaven, the family at the table, and the old story told again' : 'The feast at the end of Ramadan: new clothes, sweets, and the whole city visiting';
+    case 'mali': return f === 'muslim' ? 'Tabaski: a ram for every family that can afford one, and the whole town at prayer' : 'The harvest festival: masks, drums, and the first millet given to the ancestors';
+    case 'vijayanagara': return f === 'muslim' ? 'Eid: new clothes, prayers in the Muslim quarter, and sweets sent to the neighbours' : 'Deepavali: lamps on every wall and roof, fireworks, and new clothes';
+    case 'song': return 'The New Year: firecrackers, door gods pasted on the gates, and three days of visiting';
+  }
+}
+const FL: Record<HistEra, { place: string; healer: string; diviner: string; lender: string; judge: string; grain: string; fire: string; quarrel: string }> = {
+  greek: { place: 'the deme', healer: 'a doctor trained at Kos', diviner: 'a seer who reads the flight of birds', lender: 'a banker at the Piraeus', judge: 'the deme’s arbitrators', grain: 'Barley', fire: 'Fire in the potters’ quarter, and the wind is carrying it up the hill towards your house.', quarrel: 'Your neighbour has moved the boundary stone between your plots.' },
+  byzantine: { place: 'the quarter', healer: 'a physician from the hospital of Sampson', diviner: 'a dream-interpreter by the Forum', lender: 'a banker under the colonnades', judge: 'the city prefect’s court', grain: 'Bread', fire: 'Fire! It started in a bakery near the Forum, and the wind off the sea is driving it towards your street.', quarrel: 'Your neighbour has built a balcony out over the street that blocks your light and your view of the sea.' },
+  abbasid: { place: 'the quarter', healer: 'a physician from the bimaristan', diviner: 'an interpreter of dreams', lender: 'a jahbadh, a banker', judge: 'the qadi', grain: 'Bread', fire: 'Fire in the suq! The reed roofs of the stalls are burning one after another down the street.', quarrel: 'Your neighbour has opened a window that looks straight into your courtyard, where the women of the house sit.' },
+  mali: { place: 'the town', healer: 'a healer who knows the leaves and the roots', diviner: 'a diviner who reads the sand', lender: 'a Wangara trader', judge: 'the elders', grain: 'Millet', fire: 'Fire! A spark from a cooking fire has caught the thatch, and the dry harmattan is carrying it from roof to roof.', quarrel: 'Your neighbour’s goats have eaten half your garden again.' },
+  vijayanagara: { place: 'the street', healer: 'a vaidya', diviner: 'an astrologer', lender: 'a moneylender in the bazaar', judge: 'the elders of the street', grain: 'Rice', fire: 'Fire in the bazaar! The palm-leaf roofs are going up one after another.', quarrel: 'Your neighbour has dug a channel that takes your share of the water from the canal.' },
+  song: { place: 'the ward', healer: 'a physician who reads the pulse', diviner: 'a fortune-teller with a pot of bamboo sticks', lender: 'the pawnshop', judge: 'the magistrate', grain: 'Rice', fire: 'Fire! The drums are beating on the fire watchtower, and the flames are two streets away.', quarrel: 'Your neighbour has built his new wall a foot onto your side of the lane.' },
+};
+const F = (c: EvCtx) => FL[era(c)];
+const ev = (d: Omit<EventDef, 'era' | 'cat'> & { era?: HistEra[]; cat?: string }): EventDef => ({ cat: 'Life', cooldown: 8, ...d, era: d.era ?? HIST });
+
+// ------------------------------------------------------------ shared everyday events
+const SHARED: EventDef[] = [
+  ev({ id: 'h_fire', title: 'Fire!', min: 12, weight: 0.8, text: (c) => F(c).fire, choices: [
+    { label: 'Carry out what you can', run: (c) => { const a = spend(c, 0.25, 'Lost in a fire'); stat(c.p, 'happiness', -4); return `You got out the strongbox and the bedding. The rest went up${a ? ` — about ${money(c.s, a)} worth` : ''}.`; } },
+    { label: 'Help the neighbours fight it', run: (c) => {
+      if (c.rng.chance(0.45 + c.p.ext.fitness / 200)) { stand(c, 3); ext(c.p, 'karma', 4); return 'A line of buckets from the well, wet blankets on the roofs. The fire was stopped two doors from your house, and the street knows who stood with them.'; }
+      stat(c.p, 'health', -10); const a = spend(c, 0.4, 'Lost in a fire'); return `You were burned on the arms, and your own house caught while you were next door. You lost ${money(c.s, a)}.`;
+    } },
+  ] }),
+  ev({ id: 'h_thief', title: 'A Thief in the Night', min: 14, weight: 0.8, text: () => 'You wake to a noise. Someone is in the house, going through your things in the dark.', choices: [
+    { label: 'Go after him', run: (c) => {
+      if (c.rng.chance(0.35 + c.p.ext.fitness / 150)) { stand(c, 2); ext(c.p, 'confidence', 3); return 'You caught him in the street with your things under his arm. The neighbours came out with lamps.'; }
+      stat(c.p, 'health', -8); const a = spend(c, 0.3, 'Stolen'); return `He had a knife. You have a cut on your arm, and he got away with ${money(c.s, a)}.`;
+    } },
+    { label: 'Shout for the neighbours', run: (c) => { if (c.rng.chance(0.5)) return 'Lamps and shouting all down the street. He dropped everything and ran.'; const a = spend(c, 0.3, 'Stolen'); return `By the time anyone came he was gone, with ${money(c.s, a)}.`; } },
+    { label: 'Lie still and let him go', run: (c) => { const a = spend(c, 0.4, 'Stolen'); ext(c.p, 'stress', 6); return `He took ${money(c.s, a)}. You are alive, and so is everyone in the house.`; } },
+  ] }),
+  ev({ id: 'h_fever', title: 'A Fever', min: 16, weight: 1.2, who: (c) => rel(c, ['child'], (o) => ageOf(c.s, o) < 12), text: (c) => `${O(c).first} is burning with fever and will not eat.`, choices: [
+    { label: (c) => `Send for ${F(c).healer} (${M(c, 0.15)})`, lock: afford(0.15), run: (c) => { spend(c, 0.15, 'A healer'); stat(O(c), 'health', 15); bond(c, 4); return `The ${F(c).healer.replace(/^an? /, '')} came, and stayed the night. By morning the fever had broken.`; } },
+    { label: (c) => `Pray to ${god(c)}`, run: (c) => { if (c.rng.chance(0.6)) { stat(O(c), 'health', 6); return `You prayed all night. On the third day the fever broke.`; } stat(O(c), 'health', -12); stat(c.p, 'happiness', -6); return `${O(c).first} is still very weak. It will be a long time before ${they(O(c))} runs about again.`; } },
+    { label: (c) => `Nurse ${them(O(c))} yourself, day and night`, run: (c) => { stat(O(c), 'health', 8); stat(c.p, 'health', -4); bond(c, 8); return 'Cool cloths, broth, and no sleep for a week. The fever broke, and you nearly broke with it.'; } },
+  ] }),
+  ev({ id: 'h_oldparent', title: 'Getting Old', min: 20, weight: 1, cooldown: 12, who: (c) => rel(c, ['parent'], (o) => ageOf(c.s, o) >= 62), text: (c) => `${O(c).first} is getting frail, and can no longer manage alone.`, choices: [
+    { label: (c) => `Bring ${them(O(c))} to live with you`, run: (c) => { bond(c, 15); ext(c.p, 'karma', 4); ext(c.p, 'stress', 4); return `${O(c).first} has the warm corner by the hearth now, and an opinion on everything you do.`; } },
+    { label: (c) => `Send money every month (${M(c, 0.15)})`, lock: afford(0.15), run: (c) => { spend(c, 0.15, `For ${O(c).first}`); bond(c, 5); return 'The money arrives. So do the complaints that you never visit.'; } },
+    { label: 'Visit when you can', run: (c) => { bond(c, -6); return 'You visit when you can. It is not as often as you meant.'; } },
+  ] }),
+  ev({ id: 'h_purse', title: 'A Purse in the Street', min: 10, weight: 0.8, text: () => 'Lying in the dust of the street is a purse. It is heavy.', choices: [
+    { label: 'Keep it', run: (c) => { const a = gain(c, 0.3, 'Found in the street'); ext(c.p, 'karma', -5); return `${money(c.s, a)}. Nobody saw you pick it up.`; } },
+    { label: 'Find the owner', run: (c) => { ext(c.p, 'karma', 5); if (c.rng.chance(0.4)) { const a = gain(c, 0.1, 'A reward'); stand(c, 2); return `It belonged to a merchant, who wept with relief and gave you ${money(c.s, a)} for your honesty. He is telling everyone.`; } return 'It belonged to an old woman’s son. She blessed you, and your children, and their children.'; } },
+  ] }),
+  ev({ id: 'h_neighbour', title: 'Next Door', min: 18, weight: 0.8, text: (c) => F(c).quarrel, choices: [
+    { label: (c) => `Take it to ${F(c).judge} (${M(c, 0.1)})`, lock: afford(0.1), run: (c) => { spend(c, 0.1, 'Fees and gifts'); if (c.rng.chance(0.55)) { stand(c, 2); return 'Judgement went your way. Your neighbour has stopped greeting you.'; } stand(c, -1); return 'Judgement went his way. You paid for the privilege of being told so.'; } },
+    { label: 'Let it go', run: (c) => { stat(c.p, 'happiness', -3); return 'You let it go. You think about it every time you pass.'; } },
+    { label: 'Put it right yourself, at night', run: (c) => { ext(c.p, 'karma', -3); if (c.rng.chance(0.4)) { stand(c, -4); return 'You were seen. Now it is the whole street’s business.'; } return 'By morning it was back the way it should be. Your neighbour knows, and cannot prove it.'; } },
+  ] }),
+  ev({ id: 'h_stranger', title: 'A Stranger at the Door', min: 18, weight: 0.8, text: () => 'A traveller, soaked through and hungry, asks for a place to sleep tonight.', choices: [
+    { label: 'Take him in', run: (c) => { ext(c.p, 'karma', 4); const r = c.rng.float(0, 1); if (r < 0.15) { const a = spend(c, 0.2, 'Stolen by a guest'); return `In the morning he was gone, and so was ${money(c.s, a)}.`; } if (r < 0.3) { stand(c, 3); return 'He turned out to be a man of some importance travelling in secret. He has not forgotten your kindness, and neither have the people he told.'; } return 'He ate everything, slept like a stone, and told wonderful stories of the places he had been.'; } },
+    { label: 'Give him bread and send him on', run: (c) => { ext(c.p, 'karma', 2); return 'He thanked you and went on into the rain.'; } },
+    { label: 'Bar the door', run: () => 'You barred the door. After a while he went away.' },
+  ] }),
+  ev({ id: 'h_loan', title: 'A Loan', min: 18, weight: 1, who: (c) => rel(c, ['friend', 'sibling'], (o) => ageOf(c.s, o) >= 18), text: (c) => `${O(c).first} needs money — ${c.rng.pick(['a debt has come due', 'the roof has fallen in', 'a daughter’s marriage', 'a bad year in the trade'])} — and has come to you.`, choices: [
+    { label: (c) => `Lend ${M(c, 0.3)}`, lock: afford(0.3), run: (c) => { spend(c, 0.3, `Lent to ${O(c).first}`); bond(c, 12); if (c.rng.chance(0.5)) { gain(c, 0.3, `${O(c).first} paid you back`); return `${O(c).first} paid you back at the end of the season, every coin, with a gift besides.`; } return `${O(c).first} was grateful. You will not see the money again, and you both know it.`; } },
+    { label: 'Refuse', run: (c) => { bond(c, -10); return `${O(c).first} went away without a word.`; } },
+  ] }),
+  ev({ id: 'h_dream', title: 'A Strange Dream', min: 10, weight: 0.7, text: (c) => c.rng.pick(['You dreamed of a white horse walking into the river and not coming out.', 'You dreamed that your teeth fell out one by one.', 'You dreamed of a tree growing out of the roof of your house, full of birds.']), choices: [
+    { label: (c) => `Ask ${F(c).diviner} (${M(c, 0.03)})`, lock: afford(0.03), run: (c) => { spend(c, 0.03, 'A reading'); if (c.rng.chance(0.6)) { stat(c.p, 'happiness', 5); return 'A very good sign, it seems: prosperity, and sons. You paid gladly.'; } ext(c.p, 'stress', 5); return 'A warning, it seems — of a false friend. You look at everyone differently now.'; } },
+    { label: 'Forget about it', run: () => 'By noon you had forgotten it.' },
+  ] }),
+  ev({ id: 'h_festival', title: 'The Festival', min: 8, weight: 1, cooldown: 4, text: (c) => `${festival(c)}.`, choices: [
+    { label: (c) => `Spend freely (${M(c, 0.2)})`, lock: afford(0.2), run: (c) => { spend(c, 0.2, 'The festival'); stat(c.p, 'happiness', 8); stand(c, 1); for (const r of Object.values(c.p.rels)) if (r.kind === 'friend') r.aff = Math.min(100, r.aff + 2); return 'New clothes, the best food, gifts for everyone. It will be a lean month after.'; } },
+    { label: 'Join in, but carefully', run: (c) => { stat(c.p, 'happiness', 4); return 'A wonderful day, and money left over.'; } },
+  ] }),
+  ev({ id: 'h_inherit', title: 'Dividing the Inheritance', min: 20, weight: 1, once: true, when: (c) => c.p.parents.some((id) => person(c.s, id)?.alive === false), who: (c) => rel(c, ['sibling'], (o) => ageOf(c.s, o) >= 18), text: (c) => `The family’s things must be divided. ${O(c).first} wants the best of it.`, choices: [
+    { label: 'Give way', run: (c) => { ext(c.p, 'karma', 4); bond(c, 10); return `${O(c).first} took the best of it. Peace in the family is worth something.`; } },
+    { label: 'Insist on your share', run: (c) => { const a = gain(c, 0.4, 'Your share of the inheritance'); bond(c, -15); return `You got your share — ${money(c.s, a)} — and ${O(c).first} will not speak to you.`; } },
+    { label: (c) => `Ask ${F(c).judge} to decide`, run: (c) => { if (c.rng.chance(0.5)) { const a = gain(c, 0.25, 'Your share of the inheritance'); return `Judgement split it fairly: ${money(c.s, a)} for you.`; } bond(c, -5); return `Judgement went to ${O(c).first}.`; } },
+  ] }),
+  ev({ id: 'h_sickness', title: 'Sickness in the City', min: 6, weight: 0.7, text: () => 'A sickness is going through the city. In some streets there is a death in every house.', choices: [
+    { label: 'Keep the family indoors', run: (c) => { stat(c.p, 'happiness', -3); if (c.rng.chance(0.15)) { stat(c.p, 'health', -10); return 'Weeks indoors, and it came in anyway. You were very ill, but you lived.'; } return 'Weeks indoors. The sickness passed you by.'; } },
+    { label: (c) => `Go to the country until it passes (${M(c, 0.2)})`, lock: (c) => (ageOf(c.s, c.p) < 16 ? 'Not your decision.' : afford(0.2)(c)), run: (c) => { spend(c, 0.2, 'Away from the sickness'); return 'You rented rooms in a village until it was over. The city was quieter when you came back.'; } },
+    { label: 'Carry on as usual', run: (c) => { if (c.rng.chance(0.35)) { stat(c.p, 'health', -15); return 'It caught you. For a week nobody thought you would live.'; } return 'You carried on. Luck was with you.'; } },
+  ] }),
+  ev({ id: 'h_wedding', title: 'A Wedding', min: 14, weight: 0.9, who: (c) => rel(c, ['friend']), text: (c) => `${O(c).first} is getting married, and you are invited.`, choices: [
+    { label: (c) => `Bring a fine gift (${M(c, 0.1)})`, lock: afford(0.1), run: (c) => { spend(c, 0.1, 'A wedding gift'); bond(c, 10); stand(c, 1); stat(c.p, 'happiness', 3); return 'Your gift was the talk of the wedding.'; } },
+    { label: 'Bring something small', run: (c) => { bond(c, 3); stat(c.p, 'happiness', 3); return 'Music, food, and dancing until late.'; } },
+  ] }),
+  ev({ id: 'h_teacher', title: 'A Teacher', min: 7, max: 15, weight: 0.8, once: true, text: () => 'A learned old man in the neighbourhood has offered to teach you to read and reckon properly.', choices: [
+    { label: 'Study with him', run: (c) => { stat(c.p, 'smarts', 5); stat(c.p, 'happiness', -1); if (c.s.song && man(c)) c.s.song.study += 1; return 'Every morning before the heat, at his feet. He is strict, and he is right.'; } },
+    { label: 'Play instead', run: (c) => { stat(c.p, 'happiness', 3); return 'You slipped away every morning. He gave up in the end.'; } },
+  ] }),
+  ev({ id: 'h_accident', title: 'An Accident', min: 16, weight: 0.7, text: (c) => c.rng.pick(['You fell from a ladder and hurt your back.', 'A heavy load slipped and crushed your hand.', 'You cut yourself badly at work.']), choices: [
+    { label: (c) => `Rest until it heals (lose ${M(c, 0.1)} in work)`, run: (c) => { spend(c, 0.1, 'Work lost to an injury'); stat(c.p, 'health', -4); return 'A month of rest. It healed straight.'; } },
+    { label: 'Keep working', run: (c) => { stat(c.p, 'health', -12); ext(c.p, 'stress', 5); return 'You kept working. It healed crooked, and it aches when the weather turns.'; } },
+  ] }),
+  ev({ id: 'h_gossip', title: 'Gossip', min: 16, weight: 0.8, text: (c) => `Someone is telling stories about you all over ${F(c).place}.`, choices: [
+    { label: 'Confront them', run: (c) => { if (c.rng.chance(0.3 + c.p.ext.confidence / 200)) { stand(c, 2); return 'You faced them in front of everyone. They backed down, and the stories stopped.'; } stand(c, -2); return 'It turned into a shouting match in the street. Now there are more stories.'; } },
+    { label: 'Ignore it', run: (c) => { stand(c, -1); return 'It died down, slowly.'; } },
+    { label: 'Tell some stories of your own about them', run: (c) => { ext(c.p, 'karma', -4); stand(c, 1); return 'Yours were better. Now everyone is talking about them instead.'; } },
+  ] }),
+  ev({ id: 'h_beggar', title: 'A Beggar', min: 8, weight: 0.8, cooldown: 4, text: () => 'An old man with one leg is begging at the corner. He says he lost the other in the wars.', choices: [
+    { label: (c) => `Give generously (${M(c, 0.02)})`, lock: afford(0.02), run: (c) => { spend(c, 0.02, 'Alms'); ext(c.p, 'karma', 3); stat(c.p, 'happiness', 1); return `He blessed you in the name of ${god(c)}.`; } },
+    { label: 'Pass by', run: (c) => { ext(c.p, 'karma', -1); return 'You walked past. He did not look up.'; } },
+  ] }),
+  ev({ id: 'h_prices', title: 'Prices Are Rising', min: 18, weight: 0.8, text: (c) => `${F(c).grain} costs twice what it did a month ago, and people say it will get worse.`, choices: [
+    { label: (c) => `Buy a store now (${M(c, 0.25)})`, lock: afford(0.25), run: (c) => { spend(c, 0.25, 'A store of food'); return 'The bins are full. Whatever happens now, the household will eat.'; } },
+    { label: 'Wait and hope', run: (c) => { if (c.rng.chance(0.5)) return 'Prices fell again after the next harvest came in. You were right to wait.'; const a = spend(c, 0.35, 'Food at famine prices'); ext(c.p, 'stress', 5); return `They went higher. You paid ${money(c.s, a)} in the end.`; } },
+  ] }),
+  ev({ id: 'h_oldfriend', title: 'An Old Friend', min: 18, weight: 0.8, who: (c) => rel(c, ['friend']), text: (c) => `${O(c).first} turned up at the door with a jug and a basket of food, and no reason at all.`, choices: [
+    { label: 'Talk until the lamp runs out', run: (c) => { bond(c, 8); stat(c.p, 'happiness', 5); ext(c.p, 'stress', -4); return 'You talked about everything and nothing until the lamp went out.'; } },
+    { label: 'You are busy — another day', run: (c) => { bond(c, -4); return `${O(c).first} said of course, another day.`; } },
+  ] }),
+  ev({ id: 'h_stray', title: 'A Stray', min: 6, weight: 0.6, once: true, text: (c) => c.rng.pick(['A thin dog has followed you home and will not leave the doorstep.', 'A cat has moved into the storeroom and is killing the mice.']), choices: [
+    { label: 'Let it stay', run: (c) => { stat(c.p, 'happiness', 5); return 'It sleeps by the door now, and nobody remembers when it was not there.'; } },
+    { label: 'Chase it off', run: () => 'You chased it off. It came back twice, then gave up.' },
+  ] }),
+];
+
+// ------------------------------------------------------------ the places themselves
+const PLACES: EventDef[] = [
+  // Athens
+  ev({ id: 'gr_comedy', era: ['greek'], title: 'In the Comedy', min: 22, weight: 0.8, once: true, when: (c) => c.s.year >= -486 && c.s.year <= -300, text: () => 'At the Dionysia, a comic poet put you in his play by name — a fool with a big mouth and a bigger purse. Fifteen thousand people laughed.', choices: [
+    { label: 'Laugh along in the theatre', run: (c) => { stand(c, 2); stat(c.p, 'happiness', 2); return 'You laughed loudest of all. People liked you for it.'; } },
+    { label: 'Stand up and protest', run: (c) => { stand(c, -3); return 'You stood up and shouted. The audience thought it was part of the play.'; } },
+    { label: (c) => `Pay for a chorus next year and answer him (${M(c, 3)})`, lock: afford(3), run: (c) => { spend(c, 3, 'A chorus for the Dionysia'); stand(c, 5); ext(c.p, 'fame', 4); return 'Your chorus won the prize. Nobody remembers his joke now.'; } },
+  ] }),
+  ev({ id: 'gr_symposium', era: ['greek'], title: 'The Symposium', min: 18, weight: 1, cooldown: 4, when: (c) => man(c), text: () => 'Couches round the room, garlands, a great bowl of wine mixed with water, and talk until dawn.', choices: [
+    { label: (c) => c.s.year >= -439 && c.s.year <= -398 ? 'Argue about justice with the stonemason’s son who asks awkward questions' : 'Argue about justice', run: (c) => { stat(c.p, 'smarts', 3); return c.s.year >= -439 && c.s.year <= -398 ? 'By dawn he had shown that you did not know what justice was. Neither did anyone else. You cannot stop thinking about it.' : 'You argued until the lamps went out.'; } },
+    { label: 'Drink deep and sing', run: (c) => { stat(c.p, 'happiness', 5); stat(c.p, 'health', -3); return 'You sang Harmodius and Aristogeiton, badly, and were carried home.'; } },
+    { label: 'Leave early', run: (c) => { ext(c.p, 'stress', -2); return 'You left before the third bowl. Wise.'; } },
+  ] }),
+  ev({ id: 'gr_olives', era: ['greek'], title: 'The Olive Harvest', min: 18, weight: 0.8, text: () => 'A good year for the olives: the trees are heavy, and the presses are running day and night.', choices: [
+    { label: 'Sell the oil in the agora', run: (c) => { const a = gain(c, 0.3, 'Olive oil'); return `It sold well: ${money(c.s, a)}.`; } },
+    { label: 'Give a jar to Athena’s temple', run: (c) => { ext(c.p, 'karma', 3); stand(c, 1); gain(c, 0.15, 'Olive oil'); return 'One jar for the goddess, the rest to market.'; } },
+  ] }),
+  // Constantinople
+  ev({ id: 'by_relic', era: ['byzantine'], title: 'A Relic for Sale', min: 16, weight: 0.8, text: () => 'A monk in the Forum is selling a finger bone of Saint Stephen, in a little silver box.', choices: [
+    { label: (c) => `Buy it (${M(c, 0.5)})`, lock: afford(0.5), run: (c) => { spend(c, 0.5, 'A relic'); stat(c.p, 'happiness', 4); return 'It sits in the corner by the icons now, and the house feels safer.'; } },
+    { label: 'Ask where it came from', run: (c) => { stat(c.p, 'smarts', 1); return 'He became very vague, and then he was gone. Saint Stephen seems to have had a great many fingers.'; } },
+    { label: 'Walk on', run: () => 'You walked on.' },
+  ] }),
+  ev({ id: 'by_stylite', era: ['byzantine'], title: 'The Man on the Pillar', min: 14, weight: 0.7, cooldown: 12, text: () => 'A holy man has lived on top of a column outside the walls for years, in sun and snow. People climb a ladder to ask his advice.', choices: [
+    { label: 'Climb up and ask', run: (c) => { stat(c.p, 'happiness', 4); ext(c.p, 'stress', -5); return 'He said very little, and all of it was exactly what you needed to hear.'; } },
+    { label: 'Leave bread at the foot of the column', run: (c) => { ext(c.p, 'karma', 3); return 'His disciple took it up in a basket on a rope.'; } },
+  ] }),
+  ev({ id: 'by_taxman', era: ['byzantine'], title: 'The Tax Collector', min: 20, weight: 0.8, text: (c) => `${c.s.year >= 531 && c.s.year <= 541 ? 'John the Cappadocian’s men' : 'The prefect’s men'} are at the door with a new assessment, twice the last one.`, choices: [
+    { label: (c) => `Pay (${M(c, 0.4)})`, lock: afford(0.4), run: (c) => { spend(c, 0.4, 'Taxes'); return 'You paid. They went next door.'; } },
+    { label: (c) => `Slip them something (${M(c, 0.15)})`, lock: afford(0.15), run: (c) => { spend(c, 0.15, 'A bribe'); ext(c.p, 'karma', -2); if (c.rng.chance(0.6)) return 'The assessment was found to contain an error.'; spend(c, 0.4, 'Taxes'); return 'They took the bribe and the tax.'; } },
+    { label: 'Hide the money and plead poverty', run: (c) => { if (c.rng.chance(0.5)) return 'They searched, found nothing, and went away cursing.'; stat(c.p, 'health', -10); spend(c, 0.4, 'Taxes'); return 'They found it, and beat you for the trouble.'; } },
+  ] }),
+  // Baghdad
+  ev({ id: 'ab_book', era: ['abbasid'], title: 'A Rare Book', min: 14, weight: 0.8, text: () => 'A bookseller in the Suq al-Warraqin has a copy of a Greek book on medicine, newly translated at the House of Wisdom.', choices: [
+    { label: (c) => `Buy it (${M(c, 0.6)})`, lock: afford(0.6), run: (c) => { spend(c, 0.6, 'A book'); stat(c.p, 'smarts', 4); return 'Galen, in Arabic, on good paper. You read it in one night.'; } },
+    { label: 'Copy it out in the shop, a page a day', run: (c) => { stat(c.p, 'smarts', 2); stat(c.p, 'health', -2); return 'The bookseller let you, for a small fee and a lot of patience.'; } },
+    { label: 'Leave it', run: () => 'You left it. You think about it still.' },
+  ] }),
+  ev({ id: 'ab_voyage', era: ['abbasid'], title: 'A Voyage to China', min: 20, weight: 0.7, cooldown: 10, text: () => 'A Basra merchant is fitting out a ship for China — silk, porcelain, musk — and is looking for partners.', choices: [
+    { label: (c) => `Put in ${M(c, 1.5)}`, lock: afford(1.5), run: (c) => { spend(c, 1.5, 'A share in a voyage'); const r = c.rng.float(0, 1); if (r < 0.4) { const a = gain(c, 3.5, 'Profit from the China voyage'); return `Two years later the ship came back to Basra low in the water. Your share: ${money(c.s, a)}.`; } if (r < 0.65) { gain(c, 1.5, 'Your stake back'); return 'The ship came back half-empty. You got your money back, and no more.'; } return 'The ship was lost in the sea of Harkand. So was your money.'; } },
+    { label: 'Decline', run: () => 'You kept your money on dry land.' },
+  ] }),
+  ev({ id: 'ab_story', era: ['abbasid'], title: 'The Storyteller', min: 8, weight: 0.8, cooldown: 4, text: () => 'A storyteller in the square is telling of a fisherman who found a jinn in a copper jar.', choices: [
+    { label: 'Stay to the end', run: (c) => { stat(c.p, 'happiness', 4); return 'He stopped at the most exciting moment and passed round the bowl. You will be back tomorrow.'; } },
+    { label: (c) => `Pay him to come and tell it at home (${M(c, 0.05)})`, lock: afford(0.05), run: (c) => { spend(c, 0.05, 'A storyteller'); stat(c.p, 'happiness', 5); for (const r of Object.values(c.p.rels)) if (['child', 'spouse', 'parent'].includes(r.kind)) r.aff = Math.min(100, r.aff + 3); return 'The whole household sat up half the night.'; } },
+  ] }),
+  // Mali
+  ev({ id: 'ml_griot', era: ['mali'], title: 'The Griot', min: 18, weight: 0.9, cooldown: 6, text: () => 'A griot is singing the praises of your family in the market — your grandfather’s courage, your mother’s beauty — and waiting to be paid.', choices: [
+    { label: (c) => `Pay him well (${M(c, 0.3)})`, lock: afford(0.3), run: (c) => { spend(c, 0.3, 'A griot'); stand(c, 3); return 'The song got longer and better. By evening the whole town had heard it.'; } },
+    { label: 'Pay him a little', run: (c) => { spend(c, 0.03, 'A griot'); stand(c, -1); return 'The song took a turn. Somehow your grandfather’s courage became a joke about his goat.'; } },
+    { label: 'Walk away', run: (c) => { stand(c, -3); return 'A griot never forgets. Neither will the market.'; } },
+  ] }),
+  ev({ id: 'ml_hippo', era: ['mali'], title: 'A Hippopotamus', min: 14, weight: 0.7, text: () => 'A hippopotamus has come up out of the Niger at night and trampled the fields along the river.', choices: [
+    { label: 'Drive it off with drums and torches', run: (c) => { if (c.rng.chance(0.4 + c.p.ext.fitness / 200)) { stand(c, 2); return 'It went back into the river, grumbling. The whole village came to watch.'; } stat(c.p, 'health', -12); return 'It turned on you. You got out of the way — just.'; } },
+    { label: (c) => `Pay the Somono hunters (${M(c, 0.1)})`, lock: afford(0.1), run: (c) => { spend(c, 0.1, 'Hunters'); return 'The hunters came in their canoes with harpoons. There was meat for the whole village.'; } },
+  ] }),
+  ev({ id: 'ml_salt', era: ['mali'], title: 'The Salt Caravan', min: 18, weight: 0.8, text: () => 'The caravan from Taghaza is in, and salt is cheap for a week.', choices: [
+    { label: (c) => `Buy salt to sell later (${M(c, 0.4)})`, lock: afford(0.4), run: (c) => { spend(c, 0.4, 'Salt'); if (c.rng.chance(0.65)) { const a = gain(c, 0.75, 'Salt sold dear'); return `By the rains, salt was dear again. You sold for ${money(c.s, a)}.`; } gain(c, 0.3, 'Salt sold cheap'); return 'Another caravan came in. You sold at a loss.'; } },
+    { label: 'Leave it', run: () => 'You let the traders have it.' },
+  ] }),
+  // Vijayanagara
+  ev({ id: 'vj_cobra', era: ['vijayanagara'], title: 'A Cobra', min: 8, weight: 0.8, text: () => 'A cobra has made its home under the granary.', choices: [
+    { label: (c) => `Call a snake charmer (${M(c, 0.1)})`, lock: afford(0.1), run: (c) => { spend(c, 0.1, 'A snake charmer'); return 'He played to it, and it came out and into his basket. He says it was a very big one.'; } },
+    { label: 'Leave milk and an offering — it is sacred', run: (c) => { if (c.rng.chance(0.15)) { stat(c.p, 'health', -20); return 'It bit you. The vaidya cut the wound and you lived, but it was close.'; } stat(c.p, 'happiness', 2); return 'It drank the milk and, one night, went away.'; } },
+    { label: 'Kill it', run: (c) => { if (faith(c) === 'hindu') ext(c.p, 'karma', -2); if (c.rng.chance(0.5 + c.p.ext.fitness / 200)) return 'One blow with the stick. The old women of the street shook their heads.'; stat(c.p, 'health', -20); return 'It was quicker than you. You lived — barely.'; } },
+  ] }),
+  ev({ id: 'vj_stars', era: ['vijayanagara'], title: 'The Horoscope', min: 14, weight: 0.8, text: () => 'The astrologer says Saturn is against you this year.', choices: [
+    { label: (c) => `Pay for a ritual to set it right (${M(c, 0.2)})`, lock: afford(0.2), run: (c) => { spend(c, 0.2, 'A ritual'); ext(c.p, 'stress', -5); return 'Sesame oil, black cloth, and offerings at the Navagraha shrine. You feel better already.'; } },
+    { label: 'Ignore him', run: (c) => { ext(c.p, 'stress', 3); return 'You ignored him. You noticed every bad thing that happened all year.'; } },
+  ] }),
+  ev({ id: 'vj_car', era: ['vijayanagara'], title: 'The Temple Car', min: 10, weight: 0.8, cooldown: 4, when: (c) => faith(c) === 'hindu', text: () => 'The great temple car, as tall as a house, is being pulled down the bazaar by thousands of people on ropes.', choices: [
+    { label: 'Take hold of a rope', run: (c) => { ext(c.p, 'karma', 3); stat(c.p, 'happiness', 5); ext(c.p, 'fitness', 2); return 'You pulled with ten thousand others, and the god moved.'; } },
+    { label: 'Watch from a rooftop', run: (c) => { stat(c.p, 'happiness', 3); return 'Flowers, drums, and the car swaying above the crowd like a ship.'; } },
+  ] }),
+  // Song China
+  ev({ id: 'sg_forgery', era: ['song'], title: 'A Forged Note', min: 16, weight: 0.8, when: (c) => c.s.song?.history !== 'alternate' && c.s.year >= 1160, text: () => 'A paper note you took at the market is a forgery. The paper is wrong and the seal is smudged.', choices: [
+    { label: 'Report it to the authorities', run: (c) => { spend(c, 0.1, 'A forged note'); ext(c.p, 'karma', 2); return 'They took the note and thanked you. Forgers are beheaded; the reward for informing is large, but not for you.'; } },
+    { label: 'Pass it on to someone else', run: (c) => { ext(c.p, 'karma', -5); if (c.rng.chance(0.3)) { stand(c, -5); spend(c, 0.2, 'A fine'); return 'The teahouse keeper looked at it twice and called the watch. You paid a heavy fine to avoid worse.'; } return 'The teahouse keeper took it without looking.'; } },
+    { label: 'Burn it', run: (c) => { spend(c, 0.1, 'A forged note'); return 'You burned it. An expensive fire.'; } },
+  ] }),
+  ev({ id: 'sg_clerk', era: ['song'], title: 'The Clerk', min: 18, weight: 0.8, text: () => 'A clerk at the magistrate’s office says your house deed has an error in it — which he can fix, for a fee.', choices: [
+    { label: (c) => `Pay him (${M(c, 0.15)})`, lock: afford(0.15), run: (c) => { spend(c, 0.15, 'A clerk’s fee'); return 'The error was corrected. You are not sure there ever was one.'; } },
+    { label: 'Go over his head to the magistrate', run: (c) => { if (c.rng.chance(0.3 + c.p.stats.smarts / 200)) { stand(c, 2); return 'The magistrate read the deed himself, found nothing wrong, and had the clerk beaten.'; } spend(c, 0.3, 'Fees and costs'); return 'The magistrate took his clerk’s word. It cost you twice as much in the end.'; } },
+  ] }),
+  ev({ id: 'sg_printed', era: ['song'], title: 'A Printed Book', min: 10, weight: 0.8, cooldown: 6, text: () => 'A bookshop on the street has a new printed edition of the Analects with Zhu Xi’s commentary — cheap, small, and easy to read.', when: (c) => c.s.year >= 1190, choices: [
+    { label: (c) => `Buy it (${M(c, 0.05)})`, lock: afford(0.05), run: (c) => { spend(c, 0.05, 'A book'); stat(c.p, 'smarts', 2); if (c.s.song && man(c)) c.s.song.study += 1; return 'You read it walking home, and walked into a pillar.'; } },
+    { label: 'Read a page in the shop', run: (c) => { stat(c.p, 'smarts', 1); return 'The owner let you read for a while, then coughed.'; } },
+  ] }),
+];
+
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES];
+export const HIST_ERAS: Era[] = HIST;

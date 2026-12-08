@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.30.0" src="https://img.shields.io/badge/version-0.30.0-2f81f7">
+<img alt="Version 0.31.0" src="https://img.shields.io/badge/version-0.31.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,12 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.31.0 — Choices in the historical eras
+
+Life in Athens, Constantinople, Baghdad, Mali, Vijayanagara and Song China now throws up events with choices most years:
+- **Everyday situations, written for each place and faith:** a fire in the quarter, a thief, a child’s fever, a parent growing frail, a quarrel with the neighbour, and more.
+- **Some belong to one place only:** a comic poet mocks you in Athens, you can invest in a voyage to China from Baghdad, a griot sings for pay in Mali, a cobra moves in at Vijayanagara, or a forged paper note turns up in Song China.
 
 ## New in 0.30.0 — Song China, AD 1100
 

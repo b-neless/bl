@@ -2,6 +2,7 @@
 // chooses which fire, binds them to real people, and resolves choices.
 import type { Rng } from './rng.js';
 import type { GameState, Person, PendingEvent } from './types.js';
+import type { Era } from './itypes.js';
 import { R, ageOf, log, newId, player, person } from './core.js';
 
 export interface EvCtx {
@@ -22,6 +23,8 @@ export interface EventDef {
   id: string;
   title: string;
   cat: string;
+  /** the eras it can happen in (modern life when absent) */
+  era?: Era | Era[];
   min?: number;
   max?: number;
   weight?: number | ((c: EvCtx) => number);
@@ -45,6 +48,8 @@ export function registerEvents(defs: EventDef[]): void {
 export function allEvents(): EventDef[] { return REGISTRY; }
 
 function eligible(c: EvCtx, d: EventDef): boolean {
+  const eras = d.era === undefined ? ['modern'] : Array.isArray(d.era) ? d.era : [d.era];
+  if (!eras.includes(c.s.era)) return false;
   if (d.min !== undefined && c.age < d.min) return false;
   if (d.max !== undefined && c.age > d.max) return false;
   const last = c.s.cooldowns[d.id];
@@ -152,4 +157,11 @@ export function autoResolve(s: GameState, random = false): void {
     const pick = random ? open[R(s).int(0, open.length - 1)]!.i : open[0]!.i;
     resolveEvent(s, ev.uid, pick);
   }
+}
+
+/** The year-by-year historical eras: a life event with choices most years, sometimes two. */
+export function rollEraEvents(s: GameState): void {
+  const rng = R(s);
+  const n = rng.chance(0.15) ? 2 : rng.chance(0.55) ? 1 : 0;
+  if (n) rollEvents(s, n);
 }

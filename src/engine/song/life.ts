@@ -18,6 +18,7 @@ import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
 import { cheatOn } from '../cheatflags.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
+import { rollEraEvents } from '../events.js';
 import { deckCards } from '../content.js';
 import {
   STR, SONG_START, SONG_C, SONG_CLASS_NAME, SONG_FAITH_NAME, emperorOf, songCapital, songRules, examYear, SONG_CHRONICLE, songWarIn,
@@ -469,6 +470,7 @@ export function songYear(s: GameState): string[] {
   chronicle(s, p);
   if (!p.alive) return g.news;
   if (ageOf(s, p) === 7 || ageOf(s, p) === 14) p.trade = occupation(s, p);
+  rollEraEvents(s);
   checkAchievements(s);
   return g.news;
 }

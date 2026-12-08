@@ -6,7 +6,7 @@ import { MS, maliActions, maliAct, maliYear, maliView, newMaliGame, yearLabel, t
 import { MALI_CLASS_NAME, MALI_FAITH_NAME, MALI_CITIES, type MaliClass, type MaliFaith, type MaliCity } from '../../content/mali.js';
 import { h, btn, svg, ti, meter } from '../dom.js';
 import { I } from '../icons.js';
-import { app, S, P, act, modal, go } from '../app.js';
+import { app, S, P, act, modal, go, showPending } from '../app.js';
 import { playShift } from './shift.js';
 import { talkDialog } from './world2.js';
 import { avatarSvg } from '../avatar.js';
@@ -32,6 +32,8 @@ function doAct(a: MaliAction): void {
 /** The year turns. */
 export function maliAgeUI(): void {
   const s = S();
+  // the year waits until this year’s choices are made
+  if (s.pending.length) { showPending(); return; }
   let news: string[] = [];
   act(() => { news = maliYear(s); return ''; }, { quiet: true });
   if (!P().alive) { go('death'); return; }
@@ -39,7 +41,7 @@ export function maliAgeUI(): void {
     title: `${yearLabel(s.year)} · age ${ageOf(s, P())}`,
     emoji: '🌾',
     body: news.length ? h('div', { class: 'stack' }, news.slice(0, 8).map((n) => h('p', { class: 'event-text' }, n))) : h('p', { class: 'event-text' }, 'A quiet year.'),
-    actions: [{ label: 'Continue', cls: 'primary' }],
+    actions: [{ label: 'Continue', cls: 'primary', onClick: () => setTimeout(() => { if (S().pending.length) showPending(); }, 80) }],
   });
 }
 

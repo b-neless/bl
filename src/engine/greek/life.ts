@@ -16,6 +16,7 @@ import { addFact } from '../worldtick.js';
 import { survivesAll, applyYearCheats } from '../cheats.js';
 import { cheatOn } from '../cheatflags.js';
 import { shiftNames, shiftView, shiftChoose, finishShift, SHIFT_HOOKS } from '../shifts.js';
+import { rollEraEvents } from '../events.js';
 import { deckCards, substancesOn } from '../content.js';
 import {
   DR, TALENT, GREEK_START, ATHENS_C, bcLabel, olympicYear, greatPanathenaia, GREEK_CLASS_NAME, leaderIn, ostracismYear, oligarchy,
@@ -515,6 +516,7 @@ export function greekYear(s: GameState): string[] {
   if (g.exile && g.exile.until < s.year) { news(s, `My years of exile are over. I am home in Athens.`, 'good'); delete g.exile; }
   milestones(s, p);
   classCheck(s, p);
+  rollEraEvents(s);
   checkAchievements(s);
   return g.news;
 }
