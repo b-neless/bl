@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.51.0 — 2026-12-08 — Imperial Rio de Janeiro
+- **A new era: Rio de Janeiro from 1850** (src/content/rio.ts, src/engine/rio/, src/ui/screens/rio.ts; “Imperial Rio de Janeiro — 1850” on the title screen).
+  - Live a year at a time from the end of the Atlantic slave trade to the Revolution of 1930: yellow fever and cholera, gas lamps and the first railway, the Paraguayan War, the Law of the Free Womb, the Vintém Revolt, the abolitionists, the Golden Law of May 13th, 1888, the Republic, the Encilhamento, the navy’s revolt, Canudos, the demolitions and the Vaccine Revolt, the Revolt of the Lash, samba, the Spanish flu, the Eighteen of the Fort, and Vargas.
+  - Money is réis: 400 réis, 3.5 mil-réis, 2 contos — with the paper-money inflation of the Republic.
+- **Five families:** an enslaved family hired out on the streets, a family of freed people in the Saúde, a Portuguese shop clerk’s, a coffee planter’s in the Paraíba valley, and a family of the Imperial court. Catholic or Candomblé.
+- **Slavery and freedom:**
+  - the enslaved work the streets as escravos de ganho and hand three-quarters of what they earn to their owners;
+  - join the Black brotherhood of Our Lady of the Rosary, whose fund cuts the price of freedom, and buy your carta de alforria (the price rises in the 1850s–70s and falls as abolition nears);
+  - run away to a quilombo (likelier from 1886, when the abolitionists hide runaways), or go to Paraguay in your owner’s place and be freed;
+  - children are born free from 1871, the old from 1885, and everyone on May 13th, 1888.
+- **The rules of the time:** enslaved children may not go to public school; only the literate may vote after the Saraiva law of 1881; under the Empire a freed slave may vote but not be elected; capoeira is a crime from 1890; women do not vote.
+- **The streets, played as cards:** the piano carried by six men, the customs house, the police, the rain, the customer who will not pay, the fountain.
+- **Capoeira, played as cards:** the berimbau, the maltas, the razor, the patrol, the mestre and the feast of the Penha. Ten rodas make you a mestre — and after 1890 the police may send you to Fernando de Noronha.
+- **War, played as cards:** 12 battles, including the Riachuelo, Tuiuti, Curupayty, Humaitá, Itororó and Cerro Corá in the Paraguayan War, the navy’s revolt, Canudos, the flu at Dakar in 1918, the Copacabana fort and the Revolution of 1930.
+- **Careers:** politics (from elector of the parish to Senator — chosen for life by the Emperor before 1889), the law (São Paulo, the bacharel’s ring, the Supreme Court), the army and the navy. Planters and courtiers can buy a title from the Emperor; the Republic abolishes them.
+- **The town:** the entrudo and the carnival cordões, the Rua do Ouvidor, the terreiro, football from 1902, sea-bathing at Copacabana, and the feast of São João on the fazenda.
+- **Also new:**
+  - 10 achievements (379 in all, 53 hidden), including Carta de Alforria, The Thirteenth of May, Volunteer of the Fatherland, Mestre, Quilombola, Pelo Telefone and the hidden The Black Admiral;
+  - four life events of its own — the Golden Law at the Paço, the Vaccine Revolt, the Revolt of the Lash and the samba at Tia Ciata’s — plus the shared ones;
+  - heirs carry on the family, and an heir born after 1871 is born free.
+
 ## 0.50.0 — 2026-12-08 — Revolutionary Paris
 - **A new era: Paris from 1780** (src/content/paris.ts, src/engine/paris/, src/ui/screens/paris.ts; “Revolutionary Paris — 1780” on the title screen).
   - Live a year at a time from Louis XVI to the amnesty of 1880: the diamond necklace, the hailstorm of 1788, the Estates-General, the Bastille, the night of August 4th, the Civil Constitution of the Clergy, the end of the guilds, Varennes, the Republic, the Terror, Thermidor, the famine of 1795, Brumaire, the Concordat, the Code and the Empire, Moscow, the Restoration, the Three Glorious Days, the cholera, 1848, the coup of 1851, Haussmann, the siege of 1870 and the Commune.

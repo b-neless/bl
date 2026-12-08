@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Imperial Rio de Janeiro: the city, a roda of capoeira, the year turning
+await step('rio', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Imperial Rio de Janeiro/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('liberto');
+  await page.locator('.modal select').nth(2).selectOption('catholic');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'rio'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.rio-hero').count())) throw new Error('no Rio screen');
+  const hero = await page.locator('.rio-hero').innerText();
+  if (!/1850/.test(hero) || !/Pedro II/.test(hero) || !/Rio de Janeiro/.test(hero)) errors.push('rio: the screen should show 1850, Pedro II and Rio de Janeiro');
+  await snap(`${k++}-rj-city`);
+  await page.locator('.btn', { hasText: /Play capoeira in the roda/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-rj-roda`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the roda never began');
+  await page.locator('.btn', { hasText: /^End 1850/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-rj-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-rj-people`);
+});
 // Revolutionary Paris: the faubourg, a dinner cooked as cards, the year turning
 await step('paris', async () => {
   await closeModals();

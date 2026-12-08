@@ -4498,6 +4498,143 @@ c('pa_after', 'home', 'Home', 'The road home, and the dome of the Invalides over
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Imperial Rio de Janeiro, 1850– (0.51.0)
+c('rj_ganho', 'piano', 'The Piano', 'A piano to carry from the docks to a house in Botafogo, on the heads of six men, singing to keep step.', [
+  ch('Lead the song and set the pace', 'fitness', 55, 'Not a scratch on it. The lady of the house gave you a coin each.', { valour: 3 }, 'Someone stumbled on the cobbles.', { hp: -6 }),
+  safe('Take your corner and keep step', 'A long morning.', { valour: 1 }),
+]);
+c('rj_ganho', 'customs', 'The Customs House', 'A ship in from Lisbon, and the porters’ gangs fighting for the cargo at the customs house.', [
+  ch('Get your gang there first', 'confidence', 55, 'Your gang carried the whole cargo.', { valour: 3 }, 'The Mina gang got there first.', {}),
+  safe('Wait for what is left', 'A few sacks.', { valour: 1 }),
+]);
+c('rj_ganho', 'police', 'The Police', 'A policeman wants to see your owner’s licence — or your papers of freedom.', [
+  ch('Talk your way past him', 'smarts', 55, 'He waved you on.', { valour: 2 }, 'A night in the cells at the Calabouço.', { hp: -4 }),
+  safe('Show what you have and wait', 'He kept you an hour.', {}),
+]);
+c('rj_ganho', 'rain', 'The Rain', 'A tropical downpour: the streets are rivers, and the gentlemen need carrying across them.', [
+  ch('Carry them across, one by one', 'fitness', 50, 'A coin for every crossing.', { valour: 3, cash: 1 }, 'You dropped one in the gutter.', {}),
+  safe('Shelter in a doorway', 'It stopped in an hour.', {}),
+]);
+c('rj_ganho', 'customer', 'The Customer Who Will Not Pay', 'A customer has eaten half your tray and says he has no change.', [
+  ch('Follow him home and wait at his door', 'confidence', 50, 'He paid, to be rid of you.', { valour: 2 }, 'He called the police.', {}),
+  safe('Let it go', 'A bad day.', {}),
+]);
+c('rj_ganho', 'fountain', 'The Fountain', 'The queue at the Carioca fountain, the water carriers, the washerwomen — and all the news of the city.', [
+  ch('Trade news for a better corner', 'smarts', 50, 'A new corner by the theatre, and good custom.', { valour: 3 }, 'The corner was someone else’s.', {}),
+  safe('Fill your jars and go', 'Back to work.', { valour: 1 }),
+]);
+c('rj_roda', 'berimbau', 'The Berimbau', 'The berimbau calls the game: slow, then fast. Your turn to enter the roda.', [
+  ch('Play with the ginga, low and tricky', 'fitness', 55, 'A rabo de arraia over his head, and the roda roared.', { valour: 3 }, 'A sweep, and you went down in the dust.', { hp: -3 }),
+  safe('Play it safe', 'A fair game.', { valour: 1 }),
+]);
+c('rj_roda', 'malta', 'The Malta', 'The Nagoas against the Guaiamuns: two gangs of capoeiras, two parishes, and an old grudge.', [
+  ch('Stand with your malta', 'confidence', 60, 'The other side ran.', { valour: 3 }, 'A cudgel on the head.', { hp: -10, slain: 0.02 }),
+  safe('Slip away down an alley', 'Nobody saw you go.', {}),
+]);
+c('rj_roda', 'razor', 'The Razor', 'A man in the roda has a razor between his toes.', [
+  ch('Keep your distance and wait for him to overreach', 'smarts', 60, 'He overreached. You took the razor.', { valour: 4 }, 'A cut across the arm.', { hp: -8 }),
+  safe('Leave the roda', 'Wise.', {}),
+]);
+c('rj_roda', 'cops', 'The Patrol', 'A police patrol, coming round the corner with sabres.', [
+  ch('Scatter over the rooftops', 'fitness', 55, 'Gone, all of you.', { valour: 2 }, 'You were caught.', { hp: -6 }),
+  safe('Stop playing and stand still', 'They took names.', {}),
+]);
+c('rj_roda', 'mestre', 'The Mestre', 'The old mestre is watching, and says nothing.', [
+  ch('Show him everything you know', 'discipline', 55, 'He nodded, once.', { valour: 3 }, 'He laughed.', {}),
+  safe('Play humbly', 'He nodded at that too.', { valour: 1 }),
+]);
+c('rj_roda', 'festa', 'The Festa', 'The feast of Our Lady of the Penha: drink, music, and every malta in the city on the hill.', [
+  ch('Play in the big roda in front of the church', 'confidence', 60, 'They are still talking about it.', { valour: 4 }, 'Too much cachaça.', { hp: -4 }),
+  safe('Watch', 'A fine day.', { hap: 4 }),
+]);
+c('rj_march', 'mud', 'The Chaco', 'Swamps, heat, and the mud of the Chaco to the knees.', [
+  ch('Keep your men moving', 'discipline', 55, 'You reached the river.', { valour: 2 }, 'Half the column lost its boots.', {}),
+  safe('Endure', 'You got there.', { hp: -4 }),
+]);
+c('rj_march', 'cholera', 'The Cholera', 'Cholera in the camp at Tuiuti.', [
+  ch('Drink only boiled water', 'smarts', 55, 'You stayed well.', { valour: 1 }, 'You did not.', { hp: -14, slain: 0.04 }),
+  safe('Endure', 'A terrible week.', { hp: -6 }),
+]);
+c('rj_march', 'mate', 'The Mate', 'Gaucho cavalrymen sharing their mate gourd by the fire.', [
+  safe('Drink and listen to their stories', 'You learned three songs and a lot of Spanish.', { hap: 3 }),
+  safe('Sleep', 'Sleep is precious.', { hp: 3 }),
+]);
+c('rj_battle', 'charge', 'The Charge', 'The enemy charging out of the forest with machetes and bayonets.', [
+  ch('Hold the square', 'discipline', 60, 'They broke on the bayonets.', { valour: 3 }, 'A bayonet in the side.', { hp: -16, slain: 0.05 }),
+  safe('Fall back to the guns', 'The artillery stopped them.', { valour: 1 }),
+]);
+c('rj_battle', 'trench', 'The Trench', 'The enemy trenches, and the order to go over.', [
+  ch('Go over with the first wave', 'confidence', 65, 'The trench is taken.', { valour: 4 }, 'Machine-gunned in the open.', { hp: -18, slain: 0.07 }),
+  safe('Go with the second wave', 'The first wave did the dying.', { valour: 1 }),
+]);
+c('rj_battle', 'broadside', 'The Broadside', 'The enemy ship alongside, and the guns run out.', [
+  ch('Serve your gun as fast as you can', 'discipline', 55, 'Three broadsides to their two.', { valour: 3 }, 'A splinter through your leg.', { hp: -14, slain: 0.04 }),
+  safe('Carry powder', 'Running all day.', { valour: 1 }),
+]);
+const rjnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('rj_named', id, title, text, choices);
+rjnamed('riachuelo', 'Riachuelo', 'The Paraguayan fleet and the shore batteries, and Admiral Barroso’s signal: “Brazil expects every man to do his duty.”', [
+  ch('Ram them with the Amazonas', 'confidence', 60, 'The Amazonas rammed and sank them one after another. The Paraguayan navy is finished.', { valour: 4 }, 'Boarders on the deck.', { hp: -16, slain: 0.05 }),
+  safe('Serve the guns', 'The day was won.', { valour: 2 }),
+]);
+rjnamed('uruguaiana', 'Uruguaiana', 'The Paraguayan army besieged in Uruguaiana, and the Emperor himself in the camp.', [
+  ch('Man the siege lines', 'discipline', 50, 'They surrendered without a fight, starving.', { valour: 2 }, 'Fever in the trenches.', { hp: -6 }),
+  safe('Guard the prisoners', 'Thin, barefoot boys, most of them.', {}),
+]);
+rjnamed('tuiuti', 'Tuiuti', 'The Paraguayans pouring out of the forest on the allied camp at dawn: the greatest battle South America has seen.', [
+  ch('Stand with Osório’s infantry', 'discipline', 65, 'By evening the Paraguayan army was broken. The dead lay in thousands.', { valour: 4 }, 'Hit in the first charge.', { hp: -18, slain: 0.07 }),
+  safe('Hold the artillery line', 'Mallet’s guns did the work.', { valour: 2 }),
+]);
+rjnamed('curupayty', 'Curupayty', 'The assault on the trenches of Curupayty, across open ground, under fifty guns.', [
+  ch('Go forward with the flag', 'confidence', 70, 'You reached the abatis, and came back alive. Most did not.', { valour: 4 }, 'Cut down in the open.', { hp: -20, slain: 0.1 }),
+  safe('Go to ground in a ditch', 'You lived.', { hp: -6 }),
+]);
+rjnamed('humaita', 'Humaitá', 'The ironclads running past the fortress of Humaitá at night, under every gun on the river.', [
+  ch('Keep the engine room going', 'discipline', 60, 'Past the fortress, and up the river to Asunción.', { valour: 4 }, 'A shell through the deck.', { hp: -16, slain: 0.05 }),
+  safe('Lie flat on the deck', 'Through the fire, somehow.', { valour: 1 }),
+]);
+rjnamed('itororo', 'Itororó', 'A narrow bridge over a stream, held by Paraguayan guns, and Caxias riding forward: “Follow me, those who are Brazilians!”', [
+  ch('Follow Caxias across the bridge', 'confidence', 65, 'Over, and the guns taken.', { valour: 4 }, 'Hit on the bridge.', { hp: -18, slain: 0.06 }),
+  safe('Cross with the second wave', 'The bridge was yours.', { valour: 1 }),
+]);
+rjnamed('cerracora', 'Cerro Corá', 'The last of López’s army in the hills of the north, a few hundred starving men.', [
+  ch('Ride with the cavalry into the camp', 'confidence', 55, 'López is dead in the stream. The war is over.', { valour: 3 }, 'A last volley.', { hp: -10, slain: 0.02 }),
+  safe('Hold the road', 'It was over in minutes.', {}),
+]);
+rjnamed('armada', 'The Revolt of the Navy', 'The rebel warships shelling the city from the bay, and the forts firing back.', [
+  ch('Man the guns of Fort Santa Cruz', 'discipline', 55, 'The rebels gave up in March and fled to Argentina.', { valour: 3 }, 'A shell on the battery.', { hp: -14, slain: 0.04 }),
+  safe('Guard the waterfront', 'Six months of it.', {}),
+]);
+rjnamed('canudos', 'Canudos', 'The fourth expedition against Antônio Conselheiro’s city in the backlands: thirst, thorn scrub, and people who will not surrender.', [
+  ch('Go into the town with the assault', 'confidence', 60, 'Canudos was taken house by house, and burned. You will not forget what was done to the prisoners.', { valour: 3, karma: -2 }, 'Shot from a window.', { hp: -18, slain: 0.06 }),
+  safe('Hold the lines around it', 'Weeks of thirst.', { hp: -6 }),
+]);
+rjnamed('dnog', 'Dakar', 'The navy’s squadron sent to the Great War, anchored at Dakar — and the Spanish flu coming aboard.', [
+  ch('Nurse your shipmates', 'discipline', 60, 'You lived, and so did some of them.', { valour: 4 }, 'You caught it.', { hp: -20, slain: 0.08 }),
+  safe('Keep to yourself', 'You lived.', { hp: -6 }),
+]);
+rjnamed('forte', 'The Eighteen of the Fort', 'The Copacabana fort in revolt. The government’s battleships shelling it. Eighteen men walking out along the beach to fight the army.', [
+  ch('March out along the beach with them', 'confidence', 70, 'Two of you lived. The tenentes will be heard of again.', { valour: 4 }, 'Shot on the sand.', { hp: -22, slain: 0.12 }),
+  safe('Hold the line against them', 'You were on the other side of the beach.', {}),
+]);
+rjnamed('revolution', 'Itararé', 'Vargas’s army coming up from the south, and the government’s army waiting at Itararé for the greatest battle in Brazilian history.', [
+  ch('Hold your position', 'discipline', 50, 'The battle never happened: the generals deposed the president in Rio first.', { valour: 2 }, 'You caught a chill in the rain.', { hp: -3 }),
+  safe('Wait', 'Nothing happened. Then everything changed.', {}),
+]);
+rjnamed('alt', 'Battle', 'A battle somewhere in Brazil’s wars.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('rj_after', 'letter', 'The Letter Home', 'A letter home, written for you by a comrade who can write.', [
+  safe('Tell them everything', 'Your mother had the priest read it twice.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('rj_after', 'hospital', 'The Hospital', 'A field hospital in a church, and nuns.', [
+  safe('Rest', 'Two weeks on a straw mattress.', { hp: 6 }),
+]);
+c('rj_after', 'home', 'Home', 'The ship into the bay, the Sugarloaf, and the city.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4537,6 +4674,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  rj_ganho: '🧺', rj_roda: '🪘', rj_march: '🥾', rj_battle: '⚔️', rj_named: '🎖️', rj_after: '✉️',
   pa_barricade: '🚩', pa_cuisine: '🍳', pa_march: '🥾', pa_battle: '🎖️', pa_named: '🦅', pa_after: '✉️',
   bs_whaler: '🐋', bs_loom: '🧵', bs_march: '🥾', bs_battle: '🎖️', bs_named: '🦅', bs_after: '✉️',
   eg_tomb: '⛏️', eg_barge: '⛵', eg_march: '🏜️', eg_battle: '🏹', eg_named: '🛡️', eg_after: '✉️',

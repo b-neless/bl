@@ -449,6 +449,15 @@ export function fmtFranc(k: number): string {
   return `${neg}${body} franc${r === 1 ? '' : 's'}`;
 }
 
+/** Réis: 400 réis, 3.5 mil-réis, 2 contos (a conto is a thousand mil-réis). */
+export function fmtReis(r: number): string {
+  const neg = r < 0 ? '−' : ''; const a = Math.abs(Math.round(r));
+  if (a < 1000) return `${neg}${a} réis`;
+  if (a < 1000000) { const m = a / 1000; return `${neg}${m >= 10 ? Math.round(m).toLocaleString('en-US') : String(Math.round(m * 10) / 10)} mil-réis`; }
+  const c = a / 1000000;
+  return `${neg}${c >= 10 ? Math.round(c).toLocaleString('en-US') : String(Math.round(c * 10) / 10)} conto${c === 1 ? '' : 's'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -474,6 +483,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'DEBEN') return fmtDeben(cents);
   if (currency === 'LIVRE') return fmtLivre(cents);
   if (currency === 'FRANC') return fmtFranc(cents);
+  if (currency === 'REIS') return fmtReis(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
