@@ -482,6 +482,7 @@ export interface GameState {
   bos?: import('./boston/bstypes.js').BsState;
   par?: import('./paris/patypes.js').PaState;
   rio?: import('./rio/rjtypes.js').RjState;
+  mon?: import('./mongol/mntypes.js').MnState;
   /** each person's phone, by person id (messages, feed, channel, dating) */
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
@@ -501,7 +502,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus' | 'ghazwa' | 'majlis' | 'kele' | 'audience' | 'yuddha' | 'sabha' | 'zhanyi' | 'keju' | 'hikeshi' | 'butai' | 'yaoyotl' | 'ollama' | 'awqa' | 'chasqui' | 'redcoat' | 'beat' | 'trail' | 'claim' | 'bluecoat' | 'run' | 'gig' | 'gi' | 'mill' | 'rickshaw' | 'heitai' | 'yangin' | 'pazar' | 'asker' | 'kaoshi' | 'chuan' | 'bing' | 'zavod' | 'podpolye' | 'soldat' | 'karkhana' | 'kafila' | 'lashkar' | 'bottega' | 'banco' | 'guerra' | 'jangteo' | 'domang' | 'jeonjaeng' | 'zurkhaneh' | 'abrisham' | 'jang' | 'playhouse' | 'voyage' | 'muster' | 'tomb' | 'barge' | 'mesha' | 'whaler' | 'loom' | 'regiment' | 'barricade' | 'cuisine' | 'grognard' | 'ganho' | 'roda' | 'voluntario';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus' | 'ghazwa' | 'majlis' | 'kele' | 'audience' | 'yuddha' | 'sabha' | 'zhanyi' | 'keju' | 'hikeshi' | 'butai' | 'yaoyotl' | 'ollama' | 'awqa' | 'chasqui' | 'redcoat' | 'beat' | 'trail' | 'claim' | 'bluecoat' | 'run' | 'gig' | 'gi' | 'mill' | 'rickshaw' | 'heitai' | 'yangin' | 'pazar' | 'asker' | 'kaoshi' | 'chuan' | 'bing' | 'zavod' | 'podpolye' | 'soldat' | 'karkhana' | 'kafila' | 'lashkar' | 'bottega' | 'banco' | 'guerra' | 'jangteo' | 'domang' | 'jeonjaeng' | 'zurkhaneh' | 'abrisham' | 'jang' | 'playhouse' | 'voyage' | 'muster' | 'tomb' | 'barge' | 'mesha' | 'whaler' | 'loom' | 'regiment' | 'barricade' | 'cuisine' | 'grognard' | 'ganho' | 'roda' | 'voluntario' | 'yam' | 'bokh' | 'tumen';
   /** job track id, or the sport */
   track: string;
   decks: string[];

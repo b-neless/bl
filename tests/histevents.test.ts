@@ -31,6 +31,7 @@ import { newEgGame, egYear } from '../src/engine/egypt/life.js';
 import { newBsGame, bsYear } from '../src/engine/boston/life.js';
 import { newPaGame, paYear } from '../src/engine/paris/life.js';
 import { newRjGame, rjYear } from '../src/engine/rio/life.js';
+import { newMnGame, mnYear } from '../src/engine/mongol/life.js';
 import { newRomanGame, romeYear } from '../src/engine/rome/life.js';
 import { newNorseGame, norseYear } from '../src/engine/norse/life.js';
 import type { GameState } from '../src/engine/types.js';
@@ -82,6 +83,8 @@ const ERAS: [string, () => GameState, (s: GameState) => string[]][] = [
   ['paris, born 1780', () => newPaGame({ seed: 4, start: 'born', cls: 'noble', faith: 'protestant' }), paYear],
   ['rio', () => newRjGame({ seed: 3, start: 'adult' }), rjYear],
   ['rio, born 1850', () => newRjGame({ seed: 4, start: 'born', cls: 'enslaved' }), rjYear],
+  ['mongol', () => newMnGame({ seed: 3, start: 'adult' }), mnYear],
+  ['mongol, born 1206', () => newMnGame({ seed: 4, start: 'born', cls: 'merchant' }), mnYear],
   ['meiji, silk mill', () => { const g = newMjGame({ seed: 4, start: 'youth', cls: 'farmer', gender: 'female' }); g.meiji!.trade = { id: 'silk', skill: 20, since: 1868 }; return g; }, mjYear],
   ['roman empire', () => newRomanGame({ seed: 3, start: 'adult' }), romeYear],
   ['roman republic', () => newRomanGame({ seed: 3, start: 'adult', period: 'republic' }), romeYear],

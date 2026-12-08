@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.52.0 — 2026-12-08 — The Mongol Empire
+- **A new era: the Mongol Empire from 1206** (src/content/mongol.ts, src/engine/mongol/, src/ui/screens/mongol.ts; “The Mongol Empire — 1206” on the title screen).
+  - Live a year at a time from the kurultai on the Onon to the fall of the Yuan in 1368: the decimal army and the Yassa, the Uighur script, Zhongdu, Otrar and Khwarazm, the death of Chinggis Khan, Ögedei and Karakorum, Kiev and Mohi, Töregene, Carpini and Rubruck, Sorghaghtani, Baghdad, Ain Jalut, the civil war of Kublai and Ariq Böke, Khanbaliq, the Great Yuan, Marco Polo, Yamen, the divine wind, paper money, the examinations, the pestilence, the Yellow River, the Red Turbans and the Ming.
+  - Money is silver by weight: qian, ten to the liang, and the great sükhe ingot of five hundred liang. From 1287 the treasury wants your silver for paper.
+- **Five families:** herders of the steppe, a noble family with a thousand horses, a blacksmith’s family of the camp, a Muslim merchant family of Samarkand, and a Han scholar’s family in Zhongdu. Eternal Blue Heaven, Buddhist, Muslim or the Church of the East.
+- **The herd is your wealth:** it lambs every year, feeds the household, can be sold or bought ten at a time and led to better pasture — and one winter in twelve a dzud kills a third of it or more. Pay the qubchur, one beast in a hundred.
+- **The rules of the time:**
+  - every man from fifteen to sixty rides with his ten; under the Yassa, once in the army you do not leave it;
+  - women keep the camp and do not hold office;
+  - under the Yuan the people are ranked: Mongols, then Semu, then Han — and a Han official cannot become darughachi or chancellor;
+  - a woman may wrestle the men at the naadam, but not until Khutulun shows the way.
+- **The yam, played as cards:** the arrow messengers ride relay to relay with a paiza and a bell. Ten relays make you an arrow messenger.
+- **The naadam, played as cards:** wrestling, archery and the horse race. Throw every wrestler and be champion.
+- **War, played as cards:** 18 battles, from the Tangut war, the Badger’s Mouth and Zhongdu, Bukhara, Samarkand and Urgench, the Kalka, Kiev and Mohi, to Baghdad, Ain Jalut, Xiangyang, Yamen, Hakata bay, the Bach Dang and the Red Turbans.
+- **Careers:** the army (from horse archer to the commander of a tümen and orlok) and the khan’s service (from scribe to darughachi, governor and chancellor). 12 kinds of work, from herder and felt-maker to yam courier, ortogh merchant, interpreter and physician.
+- **The camp:** the khan’s feast, the great ring hunt, the shaman’s shoulder blade, knucklebones, letters in the Uighur script and Chinese characters, and moves between the steppe, Karakorum, Khanbaliq and Samarkand.
+- **Also new:**
+  - 10 achievements (389 in all, 54 hidden), including The Great Kurultai, Ten Thousand, Mohi, The Fall of Baghdad, Arrow Messenger, Champion of the Naadam and the hidden The Divine Wind;
+  - three life events of its own — the kurultai of 1206, the debate of the religions at Karakorum and Marco Polo at the court — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.51.0 — 2026-12-08 — Imperial Rio de Janeiro
 - **A new era: Rio de Janeiro from 1850** (src/content/rio.ts, src/engine/rio/, src/ui/screens/rio.ts; “Imperial Rio de Janeiro — 1850” on the title screen).
   - Live a year at a time from the end of the Atlantic slave trade to the Revolution of 1930: yellow fever and cholera, gas lamps and the first railway, the Paraguayan War, the Law of the Free Womb, the Vintém Revolt, the abolitionists, the Golden Law of May 13th, 1888, the Republic, the Encilhamento, the navy’s revolt, Canudos, the demolitions and the Vaccine Revolt, the Revolt of the Lash, samba, the Spanish flu, the Eighteen of the Fort, and Vargas.

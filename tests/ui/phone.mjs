@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// The Mongol Empire: the camp, a bout at the naadam, the year turning
+await step('mongol', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /The Mongol Empire/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('arat');
+  await page.locator('.modal select').nth(2).selectOption('tengri');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'mongol'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.mon-hero').count())) throw new Error('no camp screen');
+  const hero = await page.locator('.mon-hero').innerText();
+  if (!/1206/.test(hero) || !/Chinggis/.test(hero) || !/Onon/.test(hero) || !/herd of/.test(hero)) errors.push('mongol: the screen should show 1206, Chinggis Khan, the Onon and the herd');
+  await snap(`${k++}-mn-camp`);
+  await page.locator('.btn', { hasText: /Wrestle at the naadam/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-mn-naadam`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the naadam never began');
+  await page.locator('.btn', { hasText: /^End 1206/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-mn-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-mn-people`);
+});
 // Imperial Rio de Janeiro: the city, a roda of capoeira, the year turning
 await step('rio', async () => {
   await closeModals();

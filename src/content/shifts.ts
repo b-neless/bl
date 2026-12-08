@@ -4635,6 +4635,167 @@ c('rj_after', 'home', 'Home', 'The ship into the bay, the Sugarloaf, and the cit
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ The Mongol Empire, 1206– (0.52.0)
+c('mn_yam', 'horses', 'The Change of Horses', 'The station ahead: fresh horses saddled and waiting, if they heard your bells.', [
+  ch('Leap from one horse to the next without stopping', 'fitness', 55, 'You were gone before the dust settled.', { valour: 3 }, 'You missed the stirrup and lost a quarter of an hour.', {}),
+  safe('Stop, drink, change', 'A short rest.', { valour: 1 }),
+]);
+c('mn_yam', 'night', 'The Night Ride', 'Night on the steppe, no moon, and the message cannot wait.', [
+  ch('Ride on by the stars', 'smarts', 55, 'Dawn found you at the next station.', { valour: 3 }, 'You rode in a circle until morning.', {}),
+  safe('Sleep at the station', 'Slower, but safe.', {}),
+]);
+c('mn_yam', 'snow', 'The Blizzard', 'A blizzard on the pass, and the paiza at your neck says no one may stop you.', [
+  ch('Push through', 'fitness', 60, 'Through, half frozen.', { valour: 3 }, 'Frostbite in two fingers.', { hp: -8 }),
+  safe('Wait it out in a herder’s ger', 'They fed you, and the blizzard passed.', {}),
+]);
+c('mn_yam', 'robbers', 'The Robbers', 'Men on the road, without a tamgha, looking at your saddlebags.', [
+  ch('Show the golden paiza and ride straight at them', 'confidence', 55, 'They scattered: robbing a yam rider means death for their whole tribe.', { valour: 3 }, 'An arrow in your shoulder, but you got away.', { hp: -10 }),
+  safe('Outride them', 'Your horse was fresher.', { valour: 1 }),
+]);
+c('mn_yam', 'river', 'The River', 'A river in flood, and no ferry.', [
+  ch('Swim the horse across', 'fitness', 55, 'Across, soaked.', { valour: 2 }, 'The current took you a mile downstream.', { hp: -6 }),
+  safe('Ride upstream to the ford', 'Half a day lost.', {}),
+]);
+c('mn_yam', 'envoy', 'The Envoy', 'Escorting a Frankish envoy who complains about everything — the food, the horses, the kumis.', [
+  ch('Make him ride at your pace', 'confidence', 50, 'He arrived exhausted, and on time.', { valour: 3 }, 'He fell off.', {}),
+  safe('Go at his pace', 'Slow, but he will write well of you.', { valour: 1 }),
+]);
+c('mn_bokh', 'grip', 'The Grip', 'Your opponent: a broad man from the Khongirad, with arms like a camel’s neck.', [
+  ch('Go for his belt', 'fitness', 60, 'A heave, a twist, and his back touched the grass.', { valour: 3 }, 'He threw you.', { hp: -3 }),
+  safe('Circle and wait', 'The bout went on and on.', { valour: 1 }),
+]);
+c('mn_bokh', 'eagle', 'The Eagle Dance', 'Before the bout, the eagle dance: arms spread, slow and proud, around the standard.', [
+  ch('Dance it like a falcon', 'confidence', 50, 'The crowd roared before you had touched him.', { valour: 2 }, 'You stumbled.', {}),
+  safe('Do it plainly', 'Proper and correct.', { valour: 1 }),
+]);
+c('mn_bokh', 'trick', 'The Trick', 'He is stronger. But his weight is on his front foot.', [
+  ch('Sweep his foot', 'smarts', 55, 'Down he went.', { valour: 4 }, 'He saw it coming.', { hp: -3 }),
+  safe('Hold on and tire him', 'A draw, in the end.', { valour: 1 }),
+]);
+c('mn_bokh', 'archery', 'The Archery', 'Leather targets at sixty paces, and a judge who sings out every hit.', [
+  ch('Shoot for the centre', 'discipline', 55, 'Nine hits in ten.', { valour: 3 }, 'The wind took two.', {}),
+  safe('Shoot steadily', 'A respectable score.', { valour: 1 }),
+]);
+c('mn_bokh', 'race', 'The Race', 'The horse race: twenty miles across the steppe, ridden by children.', [
+  ch('Send your youngest on your fastest horse', 'smarts', 55, 'Your horse came in first, and the poets sang its praise.', { valour: 3 }, 'Your horse came in lame.', {}),
+  safe('Let the horse run its own race', 'Fifth.', { valour: 1 }),
+]);
+c('mn_bokh', 'kumis', 'The Kumis', 'Between bouts, the kumis is going round.', [
+  ch('Drink with the old champions, and learn', 'smarts', 50, 'They told you every trick they know.', { valour: 2 }, 'You drank too much.', { hp: -3 }),
+  safe('Stay sober', 'Wise.', {}),
+]);
+c('mn_march', 'remounts', 'The Remounts', 'Five horses each, changing every few hours: ninety miles in a day.', [
+  ch('Keep your ten together', 'discipline', 50, 'No one fell behind.', { valour: 1 }, 'A man of your ten fell behind.', {}),
+  safe('Ride on', 'You arrived.', { hp: -2 }),
+]);
+c('mn_march', 'food', 'The Rations', 'Dried curd, dried meat, and the blood of your horse when there is nothing else.', [
+  ch('Hunt along the way', 'fitness', 50, 'Antelope for your ten.', { valour: 1 }, 'Nothing.', {}),
+  safe('Make it last', 'Hungry, but fine.', { hp: -2 }),
+]);
+c('mn_march', 'feigned', 'The Feigned Retreat', 'The order: ride at them, turn, and flee as if beaten.', [
+  ch('Make it look real', 'discipline', 55, 'They followed you straight into the ambush.', { valour: 2 }, 'You fled too well, and got lost.', {}),
+  safe('Follow the man in front', 'It worked.', { valour: 1 }),
+]);
+c('mn_battle', 'arrows', 'The Arrow Storm', 'Ride, shoot, wheel away; ride, shoot, wheel away — until their line breaks.', [
+  ch('Ride closer to shoot better', 'confidence', 60, 'Your arrows emptied their saddles.', { valour: 3 }, 'A crossbow bolt.', { hp: -14, slain: 0.04 }),
+  safe('Shoot from the usual distance', 'Their line broke in the end.', { valour: 1 }),
+]);
+c('mn_battle', 'siege', 'The Siege Engines', 'Chinese engineers and Persian counterweight trebuchets, and the city walls ahead.', [
+  ch('Drive the prisoners forward to fill the moat', 'confidence', 50, 'The moat is filled.', { valour: 2, karma: -2 }, 'Arrows from the walls.', { hp: -10 }),
+  safe('Guard the engines', 'The walls came down on the fifth day.', { valour: 1 }),
+]);
+c('mn_battle', 'heavy', 'The Heavy Horse', 'The armoured lancers, waiting for the light horse to break the enemy line.', [
+  ch('Charge home', 'confidence', 65, 'Through them, and the rout began.', { valour: 4, plunder: 1 }, 'Unhorsed in the press.', { hp: -16, slain: 0.05 }),
+  safe('Follow the charge', 'Into the pursuit.', { valour: 1, plunder: 1 }),
+]);
+const mnnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('mn_named', id, title, text, choices);
+mnnamed('xixia', 'Xi Xia', 'The Tangut kingdom of the Yellow River, its walled cities, and the Mongols’ first siege.', [
+  ch('Dam the river to flood the city', 'smarts', 55, 'The Tangut king submitted, and sent his daughter and camels.', { valour: 3, plunder: 1 }, 'The dam broke and flooded your own camp.', { hp: -6 }),
+  safe('Raid the countryside', 'Camels, cloth and falcons.', { plunder: 1 }),
+]);
+mnnamed('badger', 'The Badger’s Mouth', 'The Jin army in the pass at Yehuling — three hundred thousand men behind the Great Wall.', [
+  ch('Charge with Mukhali into the pass', 'confidence', 60, 'The Jin army broke. The road to Zhongdu is open.', { valour: 4, plunder: 1 }, 'Hit in the charge.', { hp: -16, slain: 0.05 }),
+  safe('Shoot from the flanks', 'The pass was cleared.', { valour: 1 }),
+]);
+mnnamed('zhongdu', 'Zhongdu', 'The great city of the Jin, besieged for a year, starving.', [
+  ch('Go in when the gates open', 'confidence', 55, 'The city is yours. It burned for a month.', { valour: 3, plunder: 2, karma: -1 }, 'Fighting in the streets.', { hp: -12, slain: 0.03 }),
+  safe('Hold the siege lines', 'A year of waiting.', { hp: -4 }),
+]);
+mnnamed('bukhara', 'Bukhara and Samarkand', 'Out of the desert behind the Shah’s lines: Bukhara, then Samarkand, with its hundred thousand defenders.', [
+  ch('Storm the citadel', 'confidence', 60, 'The Khan rode into the great mosque at Bukhara and told the people he was the punishment of God. Samarkand fell in five days.', { valour: 4, plunder: 2 }, 'Hit at the citadel.', { hp: -16, slain: 0.05 }),
+  safe('Herd the prisoners', 'They went in front of the army at the next city.', { karma: -2 }),
+]);
+mnnamed('urgench', 'Urgench', 'The old capital of Khwarazm, defended street by street.', [
+  ch('Fight through the streets', 'confidence', 65, 'Urgench is taken. They opened the dams on the Oxus, and the river drowned what was left.', { valour: 4, plunder: 1 }, 'Hit from a rooftop.', { hp: -18, slain: 0.06 }),
+  safe('Hold the perimeter', 'Months of it.', { hp: -4 }),
+]);
+mnnamed('kalka', 'The Kalka River', 'Jebe and Subutai, retreating for nine days with the Rus princes in pursuit — then turning.', [
+  ch('Turn and charge on the signal', 'discipline', 60, 'The Rus broke. Their princes were crushed beneath the boards of the victory feast.', { valour: 4, plunder: 1 }, 'Hit in the charge.', { hp: -14, slain: 0.04 }),
+  safe('Keep retreating until ordered', 'Then the order came.', { valour: 1 }),
+]);
+mnnamed('yinchuan', 'Yinchuan', 'The last war with the Tanguts, who broke their word. The Khan is ill, and has said: “Kill them all.”', [
+  ch('Take the capital', 'confidence', 55, 'The Tangut kingdom is gone. The Khan did not live to see it.', { valour: 3, karma: -3 }, 'Hit at the walls.', { hp: -14, slain: 0.04 }),
+  safe('Guard the Khan’s tent', 'You heard the women weeping when he died.', {}),
+]);
+mnnamed('sanfeng', 'Sanfeng Mountain', 'The last Jin field army, in the snow, starving.', [
+  ch('Let them through a gap, and ride them down', 'smarts', 55, 'The Jin army ceased to exist.', { valour: 3, plunder: 1 }, 'Cut off in the snow.', { hp: -12, slain: 0.03 }),
+  safe('Hold the ring', 'Three days in the snow.', { hp: -4 }),
+]);
+mnnamed('kiev', 'Ryazan and Kiev', 'A winter campaign on the frozen rivers of the Rus: Ryazan, Vladimir, and at last Kiev, the mother of cities.', [
+  ch('Storm the walls with the siege engines', 'confidence', 60, 'Kiev has fallen. Only a few churches are left standing.', { valour: 4, plunder: 2 }, 'Hit at the Golden Gate.', { hp: -16, slain: 0.05 }),
+  safe('Ride the frozen river roads', 'The cold was the enemy.', { hp: -6 }),
+]);
+mnnamed('mohi', 'Mohi', 'The Hungarian army in its wagon fort by the Sajó river, and Subutai crossing downstream at night.', [
+  ch('Cross with Subutai and take them in the rear', 'confidence', 60, 'They broke out through a gap left open on purpose, and were ridden down for two days.', { valour: 4, plunder: 2 }, 'Hit at the bridge.', { hp: -16, slain: 0.05 }),
+  safe('Shoot into the wagon fort', 'The fire arrows did the work.', { valour: 2 }),
+]);
+mnnamed('baghdad', 'Baghdad', 'The city of the caliphs, its walls breached by the engines of Hülegü.', [
+  ch('Go in with the assault', 'confidence', 55, 'Baghdad is taken. For a week the city was sacked, and the libraries thrown into the Tigris.', { valour: 3, plunder: 3, karma: -2 }, 'Hit on the wall.', { hp: -14, slain: 0.04 }),
+  safe('Guard the engines', 'You saw the smoke for days.', { plunder: 1 }),
+]);
+mnnamed('ainjalut', 'Ain Jalut', 'The Mamluks of Egypt, who fight as you do — feigned retreat, ambush, and the hills full of horsemen.', [
+  ch('Stand with Kitbuqa to the end', 'confidence', 70, 'You fought your way out. Kitbuqa did not.', { valour: 4 }, 'Cut down in the ambush.', { hp: -20, slain: 0.1 }),
+  safe('Ride for the Euphrates', 'You lived. The Mongols had never lost before.', { hp: -6 }),
+]);
+mnnamed('xiangyang', 'Xiangyang', 'Five years’ siege of the twin cities on the Han river — until Persian engineers built trebuchets that threw stones the weight of a man.', [
+  ch('Build and work the counterweight engines', 'smarts', 60, 'One stone through the tower, and the city surrendered.', { valour: 4, plunder: 1 }, 'A beam snapped.', { hp: -12, slain: 0.03 }),
+  safe('Hold the river blockade', 'Years of it.', { hp: -6 }),
+]);
+mnnamed('yamen', 'Yamen', 'The last Song fleet, chained together in the bay, a thousand ships.', [
+  ch('Board them at high tide', 'confidence', 60, 'The fleet is taken. The last Song minister jumped into the sea with the boy emperor.', { valour: 4, plunder: 1 }, 'Into the sea in armour.', { hp: -16, slain: 0.05 }),
+  safe('Shoot fire arrows', 'The fleet burned.', { valour: 2 }),
+]);
+mnnamed('koan', 'The Divine Wind', 'Four thousand ships off Hakata bay, the Japanese wall along the beach — and the sky turning black.', [
+  ch('Cut the ship free and run for open sea', 'smarts', 70, 'Your ship survived the typhoon. Most did not.', { valour: 4 }, 'The ship broke up.', { hp: -25, slain: 0.15 }),
+  safe('Hold on and pray', 'You were washed ashore — and the samurai were waiting.', { hp: -16, slain: 0.08 }),
+]);
+mnnamed('bachdang', 'The Bach Dang River', 'The Yuan fleet sailing out on the ebb tide — and iron-tipped stakes rising out of the water.', [
+  ch('Abandon ship and wade ashore', 'fitness', 65, 'You reached the bank and fought your way out.', { valour: 3 }, 'Caught on the stakes.', { hp: -20, slain: 0.08 }),
+  safe('Stay on board', 'The ship was burned. You were taken prisoner.', { hp: -10 }),
+]);
+mnnamed('redturbans', 'The Red Turbans', 'The rebels of the Huai valley, with red headbands, waiting for the Buddha to come.', [
+  ch('Ride against their camp', 'confidence', 55, 'You scattered them. There were more the next day.', { valour: 3 }, 'Hit in the ambush.', { hp: -14, slain: 0.04 }),
+  safe('Garrison the city', 'They came anyway.', {}),
+]);
+mnnamed('dadu', 'Khanbaliq', 'The Ming army at the gates, and the Khan already gone.', [
+  ch('Hold the gate while the court escapes', 'confidence', 65, 'You held long enough. Then you rode north after them.', { valour: 4 }, 'Cut down at the gate.', { hp: -20, slain: 0.08 }),
+  safe('Ride north with the court', 'The steppe again.', {}),
+]);
+mnnamed('alt', 'Battle', 'A battle somewhere on the edge of the world.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('mn_after', 'loot', 'The Division of the Plunder', 'The plunder heaped up and divided: a share for the khan, a share for every ten, by the Yassa.', [
+  safe('Take your share honestly', 'Silver, silk, and a captive’s gratitude.', { karma: 1 }),
+  safe('Give part of it to the shaman', 'For the spirits.', {}),
+]);
+c('mn_after', 'wounds', 'The Wound', 'A shaman, an Uighur doctor and a Chinese one, all arguing over your arm.', [
+  safe('Rest', 'Two weeks in a ger.', { hp: 6 }),
+]);
+c('mn_after', 'home', 'Home', 'The long ride home, and the smoke of your own camp on the horizon.', [
+  safe('Ride straight home', 'Your mother ran out of the ger.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4674,6 +4835,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  mn_yam: '🐎', mn_bokh: '🤼', mn_march: '🐎', mn_battle: '🏹', mn_named: '🛡️', mn_after: '🔥',
   rj_ganho: '🧺', rj_roda: '🪘', rj_march: '🥾', rj_battle: '⚔️', rj_named: '🎖️', rj_after: '✉️',
   pa_barricade: '🚩', pa_cuisine: '🍳', pa_march: '🥾', pa_battle: '🎖️', pa_named: '🦅', pa_after: '✉️',
   bs_whaler: '🐋', bs_loom: '🧵', bs_march: '🥾', bs_battle: '🎖️', bs_named: '🦅', bs_after: '✉️',

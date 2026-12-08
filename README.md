@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.51.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.52.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.52.0 — The Mongol Empire, 1206
+
+A new era: **the steppe from the kurultai of Chinggis Khan to the fall of the Yuan**. You can be born into a herding family, a noble’s, a blacksmith’s of the camp, a Muslim merchant’s of Samarkand or a Han scholar’s in Zhongdu. You can:
+- Ride the yam as an arrow messenger and wrestle at the naadam. Both are played as cards.
+- Ride with your ten from the Jin to Khwarazm, Mohi and Baghdad, and rise to command a tümen — or serve the khan from scribe to chancellor.
+- Keep your herd alive through the dzud, see the silver tree at Karakorum, and meet Marco Polo at Khanbaliq.
+
+Money is silver, counted in qian, liang and sükhe.
+
+![The Mongol Empire, 1206](docs/screenshots/mongol-1206.png)
 
 ## New in 0.51.0 — Imperial Rio de Janeiro, 1850
 

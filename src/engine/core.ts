@@ -458,6 +458,15 @@ export function fmtReis(r: number): string {
   return `${neg}${c >= 10 ? Math.round(c).toLocaleString('en-US') : String(Math.round(c * 10) / 10)} conto${c === 1 ? '' : 's'}`;
 }
 
+/** Silver by weight, counted in qian: 6 qian, 3.5 liang, 2 sükhe (an ingot of 500 liang). */
+export function fmtSukhe(q: number): string {
+  const neg = q < 0 ? '−' : ''; const a = Math.abs(Math.round(q));
+  if (a < 10) return `${neg}${a} qian`;
+  if (a < 5000) { const l = a / 10; return `${neg}${l >= 10 ? Math.round(l).toLocaleString('en-US') : String(Math.round(l * 10) / 10)} liang`; }
+  const k = a / 5000;
+  return `${neg}${k >= 10 ? Math.round(k).toLocaleString('en-US') : String(Math.round(k * 10) / 10)} sükhe`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -484,6 +493,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LIVRE') return fmtLivre(cents);
   if (currency === 'FRANC') return fmtFranc(cents);
   if (currency === 'REIS') return fmtReis(cents);
+  if (currency === 'SUKHE') return fmtSukhe(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
