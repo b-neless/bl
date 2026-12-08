@@ -385,6 +385,16 @@ export function fmtRuble(k: number): string {
   return `${neg ? '−' : ''}${body} ${r === 1 ? 'ruble' : 'rubles'}`;
 }
 
+/** Silver rupees of forty copper dams (counted in hundredths): 10 dams, 3.5 rupees, 1 rupee, 1,200 rupees, 2.5 lakh rupees. */
+export function fmtRupee(c: number): string {
+  const neg = c < 0; const a = Math.abs(Math.round(c));
+  if (a < 100) { const d = Math.max(1, Math.round(a * 0.4)); return `${neg ? '−' : ''}${a === 0 ? 0 : d} dam${d === 1 && a ? '' : 's'}`; }
+  const r = a / 100;
+  if (r >= 100000) return `${neg ? '−' : ''}${String(Math.round(r / 10000) / 10)} lakh rupees`;
+  const body = r >= 10 ? Math.round(r).toLocaleString('en-US') : String(Math.round(r * 100) / 100);
+  return `${neg ? '−' : ''}${body} ${r === 1 ? 'rupee' : 'rupees'}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -403,6 +413,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'KURUS') return fmtKurus(cents);
   if (currency === 'TAEL') return fmtTael(cents);
   if (currency === 'RUBLE') return fmtRuble(cents);
+  if (currency === 'MRUPEE') return fmtRupee(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

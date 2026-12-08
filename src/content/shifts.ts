@@ -3330,6 +3330,155 @@ c('ru_after', 'home', 'Home', 'The Warsaw station, and the city in the fog.', [
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Mughal Agra, 1600– (0.43.0)
+c('mg_karkhana', 'eye', 'The Daroga’s Eye', 'The daroga of the workshop is walking slowly down the rows, looking at every piece.', [
+  ch('Keep working, and let the work speak', 'discipline', 50, 'He stopped at your bench, said nothing, and nodded.', { valour: 2 }, 'He found a flaw, and held it up for everyone to see.', {}),
+  safe('Bow low as he passes', 'He did not look at you.', {}),
+]);
+c('mg_karkhana', 'lapis', 'The Missing Lapis', 'A piece of lapis the size of a walnut has gone from the stores, and the daroga is searching everyone.', [
+  ch('Help him find it', 'smarts', 55, 'You found it fallen behind a sack of cornelians. He will not forget it.', { valour: 3 }, 'He thinks you were too eager to help.', {}),
+  safe('Turn out your sash and wait', 'They found it on someone else.', {}),
+]);
+c('mg_karkhana', 'visit', 'The Emperor Comes', 'Drums: the Emperor himself is coming to see the work, with his nobles and a painter to record it.', [
+  ch('Show him your best piece', 'confidence', 60, 'He picked it up, turned it in the light, and ordered a gift of gold for you.', { valour: 4, cash: 4 }, 'You dropped it. The whole workshop went silent.', {}),
+  safe('Keep your eyes on the floor', 'The procession passed.', { valour: 1 }),
+]);
+c('mg_karkhana', 'flower', 'The Flower', 'A design for a flower in marble: forty petals, each to be cut from a different stone so the colours shade like a real one.', [
+  ch('Cut the hardest petals yourself', 'discipline', 60, 'When it was set, the master called the others to look at it.', { valour: 3 }, 'A petal cracked at the last cut.', { cash: -1 }),
+  safe('Do your part, carefully', 'The flower came out well.', { valour: 1 }),
+]);
+c('mg_karkhana', 'pay', 'The Treasury Pays Late', 'Three months, and no pay from the treasury. The men are muttering.', [
+  ch('Speak to the daroga for all of you', 'confidence', 55, 'The pay came within the week.', { valour: 3 }, 'He wrote your name down as a troublemaker.', {}),
+  safe('Borrow from the moneylender and wait', 'The pay came eventually; the interest did not wait.', { cash: -1 }),
+]);
+c('mg_karkhana', 'heat', 'The Heat', 'May: a hot wind off the desert, the marble too hot to touch at noon.', [
+  ch('Work through the afternoon', 'fitness', 55, 'You finished a week’s work in four days.', { valour: 2 }, 'You fainted at your bench.', { hp: -8 }),
+  safe('Rest in the shade until evening', 'You worked by lamplight.', {}),
+]);
+c('mg_kafila', 'toll', 'The Toll Post', 'A toll post on the road, and a petty official who wants far more than the rate.', [
+  ch('Show him the Emperor’s order against illegal tolls', 'smarts', 55, 'He grumbled and let you through for the proper rate.', { valour: 2 }, 'He held the whole caravan for three days.', { cash: -2 }),
+  safe('Pay and move on', 'The roads cost what they cost.', { cash: -1 }),
+]);
+c('mg_kafila', 'dacoits', 'The Ravines', 'The road runs through the ravines of the Chambal, and the guards say there are dacoits ahead.', [
+  ch('Push through before dark with the guards in front', 'confidence', 60, 'Shots from the ravine — and then they melted away. Not a bale lost.', { valour: 3 }, 'They came down on the rear of the caravan.', { hp: -10, cash: -3, slain: 0.03 }),
+  safe('Wait for a bigger caravan to join', 'Two days lost, but safe.', { valour: 1 }),
+]);
+c('mg_kafila', 'river', 'The Crossing', 'The river is in flood, and the ferrymen want a fortune to take the bullock carts over.', [
+  ch('Swim the bullocks across', 'fitness', 55, 'Every cart over by evening.', { valour: 2 }, 'A cart went over in the current, with a bale of indigo.', { cash: -2 }),
+  safe('Pay the ferrymen', 'Dear, but dry.', { cash: -1 }),
+]);
+c('mg_kafila', 'sarai', 'The Sarai', 'A night in a great walled sarai: camels, horses, merchants from Kabul and Isfahan, and a man selling news.', [
+  ch('Listen for prices in the cities ahead', 'smarts', 50, 'Indigo is up in Surat. You know what to buy.', { valour: 3 }, 'The news was a lie, put about by a rival.', {}),
+  safe('Sleep beside your goods', 'Nothing stolen.', {}),
+]);
+c('mg_kafila', 'hundi', 'The Hundi', 'You are carrying a hundi — a banker’s note — for a great sum, payable in Surat. A stranger offers to buy it at a discount.', [
+  ch('Hold it to Surat', 'discipline', 50, 'The Surat banker honoured it on sight.', { valour: 2 }, 'The Surat banker had failed; you waited weeks for your money.', { cash: -1 }),
+  safe('Sell it now, at a loss', 'A small loss, and no worry.', { valour: 1 }),
+]);
+c('mg_kafila', 'factor', 'The English Factor', 'At Surat, the English factor wants your indigo, but at a price that would ruin you.', [
+  ch('Go to the Dutch instead, and let him hear of it', 'confidence', 60, 'He came after you with a better price by evening.', { valour: 4 }, 'Neither of them would buy.', { cash: -2 }),
+  safe('Sell through a broker', 'A fair price, less the broker’s share.', { valour: 1 }),
+]);
+c('mg_march', 'camp', 'The Moving City', 'The army on the march is a city on the move: elephants, camels, the bazaar, tents, wives, cooks — a hundred thousand people, ten miles a day.', [
+  ch('Keep your men together in the crush', 'discipline', 50, 'You made camp in good order.', { valour: 1 }, 'You lost half your men in the bazaar until dark.', {}),
+  safe('Go with the flow', 'You arrived.', { hp: -2 }),
+]);
+c('mg_march', 'water', 'Water', 'The wells along the road have been fouled by the enemy, and the heat is terrible.', [
+  ch('Find a hidden spring with a local guide', 'smarts', 55, 'Clean water for your men.', { valour: 2 }, 'Bad water: dysentery.', { hp: -12, slain: 0.03 }),
+  safe('Ration what you have', 'Thirsty, but alive.', { hp: -4 }),
+]);
+c('mg_march', 'rains', 'The Rains', 'The monsoon has come in the middle of the campaign. The rivers are uncrossable and the tents are swamped.', [
+  ch('Build rafts and get the guns across', 'fitness', 55, 'Across before the enemy expected it.', { valour: 2 }, 'A raft overturned.', { hp: -10, slain: 0.02 }),
+  safe('Wait for the water to fall', 'Weeks of mud and fever.', { hp: -5 }),
+]);
+c('mg_battle', 'elephants', 'The Elephants', 'The enemy’s war elephants are coming: armoured, with swords tied to their tusks, and archers on their backs.', [
+  ch('Stand and fire at the drivers', 'confidence', 60, 'A driver fell, and the elephant turned and trampled its own side.', { valour: 4 }, 'The elephant came through your line.', { hp: -18, slain: 0.06 }),
+  safe('Open ranks and let them pass', 'They passed through, and the men behind you dealt with them.', { valour: 1 }),
+]);
+c('mg_battle', 'guns', 'The Guns', 'The great guns open fire, chained together in a line, the way Babur’s gunners did at Panipat.', [
+  ch('Charge before they can reload', 'fitness', 60, 'You were among the guns before the second volley.', { valour: 3 }, 'The second volley.', { hp: -16, slain: 0.05 }),
+  safe('Take cover in a fold of the ground', 'The guns fell silent at last.', { hp: -3 }),
+]);
+c('mg_battle', 'charge', 'The Cavalry Charge', 'The horsemen are forming up for a charge: lances, swords, and kettledrums on camels behind.', [
+  ch('Ride in the front rank', 'confidence', 60, 'The enemy broke and fled.', { valour: 3 }, 'Your horse went down.', { hp: -16, slain: 0.05 }),
+  safe('Ride in the second', 'The enemy broke.', { valour: 1, hp: -3 }),
+]);
+const mgnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('mg_named', id, title, text, choices);
+mgnamed('ahmadnagar', 'Ahmadnagar', 'The fortress of Ahmadnagar in the Deccan, which Chand Bibi held against the Mughals five years ago. The miners have dug under the walls.', [
+  ch('Go in through the breach', 'confidence', 60, 'The mine went up, and you were through the breach with the first men. Ahmadnagar is taken.', { valour: 4, plunder: 1 }, 'The defenders were waiting behind the breach.', { hp: -18, slain: 0.06 }),
+  safe('Guard the trenches', 'The fortress fell.', { valour: 1 }),
+]);
+mgnamed('mewar', 'The Hills of Mewar', 'The Rana’s men strike from the Aravalli hills and vanish. Prince Khurram means to burn them out.', [
+  ch('Hunt the Rajputs in the hills', 'fitness', 55, 'The Rana has asked for terms.', { valour: 3 }, 'An ambush in a pass.', { hp: -14, slain: 0.04 }),
+  safe('Hold the outposts', 'Hot, dull and safe — mostly.', { hp: -3 }),
+]);
+mgnamed('balkh', 'Over the Hindu Kush', 'Balkh is taken, but the Uzbeks will not fight in the open, and winter is coming in the passes.', [
+  ch('Bring your men home over the passes', 'discipline', 60, 'You brought every man home over the snow.', { valour: 4 }, 'The snow in the passes.', { hp: -20, slain: 0.08 }),
+  safe('Follow the baggage', 'Thousands froze on the way home. You did not.', { hp: -10 }),
+]);
+mgnamed('kandahar', 'Kandahar', 'The Persians hold Kandahar, and the Mughal guns are too small to breach its walls.', [
+  ch('Storm the walls', 'confidence', 60, 'You reached the top of the wall, and held it an hour — but the siege failed.', { valour: 3 }, 'Thrown back from the walls.', { hp: -16, slain: 0.05 }),
+  safe('Dig the trenches', 'Months in the trenches, and then the order to go home.', { hp: -5 }),
+]);
+mgnamed('samugarh', 'Samugarh', 'June, on the plain near Agra: Dara Shikoh against his brother Aurangzeb, in heat that kills men in their armour.', [
+  ch('Stand firm around the prince’s elephant', 'discipline', 60, 'At the crisis, Dara got down from his elephant — and his army, seeing the howdah empty, thought him dead and ran.', { valour: 4 }, 'Struck down in the press.', { hp: -18, slain: 0.07 }),
+  safe('Fight where you are put', 'By evening, it was over. Aurangzeb had won.', { valour: 1 }),
+]);
+mgnamed('bijapur', 'Bijapur', 'The great city of the Adil Shahs, with walls six miles round and the biggest gun in the world on the bastion.', [
+  ch('Hold the trenches under the guns', 'discipline', 55, 'Hunger did the rest. Bijapur has surrendered.', { valour: 3 }, 'A shell from the Malik-i-Maidan.', { hp: -16, slain: 0.05 }),
+  safe('Guard the supply road', 'Bijapur has fallen.', { valour: 1 }),
+]);
+mgnamed('golconda', 'Golconda', 'The fortress on its granite hill, where a clap of the hands at the gate can be heard at the top. Eight months of siege.', [
+  ch('Climb the walls by night with ladders', 'confidence', 60, 'A dog barked, and you were thrown back. But a bribed gatekeeper opened the gate a week later.', { valour: 3 }, 'The ladder fell.', { hp: -16, slain: 0.05 }),
+  safe('Wait for the gate to open', 'It opened, with gold.', { valour: 1 }),
+]);
+mgnamed('forts', 'The Hill Forts', 'Another Maratha fort on another cliff. Take it, and they take back the last one.', [
+  ch('Climb the cliff at night', 'fitness', 60, 'You were over the wall at dawn. The fort is the Emperor’s — for now.', { valour: 4 }, 'The rocks gave way.', { hp: -16, slain: 0.05 }),
+  safe('Besiege and wait', 'A year, and the fort surrendered for a bribe.', { hp: -4 }),
+]);
+mgnamed('karnal', 'Karnal', 'Nadir Shah’s veterans, with muskets and swivel guns on camels, against an army of a hundred thousand that has not fought in a generation.', [
+  ch('Charge with the Emperor’s horse', 'confidence', 60, 'The charge broke on the Persian musketry. You got out alive.', { valour: 3 }, 'The swivel guns.', { hp: -18, slain: 0.07 }),
+  safe('Hold the camp', 'In three hours it was over.', { hp: -6 }),
+]);
+mgnamed('buxar', 'Buxar', 'The Emperor, the Nawabs, and fifty thousand men against the Company’s sepoys in their red coats.', [
+  ch('Charge the English line', 'confidence', 60, 'You broke into their square before the volley drove you out.', { valour: 3 }, 'The volleys never stopped.', { hp: -18, slain: 0.06 }),
+  safe('Stay with the Emperor’s guard', 'The Emperor went over to the English the next day.', { valour: 1 }),
+]);
+mgnamed('laswari', 'Laswari', 'The Company against the Maratha army trained by French officers, south of Delhi: the hardest fight the sepoys have known.', [
+  ch('Go in with the bayonet', 'confidence', 60, 'The Maratha guns were taken, one by one.', { valour: 4 }, 'Grapeshot.', { hp: -18, slain: 0.06 }),
+  safe('Hold the line', 'By evening the Marathas had broken.', { valour: 1 }),
+]);
+mgnamed('kabul', 'The Retreat from Kabul', 'January: the army is leaving Kabul under a safe-conduct the Afghans will not keep, through passes deep in snow.', [
+  ch('Fight your way through the Khurd Kabul pass', 'fitness', 65, 'Of sixteen thousand, a handful lived. You were one.', { valour: 4 }, 'The jezails from the heights.', { hp: -22, slain: 0.12 }),
+  safe('Surrender to the Afghans', 'Months as a prisoner, then sold as a slave, then freed when the Company’s army came back.', { hp: -12 }),
+]);
+mgnamed('sobraon', 'Sobraon', 'The Sikh army of the Khalsa behind earthworks on the Sutlej, fighting as no one has ever fought the Company.', [
+  ch('Storm the entrenchments', 'confidence', 60, 'Over the earthworks; the bridge of boats behind the Sikhs broke.', { valour: 4 }, 'The Sikh gunners fought to the last.', { hp: -18, slain: 0.07 }),
+  safe('Follow the second line', 'The battle was won.', { valour: 1 }),
+]);
+mgnamed('chillianwala', 'Chillianwala', 'Jungle, dusk, and the Sikh guns hidden in it.', [
+  ch('Hold your company together in the jungle', 'discipline', 60, 'Your company held when others broke.', { valour: 3 }, 'Lost in the thorn bushes, and the Sikh horse found you.', { hp: -16, slain: 0.06 }),
+  safe('Fall back to the guns', 'Both sides claimed the victory.', { hp: -4 }),
+]);
+mgnamed('delhi', 'The Walls of Delhi', 'September: the siege guns have opened a breach by the Kashmir Gate, and the assault is coming.', [
+  ch('Fight in the breach', 'confidence', 60, 'Five days of street fighting, house by house. You lived.', { valour: 4 }, 'Killed in the streets.', { hp: -20, slain: 0.08 }),
+  safe('Hold a house and wait', 'When it was over, the city was a ruin.', { hp: -6 }),
+]);
+mgnamed('alt', 'Battle', 'A battle at the edge of the empire.', [
+  ch('Charge with the horse', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('mg_after', 'letter', 'The Letter Home', 'A letter-writer in the camp bazaar will write home for you, for a coin.', [
+  safe('Tell them everything', 'He wrote it in flowery Persian. Your mother will need someone to read it to her.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and true enough.', {}),
+]);
+c('mg_after', 'hakim', 'The Hakim’s Tent', 'A hakim with ointments, poultices and a very sharp knife.', [
+  safe('Rest', 'Two weeks on a charpoy.', { hp: 6 }),
+]);
+c('mg_after', 'home', 'Home', 'The road home, and the dome of the mosque above the trees.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3369,6 +3518,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  mg_karkhana: '🏛️', mg_kafila: '🐫', mg_march: '🐘', mg_battle: '⚔️', mg_named: '🏰', mg_after: '✉️',
   ru_factory: '🏭', ru_underground: '🕯️', ru_march: '🥾', ru_battle: '🪖', ru_named: '⚔️', ru_after: '✉️',
   qg_exam: '📜', qg_river: '🛶', qg_march: '🥾', qg_battle: '🏯', qg_named: '⚔️', qg_after: '🏮',
   ot_fire: '🔥', ot_bazaar: '🧿', ot_march: '🥾', ot_battle: '🛡️', ot_named: '🌙', ot_after: '✉️',

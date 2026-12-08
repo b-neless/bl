@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Mughal Agra: the city, a day in the workshops, the year turning
+await step('mughal', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Mughal Agra/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('artisan');
+  await page.locator('.modal select').nth(2).selectOption('hindu');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'agra'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.mug-hero').count())) throw new Error('no Agra screen');
+  const hero = await page.locator('.mug-hero').innerText();
+  if (!/1600/.test(hero) || !/Akbar/.test(hero) || !/Agra/.test(hero)) errors.push('mughal: the screen should show 1600, Akbar and Agra');
+  await snap(`${k++}-mg-city`);
+  await page.locator('.btn', { hasText: /Work a day in the imperial workshops/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-mg-karkhana`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the workshop day never began');
+  await page.locator('.btn', { hasText: /^End 1600/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-mg-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-mg-people`);
+});
 // St Petersburg: the city, a factory shift, the year turning
 await step('russia', async () => {
   await closeModals();

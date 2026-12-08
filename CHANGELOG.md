@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.43.0 — 2026-12-08 — Mughal Agra
+- **A new era: Mughal Agra from 1600** (src/content/mughal.ts, src/engine/mughal/, src/ui/screens/mughal.ts; “Mughal Agra — 1600” on the title screen).
+  - Live a year at a time from the last years of Akbar to the end of the dynasty in 1858: Jahangir and Nur Jahan, the Taj Mahal and the Peacock Throne, the new city at Delhi, the war of succession, Aurangzeb’s fifty years, the Marathas, Nadir Shah’s sack of Delhi, the East India Company, and the rising of 1857.
+  - Money is silver rupees of forty copper dams (shown as 10 dams, 3.5 rupees, 1,200 rupees or 2.5 lakh rupees). Women are known by their name and a title: Begum, Bibi, Kanwar, Devi or Bai.
+- **Five families and four faiths.**
+  - The families are peasants (ten bighas, and a third of the harvest for the revenue), artisans, merchants, a family of the pen (scribes and scholars), and nobles (a noble’s son starts with a mansab of a hundred horse).
+  - You can be Sunni, Shia (an Irani family from Persia), Hindu or Jain.
+  - The rules of the time: women of good family keep purdah and hold no office; the qazis are Sunni scholars; the Persian offices need Persian letters; non-Muslims pay the jizya from 1679 to 1720; when a noble dies, the Emperor’s officers seize his estate and give back a part.
+- **The imperial workshops, played as cards:** the daroga’s eye, the missing lapis, the Emperor’s visit, a flower in pietra dura, late pay, the heat. Stonemasons, inlayers, weavers, embroiderers and painters in Agra from 1632 to 1653 work on the Taj Mahal.
+- **The caravans to Surat, played as cards:** the toll post, the Chambal ravines, the river in flood, the sarai, the hundi, and the English factor. A good trip makes a profit; a bad one loses money.
+- **War, played as cards:** 15 battles, from Ahmadnagar, Mewar, Balkh, Kandahar and Samugarh through Bijapur, Golconda and the Maratha forts to Karnal and Buxar; and for the Company’s sepoys, Laswari, the retreat from Kabul, Sobraon, Chillianwala and the walls of Delhi in 1857.
+- **Careers:**
+  - the army, from foot soldier to a mansabdar of five thousand;
+  - the Persian chancery, from clerk to wazir of the empire;
+  - the qazis;
+  - from 1765, the East India Company’s army, from sepoy to subedar-major.
+- **The court:** see the Emperor at the jharokha window, ring Jahangir’s chain of justice (1605–1627), attend the darbar before the Peacock Throne (1635–1739), and present gifts to a patron. The court is in the Deccan from 1681 to 1707.
+- **The great turns:**
+  - In 1657, back one of Shah Jahan’s four sons: Aurangzeb’s men are rewarded, and the others lose their posts and may end up in Gwalior fort.
+  - Nadir Shah’s ransom and massacre in Delhi in 1739.
+  - In 1857, join the rebels in Delhi, and face transportation to the Andaman Islands or the gallows when the city falls.
+- **22 kinds of work,** from peasant farmer, weaver, water-carrier and palanquin bearer to pietra dura inlayer, painter in the imperial atelier (until 1680), calligrapher, banker, physician, and broker to the European factories at Surat.
+- **Also new:**
+  - pilgrimages: the Hajj by the pilgrim ship, Benares and Prayag, or Mount Shatrunjaya;
+  - the madrasa, or a tutor at home for women;
+  - 53 dated events;
+  - ten achievements, one of them hidden;
+  - conversation lines of the time;
+  - three new life events: Holi, an elephant fight, and the coming of the rains.
+
 ## 0.42.0 — 2026-12-08 — St Petersburg
 - **A new era: St Petersburg from 1861** (src/content/russia.ts, src/engine/russia/, src/ui/screens/russia.ts; “St Petersburg — 1861” on the title screen). Live a year at a time from the emancipation of the serfs through the reforms and the bombs, the pogroms, Bloody Sunday and the Duma, the Great War, the revolutions of 1917, the civil war, the Five-Year Plans and the Terror, the siege of Leningrad and victory, to 1953. The city is St Petersburg, then Petrograd (1914), then Leningrad (1924). Money is rubles and kopecks. Surnames change with gender (Ivanov, Ivanova; Obolensky, Obolenskaya).
 - **Five estates and four faiths.**
