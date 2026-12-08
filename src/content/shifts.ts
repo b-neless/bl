@@ -2925,6 +2925,140 @@ c('mj_after', 'shrine', 'The Shrine at Kudan', 'The names of the dead are enshri
   safe('Pray for your friends', 'You stood a long time before the shrine.', { karma: 1 }),
 ]);
 
+// ------------------------------------------------------------ Ottoman Istanbul, 1850– (0.40.0)
+c('ot_fire', 'drum', 'Yangın Var!', 'The watchman on the Beyazıt tower is beating his drum and hanging out the red lantern: fire, towards Aksaray.', [
+  ch('Shoulder the pump and run', 'fitness', 50, 'Your brigade was first to the fire, shouting all the way.', { valour: 2 }, 'You ran the wrong way in the dark alleys.', {}),
+  safe('Run with the crowd behind the pump', 'You got there.', { valour: 1 }),
+]);
+c('ot_fire', 'rivals', 'The Rival Brigade', 'Another brigade got to the fire first and is blocking the street — they want the householders’ money for themselves.', [
+  ch('Push through', 'confidence', 55, 'You pushed through, and your brigade put out the fire.', { valour: 3 }, 'A brawl in the street while the house burned.', { hp: -8 }),
+  safe('Fight the fire next door instead', 'You saved the next house.', { valour: 1 }),
+]);
+c('ot_fire', 'haggle', 'Payment First', 'The brigade chief is haggling with the householder before he will let you pump. The flames are at the window.', [
+  ch('Start pumping anyway', 'confidence', 50, 'The house was saved, and the owner paid anyway — gratefully.', { valour: 3, karma: 3 }, 'The chief fined you a week’s share.', { cash: -1 }),
+  safe('Wait for the deal', 'He paid. You pumped. Half the house was gone.', { karma: -1 }),
+]);
+c('ot_fire', 'child', 'The Child on the Roof', 'A child is on the roof of the burning house, crying for her mother.', [
+  ch('Climb the latticework and get her', 'fitness', 60, 'You brought her down. The whole street cheered.', { valour: 4 }, 'You fell through the burning floor.', { hp: -16, slain: 0.04 }),
+  safe('Hold the ladder for the brigade chief', 'He brought her down.', { valour: 1 }),
+]);
+c('ot_fire', 'water', 'The Dry Cistern', 'The neighbourhood cistern is dry, and the nearest water is the Golden Horn, three hundred paces downhill.', [
+  ch('Make a bucket chain down to the water', 'discipline', 50, 'Every man in the street on the chain, and the fire was stopped at the corner.', { valour: 3 }, 'The chain broke up in panic.', {}),
+  safe('Pull down the next house to make a firebreak', 'The firebreak held.', { valour: 1 }),
+]);
+c('ot_fire', 'loot', 'The Looters', 'In the smoke, men are carrying things out of houses that are not on fire.', [
+  ch('Stop them', 'confidence', 55, 'They dropped everything and ran.', { valour: 2, karma: 2 }, 'One of them had a knife.', { hp: -8 }),
+  safe('Keep fighting the fire', 'The fire mattered more.', { valour: 1 }),
+]);
+c('ot_bazaar', 'lady', 'The English Lady', 'An English lady with a guidebook wants a carpet, and has decided in advance that everyone in the bazaar is a thief.', [
+  ch('Serve her tea and tell her the story of the carpet', 'confidence', 50, 'Two hours, three glasses of tea, and she bought two.', { valour: 3, cash: 2 }, 'She walked out to the next shop.', {}),
+  safe('Name a fair price', 'She bought a small one.', { valour: 1 }),
+]);
+c('ot_bazaar', 'silk', 'Silk from Bursa', 'A caravan of raw silk is in from Bursa, and three merchants are bidding for it.', [
+  ch('Outbid them, on credit', 'smarts', 55, 'You cornered the silk, and sold it on to Lyon at a fine profit.', { valour: 3, cash: 3 }, 'The price of silk fell the next week.', { cash: -3 }),
+  safe('Buy a modest lot', 'A modest profit.', { valour: 1 }),
+]);
+c('ot_bazaar', 'rival', 'The Shop Across the Way', 'The shop across the passage is selling the same goods for less.', [
+  ch('Find out where he buys', 'smarts', 50, 'Now you buy there too.', { valour: 2 }, 'He would not say.', {}),
+  safe('Lower your prices to match', 'Thinner profits.', { cash: -1 }),
+]);
+c('ot_bazaar', 'credit', 'The Pasha’s Debt', 'A pasha’s steward wants more goods on credit. The pasha has not paid for the last three years.', [
+  ch('Politely ask for something on account first', 'confidence', 55, 'The steward paid half the debt. You will see the rest one day.', { valour: 2, cash: 2 }, 'The pasha took his custom elsewhere — and his friends with him.', {}),
+  safe('Give the credit', 'A pasha’s favour is worth something. Probably.', { cash: -1 }),
+]);
+c('ot_bazaar', 'coin', 'The Bad Coin', 'The silver mecidiye in your palm is too light. A counterfeit.', [
+  ch('Hand it back, smiling, and ask for another', 'confidence', 45, 'The customer apologised, and paid in good coin.', { valour: 2 }, 'A shouting match, and no sale.', {}),
+  safe('Keep it and say nothing', 'You will pass it on to someone else. Or not.', { karma: -1 }),
+]);
+c('ot_bazaar', 'guild', 'The Guild', 'The guild steward says your prices are breaking the guild’s rules.', [
+  ch('Argue your case before the guild elders', 'smarts', 55, 'The elders agreed with you.', { valour: 2 }, 'Fined by the guild.', { cash: -2 }),
+  safe('Bring your prices back into line', 'The steward is satisfied.', { valour: 1 }),
+]);
+c('ot_march', 'march', 'The March', 'Weeks on foot across Anatolia or Thrace, eating bread and onions, sleeping in the mud.', [
+  ch('Keep your section together', 'discipline', 50, 'Your section arrived whole.', { valour: 1 }, 'Half your section fell out sick.', { hp: -6 }),
+  safe('March and endure', 'You arrived.', { hp: -3 }),
+]);
+c('ot_march', 'typhus', 'Typhus', 'Typhus and dysentery are killing more men than the enemy. The field hospitals have no medicine.', [
+  ch('Boil the water, burn the lice', 'discipline', 55, 'You stayed well.', { valour: 1 }, 'Typhus. You lay delirious for two weeks.', { hp: -16, slain: 0.04 }),
+  safe('Trust in God', 'You came through, thinner.', { hp: -6 }),
+]);
+c('ot_march', 'pay', 'No Pay', 'The army has not been paid for six months. Men are selling their boots.', [
+  ch('Hold your men together', 'confidence', 50, 'Your company stayed.', { valour: 2 }, 'Three men deserted in the night.', {}),
+  safe('Keep your head down', 'You kept your boots.', {}),
+]);
+c('ot_battle', 'redoubt', 'The Redoubt', 'Behind earthworks, with Peabody-Martini rifles, as the enemy comes on in close columns.', [
+  ch('Hold your fire until the order', 'discipline', 55, 'The column broke in front of your earthwork.', { valour: 3 }, 'They reached the parapet.', { hp: -14, slain: 0.05 }),
+  safe('Fire as fast as you can', 'The line held.', { valour: 1, hp: -3 }),
+]);
+c('ot_battle', 'bayonet', 'The Bayonet Charge', 'Fix bayonets: the order is to retake the trench. “Allah, Allah!”', [
+  ch('Go over with the first wave', 'confidence', 60, 'The trench was retaken.', { valour: 3 }, 'You fell in the open.', { hp: -18, slain: 0.07 }),
+  safe('Go with the second wave', 'The trench was retaken.', { valour: 1, hp: -4 }),
+]);
+c('ot_battle', 'wounded', 'The Wounded', 'Your comrade is lying in the open, calling for water.', [
+  ch('Crawl out and drag him back', 'fitness', 55, 'You got him back.', { valour: 3, karma: 2 }, 'You were hit too.', { hp: -14, slain: 0.04 }),
+  safe('Throw him your water bottle', 'He caught it.', { karma: 1 }),
+]);
+const otnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('ot_named', id, title, text, choices);
+otnamed('silistra', 'Silistra', 'The fortress on the Danube, besieged by the Russians for six weeks.', [
+  ch('Hold the Arab Tabia redoubt', 'discipline', 60, 'The Russians gave up the siege.', { valour: 3 }, 'A mine went up under the redoubt.', { hp: -16, slain: 0.05 }),
+  safe('Carry ammunition to the walls', 'The fortress held.', { valour: 1 }),
+]);
+otnamed('kars', 'Kars', 'Months of siege in the eastern mountains, cholera in the town, and the Russians attacking at dawn.', [
+  ch('Hold the heights of Tahmasp', 'discipline', 60, 'The Russian assault was thrown back with terrible losses.', { valour: 4 }, 'Wounded on the heights.', { hp: -16, slain: 0.05 }),
+  safe('Hold the town walls', 'The assault failed. Hunger did not.', { hp: -8 }),
+]);
+otnamed('plevna', 'Plevna', 'Osman Pasha’s earthworks around Plevna: three Russian assaults beaten off, then the long winter siege.', [
+  ch('Hold the Grivitsa redoubt', 'discipline', 60, 'The Russians came three times, and three times fell back. Europe is talking about Osman Pasha.', { valour: 4 }, 'The redoubt fell.', { hp: -18, slain: 0.06 }),
+  safe('Break out with the army in December', 'The breakout failed, and Osman Pasha surrendered — with full honours.', { hp: -8 }),
+]);
+otnamed('domokos', 'Domokos', 'The Greek army dug in on the hills of Thessaly.', [
+  ch('Storm the ridge', 'fitness', 55, 'The Greeks fell back towards Lamia.', { valour: 3 }, 'Wounded on the ridge.', { hp: -12, slain: 0.03 }),
+  safe('Bring up the guns', 'The guns did it.', { valour: 1 }),
+]);
+otnamed('catalca', 'Çatalca', 'The last line before the capital, forty kilometres from the walls. The Bulgarians are attacking, and cholera is in the trenches.', [
+  ch('Hold the line', 'discipline', 60, 'The Bulgarian assault broke on the lines. Istanbul is safe.', { valour: 4 }, 'A shell burst over your trench.', { hp: -16, slain: 0.05 }),
+  safe('Help carry the cholera cases to the rear', 'You saved who you could, and stayed well.', { karma: 2 }),
+]);
+otnamed('sarikamis', 'Sarıkamış', 'Enver Pasha’s winter offensive over the mountains, in summer uniforms, through snow to the waist.', [
+  ch('Keep moving, whatever it takes', 'fitness', 65, 'You lived. Most of the men who marched with you did not.', { valour: 3 }, 'Frostbite, and then the cold took you.', { hp: -24, slain: 0.15 }),
+  safe('Shelter in a village', 'You lost your toes, and lived.', { hp: -12 }),
+]);
+otnamed('gallipoli', 'Çanakkale', 'The ridges above the beaches at Arıburnu. The order is: “I do not order you to attack. I order you to die.”', [
+  ch('Go forward', 'confidence', 65, 'The ridge was held. The landing will never get further.', { valour: 4 }, 'You fell on the ridge.', { hp: -22, slain: 0.12 }),
+  safe('Hold the trench through the summer', 'Flies, heat, dysentery, and the enemy thirty yards away.', { hp: -10, valour: 1 }),
+]);
+otnamed('kut', 'Kut', 'The British army is besieged in Kut on the Tigris, and the relief columns are coming up the river.', [
+  ch('Hold the line against the relief force', 'discipline', 55, 'The relief failed. Townshend surrendered.', { valour: 3 }, 'Wounded in the marshes.', { hp: -14, slain: 0.04 }),
+  safe('Hold the siege lines', 'Kut surrendered in April.', { valour: 1 }),
+]);
+otnamed('gaza', 'Gaza and Beersheba', 'The British are coming out of Egypt across the desert, with Australian cavalry.', [
+  ch('Hold the wells at Beersheba', 'discipline', 60, 'You held for a day.', { valour: 3 }, 'The horsemen came over the trenches.', { hp: -16, slain: 0.05 }),
+  safe('Fall back to Jerusalem', 'Jerusalem fell in December.', { hp: -6 }),
+]);
+otnamed('sakarya', 'Sakarya', 'Three weeks on the bare hills above the Sakarya river, fifty kilometres from Ankara. There is no line to fall back to.', [
+  ch('Hold the hill', 'discipline', 60, 'The Greek army turned back. The tide has turned.', { valour: 4 }, 'Wounded on the hill.', { hp: -18, slain: 0.06 }),
+  safe('Carry shells up from the ox-carts', 'Women and old men brought them up the road on their backs.', { valour: 2 }),
+]);
+otnamed('dumlupinar', 'Dumlupınar', 'Dawn, the guns open, and the whole army attacks: “Armies, your first goal is the Mediterranean. Forward!”', [
+  ch('Go with the first wave', 'confidence', 55, 'The Greek line broke in hours.', { valour: 4 }, 'Hit in the first wave.', { hp: -14, slain: 0.04 }),
+  safe('Follow the cavalry west', 'Nine days to the sea.', { valour: 2 }),
+]);
+otnamed('alt', 'Battle', 'A battle at the edge of the empire.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your position', 'The day was won.', { valour: 1 }),
+]);
+c('ot_after', 'letter', 'The Letter Home', 'A scribe in the camp will write a letter for a few kuruş.', [
+  safe('Tell them the truth', 'Your mother had it read to her three times.', { karma: 1 }),
+  safe('Tell them you are well', 'You are alive, at least.', {}),
+]);
+c('ot_after', 'refugees', 'The Refugees', 'On the road home, carts of refugees driven out of their villages.', [
+  safe('Share your bread', 'A family from Rumelia blessed you.', { karma: 2 }),
+  safe('Keep moving', 'There were too many.', {}),
+]);
+c('ot_after', 'home', 'Home', 'The ferry to the city, and the domes and minarets coming out of the mist.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2964,6 +3098,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  ot_fire: '🔥', ot_bazaar: '🧿', ot_march: '🥾', ot_battle: '🛡️', ot_named: '🌙', ot_after: '✉️',
   mj_mill: '🧵', mj_rick: '🏃', mj_march: '🥾', mj_battle: '🎌', mj_named: '⚔️', mj_after: '🏮',
   cg_run: '🚚', cg_gig: '🎺', gi_march: '🥾', gi_battle: '🪖', gi_named: '⚔️', gi_after: '✉️',
   fw_trail: '🐂', fw_claim: '⛏️', fw_march: '🥾', fw_battle: '🎖️', fw_named: '⚔️', fw_after: '✉️',

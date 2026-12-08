@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.40.0 — 2026-12-08 — Ottoman Istanbul
+- **A new era: Istanbul from 1850** (src/content/ottoman.ts, src/engine/ottoman/, src/ui/screens/ottoman.ts; “Ottoman Istanbul — 1850” on the title screen). Live a year at a time from the Tanzimat reforms through the Crimean War, the bankruptcy, the constitution and Abdülhamid, the Young Turk revolution, the Balkan Wars, the Great War, the occupation and the Republic, and on to 1955. Money is the kuruş, a hundred to the lira, with the inflation of the Great War.
+- **Five kinds of family and four communities.**
+  - The families are porters and boatmen, guild craftsmen, Grand Bazaar merchants, scribes of the Sublime Porte, and the great households on the Bosphorus.
+  - You can be Muslim (Fatih), Greek Orthodox (Fener), Armenian (Kumkapı) or Jewish (Balat), each with its own names, schools, worship and feasts.
+  - Christians and Jews pay the bedel to be excused from the army until 1909, and cannot enter the War College before then. The Grand Vizier was always a Muslim.
+  - Each community’s catastrophes are in the history, told plainly: the massacre of Armenians in Istanbul in 1896, the arrests of April 24th, 1915 and the genocide, the labour battalions, the population exchange of 1923, the Capital Tax of 1942 and the riots against the Greeks in 1955.
+- **The tulumbacı fire brigades, played as cards,** in a city of wooden houses: the fire-tower’s signal, rival brigades, a chief who haggles before he pumps, a child on a burning roof, a dry cistern, looters in the smoke. Wooden houses burn — in the great fires of 1865, 1870 and 1918 especially. Stone houses in Pera do not.
+- **The Grand Bazaar, played as cards:** an English lady who wants a carpet, Bursa silk at auction, the shop across the way, a pasha who never pays, a counterfeit coin, the guild steward.
+- **War, played as cards:** Silistra, Kars, Plevna, Domokos, Çatalca, Sarıkamış, Gallipoli, Kut, Gaza and Beersheba, the Sakarya and Dumlupınar. Conscription by lottery at twenty, and call-ups in wartime; the War College makes officers; in 1920–22 a Muslim man can slip out of occupied Istanbul to join the nationalists.
+- **Careers:** the army (private to pasha), the Sublime Porte (clerk to Grand Vizier, or Prime Minister in the Republic) and parliament (1877, and from 1908).
+- **The vote:** men of twenty-five, in the elections of 1877, 1908 and after. Women vote from 1934.
+- **21 kinds of work,** from porter, boatman and coppersmith to Galata banker, dragoman, photographer, tram driver, the Régie tobacco factory and doctor — and a factory in New York for those who emigrate.
+- **Around town:** the coffeehouse, the hamam, Karagöz, the Bosphorus ferry, the Grande Rue de Péra, and the Orient Express to Paris from 1889.
+- **History in 46 dated events.**
+- **Also new:** ten achievements (one hidden), Ottoman conversation lines, the shared life events, and three of the city’s own: Hürriyet in 1908, Ramadan nights, and the street dogs of 1910.
+- **Money** is shown as 45 kuruş, 12 lira 50 kuruş or 1,200 lira (`fmtKurus` in src/engine/core.ts).
+
 ## 0.39.0 — 2026-12-08 — Meiji Japan
 - **A new era: Japan from 1868** (src/content/meiji.ts, src/engine/meiji/, src/ui/screens/meiji.ts; “Meiji Japan — 1868” on the title screen). Live a year at a time from the Boshin War through the end of the samurai, the railways, schools and mills, the constitution and the Diet, the wars with China and Russia, the Taishō boom, the rice riots and the Great Kantō earthquake. Money is yen and sen, and the year is shown in the era calendar too (Meiji 1, Taishō 1). Names are family name first.
 - **Five kinds of family, six homes and two faiths.**

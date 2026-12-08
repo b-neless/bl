@@ -361,6 +361,14 @@ export function fmtYen(sen: number): string {
   return `${neg ? '−' : ''}${y >= 1000 || r === 0 ? `¥${ys}` : `¥${ys}.${String(r).padStart(2, '0')}`}`;
 }
 
+/** Ottoman kuruş, a hundred to the lira: 45 kuruş, 12 lira 50 kuruş, 1,200 lira. */
+export function fmtKurus(k: number): string {
+  const neg = k < 0; const c = Math.abs(Math.round(k));
+  const l = Math.floor(c / 100), r = c % 100;
+  const body = l === 0 ? `${r} kuruş` : r && l < 100 ? `${l.toLocaleString('en-US')} lira ${r} kuruş` : `${l.toLocaleString('en-US')} lira`;
+  return `${neg ? '−' : ''}${body}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -376,6 +384,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'CLOTH') return fmtCloth(cents);
   if (currency === 'DOLLAR') return fmtDollar(cents);
   if (currency === 'YEN') return fmtYen(cents);
+  if (currency === 'KURUS') return fmtKurus(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
