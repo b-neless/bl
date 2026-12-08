@@ -13,5 +13,5 @@ export function rarityHex(r: Rarity): string { return RARITY_COL[r][0]; }
 
 export const ACH_ICON: Record<string, string> = {
   Milestones: I.cake, Legacy: I.tree, Education: I.cap, Character: I.flame, Career: I.work, Fame: I.star, Money: I.coin,
-  Business: I.store, Royalty: I.crown, Supernatural: I.fang, Relationships: I.heart, Crime: I.gavel, Minigames: I.dice, Medieval: I.crown, Roman: I.building, Viking: I.plane, Greek: I.ballot, Byzantine: I.crown, Abbasid: I.book, Mali: I.coin, Vijayanagara: I.building, Song: I.book, Edo: I.fire, Aztec: I.sun, Inca: I.moon, Victorian: I.crown,
+  Business: I.store, Royalty: I.crown, Supernatural: I.fang, Relationships: I.heart, Crime: I.gavel, Minigames: I.dice, Medieval: I.crown, Roman: I.building, Viking: I.plane, Greek: I.ballot, Byzantine: I.crown, Abbasid: I.book, Mali: I.coin, Vijayanagara: I.building, Song: I.book, Edo: I.fire, Aztec: I.sun, Inca: I.moon, Victorian: I.crown, Frontier: I.sun,
 };

@@ -467,6 +467,7 @@ export interface GameState {
   az?: import('./aztec/atypes.js').AzState;
   inca?: import('./inca/ctypes.js').IncaState;
   vic?: import('./victorian/vtypes.js').VicState;
+  west?: import('./frontier/wtypes.js').WestState;
   /** each person's phone, by person id (messages, feed, channel, dating) */
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
@@ -486,7 +487,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus' | 'ghazwa' | 'majlis' | 'kele' | 'audience' | 'yuddha' | 'sabha' | 'zhanyi' | 'keju' | 'hikeshi' | 'butai' | 'yaoyotl' | 'ollama' | 'awqa' | 'chasqui' | 'redcoat' | 'beat';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus' | 'ghazwa' | 'majlis' | 'kele' | 'audience' | 'yuddha' | 'sabha' | 'zhanyi' | 'keju' | 'hikeshi' | 'butai' | 'yaoyotl' | 'ollama' | 'awqa' | 'chasqui' | 'redcoat' | 'beat' | 'trail' | 'claim' | 'bluecoat';
   /** job track id, or the sport */
   track: string;
   decks: string[];

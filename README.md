@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.36.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.37.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.37.0 — The American frontier, 1850
+
+A new era: **the West from the gold rush to the closing of the frontier**. You can be a farming, labouring, storekeeping, ranching or well-to-do family, and American-born, Irish, German, Chinese or Californio. You can:
+- Take a wagon train to Oregon or California, and work a claim in the gold fields, both played as cards.
+- Fight at Shiloh and Gettysburg, file a homestead, make the Oklahoma land run, or wear a marshal’s badge.
+- See what your origin meant: the foreign miners’ tax, the Exclusion Act, and the ranchos lost to the lawyers.
+
+Money is counted in dollars and cents.
+
+![The American frontier, 1850](docs/screenshots/frontier-west.png)
 
 ## New in 0.36.0 — Choices in Rome and the Viking Age
 

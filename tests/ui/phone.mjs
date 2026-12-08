@@ -345,6 +345,40 @@ await step('victorian', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-vic-people`);
 });
+// The American frontier: St. Louis, the trail west, the year turning
+await step('frontier', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /American Frontier/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('farmer');
+  await page.locator('.modal select').nth(2).selectOption('american');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.people[a.s.playerId].cash = 50000; a.screen = 'frontier'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.west-hero').count())) throw new Error('no frontier screen');
+  const hero = await page.locator('.west-hero').innerText();
+  if (!/1850/.test(hero) || !/President Taylor/.test(hero) || !/St\. Louis/.test(hero)) errors.push('frontier: the screen should show 1850, President Taylor and St. Louis');
+  await snap(`${k++}-west-city`);
+  await page.locator('.btn', { hasText: /wagon train to California/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-west-trail`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the trail never began');
+  const region = await page.evaluate(() => window.__bl.s.west.region);
+  if (region !== 'California') errors.push('frontier: the trail should end in California, not ' + region);
+  await page.locator('.btn', { hasText: /^End 1850/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-west-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-west-people`);
+});
 // Cusco: the city, a chasqui run, the year turning
 await step('inca', async () => {
   await closeModals();

@@ -86,6 +86,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'tenochtitlan1500', name: 'The Mexica empire', demonym: 'Mexica', currency: 'CACAO', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 52, retireAge: 99, pool: 'nahua', cities: ['Moyotlan', 'Teopan', 'Atzacoalco', 'Cuepopan', 'Tlatelolco', 'San Juan Moyotlan', 'San Pablo Teopan', 'San Sebastián Atzacoalco', 'Santa María Cuepopan', 'Santiago Tlatelolco'] },
   { id: 'cusco1500', name: 'Tawantinsuyu', demonym: 'Inca', currency: 'CLOTH', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'quechua', cities: ['Hanan Cusco', 'Hurin Cusco', 'Cayaucachi', 'Carmenca', 'Colcampata', 'Toctocachi'] },
   { id: 'london1840', name: 'Victorian Britain', demonym: 'British', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'victorian', cities: ['Whitechapel', 'Spitalfields', 'Bermondsey', 'St Giles', 'Stepney', 'Southwark', 'Clerkenwell', 'Lambeth', 'Shoreditch', 'Islington', 'Camden Town', 'Holborn', 'Kennington', 'Bloomsbury', 'Kensington', 'Highbury', 'Mayfair', 'Belgravia', 'the City'] },
+  { id: 'west1850', name: 'The United States', demonym: 'American', currency: 'DOLLAR', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'frontier', cities: ['St. Louis', 'California', 'Oregon', 'Colorado', 'Kansas', 'Texas', 'Oklahoma'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -103,6 +104,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   tenochtitlan1500: { skin: [3, 5], hair: [0, 0], eyes: [4, 4, 0] },
   cusco1500: { skin: [3, 5], hair: [0, 0], eyes: [4, 4, 0] },
   london1840: { skin: [0, 2], hair: [0, 4], eyes: [0, 1, 1, 2, 3, 4] },
+  west1850: { skin: [0, 4], hair: [0, 4], eyes: [0, 0, 1, 1, 2, 3, 4, 4] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -130,6 +132,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // The American West, 1850s–1890s: the commonest American, Irish and German names
+  frontier: {
+    m: s('John William James George Charles Thomas Joseph Henry Samuel David Jacob Patrick Michael Daniel Benjamin Isaac Wilhelm Friedrich Heinrich Andrew Jesse Elijah Wyatt Levi Abraham'),
+    f: s('Mary Sarah Elizabeth Martha Nancy Margaret Catherine Susan Rebecca Ellen Hannah Bridget Anna Lucy Harriet Clara Emma Abigail Rachel Eliza Laura Lydia Katharina Louisa'),
+    last: s('Smith Johnson Brown Miller Davis Wilson Clark Walker Hall Young Allen Baker Carter Mitchell Turner'),
   },
   // Victorian England: the commonest names of the 1840s–1890s
   victorian: {

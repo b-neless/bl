@@ -16,6 +16,7 @@ import { newEdoGame, edoYear } from '../src/engine/edo/life.js';
 import { newAztecGame, azYear } from '../src/engine/aztec/life.js';
 import { newIncaGame, incaYear } from '../src/engine/inca/life.js';
 import { newVicGame, vicYear } from '../src/engine/victorian/life.js';
+import { newWestGame, westYear } from '../src/engine/frontier/life.js';
 import { newRomanGame, romeYear } from '../src/engine/rome/life.js';
 import { newNorseGame, norseYear } from '../src/engine/norse/life.js';
 import type { GameState } from '../src/engine/types.js';
@@ -38,6 +39,8 @@ const ERAS: [string, () => GameState, (s: GameState) => string[]][] = [
   ['aztec', () => newAztecGame({ seed: 3, start: 'adult' }), azYear],
   ['inca', () => newIncaGame({ seed: 3, start: 'adult' }), incaYear],
   ['victorian', () => newVicGame({ seed: 3, start: 'adult' }), vicYear],
+  ['frontier', () => newWestGame({ seed: 3, start: 'adult' }), westYear],
+  ['frontier, Chinese', () => newWestGame({ seed: 4, start: 'adult', origin: 'chinese' }), westYear],
   ['roman empire', () => newRomanGame({ seed: 3, start: 'adult' }), romeYear],
   ['roman republic', () => newRomanGame({ seed: 3, start: 'adult', period: 'republic' }), romeYear],
   ['viking', () => newNorseGame({ seed: 3, start: 'adult' }), norseYear],

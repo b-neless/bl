@@ -2576,6 +2576,118 @@ c('lo_beat', 'crowd', 'The Crowd', 'A crowd has gathered outside a baker’s acc
   safe('Send for more constables', 'They came, and the crowd broke up.', { valour: 1 }),
 ]);
 
+// ------------------------------------------------------------ The American frontier, 1850– (0.37.0)
+c('fw_trail', 'river', 'The River Crossing', 'The Platte is a mile wide and an inch deep, they say — except where it is not. The wagons ahead are fording; a ferryman on the bank wants five dollars a wagon.', [
+  ch('Caulk the wagon box and float it across', 'smarts', 50, 'It floated. Your oxen swam, and you came out on the far bank soaked and whole.', { valour: 2 }, 'The current took the wagon broadside. You saved the oxen and lost half the flour.', { hp: -6, cash: -15 }),
+  safe('Pay the ferryman', 'Five dollars, and dry feet.', { cash: -5, valour: 1 }),
+]);
+c('fw_trail', 'cholera', 'Cholera Camp', 'Fresh graves by the trail, and a wagon ahead flying a rag to say there is sickness aboard.', [
+  ch('Camp upstream and boil every drop', 'discipline', 50, 'Your wagon passed through the sickness untouched.', { valour: 2 }, 'You were doubled over for four days, and lived.', { hp: -14, slain: 0.03 }),
+  safe('Push on fast past the sick wagons', 'You kept moving and kept your distance.', { hp: -3, valour: 1 }),
+]);
+c('fw_trail', 'buffalo', 'The Herd', 'Buffalo — more than anyone can count — crossing the trail ahead for most of a day. The ground shakes.', [
+  ch('Wait it out, oxen calm and wagons circled', 'discipline', 45, 'The herd passed. Nobody stampeded.', { valour: 2 }, 'Your oxen bolted, and it took a day to round them up.', { hp: -4 }),
+  safe('Swing wide around them', 'Two days lost, but no trouble.', { valour: 1 }),
+]);
+c('fw_trail', 'pass', 'South Pass', 'The Continental Divide. Beyond it every creek runs to the Pacific — and the grass is thin and the oxen thinner.', [
+  ch('Lighten the wagon: leave the furniture by the trail', 'smarts', 45, 'Grandmother’s dresser stays in Wyoming. The oxen thank you.', { valour: 2 }, 'You kept too much, and an ox died in the traces.', { cash: -20 }),
+  safe('Rest the stock for two days at the springs', 'Fat oxen, and you are behind the others.', { valour: 1 }),
+]);
+c('fw_trail', 'trade', 'The Shoshone Camp', 'A Shoshone band has come to the trail to trade — fresh salmon and buffalo robes for cloth, knives and coffee.', [
+  ch('Trade fairly and learn the way ahead', 'confidence', 45, 'They told you where the grass was and how to cross the Snake. You traded well.', { valour: 2, karma: 2 }, 'You could not make yourself understood.', {}),
+  safe('Keep to the wagons', 'The trade went on without you.', {}),
+]);
+c('fw_trail', 'snow', 'The Sierra', 'Late October, the last mountains, and snow on the peaks. Everyone has heard what happened to the Donner party.', [
+  ch('Drive through the night for the summit', 'fitness', 55, 'Over the pass with the first snow falling behind you.', { valour: 3 }, 'Snow to your waist. You lost the wagon and walked out with the oxen.', { hp: -14, cash: -30, slain: 0.03 }),
+  safe('Take the longer, lower route', 'Two weeks more, and safe.', { hp: -4, valour: 1 }),
+]);
+c('fw_trail', 'desert', 'The Forty-Mile Desert', 'No grass, no water, alkali dust, and the bones of oxen all along the way.', [
+  ch('Cross at night and save the water', 'discipline', 50, 'Across by dawn, every animal alive.', { valour: 2 }, 'You ran dry at noon. The oxen staggered in, two short.', { hp: -10 }),
+  safe('Follow the wagons ahead', 'Slow and thirsty.', { hp: -5 }),
+]);
+c('fw_claim', 'pan', 'The Pan', 'Ice-cold water to your knees, and the gravel swirling in the pan.', [
+  ch('Work the bend where the current slows', 'smarts', 45, 'Colour in every pan.', { valour: 2 }, 'Sand, sand and sand.', {}),
+  safe('Pan steady all day', 'An ounce, maybe.', { valour: 1, hp: -2 }),
+]);
+c('fw_claim', 'jumper', 'The Claim Jumper', 'A man has moved your stakes in the night and is digging on your ground with a shotgun leaning on the rocks.', [
+  ch('Take it to the miners’ meeting', 'confidence', 50, 'The camp voted for you. He was told to be gone by sundown.', { valour: 2 }, 'He had more friends at the meeting than you.', { cash: -10 }),
+  ch('Face him down', 'confidence', 60, 'He picked up his pan and left.', { valour: 3 }, 'He fired. The shot went wide, and you went for the sheriff.', { hp: -10, slain: 0.02 }),
+  safe('Find another claim', 'There is always another creek.', {}),
+]);
+c('fw_claim', 'rocker', 'The Long Tom', 'Three men with a long tom can wash ten times the dirt of one man with a pan.', [
+  ch('Go in as partners', 'confidence', 45, 'Honest partners, and a good season.', { valour: 2 }, 'Your partner left in the night with the poke.', { cash: -20 }),
+  safe('Work alone', 'Slow and honest.', { valour: 1 }),
+]);
+c('fw_claim', 'flood', 'The Spring Flood', 'Snowmelt. The creek is rising by the hour, and your sluice is in the bed.', [
+  ch('Save the sluice', 'fitness', 50, 'Dragged it clear as the water came over the bank.', { valour: 1 }, 'The flood took it, and nearly you.', { hp: -10, cash: -15 }),
+  safe('Climb out and let it go', 'You built another.', { cash: -10 }),
+]);
+c('fw_claim', 'town', 'Saturday in Town', 'A week’s dust in your poke. In town: whiskey at a dollar a glass, faro tables, and a bath for the first time in a month.', [
+  ch('One bath, one meal, and back to the creek', 'discipline', 50, 'Clean, fed, and the dust still in your poke.', { valour: 1 }, 'You meant to stop after one game of faro.', { cash: -25 }),
+  safe('Spend the night in town', 'A grand night, and an empty poke.', { cash: -15, hap: 4 }),
+]);
+c('fw_march', 'camp', 'The Camp', 'Tents in rows, mud everywhere, and more men sick with measles and dysentery than fit for duty.', [
+  ch('Keep your tent clean and your water boiled', 'discipline', 50, 'You stayed well when half the company was in the sick tent.', { valour: 1 }, 'Camp fever had you for a month.', { hp: -14, slain: 0.03 }),
+  safe('Do as the others do', 'You were sick for a week.', { hp: -5 }),
+]);
+c('fw_march', 'march', 'The March', 'Twenty miles a day in brogans that do not fit, with forty pounds on your back and the dust of the regiment ahead in your teeth.', [
+  ch('Keep up and keep your kit', 'fitness', 50, 'You marched into camp with the colours.', { valour: 1 }, 'Your feet gave out. The wagons picked you up.', { hp: -6 }),
+  safe('Throw away the extra blanket', 'Lighter now. Colder later.', {}),
+]);
+c('fw_march', 'picket', 'Picket Duty', 'A night on picket. Across the creek the other side’s pickets are calling over, offering tobacco for coffee.', [
+  ch('Trade — and keep your eyes open', 'confidence', 45, 'Good tobacco, and you learned which regiment was across the creek.', { valour: 2 }, 'The sergeant caught you.', {}),
+  safe('Stay quiet and watch', 'A long, cold night.', {}),
+]);
+c('fw_battle', 'volley', 'Stand and Fire', 'The enemy line is coming across the field, a hundred yards and closing. The colonel says hold your fire.', [
+  ch('Hold until the order, then fire low', 'discipline', 55, 'The volley staggered them. They fell back.', { valour: 2 }, 'You fired too soon, and they came on through the smoke.', { hp: -14, slain: 0.05 }),
+  safe('Load and fire with the rest', 'The line held.', { valour: 1, hp: -3 }),
+]);
+c('fw_battle', 'colours', 'The Colours', 'The colour-bearer is down, and the flag is in the dirt. Every rifle on the other side is aimed at it.', [
+  ch('Pick up the flag', 'confidence', 60, 'You carried the colours to the end of the day. They will put that in the regimental history.', { valour: 4 }, 'You were hit the moment you raised it.', { hp: -18, slain: 0.07 }),
+  safe('Keep firing', 'Someone else picked it up.', { valour: 1 }),
+]);
+c('fw_battle', 'charge', 'The Charge', 'Fix bayonets! The order is to cross the open field to the stone wall.', [
+  ch('Go forward with the first rank', 'fitness', 55, 'You reached the wall, and the enemy broke.', { valour: 3 }, 'You fell halfway across.', { hp: -16, slain: 0.06 }),
+  safe('Go forward with the second', 'The first rank took the worst of it.', { valour: 1, hp: -4 }),
+]);
+const fwnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('fw_named', id, title, text, choices);
+fwnamed('missouri', 'Wilson’s Creek', 'August heat, a cornfield and a hill they will call Bloody Hill. Missouri’s own war, brother against brother.', [
+  ch('Hold the crest of the hill', 'discipline', 55, 'Six hours on the hill, and you were still there at the end.', { valour: 3 }, 'Hit on the crest.', { hp: -16, slain: 0.05 }),
+  safe('Cover the retreat to Springfield', 'You fell back in good order.', { valour: 1 }),
+]);
+fwnamed('shiloh', 'Shiloh', 'A Sunday morning surprise in the woods by the church at Shiloh. By evening the Union army is backed up against the Tennessee river.', [
+  ch('Hold the sunken road — the Hornet’s Nest', 'discipline', 60, 'You held for six hours, long enough for Grant to form his last line.', { valour: 4 }, 'Overrun in the Hornet’s Nest.', { hp: -18, slain: 0.07 }),
+  safe('Fall back to the landing', 'Grant held at the landing, and the next day the gunboats and Buell’s army came.', { valour: 1 }),
+]);
+fwnamed('gettysburg', 'Gettysburg', 'The third day. Fifteen thousand Confederates are coming across a mile of open ground towards the ridge — towards you.', [
+  ch('Stand at the wall by the copse of trees', 'confidence', 60, 'They reached the wall, and no further. You were there.', { valour: 4 }, 'Hit at the wall.', { hp: -20, slain: 0.08 }),
+  safe('Fire from the ridge behind', 'The charge broke on the wall below.', { valour: 2 }),
+]);
+fwnamed('atlanta', 'Atlanta', 'The trenches around Atlanta, then the march to the sea — sixty miles wide, living off the country, burning as you go.', [
+  ch('Lead a foraging party', 'smarts', 50, 'Hams, sweet potatoes and a mule, and nobody hurt.', { valour: 2, plunder: 2 }, 'Bushwhacked by cavalry.', { hp: -12 }),
+  safe('Tear up rail line', 'Heat the rails, twist them round a tree — “Sherman’s neckties”.', { valour: 1, karma: -1 }),
+]);
+fwnamed('cuba', 'San Juan Heights', 'Rough Riders and the regulars — the Black troopers of the Ninth and Tenth Cavalry beside them — at the bottom of a hill, under Spanish Mausers.', [
+  ch('Charge up Kettle Hill', 'fitness', 55, 'To the top, with Roosevelt waving his hat.', { valour: 3 }, 'A Mauser bullet in the long grass.', { hp: -14, slain: 0.04 }),
+  safe('Bring up the Gatling guns', 'The Gatlings swept the crest, and the hill was taken.', { valour: 2 }),
+]);
+fwnamed('alt', 'Battle', 'A battle somewhere in the West.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { valour: 1 }),
+]);
+c('fw_after', 'letter', 'The Letter Home', 'A stub of pencil and a sheet of paper on your knee by the fire.', [
+  safe('Write the truth', 'Your mother kept that letter all her life.', { karma: 1 }),
+  safe('Write that everything is fine', 'She did not believe you.', {}),
+]);
+c('fw_after', 'hospital', 'The Field Hospital', 'A barn full of wounded, and the surgeons sawing. A woman from the Sanitary Commission is bringing water down the rows.', [
+  safe('Help carry water', 'You stayed until the last man had a drink.', { karma: 2 }),
+  safe('Rest while you can', 'You slept on the straw for a day.', { hp: 6 }),
+]);
+c('fw_after', 'payday', 'Payday', 'The paymaster has come, four months late.', [
+  safe('Send it home', 'The family will eat this winter.', { karma: 1 }),
+  safe('Spend it at the sutler’s', 'Canned peaches and tobacco.', { cash: 5, hap: 3 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -2615,6 +2727,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  fw_trail: '🐂', fw_claim: '⛏️', fw_march: '🥾', fw_battle: '🎖️', fw_named: '⚔️', fw_after: '✉️',
   vc_march: '🚢', vc_battle: '🎖️', vc_named: '⚔️', vc_after: '✉️', lo_beat: '🔦',
   ic_march: '🏔️', ic_battle: '🪨', ic_named: '⚔️', ic_after: '🎉', ic_chasqui: '🏃',
   az_march: '🥾', az_battle: '🛡️', az_named: '🦅', az_after: '🔥', az_ball: '⚫',

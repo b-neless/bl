@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.37.0 — 2026-12-08 — The American frontier
+- **A new era: St. Louis from 1850** (src/content/frontier.ts, src/engine/frontier/, src/ui/screens/frontier.ts; “The American Frontier — 1850” on the title screen). Live a year at a time from the gold rush through the Civil War, the Homestead Act, the railroad from sea to sea, the cattle drives and the land run, to the closing of the frontier and beyond. Money is dollars and cents.
+- **Five kinds of family and five origins.**
+  - The families are farmers, labourers, storekeepers, ranchers and the well-to-do.
+  - You can be American-born, Irish, German, Chinese (starting in San Francisco) or Californio (starting on the family rancho in California).
+  - Origin matters, as it did. Chinese miners pay the foreign miners’ tax from 1852, and the Chinese cannot become citizens, vote, homestead or wear a badge; the Exclusion Act comes in 1882. Californio families lose half their land to the Land Commission and the lawyers in 1855.
+- **The trail west, played as cards:** a wagon train to Oregon or California. River crossings, cholera camps, the buffalo herd, South Pass, a Shoshone trading camp, the Forty-Mile Desert and the Sierra snows. From 1869 you can take the train instead.
+- **A claim in the gold fields, played as cards:** the pan, the claim jumper, the long tom, the spring flood and Saturday night in town. The easy gold runs out over the years; a strike can make you rich.
+- **The Civil War and the war with Spain, played as cards:** Wilson’s Creek, Shiloh, Gettysburg, Atlanta and the march to the sea, and San Juan Heights. Great valour can win the Medal of Honor. Women could not serve, and the lock says so — though a few hundred disguised themselves as men.
+- **Land:** buy a quarter-section in the West, or from 1862 file a homestead and prove it up after five years. Women can homestead as heads of household. In 1889 you can make the run into Oklahoma.
+- **Careers:** the army (private to captain) and the law (deputy, county sheriff, United States Marshal). In 1860–61, young men can ride for the Pony Express.
+- **The vote:** at twenty-one for men who are citizens; for women only from 1893 in Colorado and everywhere from 1920.
+- **Thirteen trades,** from farmer, labourer and blacksmith to saloon keeper, schoolteacher, cowboy (from 1866) and railroad worker (from 1863). Railroad workers are there when the golden spike is driven.
+- **History in 37 dated events,** told plainly, including what was done to the peoples who already lived in the West: Sand Creek, the Black Hills, the Dawes Act and Wounded Knee.
+- **Also new:** nine achievements (one hidden), frontier conversation lines, the shared life events, and three of the West’s own: the medicine show, horse thieves and the circuit rider.
+- **Money** is shown as $3.50 or $1,200 (`fmtDollar` in src/engine/core.ts).
+
 ## 0.36.0 — 2026-12-08 — Choices in Rome and the Viking Age
 - **Life events with choices now come up in Imperial Rome, the Roman Republic and the Viking Age too.** Every year-by-year era has them now (eleven in all). Medieval England is played day by day and keeps its own events.
 - **The twenty shared situations are written for Rome and the North:**

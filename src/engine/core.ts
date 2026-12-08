@@ -345,6 +345,14 @@ export function fmtCloth(m: number): string {
   const b = Math.floor(a / 20); const rest = a % 20;
   return b < 10 && rest ? `${neg}${b} bolt${b === 1 ? '' : 's'}, ${rest} measures` : `${neg}${b.toLocaleString('en-GB')} bolt${b === 1 ? '' : 's'} of cloth`;
 }
+/** Nineteenth-century American dollars and cents: $3.50, $1,200. */
+export function fmtDollar(cents: number): string {
+  const neg = cents < 0; const c = Math.abs(Math.round(cents));
+  const d = Math.floor(c / 100), r = c % 100;
+  const ds = d.toLocaleString('en-US');
+  return `${neg ? '−' : ''}${d >= 1000 || r === 0 ? `$${ds}` : `$${ds}.${String(r).padStart(2, '0')}`}`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -358,6 +366,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'RYO') return fmtRyo(cents);
   if (currency === 'CACAO') return fmtCacao(cents);
   if (currency === 'CLOTH') return fmtCloth(cents);
+  if (currency === 'DOLLAR') return fmtDollar(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
