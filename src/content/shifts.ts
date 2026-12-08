@@ -4796,6 +4796,169 @@ c('mn_after', 'home', 'Home', 'The long ride home, and the smoke of your own cam
   safe('Ride straight home', 'Your mother ran out of the ger.', { hap: 5 }),
 ]);
 
+// Golden Age Amsterdam: the voyage to Batavia, the easel, and the fleet
+c('am_retour', 'texel', 'The Texel Roads', 'Weeks at anchor off Texel waiting for an east wind, the beer already going sour.', [
+  ch('Keep yourself busy and sober', 'discipline', 45, 'The bosun noticed. When the wind came you were made a topman.', { valour: 2 }, 'You drank with the soldiers and woke up in irons.', { hp: -3 }),
+  safe('Play cards below decks', 'You lost a month’s advance to a gunner from Emden.', { valour: 0 }),
+]);
+c('am_retour', 'scurvy', 'The Scurvy', 'Four months out: gums swelling, old wounds opening, and men dying every day.', [
+  ch('Trade your tobacco for the surgeon’s lemon juice', 'smarts', 50, 'Your teeth stayed in your head.', { valour: 2 }, 'He drank it himself, or sold it twice.', { hp: -10 }),
+  safe('Pray, and eat what you are given', 'You were sick, and lived.', { hp: -6 }),
+]);
+c('am_retour', 'cape', 'The Cape of Good Hope', 'Table Mountain, fresh water, cabbages from the Company’s garden, and a stone under which the ships leave letters.', [
+  ch('Swim ashore for the fresh greens first', 'fitness', 50, 'A whole cabbage to yourself.', { valour: 1, hp: 6 }, 'The surf nearly had you.', { hp: -6 }),
+  safe('Wait for the boats', 'Water and mutton, and you were glad of it.', { hp: 3 }),
+]);
+c('am_retour', 'storm', 'The Roaring Forties', 'The new route: due east from the Cape on the westerlies, then north for Java — and the unknown Southland somewhere in the dark to starboard.', [
+  ch('Go aloft to reef in the gale', 'fitness', 60, 'You held on, and the ship held together.', { valour: 3 }, 'You fell to the deck and broke your arm.', { hp: -14, injury: 'brokenarm', slain: 0.03 }),
+  safe('Work the pumps', 'Eighteen hours at the pumps.', { valour: 1, hp: -3 }),
+]);
+c('am_retour', 'batavia', 'Batavia', 'The castle, the canals the Company dug to remind itself of home, the fever, and the arrack.', [
+  ch('Buy pepper and porcelain for your sea-chest', 'smarts', 50, 'A good bargain — if you can get it past the Company’s searchers at home.', { plunder: 2 }, 'You were cheated by a Chinese trader, who laughed at you.', { cash: -1 }),
+  safe('Stay off the arrack and out of the fever', 'You stayed well.', { valour: 1 }),
+]);
+c('am_retour', 'return', 'The Return Fleet', 'Eight ships home together, deep with pepper, nutmeg, cloves, silk and saltpetre.', [
+  ch('Hide a bag of nutmeg in your hammock', 'confidence', 55, 'Nobody looked.', { plunder: 1 }, 'The searchers found it: a flogging and your wages docked.', { hp: -6, cash: -1 }),
+  safe('Bring home only what is allowed', 'Your chest was searched, and passed.', { valour: 1 }),
+]);
+c('am_schilder', 'commission', 'The Commission', 'A cloth merchant wants a portrait of his family — all eleven of them, and the dog.', [
+  ch('Make them look natural, not stiff', 'skill', 55, 'They look as if they were caught laughing.', { valour: 3 }, 'They look as if they were caught by surprise. He paid half.', { cash: -1 }),
+  safe('Paint them in a row, in their best clothes', 'Exactly what he wanted.', { valour: 1 }),
+]);
+c('am_schilder', 'light', 'The Light', 'The north window, the late afternoon, and the light going gold across the wall.', [
+  ch('Work fast, before it goes', 'skill', 60, 'You caught it — the light on a brass jug, on a girl’s cheek.', { valour: 4 }, 'Too fast. Muddy.', {}),
+  safe('Come back tomorrow at the same hour', 'Slowly, layer by layer.', { valour: 1 }),
+]);
+c('am_schilder', 'pigment', 'The Ultramarine', 'Lapis lazuli from Afghanistan, ground to powder: dearer than gold, and the only true blue.', [
+  ch('Use it for the robe — the colourman can wait for his money', 'confidence', 50, 'It glows.', { valour: 3, cash: -1 }, 'The colourman would not wait.', { cash: -2 }),
+  safe('Use smalt and indigo instead', 'Good enough, and it will fade.', { valour: 1 }),
+]);
+c('am_schilder', 'dealer', 'The Dealer', 'A dealer who buys still lifes by the yard wants twenty herrings-and-a-glass-of-beer by Michaelmas.', [
+  ch('Turn them out: a pupil for the backgrounds, you for the fish', 'discipline', 50, 'Twenty pictures and the rent paid.', { valour: 2, cash: 1 }, 'They all look the same, because they are.', {}),
+  safe('Tell him you paint one picture at a time', 'He went to someone in Haarlem.', {}),
+]);
+c('am_schilder', 'lottery', 'The Lottery', 'A painters’ lottery at the guild: tickets at a guilder each, and your pictures as the prizes.', [
+  ch('Put in your best picture', 'confidence', 50, 'The winner was a burgomaster’s wife, who has asked for another.', { valour: 3 }, 'Nobody wanted it.', {}),
+  safe('Put in a small one', 'It went to a baker.', { valour: 1 }),
+]);
+c('am_schilder', 'pupil', 'The Pupil', 'A boy from Leiden, sent by his father with a hundred guilders a year for his keep and teaching.', [
+  ch('Teach him properly — the drawing, the grinding, the glazes', 'smarts', 50, 'He has a hand. One day people will say he was your pupil.', { valour: 2 }, 'He drew on the walls and left.', {}),
+  safe('Put him to grinding colours', 'Useful, and quiet.', { valour: 1 }),
+]);
+c('am_sail', 'texel', 'Out of the Texel', 'A hundred ships of the line working out through the channel past Texel, the yachts carrying orders between them.', [
+  ch('Keep the ship in her station', 'discipline', 50, 'Not a cable’s length out of line.', { valour: 1 }, 'You fouled the next ship astern.', {}),
+  safe('Follow the ship ahead', 'Out into the North Sea.', { hp: -1 }),
+]);
+c('am_sail', 'beer', 'The Beer', 'Weeks at sea: the beer gone sour, the water green, and the bread full of weevils.', [
+  ch('Ration it out fairly among your mess', 'discipline', 50, 'Nobody grumbled — much.', { valour: 1 }, 'A fight over the last cask.', { hp: -4 }),
+  safe('Drink the sour beer', 'Your stomach did not thank you.', { hp: -3 }),
+]);
+c('am_sail', 'fireship', 'The Fireships', 'Small ships packed with tar, powder and brimstone, waiting to be steered into the enemy and set alight.', [
+  ch('Volunteer to steer one', 'confidence', 60, 'You lit the fuse, jumped into the boat, and the enemy ship went up like a torch.', { valour: 3 }, 'It went up too early.', { hp: -14, slain: 0.04 }),
+  safe('Fend them off with long poles', 'None got close to you.', { valour: 1 }),
+]);
+c('am_fight', 'broadside', 'The Broadside', 'Yardarm to yardarm, and the guns run out.', [
+  ch('Fire low into the hull, the Dutch way', 'skill', 55, 'The enemy’s gun-deck was a slaughterhouse.', { valour: 3 }, 'Their broadside came first.', { hp: -14, slain: 0.04 }),
+  safe('Fire high at the rigging', 'Their masts came down.', { valour: 1 }),
+]);
+c('am_fight', 'board', 'Boarding', 'The grappling irons are over, and the enemy’s deck is a yard away.', [
+  ch('Be first over the side', 'confidence', 60, 'Their colours are yours.', { valour: 4, plunder: 1 }, 'A pike in the side.', { hp: -16, slain: 0.05 }),
+  safe('Fire muskets from the tops', 'You picked off their officers.', { valour: 1 }),
+]);
+c('am_fight', 'fire', 'Fire on Board', 'A fire on the orlop deck — and the powder room below it.', [
+  ch('Go down with buckets and wet sails', 'confidence', 55, 'You put it out, with the powder a yard away.', { valour: 3 }, 'Burned, but alive.', { hp: -12 }),
+  safe('Flood the magazine', 'The powder is ruined, and the ship is saved.', { valour: 1 }),
+]);
+const amnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('am_named', id, title, text, choices);
+amnamed('matanzas', 'The Silver Fleet', 'Piet Heyn’s fleet off Cuba: the Spanish treasure ships have run into the bay of Matanzas and aground.', [
+  ch('Go in after them in the boats', 'confidence', 50, 'They surrendered without a fight: silver, gold, indigo, cochineal.', { valour: 3, plunder: 3 }, 'A Spaniard fired one shot, and it hit you.', { hp: -10 }),
+  safe('Guard the prizes', 'The whole fleet is rich.', { plunder: 2 }),
+]);
+amnamed('slaak', 'The Slaak', 'Spanish troops crossing the shallows of the Zeeland waters in flat-bottomed boats, at night.', [
+  ch('Row in among them', 'confidence', 55, 'Thousands taken prisoner in the mud.', { valour: 3, plunder: 1 }, 'Stuck on a sandbank under fire.', { hp: -10 }),
+  safe('Block the channel', 'Not one boat got through.', { valour: 1 }),
+]);
+amnamed('downs', 'The Downs', 'Tromp has a Spanish armada of seventy ships trapped in the Downs, under the noses of an English squadron that is supposed to be neutral.', [
+  ch('Go in with the fireships', 'confidence', 60, 'The armada is burning on the English beach.', { valour: 4, plunder: 1 }, 'A Spanish galleon’s guns.', { hp: -14, slain: 0.05 }),
+  safe('Keep the line outside', 'The Spaniards came out, and Tromp destroyed them.', { valour: 1 }),
+]);
+amnamed('dungeness', 'Dungeness', 'Tromp with eighty ships against Blake’s forty, off Dungeness in a December gale.', [
+  ch('Board the English flagship', 'confidence', 60, 'Blake got away, but two of his ships did not.', { valour: 4, plunder: 1 }, 'Beaten back.', { hp: -14, slain: 0.04 }),
+  safe('Fire from the line', 'Blake ran for the Thames. Tromp, they say, tied a broom to his mast.', { valour: 1 }),
+]);
+amnamed('scheveningen', 'Scheveningen', 'Tromp attacks the English fleet blockading the coast, in sight of the dunes, with half of The Hague watching.', [
+  ch('Stand by the admiral’s ship', 'confidence', 60, 'Tromp was shot through the heart by a sharpshooter. You fought on.', { valour: 4 }, 'The English line was too strong.', { hp: -16, slain: 0.06 }),
+  safe('Keep the line', 'The fleet broke, and ran for the Texel.', { valour: 1 }),
+]);
+amnamed('sound', 'The Sound', 'The Swedes are besieging Copenhagen, and the Republic will not have the Baltic shut. Through the Sound, between the guns of Kronborg and Helsingborg.', [
+  ch('Close with the Swedish flagship', 'confidence', 55, 'Copenhagen is relieved.', { valour: 3, plunder: 1 }, 'Wounded in the smoke.', { hp: -12, slain: 0.03 }),
+  safe('Hold the line through the narrows', 'Through, and the Swedes withdrew.', { valour: 1 }),
+]);
+amnamed('lowestoft', 'Lowestoft', 'The Duke of York’s fleet off Lowestoft, and Admiral van Wassenaer van Obdam on the Eendracht.', [
+  ch('Stay alongside the Eendracht', 'confidence', 60, 'She blew up with the admiral and four hundred men. You were close enough to be thrown off your feet.', { valour: 3 }, 'Burning wreckage everywhere.', { hp: -16, slain: 0.07 }),
+  safe('Cover the retreat', 'You brought your ship home. Seventeen did not come.', { valour: 1 }),
+]);
+amnamed('fourdays', 'The Four Days’ Battle', 'Four days off the Flemish coast in June: De Ruyter against Monck and Prince Rupert, eighty ships a side.', [
+  ch('Fight through every day', 'fitness', 60, 'On the fourth day the English ran. You could not stand up for a week.', { valour: 4, plunder: 1 }, 'Wounded on the third day.', { hp: -16, slain: 0.05 }),
+  safe('Fight while your ship can', 'A victory — the greatest anyone remembers.', { valour: 1 }),
+]);
+amnamed('medway', 'The Medway', 'Up the Thames and into the Medway: the chain at Gillingham, and the English fleet laid up without crews.', [
+  ch('Board the Royal Charles', 'confidence', 50, 'You towed the English flagship home to Hellevoetsluis. Its stern will hang in the Rijksmuseum one day.', { valour: 4, plunder: 2 }, 'A shot from the fort at Upnor.', { hp: -10 }),
+  safe('Burn the ships at their moorings', 'The smoke could be seen from London.', { valour: 2, plunder: 1 }),
+]);
+amnamed('solebay', 'Solebay', 'The disaster year: De Ruyter catches the English and French fleets at anchor in Solebay at dawn.', [
+  ch('Go for the English flagship', 'confidence', 60, 'The Royal James is burning, and the invasion from the sea is off.', { valour: 4 }, 'Hit in the hard fighting.', { hp: -16, slain: 0.05 }),
+  safe('Keep the French at a distance', 'The French barely fought.', { valour: 1 }),
+]);
+amnamed('texel', 'Kijkduin', 'The last chance for the English and French to land an army on the coast of Holland, with the dunes of Kijkduin in sight.', [
+  ch('Follow Tromp into the thick of it', 'confidence', 60, 'The landing never came.', { valour: 4 }, 'A splinter the length of your arm.', { hp: -14, slain: 0.04 }),
+  safe('Hold your station', 'The coast is safe.', { valour: 1 }),
+]);
+amnamed('agosta', 'Agosta', 'Off Sicily, against the French, with a fleet too small for the job.', [
+  ch('Stand by De Ruyter', 'confidence', 60, 'A cannonball took off his leg. He died a week later in Syracuse, and the whole fleet wept.', { valour: 3 }, 'You were hit too.', { hp: -14, slain: 0.04 }),
+  safe('Fight from the line', 'Neither side won.', { valour: 1 }),
+]);
+amnamed('torbay', 'Torbay', 'The Stadtholder’s fleet down the Channel on a Protestant wind, and the English fleet stuck in the Thames by the same wind.', [
+  ch('Lead the landing boats in', 'confidence', 45, 'Not one shot fired. The King has fled.', { valour: 2, plunder: 1 }, 'You fell in the sea.', { hp: -4 }),
+  safe('Stay with the transports', 'Fifteen thousand men ashore in a day.', { valour: 1 }),
+]);
+amnamed('beachy', 'Beachy Head', 'The Dutch in the van of an Anglo-Dutch fleet, the English holding back behind them.', [
+  ch('Hold on against the whole French line', 'confidence', 60, 'You held, and lost half the squadron.', { valour: 3 }, 'Your ship was a wreck.', { hp: -16, slain: 0.06 }),
+  safe('Anchor and let the tide carry the French away', 'It worked, just.', { valour: 1 }),
+]);
+amnamed('barfleur', 'Barfleur and La Hougue', 'The French fleet that was to carry King James back to England, caught off the Cotentin.', [
+  ch('Burn their ships on the beach at La Hougue', 'confidence', 55, 'Twelve French ships of the line, burning in sight of James himself.', { valour: 4, plunder: 1 }, 'Fire from the shore.', { hp: -12, slain: 0.03 }),
+  safe('Chase them down the Channel', 'The French scattered.', { valour: 1 }),
+]);
+amnamed('vigo', 'Vigo Bay', 'The Spanish silver fleet and its French escort behind a boom across the bay of Vigo.', [
+  ch('Break the boom', 'confidence', 55, 'Through — and the treasure ships are ours, or burning.', { valour: 4, plunder: 2 }, 'The boom held long enough for the forts to find you.', { hp: -12, slain: 0.03 }),
+  safe('Take the forts from the land side', 'The forts fell.', { valour: 1, plunder: 1 }),
+]);
+amnamed('malaga', 'Málaga', 'Off Málaga, the whole French fleet come to retake Gibraltar.', [
+  ch('Fight until the powder runs out', 'discipline', 55, 'Then fight with what was left. The French went home.', { valour: 3 }, 'Hit.', { hp: -14, slain: 0.04 }),
+  safe('Fight from the line', 'A long, bloody day, and no one won.', { valour: 1 }),
+]);
+amnamed('dogger', 'The Dogger Bank', 'An old Dutch squadron escorting a convoy meets an old English one on the Dogger Bank. Neither side will give way.', [
+  ch('Lay your ship alongside the English', 'confidence', 60, 'Three and a half hours of it. The English left first.', { valour: 4 }, 'Hit in the slaughter.', { hp: -16, slain: 0.05 }),
+  safe('Keep the line', 'The convoy got home. The whole Republic is celebrating.', { valour: 1 }),
+]);
+amnamed('alt', 'Battle at Sea', 'An enemy fleet on the horizon, and the signal to engage.', [
+  ch('Close with the enemy', 'confidence', 55, 'Victory.', { valour: 3, plunder: 1 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your station', 'The day was won.', { valour: 1 }),
+]);
+c('am_after', 'prize', 'The Prize Court', 'Your captured ship brought into the Texel, and the Admiralty’s commissioners counting.', [
+  safe('Take your share and say thank you', 'Prize money, in time.', { karma: 1 }),
+  safe('Sell your share at a discount to a broker', 'Money now.', { cash: 1 }),
+]);
+c('am_after', 'wounds', 'The Surgeon', 'The surgeon’s cockpit below the waterline: a saw, a bucket, and a bottle of brandy.', [
+  ch('Let him clean and stitch it', 'fitness', 45, 'Clean, and it healed.', { hp: 8 }, 'It festered.', { hp: -8 }),
+  safe('Pour brandy on it yourself', 'It hurt, and it healed.', { hp: 2 }),
+]);
+c('am_after', 'home', 'Home', 'The Texel, the Zuiderzee, the IJ, and the city’s towers coming up out of the water.', [
+  safe('Straight home', 'Your family were on the quay.', { hap: 5 }),
+  safe('To the tavern on the Zeedijk first', 'You told the story twenty times.', { hap: 3 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -4835,6 +4998,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  am_retour: '⛵', am_schilder: '🎨', am_sail: '⛵', am_fight: '💥', am_named: '🚢', am_after: '⚓',
   mn_yam: '🐎', mn_bokh: '🤼', mn_march: '🐎', mn_battle: '🏹', mn_named: '🛡️', mn_after: '🔥',
   rj_ganho: '🧺', rj_roda: '🪘', rj_march: '🥾', rj_battle: '⚔️', rj_named: '🎖️', rj_after: '✉️',
   pa_barricade: '🚩', pa_cuisine: '🍳', pa_march: '🥾', pa_battle: '🎖️', pa_named: '🦅', pa_after: '✉️',

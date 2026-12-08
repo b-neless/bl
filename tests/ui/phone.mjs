@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Golden Age Amsterdam: the city, a voyage to Batavia, the year turning
+await step('amsterdam', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Golden Age Amsterdam/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('jordaan');
+  await page.locator('.modal select').nth(2).selectOption('reformed');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.ams.trade = { id: 'sailor', skill: 30, since: 1620 }; a.s.people[a.s.playerId].trade = 'Sailor of the East India Company'; a.screen = 'amsterdam'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.ams-hero').count())) throw new Error('no city screen');
+  const hero = await page.locator('.ams-hero').innerText();
+  if (!/1620/.test(hero) || !/Maurice/.test(hero) || !/Jordaan/.test(hero) || !/Reformed/.test(hero)) errors.push('amsterdam: the screen should show 1620, Maurice, the Jordaan and the faith');
+  await snap(`${k++}-am-city`);
+  await page.locator('.btn', { hasText: /Sail to Batavia/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-am-voyage`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the voyage never began');
+  await page.locator('.btn', { hasText: /^End 1620/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-am-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-am-people`);
+});
 // The Mongol Empire: the camp, a bout at the naadam, the year turning
 await step('mongol', async () => {
   await closeModals();

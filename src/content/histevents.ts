@@ -9,18 +9,18 @@ import type { Person, RelKind } from '../engine/types.js';
 import type { Era } from '../engine/itypes.js';
 import { stat, ext, pay, money, ageOf, person } from '../engine/core.js';
 
-type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'ottoman' | 'qing' | 'russia' | 'mughal' | 'florence' | 'joseon' | 'persia' | 'tudor' | 'egypt' | 'boston' | 'paris' | 'rio' | 'mongol' | 'roman' | 'viking';
-const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'meiji', 'ottoman', 'qing', 'russia', 'mughal', 'florence', 'joseon', 'persia', 'tudor', 'egypt', 'boston', 'paris', 'rio', 'mongol', 'roman', 'viking'];
+type HistEra = 'greek' | 'byzantine' | 'abbasid' | 'mali' | 'vijayanagara' | 'song' | 'edo' | 'aztec' | 'inca' | 'victorian' | 'frontier' | 'chicago' | 'meiji' | 'ottoman' | 'qing' | 'russia' | 'mughal' | 'florence' | 'joseon' | 'persia' | 'tudor' | 'egypt' | 'boston' | 'paris' | 'rio' | 'mongol' | 'amsterdam' | 'roman' | 'viking';
+const HIST: HistEra[] = ['greek', 'byzantine', 'abbasid', 'mali', 'vijayanagara', 'song', 'edo', 'aztec', 'inca', 'victorian', 'frontier', 'chicago', 'meiji', 'ottoman', 'qing', 'russia', 'mughal', 'florence', 'joseon', 'persia', 'tudor', 'egypt', 'boston', 'paris', 'rio', 'mongol', 'amsterdam', 'roman', 'viking'];
 
 /** One person’s keep for a year, in each era’s smallest coin. */
-const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, meiji: 2800, ottoman: 700, qing: 1200, russia: 5500, mughal: 1400, florence: 4500, joseon: 600, persia: 350, tudor: 2880, egypt: 400, boston: 7200, paris: 2200, rio: 120000, mongol: 30, roman: 2800, viking: 300 };
+const KEEP: Record<HistEra, number> = { greek: 420, byzantine: 630, abbasid: 270, mali: 2600, vijayanagara: 24, song: 10000, edo: 4800, aztec: 2000, inca: 70, victorian: 13440, frontier: 10000, chicago: 45000, meiji: 2800, ottoman: 700, qing: 1200, russia: 5500, mughal: 1400, florence: 4500, joseon: 600, persia: 350, tudor: 2880, egypt: 400, boston: 7200, paris: 2200, rio: 120000, mongol: 30, amsterdam: 1400, roman: 2800, viking: 300 };
 const era = (c: EvCtx) => c.s.era as HistEra;
 const K = (c: EvCtx, k: number) => Math.max(1, Math.round(KEEP[era(c)] * k));
 const M = (c: EvCtx, k: number) => money(c.s, K(c, k));
 function spend(c: EvCtx, k: number, d: string): number { const a = Math.min(K(c, k), Math.max(0, c.p.cash)); if (a) pay(c.s, c.p, -a, 'Living', d); return a; }
 function gain(c: EvCtx, k: number, d: string): number { const a = K(c, k); pay(c.s, c.p, a, 'Gifts', d); return a; }
 const afford = (k: number) => (c: EvCtx) => (c.p.cash >= K(c, k) ? undefined : `You need ${M(c, k)}.`);
-const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi, meiji: c.s.meiji, ottoman: c.s.otto, qing: c.s.qing, russia: c.s.rus, mughal: c.s.mug, florence: c.s.flo, joseon: c.s.jos, persia: c.s.per, tudor: c.s.tud, egypt: c.s.egy, boston: c.s.bos, paris: c.s.par, rio: c.s.rio, mongol: c.s.mon } as Record<string, { standing: number } | undefined>)[c.s.era];
+const ES = (c: EvCtx) => ({ greek: c.s.greek, byzantine: c.s.byz, abbasid: c.s.abb, mali: c.s.mali, vijayanagara: c.s.vij, song: c.s.song, edo: c.s.edo, aztec: c.s.az, inca: c.s.inca, victorian: c.s.vic, frontier: c.s.west, chicago: c.s.chi, meiji: c.s.meiji, ottoman: c.s.otto, qing: c.s.qing, russia: c.s.rus, mughal: c.s.mug, florence: c.s.flo, joseon: c.s.jos, persia: c.s.per, tudor: c.s.tud, egypt: c.s.egy, boston: c.s.bos, paris: c.s.par, rio: c.s.rio, mongol: c.s.mon, amsterdam: c.s.ams } as Record<string, { standing: number } | undefined>)[c.s.era];
 /** standing among one’s peers: dignitas in Rome, honour among the Norse */
 const stand = (c: EvCtx, d: number) => {
   const [o, k] = c.s.era === 'roman' ? [c.s.rome as unknown as Record<string, number> | undefined, 'dignitas'] : c.s.era === 'viking' ? [c.s.norse as unknown as Record<string, number> | undefined, 'honour'] : [ES(c) as unknown as Record<string, number> | undefined, 'standing'];
@@ -48,6 +48,7 @@ function faith(c: EvCtx): string {
     case 'inca': return c.s.year >= 1534 ? 'christian' : 'andean';
     case 'victorian': return c.s.vic?.faith === 'jewish' ? 'jewish' : 'christian';
     case 'mongol': return c.s.mon?.faith ?? 'tengri';
+    case 'amsterdam': return c.s.ams?.faith === 'jewish' ? 'jewish' : c.s.ams?.faith === 'catholic' ? 'catholic' : 'protestant';
     case 'rio': return c.s.rio?.faith === 'candomble' ? 'candomble' : 'catholic';
     case 'paris': return c.s.par?.faith === 'jewish' ? 'jewish' : c.s.par?.faith === 'protestant' ? 'protestant' : 'catholic';
     case 'boston': return c.s.bos?.faith === 'anglican' ? 'anglican' : 'protestant';
@@ -74,6 +75,7 @@ function god(c: EvCtx): string {
   if (era(c) === 'greek') return 'the gods';
   if (era(c) === 'victorian') return 'God';
   if (era(c) === 'boston') return 'God';
+  if (era(c) === 'amsterdam') return f === 'jewish' ? 'God' : f === 'catholic' ? 'God, the Virgin and the saints' : 'God';
   if (era(c) === 'mongol') return f === 'muslim' ? 'God' : f === 'christian' ? 'God and the Messiah' : f === 'buddhist' ? 'the Buddha' : 'Eternal Blue Heaven';
   if (era(c) === 'rio') return f === 'candomble' ? 'the orixás' : 'God and Our Lady';
   if (era(c) === 'paris') return f === 'catholic' ? 'God, the Virgin and Saint Geneviève' : 'God';
@@ -116,6 +118,7 @@ function festival(c: EvCtx): string {
     case 'victorian': return f === 'jewish' ? 'Passover: the house turned upside down for leaven, and the whole family at the Seder' : 'Christmas: a goose from the goose club, a pudding boiled in a cloth, and a tree in the window like the Queen’s';
     case 'inca': return c.s.year >= 1534 ? 'Corpus Christi in Cusco: the saints of every parish carried through the square, and the old dances in front of them' : 'Inti Raymi, the feast of the sun at midwinter: the Sapa Inca in the square at dawn, and chicha for everyone';
     case 'aztec': return c.s.year >= 1522 ? 'Corpus Christi: the streets strewn with flowers, and dancers in feathers from every barrio in front of the procession' : 'Panquetzaliztli, the raising of the banners: paper flags on every house and fruit tree, and the whole city at the Great Temple';
+    case 'amsterdam': return f === 'jewish' ? 'Purim: the Megillah read in the synagogue, noise at every mention of Haman, and plays in the street' : 'Sinterklaas: shoes by the hearth, gingerbread men and sweets, and the preachers complaining that it is popish';
     case 'mongol': return 'Tsagaan Sar, the White Moon: the new year, white food, gifts of silk scarves, and visiting every ger in the valley';
     case 'rio': return 'Carnival: three days of masks, cordões, drums and water fights, and Ash Wednesday at the end';
     case 'paris': return 'the Fourteenth of July in later years, and before that Carnival: masks on the boulevards, the fat ox paraded through the streets, and dancing until Ash Wednesday';
@@ -144,6 +147,7 @@ const FL: Record<HistEra, { place: string; healer: string; diviner: string; lend
   roman: { place: 'the insula', healer: 'a Greek doctor', diviner: 'an astrologer from the East', lender: 'a moneylender in the Forum', judge: 'the praetor’s court', grain: 'Bread', fire: 'Fire! The insula across the street is burning, and the vigiles are still three streets away with their buckets and blankets.', quarrel: 'Your neighbour on the floor above throws his slops out of the window, and most of them land on your doorstep.' },
   viking: { place: 'the district', healer: 'a wise woman who knows herbs and healing runes', diviner: 'a seeress with her staff', lender: 'a rich farmer', judge: 'the Thing', grain: 'Barley', fire: 'Fire! The roof of the longhouse next door has caught, and the wind is carrying sparks towards yours.', quarrel: 'Your neighbour’s sheep keep getting into your hayfield, and he laughs when you complain.' },
   victorian: { place: 'the street', healer: 'the doctor', diviner: 'a gypsy fortune-teller at the fair', lender: 'the pawnbroker', judge: 'the magistrate', grain: 'Bread', fire: 'Fire! The house two doors down is alight, and the brigade’s engine has not come.', quarrel: 'The family through the wall rows every night, and the man has started on you.' },
+  amsterdam: { place: 'the neighbourhood', healer: 'a surgeon of the guild', diviner: 'a fortune-teller at the kermis', lender: 'the Bank van Lening, the city pawnshop', judge: 'the schepenen', grain: 'Rye bread', fire: 'Fire! A warehouse on the next canal is burning, and the fire engines are coming over the bridge.', quarrel: 'Your neighbour’s maid scrubs the stoop every morning and sends the water straight under your door.' },
   mongol: { place: 'the camp', healer: 'a bone-setter', diviner: 'a shaman', lender: 'the commander of your hundred', judge: 'the jarghuchi, the khan’s judge', grain: 'Millet', fire: 'Fire! A ger has caught from its stove, and the felt is burning like a torch.', quarrel: 'A neighbour’s horses have been grazing on your winter pasture.' },
   rio: { place: 'the street', healer: 'a barber who bleeds and cups', diviner: 'a mãe de santo', lender: 'the Portuguese grocer', judge: 'the delegado of the parish', grain: 'Beans', fire: 'Fire! A lamp has caught the next room of the cortiço, and everyone is passing buckets from the fountain.', quarrel: 'The neighbour’s washing is hanging across your doorway again.' },
   paris: { place: 'the quarter', healer: 'a surgeon-barber', diviner: 'a fortune-teller on the Pont-Neuf', lender: 'the Mont-de-Piété', judge: 'the commissaire of the quarter', grain: 'Bread', fire: 'Fire! A candle has caught the curtains on the floor below, and the firemen are running with their pump.', quarrel: 'The neighbour on the landing has been emptying her slops on your doorstep.' },
@@ -703,6 +707,24 @@ const MN_EVENTS: EventDef[] = [
   ] }),
 ];
 
+// Golden Age Amsterdam
+const amHist = (c: EvCtx) => c.s.ams?.history === 'historical';
+const AM_EVENTS: EventDef[] = [
+  ev({ id: 'am_nightwatch', era: ['amsterdam'], title: 'The Company Portrait', min: 18, weight: 12, cooldown: 10, when: (c) => c.s.year === 1642 && amHist(c) && !!c.s.ams?.schutter, text: () => 'Captain Banninck Cocq’s company of the civic guard is having its portrait painted for the new hall of the Kloveniersdoelen, by Rembrandt van Rijn. A hundred guilders each, more or less, depending on how visible you want to be.', choices: [
+    { label: 'Pay your hundred guilders', lock: (c) => (c.p.cash >= 2000 ? undefined : 'You need 100 guilders.'), run: (c) => { pay(c.s, c.p, -2000, 'Living', 'A place in the company portrait'); c.p.flags.amNightWatch = 1; stand(c, 3); return 'You stood for him twice. In the finished picture you are behind a pike and a drummer, half in shadow, and your wife cannot find you.'; } },
+    { label: 'Keep your money', run: () => 'You saw it when it was hung. Your friends are complaining they can hardly be seen.' },
+  ] }),
+  ev({ id: 'am_cherem', era: ['amsterdam'], title: 'The Cherem', min: 14, weight: 9, cooldown: 10, when: (c) => c.s.year === 1656 && amHist(c) && c.s.ams?.faith === 'jewish', text: () => 'In the synagogue on the Houtgracht, the parnassim are reading out the cherem against the merchant Baruch d’Espinoza: cursed by day and cursed by night, and no one may speak with him, or read anything he writes.', choices: [
+    { label: 'Obey the parnassim', run: (c) => { stand(c, 2); return 'You crossed the street when you saw him by the Amstel.'; } },
+    { label: 'Visit him anyway, secretly', run: (c) => { stat(c.p, 'smarts', 3); stand(c, -2); return 'He was grinding lenses, and talked about God and nature as if they were the same thing. You did not understand half of it, and could not stop thinking about it.'; } },
+  ] }),
+  ev({ id: 'am_auction', era: ['amsterdam'], title: 'The Bankrupt’s Sale', min: 18, weight: 6, cooldown: 30, when: (c) => c.s.year >= 1656 && c.s.year <= 1658 && amHist(c) && c.s.ams?.place !== 'Waterland' && c.p.cash >= 1000, text: () => 'The house in the Breestraat of the painter Rembrandt, bankrupt, is being sold up at the Keizerskroon inn: his paintings, his prints, Roman busts, armour, shells, a stuffed bird of paradise.', choices: [
+    { label: 'Buy a painting (fifty guilders)', lock: (c) => (c.p.cash >= 1000 ? undefined : 'You need 50 guilders.'), run: (c) => { pay(c.s, c.p, -1000, 'Living', 'A painting from Rembrandt’s sale'); stat(c.p, 'happiness', 4); stand(c, 1); return 'A small, dark picture of an old woman reading. Your wife says it needs cleaning.'; } },
+    { label: 'Buy a shell', run: (c) => { pay(c.s, c.p, -60, 'Living', 'A shell from the Indies'); return 'A conch from the Indies, for three guilders.'; } },
+    { label: 'Just look', run: () => 'Everything went cheap. The creditors were not pleased.' },
+  ] }),
+];
+
 // Rome, Empire and Republic
 const ROME_EVENTS: EventDef[] = [
   ev({ id: 'ro_salutatio', era: ['roman'], title: 'The Morning Call', min: 18, weight: 0.9, cooldown: 4, text: () => 'Before dawn, the clients are gathering at a great man’s door for the morning greeting. He gives a little money to those who come, and remembers those who do not.', choices: [
@@ -736,5 +758,5 @@ const NORSE_EVENTS: EventDef[] = [
   ] }),
 ];
 
-export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...MJ_EVENTS, ...OT_EVENTS, ...QG_EVENTS, ...RU_EVENTS, ...MG_EVENTS, ...FL_EVENTS, ...JS_EVENTS, ...PR_EVENTS, ...TD_EVENTS, ...EG_EVENTS, ...BS_EVENTS, ...PA_EVENTS, ...RJ_EVENTS, ...MN_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
+export const HIST_EVENTS: EventDef[] = [...SHARED, ...PLACES, ...AZ_EVENTS, ...INCA_EVENTS, ...VIC_EVENTS, ...WEST_EVENTS, ...CHI_EVENTS, ...MJ_EVENTS, ...OT_EVENTS, ...QG_EVENTS, ...RU_EVENTS, ...MG_EVENTS, ...FL_EVENTS, ...JS_EVENTS, ...PR_EVENTS, ...TD_EVENTS, ...EG_EVENTS, ...BS_EVENTS, ...PA_EVENTS, ...RJ_EVENTS, ...MN_EVENTS, ...AM_EVENTS, ...ROME_EVENTS, ...NORSE_EVENTS];
 export const HIST_ERAS: Era[] = HIST;

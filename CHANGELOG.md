@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.53.0 — 2026-12-08 — Golden Age Amsterdam
+- **A new era: Amsterdam from 1620** (src/content/amsterdam.ts, src/engine/amsterdam/, src/ui/screens/amsterdam.ts; “Golden Age Amsterdam — 1620” on the title screen).
+  - Live a year at a time from the end of the truce with Spain to the Batavian Republic: the West India Company, Piet Heyn’s silver fleet, the wreck of the Batavia, the tulips and their crash, the Night Watch, the Peace of Münster, the town hall on the Dam, the plague years, Spinoza’s cherem, New Amsterdam lost, the disaster year of 1672, the great synagogue, the Glorious Revolution, the Great Frost, the wind trade of 1720, the shipworm in the dikes, the tax-farmers’ riot, the crash of 1763, John Adams’s loan, the Prussians, the French and the end of the East India Company.
+  - Money is the guilder of twenty stuivers: 6 stuivers, 3 guilders 10 stuivers, 1,200 guilders.
+- **Five families:** a family of the Jordaan, a master carpenter’s, a regent family of the Herengracht, a Portuguese Jewish family of the Vlooienburg, and dairy farmers of Waterland. Reformed, Catholic, Mennonite, Lutheran or Jewish.
+- **The Exchange:**
+  - buy and sell parts of East India Company shares at the year’s price — 180% of par in 1620, over 500% after the Peace, half that in 1672, a bubble in 1720 and almost nothing by 1799 — and collect the dividend;
+  - buy tulip bulbs on paper in 1634–1636, and sell before February 1637, or be left holding them.
+- **The rules of the time:**
+  - only members of the Reformed Church hold office in the city;
+  - the vroedschap fills its own seats with rich men;
+  - the guilds do not admit Jews (except the printers and surgeons);
+  - Jews and Mennonites are kept out of the civic guard, and Mennonites do not bear arms;
+  - women do not go to sea — unless they cut their hair, put on breeches and sign on as men, and risk being found out;
+  - the poor are helped by their own church’s deacons, or by the community’s poor fund.
+- **The voyage to Batavia, played as cards:** the Texel roads, the scurvy, the Cape, the Roaring Forties, Batavia and the return fleet. Two in five never come home; bring pepper and porcelain home in your sea-chest.
+- **The easel, played as cards:** the commission, the light, the ultramarine, the dealer, the painters’ lottery and the pupil. Six good canvases, and the Guild of St Luke makes you a master.
+- **War at sea, played as cards:** 18 battles, from the silver fleet at Matanzas, the Slaak and the Downs to Dungeness, Scheveningen, the Sound, Lowestoft, the Four Days’ Battle, the Medway, Solebay, Kijkduin, Agosta, Torbay, Beachy Head, Barfleur, Vigo, Málaga and the Dogger Bank.
+- **Careers:** the navy (from sailor to lieutenant-admiral of Holland) and the town hall (from clerk to the vroedschap, schepen and burgomaster). 15 kinds of work, from porter, spinner and maidservant to diamond cutter, printer, surgeon, broker and merchant.
+- **The town:** the civic guard and its banquets, the kermis, skating on the canals, a portrait painted, a house on the Herengracht, and church, attic church, meeting-house or synagogue.
+- **Also new:**
+  - 10 achievements (399 in all, 55 hidden), including The Night Watch, Out Before the Crash, Batavia and Back, Master of the Guild of St Luke, Burgomaster of Amsterdam, The Raid on the Medway and the hidden In Breeches;
+  - three life events of its own — the company portrait of 1642, the cherem of 1656 and Rembrandt’s bankruptcy sale — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.52.0 — 2026-12-08 — The Mongol Empire
 - **A new era: the Mongol Empire from 1206** (src/content/mongol.ts, src/engine/mongol/, src/ui/screens/mongol.ts; “The Mongol Empire — 1206” on the title screen).
   - Live a year at a time from the kurultai on the Onon to the fall of the Yuan in 1368: the decimal army and the Yassa, the Uighur script, Zhongdu, Otrar and Khwarazm, the death of Chinggis Khan, Ögedei and Karakorum, Kiev and Mohi, Töregene, Carpini and Rubruck, Sorghaghtani, Baghdad, Ain Jalut, the civil war of Kublai and Ariq Böke, Khanbaliq, the Great Yuan, Marco Polo, Yamen, the divine wind, paper money, the examinations, the pestilence, the Yellow River, the Red Turbans and the Ming.

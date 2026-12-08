@@ -467,6 +467,15 @@ export function fmtSukhe(q: number): string {
   return `${neg}${k >= 10 ? Math.round(k).toLocaleString('en-US') : String(Math.round(k * 10) / 10)} sükhe`;
 }
 
+/** Guilders of twenty stuivers: 6 stuivers, 3 guilders 10 stuivers, 1,200 guilders. */
+export function fmtGulden(st: number): string {
+  const neg = st < 0 ? '−' : ''; const a = Math.abs(Math.round(st));
+  if (a < 20) return `${neg}${a} stuiver${a === 1 ? '' : 's'}`;
+  const gl = Math.floor(a / 20); const so = a % 20;
+  if (a < 200) return `${neg}${gl} guilder${gl === 1 ? '' : 's'}${so ? ` ${so} stuiver${so === 1 ? '' : 's'}` : ''}`;
+  return `${neg}${Math.round(a / 20).toLocaleString('en-US')} guilders`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -494,6 +503,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'FRANC') return fmtFranc(cents);
   if (currency === 'REIS') return fmtReis(cents);
   if (currency === 'SUKHE') return fmtSukhe(cents);
+  if (currency === 'GULDEN') return fmtGulden(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
