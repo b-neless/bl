@@ -306,6 +306,38 @@ await step('republic', async () => {
   if (!/133 BC/.test(hero) || !/Gracchi/.test(hero)) errors.push('republic: the Forum should show 133 BC and the Gracchi: ' + hero.slice(0, 120).replace(/\s+/g, ' '));
   await snap(`${k++}-republic-forum`);
 });
+// Constantinople: the City, a chariot race, the year turning
+await step('constantinople', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Constantinople/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('artisan');
+  await page.locator('.modal select').nth(2).selectOption('green');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.s.people[a.s.playerId].ext.fitness = 80; a.screen = 'city'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.byz-hero').count())) throw new Error('no City screen');
+  const hero = await page.locator('.byz-hero').innerText();
+  if (!/AD 527/.test(hero) || !/Justinian/.test(hero) || !/Greens/.test(hero)) errors.push('constantinople: the City should show AD 527, Justinian and the Greens');
+  await snap(`${k++}-cpl-city`);
+  await page.locator('.btn', { hasText: /Try out as a charioteer/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-cpl-race`); saw = true; await m.locator('.shift-choice').first().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the race never opened');
+  await page.locator('.btn', { hasText: /^End AD 527/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-cpl-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-cpl-people`);
+});
 // Classical Athens: the Agora, Salamis, the year turning
 await step('athens', async () => {
   await closeModals();

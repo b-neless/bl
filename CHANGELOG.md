@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.26.0 — 2026-12-08 — Late Antiquity: Constantinople
+- **A new era: Constantinople from AD 527** (src/content/byzantine.ts, src/engine/byzantine/, src/ui/screens/byzantine.ts; “Constantinople — AD 527” on the title screen). Live a year at a time in the New Rome of Justinian and Theodora, through to Heraclius and beyond. Money is counted in copper folles and gold solidi (180 folles to the solidus), and fortunes in pounds of gold.
+- **Five kinds of family:** the city poor on the bread dole, guild artisans, merchants, families of the imperial service, and senators with estates in Thrace.
+- **The City’s history as it happened**, in 42 dated events:
+  - **The Justinian years:** the Nika riot, the building and dedication of Hagia Sophia, the reconquest of Africa and Italy, the year without sun in 536, and the plague of 542 and its returns.
+  - **Later events:** silkworms smuggled from China, the earthquake and the fallen dome, the mad Justin II, Phocas, and Heraclius.
+  - **The seventh century:** the end of the free bread, the siege of 626, and the Arab conquests.
+- **The Hippodrome:**
+  - Join the Blues or the Greens, go to the races, or run with the partisans.
+  - Drive a chariot in races played as cards. Win ten races and your faction raises your statue on the spina.
+  - If you’re a faction man in 532, the Nika riot may find you in the Hippodrome when the soldiers come in.
+- **Three careers:**
+  - **The imperial service:** buy a clerkship and climb to Praetorian Prefect, with fees, purges and banishment along the way.
+  - **The army:** campaigns from Dara and Carthage to the Yarmuk, played as cards, with promotion for valour.
+  - **The Church:** reader to Patriarch. Women can become deaconesses from forty, as Justinian’s law set out. You can also become a monk or a nun.
+- **Everyday life:**
+  - Sixteen guild trades, estates, and shares in voyages to Alexandria.
+  - Pilgrimage to Jerusalem, theology arguments in the market, the baths of Zeuxippus, marriage (by law the dowry stays the wife’s), and heirs.
+  - Women can own property and run workshops, but not hold office or serve in the army. Locked actions say so.
+- **Eight new achievements** (one hidden), and Constantinople conversation lines.
+- **Under the hood:** the shift kinds finished by an era module now come from a single list.
+
 ## 0.25.0 — 2026-12-08 — Content volume: 422 new things to own
 - **422 new modern items** (src/content/items.ts): 650 in all, up from 228. Prices are typical 2026 US retail, converted for each country. They cover:
   - **Food and drink:** groceries, meat and fish, fruit and vegetables, soft drinks, six new spirits and beers, bakery goods and takeaways.

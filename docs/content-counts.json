@@ -1,5 +1,5 @@
 {
- "version": "0.25.0",
+ "version": "0.26.0",
  "counts": {
   "Persistent item definitions (modern)": 650,
   "Persistent item definitions (medieval)": 165,
@@ -13,7 +13,7 @@
   "Medieval places": 11,
   "Countries": 35,
   "Cities": 261,
-  "Name pools / given names / surnames": 26,
+  "Name pools / given names / surnames": 27,
   "Career families": 15,
   "Career tracks": 341,
   "Distinct job titles (ladder positions)": 1038,
@@ -35,7 +35,7 @@
   "Shop items": 32,
   "Pet species / breeds": 10,
   "Tradable securities": 16,
-  "Achievements": 150,
+  "Achievements": 158,
   "Mini-games": 23
  }
 }

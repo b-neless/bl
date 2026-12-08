@@ -277,11 +277,21 @@ export function fmtDrachma(ob: number): string {
   if (dr >= 6000) { const t = dr / 6000; return `${neg}${t >= 10 ? Math.round(t).toLocaleString('en-GB') : t.toFixed(1).replace(/\.0$/, '')} talent${t >= 1.05 ? 's' : ''}`; }
   return `${neg}${dr.toLocaleString('en-GB')} dr${dr < 100 && o ? ` ${o} ob` : ''}`;
 }
+/** Constantinople's money, counted in copper folles: 180 to the gold solidus, 72 solidi to the pound of gold. */
+export function fmtSolidus(f: number): string {
+  const neg = f < 0 ? '−' : '';
+  const a = Math.abs(Math.round(f));
+  if (a < 180) return `${neg}${a} folles`;
+  const sol = Math.floor(a / 180); const fo = a % 180;
+  if (sol >= 7200) { const lb = sol / 72; return `${neg}${Math.round(lb).toLocaleString('en-GB')} lb of gold`; }
+  return `${neg}${sol.toLocaleString('en-GB')} sol${sol < 20 && fo ? ` ${fo} f` : ''}`;
+}
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
   if (currency === 'HS') return fmtHs(cents);
   if (currency === 'DRACHMA') return fmtDrachma(cents);
+  if (currency === 'SOLIDUS') return fmtSolidus(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;

@@ -1,5 +1,7 @@
 # BL — Implementation status
 
+> Version 0.26.0 adds Constantinople from AD 527 (src/content/byzantine.ts, src/engine/byzantine/, src/ui/screens/byzantine.ts, the bz_* decks in src/content/shifts.ts, tests/byzantine.test.ts, the Constantinople step in tests/ui/phone.mjs). It has five kinds of family, 42 dated events, 11 wars with battle cards, the Hippodrome factions and chariot racing, careers in the imperial service, the army and the Church, trades, estates, marriage and heirs. Era-module shift kinds are listed once, in CAMP_KINDS (src/engine/shifts.ts).
+
 > Version 0.25.0 adds 422 modern items (src/content/items.ts, tests/items2.test.ts), 44 technology dates (src/engine/tech.ts) and eight shop types (src/engine/shops.ts). Older towns gain the new shop types. Alcohol is gated by tag and by the content switch (src/engine/shops.ts, src/engine/items.ts). Unique items are stocked one at a time, and brand-new stock carries no history until it is sold.
 
 > Version 0.24.0 adds 179 career tracks (src/content/careers.ts, tests/careers.test.ts): 341 in all, with 1,038 job titles. `from`/`until` years apply to the job board, applying and other people’s jobs (src/engine/career.ts, src/engine/people.ts). Every new track has a shift deck (src/content/shifts.ts BY_TRACK).
@@ -93,7 +95,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 247 hand-written events, 621 choices, gated by year, content settings and who is in your life, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 150 achievements (29 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 158 achievements (30 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

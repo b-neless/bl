@@ -458,6 +458,7 @@ export interface GameState {
   rome?: RomeState;
   norse?: NorseState;
   greek?: import('./greek/gtypes.js').GreekState;
+  byz?: import('./byzantine/btypes.js').ByzState;
   /** each person's phone, by person id (messages, feed, channel, dating) */
   phone?: Record<string, PhoneState>;
   /** last year's yearUse counters (yearUse is cleared when the year turns) */
@@ -477,7 +478,7 @@ export interface GameState {
 }
 
 export interface ActiveShift {
-  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis';
+  kind: 'job' | 'match' | 'trial' | 'prison' | 'campaign' | 'legion' | 'arena' | 'venue' | 'raid' | 'phalanx' | 'polis' | 'tagma' | 'circus';
   /** job track id, or the sport */
   track: string;
   decks: string[];
@@ -504,7 +505,7 @@ export interface ActiveShift {
 }
 export interface CampaignRun {
   id: string; name: string; where: string; days: number; kind: string; won: boolean;
-  role: 'archer' | 'billman' | 'sutler' | 'knight' | 'legionary' | 'gladiator' | 'viking' | 'trader' | 'varangian' | 'hoplite' | 'rower' | 'cavalry' | 'trierarch';
+  role: 'archer' | 'billman' | 'sutler' | 'knight' | 'legionary' | 'gladiator' | 'viking' | 'trader' | 'varangian' | 'hoplite' | 'rower' | 'cavalry' | 'trierarch' | 'soldier' | 'charioteer';
   how: 'levy' | 'volunteer' | 'forced';
   valour: number; plunder: number; ransom: number; fell?: boolean;
   /** Roman Life: the arena — your opponent and his fighting style */

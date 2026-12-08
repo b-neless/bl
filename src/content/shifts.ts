@@ -1717,6 +1717,126 @@ c('gk_games', 'crowd', 'The Crowd', 'Between events the crowd is drinking, betti
   safe('Rest in the shade', 'You slept well.', { hp: 2 }),
 ]);
 
+// ------------------------------------------------------------ Constantinople, 6th–7th century (0.26.0)
+c('bz_march', 'roads', 'The Military Road', 'The army strings out for miles on the old Roman road east — cavalry in front, the baggage train behind, and dust over everything.', [
+  ch('Keep your unit together', 'discipline', 45, 'Your men arrived in order; the general noticed.', { valour: 1 }, 'Half your file wandered off to a village. You spent the night rounding them up.', { hp: -3 }),
+  safe('Ride at the back, out of the dust', 'A slow, dull day.', {}),
+]);
+c('bz_march', 'pay', 'Pay Is Late', 'The pay chests have not come from the capital. The men are muttering about going home — or going over to the enemy.', [
+  ch('Talk them round', 'confidence', 50, 'You promised them a share of the plunder. They stayed.', { valour: 1 }, 'They jeered you. Three men deserted in the night.', {}),
+  safe('Keep your head down', 'The pay came a month late. Nobody was punished.', {}),
+  ch('Sell some of the baggage', 'smarts', 40, 'You found a merchant who paid well for the spare harness.', { cash: 3 }, 'The quartermaster caught you.', { hp: -4, karma: -2 }),
+]);
+c('bz_march', 'huns', 'The Allied Huns', 'A troop of Hun horse-archers rides with the army. They are better than anyone at war and worse than anyone at keeping their hands off the villages.', [
+  ch('Ride out scouting with them', 'fitness', 50, 'They taught you to shoot backwards from the saddle.', { valour: 1 }, 'You fell off. They laughed for a week.', { hp: -5 }),
+  safe('Stay with your own men', 'You kept your distance.', {}),
+]);
+c('bz_march', 'fever', 'Camp Fever', 'The camp is in a marsh and the water is bad. Men are going down with fever all along the lines.', [
+  ch('Boil your water and keep clean', 'discipline', 40, 'You stayed well when half your tent were sick.', { hp: 2 }, 'The fever got you anyway.', { hp: -14, slain: 0.02 }),
+  safe('Pray to Saint Sergius', 'You were sick for a week but lived.', { hp: -6 }),
+]);
+c('bz_battle', 'cataphracts', 'The Charge', 'The enemy line is wavering. The general raises his hand: the armoured horsemen go in with the lance.', [
+  ch('Ride in the first rank', 'fitness', 55, 'You hit their line like a hammer. It broke.', { valour: 2, slain: 0.03 }, 'A spear caught your horse. You went down in the crush.', { hp: -18, slain: 0.08 }),
+  safe('Follow in the second rank', 'The charge carried you through the gap.', { valour: 1 }),
+]);
+c('bz_battle', 'archers', 'Arrow Storm', 'The enemy archers shoot faster than you can believe. The air is full of arrows.', [
+  ch('Shoot back from horseback', 'skill', 50, 'Your arrows found their mark; their archers broke first.', { valour: 1 }, 'An arrow went through your arm.', { hp: -12 }),
+  safe('Lock shields and wait', 'The arrows thudded into your shield for an hour.', { hp: -3 }),
+]);
+c('bz_battle', 'elephants', 'The Elephants', 'The Persians have sent their war elephants forward. The horses will not face them.', [
+  ch('Go for the drivers with the spear', 'confidence', 55, 'You brought down a driver; the beast turned and ran through its own lines.', { valour: 2 }, 'The elephant came straight at you.', { hp: -20, slain: 0.06 }),
+  safe('Open ranks and let them through', 'The beasts lumbered past and were dealt with behind the lines.', {}),
+]);
+c('bz_battle', 'wall', 'The Shield Wall', 'Infantry against infantry: shields locked, the long spears out, the enemy pushing.', [
+  ch('Hold your place in the line', 'discipline', 50, 'The line held, and then it pushed.', { valour: 1 }, 'The man next to you went down and you were wounded closing the gap.', { hp: -12, slain: 0.03 }),
+  safe('Shout and stamp with the others', 'You held, as part of something bigger than you.', { hp: -4 }),
+]);
+const bnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('bz_named', id, title, text, choices);
+bnamed('dara', 'Dara, 530', 'Belisarius has dug a ditch in front of the city with gaps for the cavalry to charge out. Fifty thousand Persians are coming on in waves, the Immortals among them.', [
+  ch('Ride out with the Huns from behind the hill', 'fitness', 50, 'You came down on their flank. The Persian left collapsed.', { valour: 2, plunder: 2 }, 'You were caught by the Immortals.', { hp: -15, slain: 0.04 }),
+  safe('Hold the ditch', 'They could not cross it. Dara stood.', { valour: 1, plunder: 1 }),
+]);
+bnamed('callinicum', 'Callinicum, 531', 'Easter Saturday on the Euphrates. The men insisted on fighting while fasting. The allied Arabs on your right are wavering.', [
+  ch('Stand with Belisarius at the river', 'confidence', 55, 'You fought with your back to the river until night. You were ferried across in the dark.', { valour: 2 }, 'The line broke. You swam the Euphrates in your mail.', { hp: -18, slain: 0.07 }),
+  safe('Retreat when the right breaks', 'You got away along the bank.', { hp: -6 }),
+]);
+bnamed('decimum', 'Ad Decimum, 533', 'Ten miles from Carthage. The Vandal king’s brother has attacked the vanguard; the army is scattered across the plain and nobody knows where anybody is.', [
+  ch('Find Belisarius and rally to him', 'smarts', 45, 'You found the standard; the army re-formed and swept the Vandals away. Carthage is open.', { valour: 2, plunder: 3 }, 'You rode the wrong way into a Vandal troop.', { hp: -14, slain: 0.04 }),
+  safe('Stay with the baggage', 'You entered Carthage the next day with everyone else.', { plunder: 2 }),
+]);
+bnamed('romesiege', 'The Siege of Rome, 537', 'A year inside the walls of Rome with five thousand men against the whole Gothic nation. They have cut the aqueducts; the mills on the Tiber are turned by boats.', [
+  ch('Sally out with the cavalry', 'fitness', 55, 'Hit and back through the gate before they could react — again and again.', { valour: 2, plunder: 1 }, 'You were cut off outside the walls.', { hp: -16, slain: 0.05 }),
+  safe('Stand guard on the Aurelian Wall', 'Months on the wall. The Goths gave up and left.', { hp: -6 }),
+]);
+bnamed('persia540', 'The Persian Frontier, 541', 'Khosrow has sacked Antioch and carried its people away. You are sent east to stop him taking more.', [
+  ch('Raid across the frontier', 'confidence', 50, 'You burned his forage and came back with prisoners.', { valour: 1, plunder: 2 }, 'They were waiting for you.', { hp: -14, slain: 0.04 }),
+  safe('Hold the fortress', 'The Persians passed you by.', {}),
+]);
+bnamed('taginae', 'Busta Gallorum, 552', 'Narses has drawn up the army in a crescent with archers on both wings. Totila has come out in golden armour and is riding up and down before his men, throwing his spear in the air and catching it.', [
+  ch('Hold firm in the centre', 'discipline', 50, 'The Gothic charge died in the arrows. Totila fell in the rout.', { valour: 2, plunder: 2 }, 'The charge reached you.', { hp: -14, slain: 0.04 }),
+  safe('Shoot from the wings', 'Your arrows did the work.', { valour: 1, plunder: 1 }),
+]);
+bnamed('melantias', 'Melantias, 559', 'Old Belisarius has three hundred veterans and a crowd of peasants with farm tools. Two thousand Kutrigur horsemen are coming. He has had the peasants drag branches behind them to raise dust.', [
+  ch('Charge with the veterans from the wood', 'confidence', 50, 'The Huns thought they were facing an army. They fled.', { valour: 2, plunder: 1 }, 'You were wounded in the first clash.', { hp: -12, slain: 0.02 }),
+  safe('Shout and bang shields with the peasants', 'The noise was terrifying. The Huns turned.', { valour: 1 }),
+]);
+bnamed('persia572', 'The Eastern War', 'Years of sieges, raids and marching across Mesopotamia. Pay is late and morale is low.', [
+  ch('Volunteer for the assault on the fortress', 'fitness', 55, 'You were first up the ladder.', { valour: 2, plunder: 2 }, 'The ladder fell.', { hp: -16, slain: 0.05 }),
+  safe('Do your duty in the siege lines', 'Another year in the dust.', { hp: -5 }),
+]);
+bnamed('danube', 'Beyond the Danube, 590s', 'Maurice’s army has crossed the Danube to carry the war to the Slavs in their forests and swamps.', [
+  ch('Lead the ambush in the woods', 'smarts', 50, 'You caught them crossing a river.', { valour: 2, plunder: 2 }, 'They caught you instead.', { hp: -14, slain: 0.04 }),
+  safe('Guard the camp', 'A cold winter in a stockade. The men want to go home.', { hp: -5 }),
+]);
+bnamed('nineveh', 'The War with Persia', 'The Persians are in Syria, Egypt and Anatolia. Heraclius is striking back deep into their lands.', [
+  ch('Ride with Heraclius into Persia', 'fitness', 55, 'You were at Nineveh when the Persian army broke.', { valour: 2, plunder: 3 }, 'A wound in the mountains.', { hp: -14, slain: 0.04 }),
+  safe('Garrison a city in Anatolia', 'You held the walls. The Persians went round.', {}),
+]);
+bnamed('yarmuk', 'The Yarmuk, 636', 'Six days of battle in a dust storm against the Arab armies. On the last day the Arab horsemen have got behind you.', [
+  ch('Break out across the ravine', 'fitness', 60, 'You got across. Most did not.', { valour: 1 }, 'You went over the edge in the press.', { hp: -20, slain: 0.1 }),
+  safe('Surrender', 'You were stripped and let go. The war in Syria is lost.', { hp: -6 }),
+]);
+bnamed('alt', 'Battle', 'Two armies in the field.', [
+  ch('Fight in the front rank', 'fitness', 50, 'The enemy broke.', { valour: 2, plunder: 2 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won without you.', { plunder: 1 }),
+]);
+c('bz_after', 'loot', 'After the Battle', 'The enemy camp is open: tents, horses and their officers’ baggage.', [
+  ch('Grab the best of it before the officers', 'fitness', 40, 'A silver belt and a good horse.', { plunder: 2, karma: -1 }, 'An officer caught you. You lost the lot.', {}),
+  safe('Wait for the general’s share-out', 'Fair shares for everyone.', { plunder: 1 }),
+]);
+c('bz_after', 'captives', 'The Captives', 'Hundreds of prisoners. Some officers are selling them as slaves on the spot.', [
+  safe('Let them go home', 'They thanked you in a language you didn’t know.', { karma: 3 }),
+  ch('Hold the officers for ransom', 'smarts', 45, 'Their families paid well.', { cash: 8 }, 'Nobody came to ransom them.', {}),
+]);
+c('bz_after', 'wounded', 'The Wounded', 'Your friend from the next tent has a spear wound in the thigh and the surgeons are busy.', [
+  ch('Bind it yourself', 'smarts', 40, 'He’ll walk again.', { karma: 2 }, 'You did your best.', {}),
+  safe('Pray with him', 'You stayed until the surgeon came.', { karma: 1 }),
+]);
+c('bz_race', 'start', 'The Start', 'Four chariots in the starting gates under the Kathisma, where the emperor sits. The white cloth drops.', [
+  ch('Burst out and take the inside', 'fitness', 50, 'You were in front by the first turn.', { valour: 1 }, 'You were boxed in by {opp}.', {}),
+  safe('Settle in behind and wait', 'Plenty of race left.', {}),
+]);
+c('bz_race', 'turn', 'The Turning Post', 'The bronze turning post at the end of the spina, where most crashes happen. You are coming in fast.', [
+  ch('Take it tight', 'skill', 55, 'You scraped round it with a hand’s breadth to spare and came out ahead.', { valour: 2 }, 'Your wheel hit the post.', { hp: -20, slain: 0.03 }),
+  safe('Swing wide', 'Safe, but you lost a length.', {}),
+]);
+c('bz_race', 'rival', 'The Other Faction', '{opp} is alongside you, and his whip is not only for his horses.', [
+  ch('Give as good as you get', 'confidence', 50, 'He backed off.', { valour: 1 }, 'He hooked your wheel and you nearly went over.', { hp: -8 }),
+  safe('Pull away on the straight', 'You kept clear of him.', {}),
+]);
+c('bz_race', 'horses', 'The Horses', 'Your lead horse is tiring on the sixth lap. The crowd of your faction is on its feet.', [
+  ch('Ask for one more burst', 'skill', 50, 'He gave it to you.', { valour: 2 }, 'He stumbled.', {}),
+  safe('Save him for the last lap', 'Steady does it.', { valour: 1 }),
+]);
+c('bz_race', 'curse', 'A Curse Tablet', 'Someone has buried a lead curse tablet under your starting gate, with your horses’ names on it.', [
+  safe('Take it to a priest', 'Holy water on the gate. You felt better.', { karma: 1 }),
+  ch('Find out who did it', 'smarts', 45, 'It was a stable boy paid by the other faction. He has been dismissed.', { valour: 1 }, 'Nobody knows anything.', {}),
+]);
+c('bz_race', 'crowd', 'The Crowd', 'Between races the factions chant at the emperor — demands, insults, verses. Your faction’s leaders want you to lead the chant.', [
+  ch('Lead it', 'confidence', 45, 'Forty thousand voices with yours. The emperor smiled.', { fame: 2 }, 'The emperor did not smile.', {}),
+  safe('Stay with the horses', 'You fed them dates and waited.', {}),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -1757,7 +1877,7 @@ export function decksFor(trackId: string, family: string): string[] {
 }
 export const DECK_EMOJI: Record<string, string> = {
   med: '🩺', police: '🚓', law: '⚖️', kitchen: '🍳', shop: '🛒', office: '💼', tech: '💻', trades: '🔧', transport: '🚚', creative: '🎨', science: '🔬', teach: '📚',
-  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
+  military: '🎖️', care: '🤝', outdoors: '🌳', fire: '🚒', service: '🍽️', court: '⚖️', prison: '🔒', war_march: '🛡️', war_raid: '🔥', war_camp: '⛺', war_after: '🏴', war_sutler: '🍲', war_baggage: '🛒', war_named: '⚔️', leg_march: '🦅', leg_camp: '⛺', leg_named: '🦅', leg_after: '🏺', arena_r1: '🏟️', arena_r2: '🗡️', arena_r3: '🏟️', zoo_day: '🦒', museum_day: '🏛️', vik_sea: '🌊', vik_raid: '🪓', vik_named: '⚔️', vik_after: '🍺', vik_trade: '⚖️', vik_guard: '🛡️', hotel_day: '🛎️', airline_day: '✈️', gk_sea: '🚣', gk_land: '🛡️', gk_named: '🏺', gk_after: '🏛️', gk_jury: '⚖️', gk_games: '🏅', bz_march: '🛡️', bz_battle: '⚔️', bz_named: '☦️', bz_after: '🏺', bz_race: '🏇', combat: '🥊', football: '⚽', basketball: '🏀', cricket: '🏏', tennis: '🎾', race: '🏃', golf: '⛳', esports: '🎮',
 };
 export function sportDeck(sport: string): string {
   if (sport === 'Boxing' || sport === 'MMA') return 'combat';
