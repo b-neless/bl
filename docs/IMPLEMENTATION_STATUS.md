@@ -127,7 +127,7 @@ means it does not exist in this build.
 | Supernatural / fantasy modes | Partial | Optional supernatural mode with a vampire storyline (no ageing, thirst, hunters, cure). Off by default. No magic/fantasy mode. |
 | Events | Done | 247 hand-written events, 621 choices, gated by year, content settings and who is in your life, bound to real people and re-validated before resolving. |
 | Death, legacy, generations | Done | Life summary, biography, medals, legacy title, estate tax, inheritance, continue as child or grandchild, family line history. |
-| Achievements & challenges | Done | 409 achievements (56 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
+| Achievements & challenges | Done | 419 achievements (57 hidden), all checked automatically. Daily and weekly challenges generated offline from the date, an archive that never expires, 8 classic challenges and a custom challenge builder (35 goal types). |
 | Mini-games | Partial | 23 original mini-games, each skippable with a balanced auto-result: memory, exam, driving theory, timing, escape maze, interview, blackjack, roulette, penalty shoot-out, rhythm, cooking, code sprint, negotiation, debate, language, pattern, pub quiz, whodunnit, photography, gardening, matching pairs, metal detecting, parking. Spec target was 50+. |
 | Sandbox | Done | Sandbox mode with stat/money/economy editor; achievements pause when used. |
 | Modding | Done | Data-only JSON mods (careers, items, activities, events) with schema validation, dependency checks, API versioning, enable/disable, safe mode and error reporting. See docs/MODDING.md. |

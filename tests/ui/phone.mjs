@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// The Classic Maya: Tikal, a year in the milpa, the year turning
+await step('maya', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /The Classic Maya/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('farmer');
+  await page.locator('.modal select').nth(2).selectOption('maize');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'maya'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.maya-hero').count())) throw new Error('no city screen');
+  const hero = await page.locator('.maya-hero').innerText();
+  if (!/AD 682/.test(hero) || !/Jasaw/.test(hero) || !/hamlet/.test(hero) || !/9\.12\./.test(hero)) errors.push('maya: the screen should show AD 682, Jasaw Chan K’awiil, the hamlet and the Long Count');
+  await snap(`${k++}-my-city`);
+  await page.locator('.btn', { hasText: /Work the milpa/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-my-milpa`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the milpa year never began');
+  await page.locator('.btn', { hasText: /^End AD 682/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-my-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-my-people`);
+});
 // Old Babylon: the city, a caravan to Mari, the year turning
 await step('babylon', async () => {
   await closeModals();

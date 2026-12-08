@@ -5098,6 +5098,113 @@ c('bb_after', 'home', 'Home', 'Back to your field and your house, and the barley
   safe('To the tavern first', 'You told the story twenty times.', { hap: 3 }),
 ]);
 
+// The Classic Maya: the milpa year, the painter's brush, and the raids for captives
+c('my_kol', 'clear', 'Clearing the Forest', 'A new field: the big trees girdled and left to die, the small ones cut with a stone axe.', [
+  ch('Clear a bigger field this year', 'fitness', 55, 'A field big enough for a good year and some to sell.', { valour: 2 }, 'Your axe broke, and so did your back.', { hp: -6 }),
+  safe('Clear what you need', 'Enough.', { valour: 1 }),
+]);
+c('my_kol', 'burn', 'The Burning', 'The end of the dry season: the cut forest must burn hot and clean, or the weeds will win.', [
+  ch('Wait for the right wind', 'smarts', 55, 'It burned to white ash — good soil.', { valour: 2 }, 'The wind turned and the fire got into the forest.', { hp: -4 }),
+  safe('Burn it now', 'Patchy, but done.', { valour: 1 }),
+]);
+c('my_kol', 'plant', 'The First Rains', 'The daykeeper says plant on the day 8 Kawak. The clouds say tomorrow.', [
+  ch('Trust the clouds', 'smarts', 50, 'The rain came that night, and the seed with it.', { valour: 3 }, 'Dry for another week; the birds ate the seed.', {}),
+  safe('Trust the daykeeper', 'You planted on the right day, and hoped.', { valour: 1 }),
+]);
+c('my_kol', 'weeds', 'The Weeds', 'The second year of a field: the weeds come back twice as fast.', [
+  ch('Weed every day before the heat', 'discipline', 55, 'The maize stood clean and tall.', { valour: 2 }, 'You fell behind, and the weeds took a row.', {}),
+  safe('Weed when you can', 'A fair crop.', { valour: 1 }),
+]);
+c('my_kol', 'harvest', 'The Harvest', 'The maize bent over on the stalk to dry, and the parrots, the raccoons and the neighbours all watching it.', [
+  ch('Sleep in the field to guard it', 'fitness', 50, 'Nothing stolen. The crib is full.', { valour: 3 }, 'The raccoons came anyway.', {}),
+  safe('Bring it in quickly', 'Most of it, and dry.', { valour: 1 }),
+]);
+c('my_kol', 'rain', 'The Rain Ceremony', 'The old men want a ceremony for Chaak: a boy on each corner croaking like frogs, and balche to drink.', [
+  ch('Give your best turkey for it', 'confidence', 45, 'It rained three days later. You are sure it was the turkey.', { valour: 2 }, 'It did not rain. They blamed your turkey.', {}),
+  safe('Give some maize', 'You did your part.', { valour: 1 }),
+]);
+c('my_tzib', 'cup', 'The Cup', 'A drinking cup for cacao, for a lord’s feast: a cream slip, and a scene of the court in red and black.', [
+  ch('Paint the lord himself on his throne', 'skill', 55, 'He saw himself and laughed, and gave you a second cup to paint.', { valour: 3 }, 'He did not like his nose.', {}),
+  safe('Paint the gods instead', 'Safe, and beautiful.', { valour: 1 }),
+]);
+c('my_tzib', 'rim', 'The Rim Text', 'Around the rim: the dedication — “his drinking cup for cacao” — and the lord’s titles, all of them.', [
+  ch('Write every title, and the lord’s ancestors too', 'smarts', 55, 'Every glyph perfect.', { valour: 3 }, 'You left out a title. He noticed.', {}),
+  safe('Write the short form', 'Correct, and quick.', { valour: 1 }),
+]);
+c('my_tzib', 'book', 'The Book', 'A book of bark paper folded like a screen, coated with plaster: the movements of Venus, the days for the rains, the old prophecies.', [
+  ch('Recalculate the Venus table yourself', 'smarts', 60, 'Out by less than a day in a hundred years.', { valour: 4 }, 'Out by a month. Start again.', {}),
+  safe('Copy the old book exactly', 'Errors and all.', { valour: 1 }),
+]);
+c('my_tzib', 'colours', 'The Colours', 'Black from soot, red from hematite — and Maya blue, made from indigo and a white clay, burned together with copal.', [
+  ch('Make the blue yourself', 'skill', 55, 'It will never fade.', { valour: 3 }, 'Grey. Wasted.', {}),
+  safe('Use the blue you have', 'Enough for the sky.', { valour: 1 }),
+]);
+c('my_tzib', 'rival', 'The Rival', 'A painter from Naranjo’s workshops is at court, and the lords are comparing.', [
+  ch('Paint against him, the same scene', 'confidence', 60, 'The lords chose yours.', { valour: 3 }, 'They chose his.', { hap: -3 }),
+  safe('Paint something else', 'Nobody compared.', { valour: 1 }),
+]);
+c('my_tzib', 'signature', 'The Signature', 'The best painters sign: “the writing of…” — but only the best, and only with the lord’s leave.', [
+  ch('Ask the lord for leave to sign', 'confidence', 50, 'He said yes.', { valour: 2 }, 'He said a scribe signs nothing.', {}),
+  safe('Leave it unsigned', 'Like most.', { valour: 1 }),
+]);
+c('my_march', 'night', 'The Night March', 'Through the forest by trails you know, to reach their fields by dawn.', [
+  ch('Lead the way in the dark', 'smarts', 50, 'At their fields by first light.', { valour: 2 }, 'Lost until noon.', {}),
+  safe('Follow', 'You arrived.', { hp: -1 }),
+]);
+c('my_march', 'days', 'The Right Day', 'The daykeepers have chosen the day to attack — when the evening star rises, they say.', [
+  ch('Wait for the sign', 'discipline', 50, 'The star rose, and you went in.', { valour: 1 }, 'You moved too soon.', {}),
+  safe('Do as you are told', 'The day came.', {}),
+]);
+c('my_march', 'drums', 'The War Drums', 'Trumpets of conch and gourd, drums of turtle shell, and everyone painted for war.', [
+  ch('Paint yourself as a jaguar', 'confidence', 50, 'You felt like one.', { valour: 1 }, 'You looked like a cat.', {}),
+  safe('Paint yourself black', 'Like everyone.', {}),
+]);
+c('my_battle', 'capture', 'The Captive', 'The enemy line is breaking. A lord in a jade necklace is trying to get away.', [
+  ch('Go after him, alone', 'fitness', 60, 'You have him by the hair.', { valour: 4, plunder: 1 }, 'He turned and fought.', { hp: -14, slain: 0.05 }),
+  safe('Hold the line', 'The others ran.', { valour: 1 }),
+]);
+c('my_battle', 'atlatl', 'The Darts', 'A storm of atlatl darts, and your cotton armour soaked in brine to stop them.', [
+  ch('Charge through them', 'confidence', 60, 'Through, and into them with the spear.', { valour: 3 }, 'A dart in the thigh.', { hp: -12, slain: 0.03 }),
+  safe('Keep your shield up', 'You were not hit.', { valour: 1 }),
+]);
+c('my_battle', 'god', 'The War God', 'The enemy’s god is carried into battle on a litter — a giant jaguar, or a serpent — and if it falls, they will run.', [
+  ch('Fight your way to the litter', 'confidence', 65, 'It fell. They ran.', { valour: 4, plunder: 2 }, 'Its bearers fought like jaguars.', { hp: -16, slain: 0.06 }),
+  safe('Fight the men in front of you', 'You held.', { valour: 1 }),
+]);
+const mynamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('my_named', id, title, text, choices);
+mynamed('calakmul', 'The Snake', 'The army of Calakmul and its king, Yuknoom Yich’aak K’ahk’, carried on his litter with its giant god.', [
+  ch('Fight for the litter', 'confidence', 60, 'The litter and its god are ours. Tikal is Tikal again.', { valour: 4, plunder: 2 }, 'Calakmul’s guards were their best men.', { hp: -16, slain: 0.06 }),
+  safe('Hold your place in the line', 'The Snake’s army broke.', { valour: 1, plunder: 1 }),
+]);
+mynamed('dospilas', 'Dos Pilas', 'The king’s rebel kinsmen of Dos Pilas, on ground they know.', [
+  ch('Press the attack', 'confidence', 60, 'You held your ground, at least.', { valour: 3 }, 'They were waiting.', { hp: -14, slain: 0.05 }),
+  safe('Cover the retreat', 'You brought your men home.', { valour: 1 }),
+]);
+mynamed('elperu', 'El Perú', 'Waka’, El Perú, on the river to the west — the Snake’s ally, and its war palanquin.', [
+  ch('Storm the palace', 'confidence', 60, 'The palanquin is ours.', { valour: 4, plunder: 2 }, 'Spears from the palace roof.', { hp: -14, slain: 0.05 }),
+  safe('Take the market', 'Salt, cloth and captives.', { plunder: 1 }),
+]);
+mynamed('naranjo', 'Naranjo', 'Naranjo, the Snake’s last ally near us, and its king in his jaguar litter.', [
+  ch('Go for the king himself', 'confidence', 65, 'The king of Naranjo is a captive. His litter will be carved in the king’s new temple.', { valour: 4, plunder: 2 }, 'His guard cut you down.', { hp: -16, slain: 0.06 }),
+  safe('Burn the outlying houses', 'The city surrendered.', { valour: 1, plunder: 1 }),
+]);
+mynamed('alt', 'The Raid', 'A neighbouring city, its fields at dawn, and its warriors coming out to meet you.', [
+  ch('Go for a captive', 'confidence', 55, 'A good morning’s work.', { valour: 3, plunder: 1 }, 'They were more than you expected.', { hp: -14, slain: 0.04 }),
+  safe('Burn the fields and go', 'They will be hungry this year.', { valour: 1 }),
+]);
+c('my_after', 'captives', 'The Captives', 'The captives led home naked, paper in their ears, to be shown in the plaza.', [
+  safe('Give your captive to the king', 'The king was pleased.', { karma: -1 }),
+  safe('Keep your captive as a servant', 'He works in your milpa now.', {}),
+]);
+c('my_after', 'wounds', 'The Healer', 'A healer with herbs, a sweat-bath, and prayers to the old gods.', [
+  ch('Let her cut and clean it', 'fitness', 45, 'It healed.', { hp: 8 }, 'It festered.', { hp: -8 }),
+  safe('The sweat-bath and herbs', 'It healed slowly.', { hp: 2 }),
+]);
+c('my_after', 'home', 'Home', 'Back through the forest, and the temples standing up out of it like mountains.', [
+  safe('Straight home', 'Your family was in the doorway.', { hap: 5 }),
+  safe('To the plaza first, to be seen', 'Everyone saw.', { hap: 3 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -5137,6 +5244,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  my_kol: '🌽', my_tzib: '🖌️', my_march: '🐆', my_battle: '🗡️', my_named: '🛡️', my_after: '🔥',
   bb_edubba: '📜', bb_harranum: '⚖️', bb_march: '🏺', bb_battle: '🏹', bb_named: '🛡️', bb_after: '🔥',
   am_retour: '⛵', am_schilder: '🎨', am_sail: '⛵', am_fight: '💥', am_named: '🚢', am_after: '⚓',
   mn_yam: '🐎', mn_bokh: '🤼', mn_march: '🐎', mn_battle: '🏹', mn_named: '🛡️', mn_after: '🔥',

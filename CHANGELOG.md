@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.55.0 — 2026-12-08 — The Classic Maya
+- **A new era: Tikal from AD 682** (src/content/maya.ts, src/engine/maya/, src/ui/screens/maya.ts; “The Classic Maya — AD 682” on the title screen).
+  - Live a year at a time from the accession of Jasaw Chan K’awiil to the last Long Count date in 909: the death of Pakal of Palenque, the victory over Calakmul in 695, the great temple and the king’s tomb, the beheading of Copán’s king, the captured litters of El Perú and Naranjo, the fall of Dos Pilas, the Bonampak murals, the end of the tenth baktun in 830, Seibal’s foreign lord, the last stela at Tikal in 869, and the emptying of the city.
+  - Every year shows its date in the Long Count (9.12.10.2.14), and the katun endings of 692, 711, 731 … 909 are marked.
+  - Money is cacao beans, a hundred to the cotton cloak.
+- **Five families:** a noble family of the court, scribe-painters, merchants, milpa farmers in a hamlet, and flint-knappers and potters in the city. Each keeps its own god: the Maize God, Chaak, K’awiil, Itzamnaaj or the Moon Goddess.
+- **The rules of the time:**
+  - only the noble lineages hold office — a commoner can rise in war to captain, never to sajal;
+  - writing belongs to the nobles and the scribal families;
+  - the farmers owe labour on the king’s temples and tribute to the lords;
+  - a warrior is counted by his captives — and may become one, and be sacrificed.
+- **The rains:** droughts come one year in sixteen at first, and one in four after 850; harvests fail, people go hungry, and prices rise.
+- **The milpa, played as cards:** clearing the forest, the burning, the first rains, the weeds, the harvest and the rain ceremony. Ten good harvests are the Maize God’s gift.
+- **The brush, played as cards:** the cup, the rim text, the book of Venus tables, Maya blue, the rival from Naranjo and the signature. Six works, and you sign your name.
+- **War, played as cards:** Calakmul in 695, Dos Pilas in 702, El Perú in 743 and Naranjo in 744 — and raids for captives in between, against Naranjo, Holmul, Ucanal, Yaxha, Caracol and others.
+- **Careers:** war (from warrior to head of the spears, war captain, sajal and first of the lords) and the court (from scribe to tribute-collector, keeper of the holy books and lord of the fire). 12 kinds of work, from milpa farmer, hunter and weaver to stonemason, feather-worker, daykeeper, scribe-painter and long-distance trader.
+- **Also new:**
+  - 10 achievements (419 in all, 57 hidden), including The Snake Humbled, He of Five Captives, The Temple of the Great Jaguar, The End of a Katun, Lord of the Fire and the hidden The Last Stela;
+  - three life events of its own — the katun-ending ceremony, a lord’s feast and the evening star — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.54.0 — 2026-12-08 — Old Babylon
 - **A new era: Babylon from 1792 BC** (src/content/babylon.ts, src/engine/babylon/, src/ui/screens/babylon.ts; “Old Babylon — 1792 BC” on the title screen).
   - Live a year at a time from Hammurabi’s first year to the Hittite sack of 1595 BC: the misharum of his second year, Uruk and Isin, the canal called Hammurabi-is-abundance, the death of Shamshi-Adad, the Elamite invasion, the fall of Larsa and old Rim-Sin, Eshnunna and Mari, the burning of Zimri-Lim’s palace, the stele of the laws, Samsu-iluna, the Kassites, the revolt of the south, the Sealand, the emptying of Nippur, the dam on the Tigris, Ammi-saduqa’s edict, the Venus tablet and Mursili’s Hittites.
