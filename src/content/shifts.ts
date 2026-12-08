@@ -3906,6 +3906,155 @@ c('pr_after', 'home', 'Home', 'The road home, and the blue domes over the plane 
   safe('Go straight home', 'Your mother wept.', { hap: 5 }),
 ]);
 
+// ------------------------------------------------------------ Tudor London, 1530– (0.47.0)
+c('td_playhouse', 'groundlings', 'The Groundlings', 'A penny to stand in the yard, and the groundlings are cracking nuts, drinking, and shouting at the stage.', [
+  ch('Play straight to them', 'confidence', 55, 'You had them silent by the second act.', { valour: 3 }, 'An apple hit you in the middle of your speech.', {}),
+  safe('Play to the gentlemen in the galleries', 'Polite applause.', { valour: 1 }),
+]);
+c('td_playhouse', 'lines', 'The Lines', 'You were given your part — only your own lines and cues, on a roll — two days ago, and the play is new.', [
+  ch('Learn every word', 'discipline', 55, 'Word-perfect. The book-keeper had nothing to do.', { valour: 3 }, 'You dried in the third act, and made up a speech in blank verse.', {}),
+  safe('Trust the prompter', 'He earned his pay.', { valour: 1 }),
+]);
+c('td_playhouse', 'boy', 'The Boy Player', 'The boy who plays the heroine’s voice has broken this week, in the middle of a run.', [
+  ch('Coach the new boy yourself', 'smarts', 55, 'He was a better Juliet than the last.', { valour: 3 }, 'He squeaked through the balcony scene. The yard howled.', {}),
+  safe('Cut the part down', 'Nobody noticed.', {}),
+]);
+c('td_playhouse', 'revels', 'The Master of the Revels', 'The Master of the Revels has crossed out half a scene: it mentions the Queen’s marriage.', [
+  ch('Rewrite it so it says the same thing more cleverly', 'smarts', 60, 'He passed it, and the audience understood perfectly.', { valour: 4 }, 'He noticed. The company was fined.', { cash: -2 }),
+  safe('Cut it', 'Safer.', {}),
+]);
+c('td_playhouse', 'cannon', 'The Cannon', 'Your play needs a cannon fired from the roof, for a king’s entrance.', [
+  ch('Fire it yourself, carefully', 'discipline', 55, 'A great bang, a cloud of smoke, and the thatch did not catch.', { valour: 2 }, 'A wad of burning paper landed in the thatch.', { hp: -6 }),
+  safe('Use a drum instead', 'Less exciting.', {}),
+]);
+c('td_playhouse', 'rival', 'The Rival Company', 'The Admiral’s Men across the river are playing the same story, and drawing bigger crowds.', [
+  ch('Put in a jig and a clown', 'confidence', 55, 'The crowds came back.', { valour: 3 }, 'The critics called it vulgar. The crowds stayed away anyway.', {}),
+  safe('Play it as written', 'Half a house.', {}),
+]);
+c('td_voyage', 'storm', 'The Storm', 'A gale off the Lizard, and the ship is taking water.', [
+  ch('Go aloft and take in the topsail', 'fitness', 60, 'The ship rode it out.', { valour: 3 }, 'You fell to the deck.', { hp: -12, slain: 0.03 }),
+  safe('Man the pumps', 'Pumping for two days and nights.', { hp: -3 }),
+]);
+c('td_voyage', 'scurvy', 'The Scurvy', 'Gums bleeding, old wounds opening: the scurvy.', [
+  ch('Trade for oranges at the first island', 'smarts', 55, 'The men recovered within a week.', { valour: 2 }, 'No fruit to be had.', { hp: -10, slain: 0.02 }),
+  safe('Endure', 'A dozen men went over the side.', { hp: -6 }),
+]);
+c('td_voyage', 'galleon', 'The Spanish Galleon', 'A Spanish treasure ship, low in the water, alone.', [
+  ch('Board her', 'confidence', 60, 'Silver bars, chests of coin and a captain who surrendered his sword.', { valour: 4, cash: 10 }, 'She had more guns than she showed.', { hp: -14, slain: 0.04 }),
+  safe('Shadow her and wait for darkness', 'She slipped away in the night.', {}),
+]);
+c('td_voyage', 'mutiny', 'The Murmuring', 'The men are muttering that the captain will kill them all with his voyage.', [
+  ch('Stand with the captain', 'confidence', 55, 'The ringleaders backed down.', { valour: 3 }, 'They put you in irons for a week.', { hp: -3 }),
+  safe('Keep your head down', 'It blew over.', {}),
+]);
+c('td_voyage', 'spice', 'The Spice Islands', 'Ternate: cloves, nutmeg and a Sultan who wants guns.', [
+  ch('Strike a bargain with the Sultan', 'smarts', 60, 'Six tons of cloves, for some cloth and a few muskets.', { valour: 4, cash: 6 }, 'The Portuguese got there first.', {}),
+  safe('Buy what you can in the market', 'A few sacks.', { valour: 1 }),
+]);
+c('td_voyage', 'pirates', 'The Pirates', 'Barbary corsairs out of Sallee, off the coast of Portugal.', [
+  ch('Fight them off', 'confidence', 60, 'They sheered off after the second broadside.', { valour: 3 }, 'Boarded and plundered.', { cash: -4, hp: -8 }),
+  safe('Run for it', 'Your ship was faster.', {}),
+]);
+c('td_march', 'mud', 'The Mud', 'Rain, mud, and a baggage train stuck to the axles.', [
+  ch('Keep your men moving', 'discipline', 50, 'You arrived in order.', { valour: 1 }, 'Stragglers everywhere.', {}),
+  safe('Endure', 'You arrived.', { hp: -3 }),
+]);
+c('td_march', 'quarter', 'Free Quarter', 'Billeted on a farmhouse whose owner does not want you.', [
+  ch('Pay for what you eat', 'discipline', 50, 'The farmer was grateful, and fed you well.', { karma: 2, cash: -1 }, 'Your men did not.', { karma: -1 }),
+  safe('Take what is offered', 'Thin pottage.', {}),
+]);
+c('td_march', 'flux', 'The Bloody Flux', 'Dysentery in the camp.', [
+  ch('Boil the water', 'smarts', 55, 'You stayed well.', { valour: 1 }, 'You did not.', { hp: -12, slain: 0.02 }),
+  safe('Endure', 'A week of misery.', { hp: -5 }),
+]);
+c('td_battle', 'pike', 'Push of Pike', 'The pike blocks meet, eighteen feet of ash, and the front ranks heave.', [
+  ch('Hold the front rank', 'fitness', 60, 'Their block broke first.', { valour: 3 }, 'A pike-head in the thigh.', { hp: -16, slain: 0.05 }),
+  safe('Push from the third rank', 'Your block held.', { valour: 1, hp: -3 }),
+]);
+c('td_battle', 'horse', 'The Horse', 'Cavalry, coming at the gallop with pistols.', [
+  ch('Stand firm and give fire', 'discipline', 60, 'The horses swerved away.', { valour: 3 }, 'Ridden down.', { hp: -16, slain: 0.05 }),
+  safe('Close up behind the pikes', 'The charge broke on the hedge of pikes.', { valour: 1 }),
+]);
+c('td_battle', 'broadside', 'The Broadside', 'Yardarm to yardarm, and the enemy’s guns run out.', [
+  ch('Serve your gun as fast as you can', 'discipline', 55, 'Three broadsides to their two.', { valour: 3 }, 'A ball came through the port.', { hp: -14, slain: 0.04 }),
+  safe('Carry powder from the magazine', 'Barefoot, running, all afternoon.', { valour: 1 }),
+]);
+const tdnamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('td_named', id, title, text, choices);
+tdnamed('boulogne', 'Boulogne', 'The King’s great siege of Boulogne, with mines under the walls.', [
+  ch('Go in when the mine is fired', 'confidence', 55, 'The breach was carried. Boulogne is the King’s.', { valour: 3 }, 'The defenders were waiting.', { hp: -14, slain: 0.04 }),
+  safe('Dig in the trenches', 'Weeks of digging.', { hp: -4 }),
+]);
+tdnamed('pinkie', 'Pinkie Cleugh', 'The Scots pikemen in great blocks by the Esk, and the English fleet firing into their flank.', [
+  ch('Charge with the horse', 'confidence', 55, 'The Scots broke and ran for Edinburgh.', { valour: 3 }, 'The pikes held the first charge.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The day was won.', { valour: 1 }),
+]);
+tdnamed('calais', 'Calais', 'January: the Duke of Guise has crossed the frozen marshes to Calais.', [
+  ch('Hold the Rysbank fort', 'discipline', 60, 'You held for a day. Calais fell anyway.', { valour: 3 }, 'The fort was stormed.', { hp: -16, slain: 0.05 }),
+  safe('Take ship for Dover', 'England’s last town in France is gone.', { hp: -4 }),
+]);
+tdnamed('armada', 'The Armada', 'Off Gravelines: the Armada broken out of its crescent by fireships in the night, and the English guns closing in.', [
+  ch('Close to pistol shot and pound them', 'confidence', 60, 'The galleons were driven north, to wreck on Scotland and Ireland.', { valour: 4 }, 'A Spanish ball across the deck.', { hp: -14, slain: 0.04 }),
+  safe('Keep the range and fire', 'The wind did the rest.', { valour: 2 }),
+]);
+tdnamed('cadiz', 'Cadiz', 'Essex and Raleigh’s fleet in the bay of Cadiz, and the Spanish galleons burning.', [
+  ch('Storm the town with Essex', 'confidence', 60, 'Cadiz is taken, and sacked.', { valour: 4, plunder: 1 }, 'Hit at the walls.', { hp: -14, slain: 0.04 }),
+  safe('Guard the boats', 'The plunder came back past you.', { valour: 1 }),
+]);
+tdnamed('kinsale', 'Kinsale', 'A Spanish army landed at Kinsale, and O’Neill’s Irish coming to relieve it in the winter dark.', [
+  ch('Ride against O’Neill’s army', 'confidence', 60, 'The Irish broke. The Spanish have surrendered.', { valour: 4 }, 'Cut down in the bog.', { hp: -16, slain: 0.05 }),
+  safe('Hold the siege lines', 'Rain, fever, and a winter of it.', { hp: -8 }),
+]);
+tdnamed('rhe', 'The Île de Ré', 'Buckingham’s army, retreating across a causeway to the boats, with the French on top of it.', [
+  ch('Hold the causeway', 'discipline', 65, 'You held long enough for some of them to get away.', { valour: 4 }, 'Cut down on the causeway.', { hp: -20, slain: 0.1 }),
+  safe('Run for the boats', 'You got off. Thousands did not.', { hp: -6 }),
+]);
+tdnamed('edgehill', 'Edgehill', 'The first great battle: Prince Rupert’s horse, the King’s infantry, and Parliament’s raw recruits under the escarpment.', [
+  ch('Hold your ground', 'discipline', 60, 'Nightfall, and nobody had won. Your regiment had held.', { valour: 3 }, 'Rupert’s horse broke through.', { hp: -16, slain: 0.05 }),
+  safe('Follow your colours', 'A long, cold night on the field.', { hp: -4 }),
+]);
+tdnamed('marston', 'Marston Moor', 'Evening, a thunderstorm, and forty thousand men on the moor.', [
+  ch('Charge with Cromwell’s Ironsides', 'confidence', 60, 'The North is lost to the King.', { valour: 4 }, 'Hit in the charge.', { hp: -16, slain: 0.05 }),
+  safe('Hold the centre', 'The centre held.', { valour: 1 }),
+]);
+tdnamed('naseby', 'Naseby', 'The New Model Army and the King’s last field army.', [
+  ch('Go forward with the infantry', 'confidence', 60, 'The King’s army was destroyed, and his letters captured.', { valour: 4 }, 'Hit in the advance.', { hp: -16, slain: 0.05 }),
+  safe('Guard the baggage', 'Rupert’s horse came to the baggage and found you waiting.', { valour: 2 }),
+]);
+tdnamed('dunbar', 'Dunbar', 'Cromwell’s army trapped against the sea, and the Scots coming down from the hill.', [
+  ch('Attack at dawn', 'confidence', 60, '“Let God arise, let his enemies be scattered!” — and they were.', { valour: 4 }, 'Hit in the dawn attack.', { hp: -14, slain: 0.04 }),
+  safe('Hold the line', 'The Scots broke.', { valour: 1 }),
+]);
+tdnamed('lowestoft', 'Lowestoft', 'A hundred ships a side off the Suffolk coast, and the Dutch flagship blown up.', [
+  ch('Close and board', 'confidence', 60, 'The Dutch fleet fled for home.', { valour: 4 }, 'A splinter through your arm.', { hp: -12, slain: 0.04 }),
+  safe('Serve the guns', 'The noise lasted all day.', { valour: 2 }),
+]);
+tdnamed('medway', 'The Medway', 'The Dutch have broken the chain across the Medway, and fireships are coming up the river.', [
+  ch('Row out and tow the fireships away', 'fitness', 60, 'You saved one ship. The Royal Charles was lost.', { valour: 4 }, 'The fireship caught.', { hp: -14, slain: 0.05 }),
+  safe('Man the shore batteries', 'The fleet burned.', { hp: -4 }),
+]);
+tdnamed('boyne', 'The Boyne', 'King William’s army wading the Boyne under fire.', [
+  ch('Cross with the Dutch Guards', 'fitness', 55, 'Across, and James’s army in retreat.', { valour: 3 }, 'Hit in the river.', { hp: -14, slain: 0.04 }),
+  safe('Follow across', 'The day was won.', { valour: 1 }),
+]);
+tdnamed('blenheim', 'Blenheim', 'Marlborough’s army against the French and Bavarians on the Danube.', [
+  ch('Storm the village of Blenheim', 'confidence', 60, 'Eleven thousand French surrendered in the village.', { valour: 4 }, 'Hit at the barricades.', { hp: -16, slain: 0.05 }),
+  safe('Hold the line in the centre', 'The French centre broke.', { valour: 1 }),
+]);
+tdnamed('alt', 'Battle', 'A battle somewhere in the King’s wars.', [
+  ch('Lead the charge', 'confidence', 55, 'The enemy broke.', { valour: 3 }, 'You were wounded.', { hp: -14, slain: 0.04 }),
+  safe('Hold your place', 'The day was won.', { valour: 1 }),
+]);
+c('td_after', 'letter', 'The Letter Home', 'A letter home, written for you by a sergeant who can write.', [
+  safe('Tell them everything', 'Your mother had the parson read it twice.', { karma: 1 }),
+  safe('Say you are well and fed', 'Short and kind.', {}),
+]);
+c('td_after', 'surgeon', 'The Surgeon', 'A barber-surgeon, a saw, and hot pitch.', [
+  safe('Rest', 'Two weeks in a barn.', { hp: 6 }),
+]);
+c('td_after', 'home', 'Home', 'The road home, and the spire of St Paul’s over the river.', [
+  safe('Go straight home', 'Your mother wept.', { hap: 5 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -3945,6 +4094,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  td_playhouse: '🎭', td_voyage: '⛵', td_march: '🥾', td_battle: '⚔️', td_named: '🏰', td_after: '✉️',
   pr_zurkhaneh: '💪', pr_silk: '🐪', pr_march: '🥾', pr_battle: '⚔️', pr_named: '🏰', pr_after: '✉️',
   js_market: '🧺', js_flight: '🏃', js_march: '🥾', js_battle: '🏹', js_named: '🐢', js_after: '✉️',
   fl_bottega: '🎨', fl_banco: '💰', fl_march: '🥾', fl_battle: '⚔️', fl_named: '🏰', fl_after: '✉️',

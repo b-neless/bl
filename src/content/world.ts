@@ -96,6 +96,7 @@ export const HIST_COUNTRIES: Country[] = [
   { id: 'florence1490', name: 'Florence', demonym: 'Florentine', currency: 'LIRA', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: false, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'florence', cities: ['Florence', 'a farm in the Mugello', 'Livorno', 'in exile'] },
   { id: 'hanseong1592', name: 'Joseon', demonym: 'Korean', currency: 'NYANG', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'joseon', cities: ['Hanseong', 'a village in Gyeonggi', 'a mountain temple', 'Uiju', 'exile on a far island'] },
   { id: 'isfahan1598', name: 'Safavid Persia', demonym: 'Persian', currency: 'TUMAN', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'persia', cities: ['Isfahan', 'New Julfa', 'a village on the Zayandeh river', 'Bandar Abbas', 'Tehran'] },
+  { id: 'london1530', name: 'Tudor England', demonym: 'English', currency: 'LSD', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'tudor', cities: ['the City of London', 'Southwark', 'a farm in Middlesex', 'Geneva', 'Massachusetts'] },
   { id: 'mali1312', name: 'Mali', demonym: 'Malian', currency: 'COWRIE', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'mande', cities: ['Niani', 'Timbuktu', 'Djenné', 'Gao', 'Walata'] },
   { id: 'baghdad786', name: 'Baghdad', demonym: 'Baghdadi', currency: 'DIRHAM', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'baghdadi', cities: ['al-Karkh', 'the Round City', 'Rusafa', 'Harbiyya', 'Bab al-Taq', 'Shammasiyya', 'Bab al-Sham', 'the Christian quarter of Dar al-Rum', 'al-Mukharrim', 'Suq al-Thalatha'] },
   { id: 'cpl527', name: 'Constantinople', demonym: 'Roman', currency: 'SOLIDUS', fx: 1, wage: 1, price: 1, tax: [[0, 0]], tuition: 0, universalHealth: false, monarchy: true, driveAge: 99, drinkAge: 0, retireAge: 99, pool: 'byzantine', cities: ['Studios', 'the Forum of Constantine', 'Blachernae', 'Sykai across the Horn', 'Psamathia', 'the Strategion', 'Hormisdas', 'Chalkoprateia', 'the Exokionion', 'Petrion'] },
@@ -123,6 +124,7 @@ const LOOKS: Record<string, NonNullable<Country['look']>> = {
   florence1490: { skin: [0, 2], hair: [0, 3], eyes: [0, 0, 1, 2, 4, 4] },
   hanseong1592: { skin: [1, 3], hair: [0, 0], eyes: [4, 4, 4, 0] },
   isfahan1598: { skin: [1, 4], hair: [0, 1], eyes: [0, 0, 4, 4, 2] },
+  london1530: { skin: [0, 1], hair: [0, 4], eyes: [0, 1, 1, 2, 3] },
   baghdad786: { skin: [2, 5], hair: [0, 1], eyes: [0, 4, 4, 2] },
   cpl527: { skin: [1, 4], hair: [0, 2], eyes: [0, 0, 4, 2, 3] },
   norse860: { skin: [0, 1], hair: [1, 4], eyes: [1, 1, 3, 2, 0] },
@@ -150,6 +152,12 @@ export const NAME_POOLS: Record<string, { m: string[]; f: string[]; last: string
     m: s('Krishna Rama Venkata Timma Basava Mallikarjuna Virupaksha Narasimha Chennappa Hanuma Peddana Tenali Lakshmana Siddha Govinda Madhava Ranga Somanatha Achyuta Kumara Bukka Harihara Devaraya Sadashiva Appaji'),
     f: s('Tirumalamba Chinnadevi Lakshmi Gowri Parvati Kamala Padmavati Ganga Sita Bhagirathi Mohana Varadambika Rukmini Savitri Annapurna Kanakamma Mallamma Honnamma Akka Ratna'),
     last: s('Nayaka Setti Achari Bhatta Gowda Reddi Raju Sharma Rao Shetty Naidu Pillai Kamma'),
+  },
+  // Tudor London (names by family in src/engine/tudor/life.ts)
+  tudor: {
+    m: s('John William Thomas Richard Robert Henry Edward George'),
+    f: s('Elizabeth Anne Mary Margaret Joan Alice Agnes Katherine'),
+    last: s('Smith Baker Turner Carter Fletcher Wright Walker Webb'),
   },
   // Safavid Isfahan (each faith has its own names in src/engine/persia/life.ts)
   persia: {

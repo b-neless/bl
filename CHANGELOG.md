@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.47.0 — 2026-12-08 — Tudor London
+- **A new era: London from 1530** (src/content/tudor.ts, src/engine/tudor/, src/ui/screens/tudor.ts; “Tudor London — 1530” on the title screen).
+  - Live a year at a time from Henry VIII’s great matter to the South Sea Bubble: the break with Rome and the dissolution, Edward’s prayer book, the fires of Smithfield, Elizabeth and the Armada, the Globe, the Gunpowder Plot, the Civil War and the King’s head, the Restoration, the Plague and the Fire, and the Glorious Revolution.
+  - Money is pounds, shillings and pence (counted in farthings), with the great Tudor inflation built into prices.
+- **Five families and the Crown’s changing faith.**
+  - The families are Southwark labourers, Cheapside cordwainers, mercers of the Mercers’ Company, Middlesex yeomen and Kentish gentry.
+  - Start Catholic or Protestant. The Crown’s faith changes in 1547, 1553 and 1559: Protestants risk the stake under Henry and Mary, can flee to Geneva in 1554–58 and come home with Elizabeth; Catholics pay recusancy fines after 1559; from 1565 you can join the godly, and in the 1630s sail for New England.
+  - Conform each time, and a parson ordained before 1547 becomes the Vicar of Bray.
+- **The rules of the time:**
+  - only freemen of the City keep shops there: serve a seven-year apprenticeship (no marrying), take the freedom by patrimony at 21, or buy it — or set up in Southwark, outside the City’s rules;
+  - women work as alewives, silkwomen, midwives and fishwives, cannot join the guilds or the law, and may not act until 1660;
+  - only liverymen and forty-shilling freeholders vote;
+  - Catholics cannot take office after 1559, Dissenters after the Test Act;
+  - debtors go to the Fleet, and beg at the grate.
+- **The playhouse, played as cards:** the groundlings, the lines, the boy player whose voice breaks, the Master of the Revels, the cannon on the roof, the rival company. Players from 1576, actresses from 1660; the playhouses shut for the plague and from 1642 to 1660.
+- **The voyage, played as cards:** the storm off the Lizard, the scurvy, the Spanish galleon, the murmuring, the Spice Islands, the Barbary corsairs. Mariners and (from 1555) merchant adventurers; sail with Drake in 1577–80.
+- **War, played as cards:** 15 wars, from Boulogne and Pinkie through the Armada, Cadiz and Kinsale, to Edgehill, Marston Moor, Naseby, Dunbar, Lowestoft, the Medway, the Boyne and Blenheim. In 1642–46 choose Parliament’s trained bands or the King at Oxford, and live with the choice at the regicide and the Restoration.
+- **Careers:**
+  - the City, from freeman and liveryman to warden, alderman and Lord Mayor;
+  - the law, from the Inns of Court to the bar, the coif, the bench and the woolsack;
+  - the Church, from curate to Archbishop of Canterbury;
+  - the navy and the army, from the lower deck or the ranks — or straight to a captain’s commission as a gentleman.
+- **The town:** the Mermaid tavern, Paul’s Walk, the bear garden, Tyburn, coffeehouses from 1652, and the maypole (banned 1644–60).
+- **Also new:**
+  - 10 achievements (339 in all, 50 hidden), including Turn Again, The Woolsack, All the World’s a Stage, The Golden Hind, The Vicar of Bray and Remember;
+  - three life events of its own — the Oath of Succession (1534), Whitehall on January 30th, 1649, and the frost fairs — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.46.0 — 2026-12-08 — Safavid Isfahan
 - **A new era: Isfahan from 1598** (src/content/persia.ts, src/engine/persia/, src/ui/screens/persia.ts; “Safavid Isfahan — 1598” on the title screen).
   - Live a year at a time from the year Shah Abbas made Isfahan his capital to the fall of the Qajars in 1925: the great square and the blue mosques, New Julfa, the Afghan siege of 1722, Nader Shah and the spoils of Delhi, the Zand and the Qajars, the wars with Russia, the Bab, the tobacco boycott and the Constitutional Revolution.

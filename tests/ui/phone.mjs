@@ -512,6 +512,40 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Tudor London: the City, a voyage, the year turning
+await step('tudor', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Tudor London/ }).click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('craftsman');
+  await page.locator('.modal select').nth(2).selectOption('catholic');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'tudor'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.tud-hero').count())) throw new Error('no London screen');
+  const hero = await page.locator('.tud-hero').innerText();
+  if (!/1530/.test(hero) || !/Henry/.test(hero) || !/City of London/.test(hero)) errors.push('tudor: the screen should show 1530, Henry VIII and the City of London');
+  await snap(`${k++}-td-city`);
+  await page.locator('.btn', { hasText: /Give up your work/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.locator('.btn', { hasText: /Take up work: mariner/ }).first().click(); await page.waitForTimeout(200); await closeModals();
+  await page.locator('.btn', { hasText: /Ship out on a voyage/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-td-voyage`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the voyage never began');
+  await page.locator('.btn', { hasText: /^End 1530/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-td-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-td-people`);
+});
 // Safavid Isfahan: the city, an evening at the zurkhaneh, the year turning
 await step('persia', async () => {
   await closeModals();

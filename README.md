@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.46.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.47.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.47.0 — Tudor London, 1530
+
+A new era: **London from Henry VIII to the South Sea Bubble**. You can be born a Southwark labourer, a Cheapside cordwainer, a mercer, a Middlesex yeoman or a Kentish gentleman, Catholic or Protestant — and keep up as the Crown changes its faith. You can:
+- Act at the Globe and sail round the world with Drake. Both are played as cards.
+- Serve seven years as an apprentice and rise to Lord Mayor, or go from the Inns of Court to the woolsack.
+- Fight the Armada, choose King or Parliament, and live through the Plague and the Fire.
+
+Money is counted in pounds, shillings and pence.
+
+![Tudor London, 1530](docs/screenshots/tudor-1530.png)
 
 ## New in 0.46.0 — Safavid Isfahan, 1598
 
