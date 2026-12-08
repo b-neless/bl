@@ -2,7 +2,7 @@
 <h1 align="center">BL — The Life Simulator</h1>
 <p align="center">Live any life. Every choice echoes.<br>A deep, offline, ad-free life simulator for Windows.</p>
 <p align="center">
-<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.55.0-2f81f7">
+<img alt="Version 0.36.0" src="https://img.shields.io/badge/version-0.56.0-2f81f7">
 <a href="https://github.com/b-neless/bl/actions/workflows/build.yml"><img alt="Build status" src="https://github.com/b-neless/bl/actions/workflows/build.yml/badge.svg"></a>
 </p>
 
@@ -30,6 +30,17 @@ Click the button, then open **BL.exe** from your Downloads folder — the game o
 You are born into a randomly generated family in one of 35 countries — or into a royal family — and live year by year until you die, then carry on as your child or grandchild. Go to school, pick one of 38 university majors or a trade, climb one of 162 career ladders or chase fame as an actor, musician, athlete, politician or creator. Fall in love, marry, divorce, raise children, care for ageing parents. Buy houses and become a landlord, invest in a fictional stock market that reacts to booms and recessions, or start a business — a café, a law firm, a tech startup, even a zoo or a casino — and pass it down the generations. Every NPC remembers how you treated them.
 
 No adverts, no subscriptions, no microtransactions, no premium currency. Everything is in the game.
+
+## New in 0.56.0 — Bombay, 1896
+
+A new era: **Bombay from the plague to the midnight of 15 August 1947**, the first era of the twentieth century. You can be born into a Marathi mill family, a Dalit family, a Parsi family of the Fort, a Gujarati merchant family, a Muslim family of Bhendi Bazaar or a Goan family. You can:
+- Work the mill shifts in Girangaon and act in the first Indian films. Both are played as cards.
+- Join the movement — swadeshi, the salt pans at Wadala, Quit India — and go to jail for it.
+- Rise from jobber to mill manager, or from Congress volunteer to minister; strike in 1928, march to Mahad with Dr Ambedkar.
+
+Money is counted in rupees, annas and pice.
+
+![Bombay, 1896](docs/screenshots/bombay-1896.png)
 
 ## New in 0.55.0 — The Classic Maya, AD 682
 

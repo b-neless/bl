@@ -512,6 +512,38 @@ await step('qing', async () => {
   await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
   await page.waitForTimeout(150); await snap(`${k++}-qg-people`);
 });
+// Bombay: the city, a mill shift, the year turning
+await step('bombay', async () => {
+  await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s = null; a.render(); });
+  await page.waitForSelector('.title-screen');
+  await page.getByRole('button', { name: /Bombay/ }).first().click();
+  await page.locator('.modal select').nth(0).selectOption('male');
+  await page.locator('.modal select').nth(1).selectOption('girangaon');
+  await page.locator('.modal select').nth(2).selectOption('hindu');
+  await page.locator('.modal select').nth(3).selectOption('adult');
+  await page.getByRole('button', { name: 'Begin' }).click();
+  await page.waitForTimeout(600); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.s.cheats.on.immortal = true; a.screen = 'bombay'; a.render(); });
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.bom-hero').count())) throw new Error('no city screen');
+  const hero = await page.locator('.bom-hero').innerText();
+  if (!/1896/.test(hero) || !/Victoria/.test(hero) || !/Girangaon/.test(hero) || !/Hindu/.test(hero)) errors.push('bombay: the screen should show 1896, the Queen-Empress, Girangaon and the faith');
+  await snap(`${k++}-bo-city`);
+  await page.locator('.btn', { hasText: /Work a shift in the mill/ }).first().click(); await page.waitForTimeout(250);
+  let saw = false;
+  for (let i = 0; i < 20; i++) {
+    const m = page.locator('.modal-wrap:not(.closing)').last();
+    if (!(await m.count())) break;
+    if (await m.locator('.shift-card').count()) { if (!saw) await snap(`${k++}-bo-mill`); saw = true; await m.locator('.shift-choice').last().click(); await page.waitForTimeout(150); continue; }
+    await m.locator('.modal-actions .btn').first().click().catch(() => {}); await page.waitForTimeout(150);
+  }
+  if (!saw) throw new Error('the mill shift never began');
+  await page.locator('.btn', { hasText: /^End 1896/ }).first().click(); await page.waitForTimeout(300);
+  await snap(`${k++}-bo-year`); await closeModals();
+  await page.evaluate(() => { const a = window.__bl; a.screen = 'people'; a.render(); });
+  await page.waitForTimeout(150); await snap(`${k++}-bo-people`);
+});
 // The Classic Maya: Tikal, a year in the milpa, the year turning
 await step('maya', async () => {
   await closeModals();

@@ -5205,6 +5205,129 @@ c('my_after', 'home', 'Home', 'Back through the forest, and the temples standing
   safe('To the plaza first, to be seen', 'Everyone saw.', { hap: 3 }),
 ]);
 
+// Bombay: the mill shift, the film studio, and the movement
+c('bo_girni', 'siren', 'The Siren', 'Half past five: the mill sirens across Parel, one after another, and the lanes full of people running.', [
+  ch('Run, and be through the gate before it shuts', 'fitness', 50, 'Through, with a second to spare.', { valour: 2 }, 'The gate shut in your face: a day’s wage lost, and a fine.', { cash: -1 }),
+  safe('Walk — the jobber knows you', 'He let you in, and will remember it.', { valour: 1 }),
+]);
+c('bo_girni', 'jobber', 'The Jobber', 'The jobber wants his cut this month — and a little extra for his daughter’s wedding.', [
+  ch('Refuse, and dare him to replace you', 'confidence', 55, 'He backed down. Your looms are your looms.', { valour: 3 }, 'You are a badli now — a substitute, waiting at the gate each morning.', { cash: -2 }),
+  safe('Pay it', 'Everyone pays.', { cash: -1 }),
+]);
+c('bo_girni', 'dust', 'The Dust', 'Cotton fluff in the air so thick you can see it, the windows shut to keep the humidity in, and a hundred degrees.', [
+  ch('Keep working at full speed', 'fitness', 55, 'A full day’s pieces.', { valour: 2, hp: -3 }, 'You fainted by the frame.', { hp: -8 }),
+  safe('Tie a cloth over your mouth and slow down', 'Fewer pieces, and you can still breathe.', { valour: 1 }),
+]);
+c('bo_girni', 'speedup', 'The Efficiency Scheme', 'The new manager wants each weaver to work three looms instead of two — for the same pay.', [
+  ch('Speak up for the shed', 'confidence', 55, 'The shed stood with you, and the scheme was dropped — for now.', { valour: 3 }, 'You are marked as a troublemaker.', {}),
+  safe('Work the three looms', 'Exhausting.', { hp: -4, valour: 1 }),
+]);
+c('bo_girni', 'belt', 'The Belting', 'A drive belt has come off its pulley overhead, flapping like a whip.', [
+  ch('Stop the shaft and refit it', 'skill', 55, 'Fixed, and the mistri nodded at you.', { valour: 3 }, 'It caught your arm.', { hp: -12, injury: 'brokenarm' }),
+  safe('Shout for the mistri', 'He fixed it, slowly.', { valour: 1 }),
+]);
+c('bo_girni', 'gymkhana', 'After the Shift', 'The akhada for wrestling, the bhajan mandal, the toddy shop — or the union meeting in the chawl courtyard.', [
+  ch('Go to the union meeting', 'confidence', 45, 'You spoke, and people listened.', { valour: 2 }, 'Somebody told the jobber you were there.', {}),
+  safe('The akhada', 'An hour of wrestling, and a good sleep.', { hap: 3 }),
+]);
+c('bo_studio', 'stunt', 'The Stunt', 'The director wants you on the roof of a moving train, fighting a man in a mask.', [
+  ch('Do it yourself', 'fitness', 60, 'The audience will scream. The director kissed you.', { valour: 4 }, 'You fell off the train.', { hp: -14, injury: 'brokenleg' }),
+  safe('Use a double', 'Nobody will know. Probably.', { valour: 1 }),
+]);
+c('bo_studio', 'song', 'The Song', 'Seven songs in this picture, and you must sing — or mime to someone who can.', [
+  ch('Sing it yourself', 'confidence', 55, 'Everyone in Girgaum is humming it.', { valour: 3 }, 'They dubbed you, and everyone knew.', {}),
+  safe('Mime to the playback', 'It sounds lovely. Not your voice, but lovely.', { valour: 1 }),
+]);
+c('bo_studio', 'censor', 'The Censor', 'The Board of Film Censors does not like the scene where the hero tears down a British flag.', [
+  ch('Make it a pirate flag instead, and keep the meaning', 'smarts', 55, 'The censors passed it. The audience understood.', { valour: 3 }, 'They cut the whole reel.', {}),
+  safe('Cut the scene', 'Safer.', {}),
+]);
+c('bo_studio', 'director', 'The Director', 'A temper, a cane, and a vision — and a scene he has shot fourteen times.', [
+  ch('Give him what he wants on the fifteenth', 'discipline', 55, 'He shouted “OK!” and walked off.', { valour: 2 }, 'Twenty-two takes.', { hp: -2 }),
+  safe('Argue', 'He fired you, then rehired you after lunch.', {}),
+]);
+c('bo_studio', 'premiere', 'The Premiere', 'Opening night: garlands, a band, and the hall full.', [
+  ch('Stand in the lobby and greet them', 'looks', 50, 'They mobbed you.', { valour: 3, fame: 1 }, 'They did not recognise you.', {}),
+  safe('Watch from the back', 'They laughed and cried in the right places.', { valour: 1 }),
+]);
+c('bo_studio', 'talkie', 'The Microphone', 'Sound has come. The microphone is hidden in a flower pot, and every word you say must be heard.', [
+  ch('Learn to speak for the microphone', 'smarts', 55, 'Your voice was made for it.', { valour: 3 }, 'You mumbled, and the sound man despaired.', {}),
+  safe('Shout', 'Loud, at least.', { valour: 1 }),
+]);
+c('bo_march', 'procession', 'The Procession', 'Khadi caps, the tricolour, and a song — down Girgaum Road to Chowpatty.', [
+  ch('Carry the flag at the front', 'confidence', 55, 'The crowd cheered all the way.', { valour: 2 }, 'A policeman took the flag, and your name.', {}),
+  safe('March in the middle', 'Ten thousand strong.', { valour: 1 }),
+]);
+c('bo_march', 'picket', 'The Picket', 'A foreign-cloth shop in Kalbadevi, and a line of volunteers at its door, politely asking customers not to go in.', [
+  ch('Stand at the door all day', 'discipline', 55, 'Not one customer went in.', { valour: 3 }, 'The shopkeeper called the police.', {}),
+  safe('Hand out leaflets in the street', 'People took them.', { valour: 1 }),
+]);
+c('bo_march', 'charkha', 'The Spinning Wheel', 'Every volunteer spins: a little cotton every day, for khadi.', [
+  ch('Spin your quota before dawn', 'discipline', 50, 'Your yarn was even and fine.', { valour: 1 }, 'Knots.', {}),
+  safe('Buy khadi instead', 'Still swadeshi.', {}),
+]);
+c('bo_clash', 'lathi', 'The Lathi Charge', 'The police in a line, bamboo lathis shod with brass, and the order to disperse.', [
+  ch('Sit down and do not move', 'confidence', 60, 'They beat you, and you did not move. The photographers were there.', { valour: 4, hp: -8 }, 'Your skull was split.', { hp: -16, slain: 0.03 }),
+  safe('Fall back in order', 'Nobody ran.', { valour: 1 }),
+]);
+c('bo_clash', 'arrest', 'The Arrest', 'A police van at the end of the lane, and an inspector with a list.', [
+  ch('Court arrest — offer your wrists', 'confidence', 50, 'You went to jail singing.', { valour: 3 }, 'They beat you first.', { hp: -6, valour: 2 }),
+  safe('Slip away through the chawl', 'You will be needed tomorrow.', {}),
+]);
+c('bo_clash', 'firing', 'The Firing', 'Stones thrown at the police, and the police reaching for their rifles.', [
+  ch('Stand in front of the crowd and calm it', 'confidence', 60, 'The crowd sat down. The rifles were lowered.', { valour: 4 }, 'They fired.', { hp: -18, slain: 0.06 }),
+  safe('Get the women and children out', 'Everyone you could reach was safe.', { valour: 2 }),
+]);
+const bonamed = (id: string, title: string, text: string, choices: ShiftChoice[]) => c('bo_named', id, title, text, choices);
+bonamed('swadeshi', 'Swadeshi', 'Bengal partitioned, and the answer is to buy Indian: Bombay cloth, Bombay matches, Bombay soap.', [
+  ch('Organise a boycott of your street’s foreign-cloth shop', 'smarts', 50, 'The shopkeeper has switched to mill cloth from Parel.', { valour: 3 }, 'He called you a hooligan.', {}),
+  safe('Buy swadeshi yourself', 'Coarse, and proud of it.', { valour: 1 }),
+]);
+bonamed('tilak', 'The Tilak Strike', 'Tilak sentenced to Mandalay, and the mills of Girangaon walking out — six days, and the army in the streets.', [
+  ch('Keep your mill out', 'confidence', 60, 'Not one loom turned for six days.', { valour: 4 }, 'The soldiers fired in Parel.', { hp: -14, slain: 0.04 }),
+  safe('Stay out, and stay home', 'Six days without a wage.', { valour: 1 }),
+]);
+bonamed('rowlatt', 'The Hartal', 'Gandhi’s first all-India hartal: shops shut, mills idle, and a meeting at Chowpatty at dawn.', [
+  ch('Speak at the meeting', 'confidence', 55, 'They heard you at the back.', { valour: 3 }, 'Nobody heard you over the sea.', {}),
+  safe('Fast and pray, as Gandhi asked', 'The whole city was silent.', { valour: 1 }),
+]);
+bonamed('noncoop', 'Non-cooperation', 'Leave the government schools, the courts, the councils; burn foreign cloth; spin.', [
+  ch('Throw your foreign clothes on the bonfire', 'confidence', 45, 'Your best English suit, on the pile.', { valour: 3, cash: -1 }, 'Your mother pulled it out.', {}),
+  safe('Picket a liquor shop', 'They closed early.', { valour: 1 }),
+]);
+bonamed('salt', 'The Salt Pans', 'At Wadala, thousands of volunteers walking into the government salt pans to scoop up salt in their hands — and the police waiting.', [
+  ch('Walk into the pans', 'confidence', 60, 'A handful of salt, and you were beaten for it. It was worth it.', { valour: 4, hp: -6 }, 'Beaten down before you reached the salt.', { hp: -14, slain: 0.03 }),
+  safe('Sell the contraband salt in the streets', 'Everyone bought a pinch.', { valour: 2 }),
+]);
+bonamed('civil', 'Civil Disobedience', 'Gandhi back in jail, the Congress banned, and flags hoisted on the Esplanade every morning for the police to tear down.', [
+  ch('Hoist the flag at dawn', 'confidence', 55, 'It flew for an hour.', { valour: 3 }, 'Arrested at the pole.', {}),
+  safe('Print the banned bulletin', 'A cyclostyle machine in a back room.', { valour: 2 }),
+]);
+bonamed('quit', 'Quit India', 'The leaders arrested in the night, and the city answering: trams stopped, telegraph wires cut, the mills shut.', [
+  ch('Hoist the flag at Gowalia Tank', 'confidence', 60, 'Aruna Asaf Ali raised it, and you were beside her.', { valour: 4 }, 'Tear gas, and the lathis.', { hp: -14, slain: 0.04 }),
+  safe('Carry messages for the underground', 'The secret Congress Radio was broadcasting from a flat somewhere in the city.', { valour: 2 }),
+]);
+bonamed('mutiny', 'The Naval Mutiny', 'The ratings of HMIS Talwar and the ships in the harbour, and the whole of Girangaon out in support.', [
+  ch('Take food to the sailors at the docks', 'confidence', 55, 'They waved the tricolour back at you.', { valour: 3 }, 'The army had orders to fire.', { hp: -14, slain: 0.05 }),
+  safe('Keep the mills shut in solidarity', 'Not a loom turned.', { valour: 1 }),
+]);
+bonamed('alt', 'The Campaign', 'A procession, a picket and a meeting — and the police at the end of the road.', [
+  ch('Lead from the front', 'confidence', 55, 'The government backed down.', { valour: 3 }, 'Arrested.', { hp: -4 }),
+  safe('March with the others', 'You were counted.', { valour: 1 }),
+]);
+c('bo_after', 'jail', 'Yerawada', 'Prison clothes, a cell with twenty others, and political classes every evening.', [
+  safe('Learn to spin, and read', 'You came out better read than you went in.', { karma: 1 }),
+  safe('Go on hunger strike for better food', 'The food improved.', { hp: -4, karma: 1 }),
+]);
+c('bo_after', 'hospital', 'The Hospital', 'A volunteer first-aid post in a school, the doctors working for nothing.', [
+  ch('Let them stitch it', 'fitness', 45, 'It healed.', { hp: 8 }, 'It took weeks.', { hp: -4 }),
+  safe('Rest at home', 'Slowly.', { hp: 2 }),
+]);
+c('bo_after', 'home', 'Home', 'Back to the chawl, and the neighbours all wanting to hear.', [
+  safe('Tell them everything', 'The whole gallery listened.', { hap: 5 }),
+  safe('Sleep', 'Twelve hours.', { hap: 3 }),
+]);
+
 export const SHIFT_CARDS: readonly ShiftCard[] = ALL;
 const BY_ID = new Map(ALL.map((x) => [x.id, x]));
 export function shiftCard(id: string): ShiftCard | undefined { return BY_ID.get(id); }
@@ -5244,6 +5367,7 @@ export function decksFor(trackId: string, family: string): string[] {
   return BY_TRACK[trackId] ?? BY_FAMILY[family] ?? ['office'];
 }
 export const DECK_EMOJI: Record<string, string> = {
+  bo_girni: '🏭', bo_studio: '🎬', bo_march: '🇮🇳', bo_clash: '🛡️', bo_named: '✊', bo_after: '🕊️',
   my_kol: '🌽', my_tzib: '🖌️', my_march: '🐆', my_battle: '🗡️', my_named: '🛡️', my_after: '🔥',
   bb_edubba: '📜', bb_harranum: '⚖️', bb_march: '🏺', bb_battle: '🏹', bb_named: '🛡️', bb_after: '🔥',
   am_retour: '⛵', am_schilder: '🎨', am_sail: '⛵', am_fight: '💥', am_named: '🚢', am_after: '⚓',

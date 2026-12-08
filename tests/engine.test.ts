@@ -154,7 +154,7 @@ test('mass simulation: 400 full lives keep every invariant', () => {
   const median = ages[Math.floor(ages.length / 2)]!;
   assert.ok(median >= 55 && median <= 95, 'median lifespan ' + median);
   // random play lives modern lives only, so the historical eras' achievements are out of its reach
-  const modern = ACHIEVEMENTS.filter((x) => !['Medieval', 'Roman', 'Viking', 'Greek', 'Byzantine', 'Abbasid', 'Mali', 'Vijayanagara', 'Song', 'Edo', 'Aztec', 'Inca', 'Victorian', 'Frontier', 'Chicago', 'Meiji', 'Ottoman', 'Qing', 'Russia', 'Mughal', 'Florence', 'Joseon', 'Persia', 'Tudor', 'Egypt', 'Boston', 'Paris', 'Rio', 'Mongol', 'Amsterdam', 'Babylon', 'Maya'].includes(x.cat));
+  const modern = ACHIEVEMENTS.filter((x) => !['Medieval', 'Roman', 'Viking', 'Greek', 'Byzantine', 'Abbasid', 'Mali', 'Vijayanagara', 'Song', 'Edo', 'Aztec', 'Inca', 'Victorian', 'Frontier', 'Chicago', 'Meiji', 'Ottoman', 'Qing', 'Russia', 'Mughal', 'Florence', 'Joseon', 'Persia', 'Tudor', 'Egypt', 'Boston', 'Paris', 'Rio', 'Mongol', 'Amsterdam', 'Babylon', 'Maya', 'Bombay'].includes(x.cat));
   const got = modern.filter((x) => unlocked.has(x.id)).length;
   assert.ok(got >= modern.length * 0.5, `only ${got}/${modern.length} modern achievements reached by random play`);
 });

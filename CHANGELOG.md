@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.56.0 — 2026-12-08 — Bombay
+- **A new era: Bombay from 1896** (src/content/bombay.ts, src/engine/bombay/, src/ui/screens/bombay.ts; “Bombay — 1896” on the title screen) — the first era of the twentieth century before modern life.
+  - Live a year at a time from the plague to independence: the segregation camps and the shooting of Rand, the Improvement Trust, the Taj Hotel, swadeshi, Tilak’s sentence and the first political strike, the King at Apollo Bunder, Raja Harishchandra, the Great War, Gandhi’s return, the influenza of 1918, the Rowlatt hartal, Tilak’s funeral, the bonfire of foreign cloth, the Gateway of India, Mahad, the great strike of 1928, salt at Wadala, Alam Ara, the Poona Pact, the Congress ministry, Quit India, the docks explosion, the naval mutiny, the midnight of 15 August 1947, and Gandhi’s death.
+  - Money is the rupee of sixteen annas and sixty-four pice, with lakhs written the Indian way (1,25,000 rupees); prices double in the Great War, fall in the Depression and nearly treble in the Second War.
+- **Six families:** a Marathi mill family of Girangaon, a Mahar (Dalit) family, a Parsi family of the Fort, a Gujarati merchant family of Kalbadevi, a Muslim family of Bhendi Bazaar, and a Goan Catholic family.
+- **The rules of the time:**
+  - the weaving sheds are closed to Dalits and to women — the reeling sheds pay women half;
+  - clerks’, teachers’, nurses’ and professional jobs need English and matriculation (by day school, or night school after the shift);
+  - mill masters need English too, and the jobber takes his cut;
+  - there is an Indian ministry only in 1937–39 and from 1946;
+  - a satyagrahi risks the lathi and goes to Yerawada jail for a year, or two in Quit India;
+  - mill hands strike in 1908 and for six months in 1928;
+  - the plague years and the influenza of 1918 kill far more people.
+- **The mill shift, played as cards:** the siren, the jobber’s cut, the cotton dust, the efficiency scheme, the drive belt, the union meeting.
+- **The studio, played as cards** (from 1913): the stunt on the train roof, the song, the censor, the director, the premiere, the microphone. Six pictures, and you are a star.
+- **The movement, played as cards:** the procession, the picket, the spinning wheel, the lathi charge, the arrest and the firing — in swadeshi, the Tilak strike, the Rowlatt hartal, non-cooperation, the salt satyagraha, civil disobedience, Quit India and the naval mutiny.
+- **Careers:** the mill (from jobber to head jobber, master and mill manager) and public life (from Congress volunteer to corporator, legislator and minister). 15 kinds of work, from mill weaver, reeler and docker to clerk, nurse, doctor, High Court pleader, broker, musician and film actor.
+- **Also new:**
+  - 10 achievements (429 in all, 58 hidden), including The Plague Years, The Moving Picture, The Great Strike, The Tank at Mahad, A Handful of Salt, Quit India, Minister and the hidden At the Stroke of Midnight;
+  - three life events of its own — Raja Harishchandra at the Coronation Cinema, the march to the Chavdar tank, and Ganeshotsav — plus the shared ones;
+  - heirs carry on the family.
+
 ## 0.55.0 — 2026-12-08 — The Classic Maya
 - **A new era: Tikal from AD 682** (src/content/maya.ts, src/engine/maya/, src/ui/screens/maya.ts; “The Classic Maya — AD 682” on the title screen).
   - Live a year at a time from the accession of Jasaw Chan K’awiil to the last Long Count date in 909: the death of Pakal of Palenque, the victory over Calakmul in 695, the great temple and the king’s tomb, the beheading of Copán’s king, the captured litters of El Perú and Naranjo, the fall of Dos Pilas, the Bonampak murals, the end of the tenth baktun in 830, Seibal’s foreign lord, the last stela at Tikal in 869, and the emptying of the city.

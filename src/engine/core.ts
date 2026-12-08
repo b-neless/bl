@@ -485,6 +485,16 @@ export function fmtShekel(g: number): string {
   return `${neg}${m >= 10 ? Math.round(m).toLocaleString('en-US') : String(Math.round(m * 10) / 10)} mina${m === 1 ? '' : 's'}`;
 }
 
+/** Rupees of sixteen annas, each of four pice: 3 pice, 5 annas 2 pice, 12 rupees 8 annas, 1,25,000 rupees. */
+export function fmtRupeeAnna(pc: number): string {
+  const neg = pc < 0 ? '−' : ''; const a = Math.abs(Math.round(pc));
+  if (a < 4) return `${neg}${a} pice`;
+  if (a < 64) { const an = Math.floor(a / 4); const pi = a % 4; return `${neg}${an} anna${an === 1 ? '' : 's'}${pi ? ` ${pi} pice` : ''}`; }
+  const r = Math.floor(a / 64); const an = Math.floor((a % 64) / 4);
+  if (a < 6400) return `${neg}${r} rupee${r === 1 ? '' : 's'}${an ? ` ${an} anna${an === 1 ? '' : 's'}` : ''}`;
+  return `${neg}${Math.round(a / 64).toLocaleString('en-IN')} rupees`;
+}
+
 export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'LSD') return fmtLsd(cents);
   if (currency === 'SILVER') return fmtSilver(cents);
@@ -514,6 +524,7 @@ export function fmtMoney(cents: number, currency: string): string {
   if (currency === 'SUKHE') return fmtSukhe(cents);
   if (currency === 'GULDEN') return fmtGulden(cents);
   if (currency === 'SHEKEL') return fmtShekel(cents);
+  if (currency === 'ANNA') return fmtRupeeAnna(cents);
   const v = cents / 100;
   try {
     const big = Math.abs(v) >= 1e6;
